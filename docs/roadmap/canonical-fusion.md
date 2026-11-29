@@ -32,9 +32,9 @@ required):
 │                                                           ▼             │
 │  ┌──────────────────┐  ┌─────────────────────┐  ┌────────────────────┐  │
 │  │  SourceAdapters  │  │  LocalCache & Store │  │  ExportAdapters    │  │
-│  │ (aireloom,       │  │ (SQLite / DuckDB    │  │ (CSL-JSON, BibTeX, │  │
-│  │  stavrophora,    │  │  claims + ETag HTTP │  │  Schema.org, RIS,  │  │
-│  │  aletheca, ror,  │  │  + local snapshots) │  │  Croissant,Parquet)│  │
+│  │ (bibliofabric.openaire,       │  │ (SQLite / DuckDB    │  │ (CSL-JSON, BibTeX, │  │
+│  │  bibliofabric.crossref,    │  │  claims + ETag HTTP │  │  Schema.org, RIS,  │  │
+│  │  bibliofabric.openalex, ror,  │  │  + local snapshots) │  │  Croissant,Parquet)│  │
 │  │  orcid, doaj...) │  └─────────────────────┘  └────────────────────┘  │
 └────────────────────────────────────┬────────────────────────────────────┘
                                      ▼
@@ -187,7 +187,7 @@ with three built-in profiles (`fast`, `standard`, `deep`):
    dumps (`<1 ms`).
 2. **Stage 1 — Fast Anchor & Routing Call (1 call):**
    - For DOIs: check local prefix cache or call `doi.org/ra/{doi}` (batchable)
-     to route straight to Crossref (`stavrophora`) vs. DataCite vs. ConNeg.
+     to route straight to Crossref (`bibliofabric.crossref`) vs. DataCite vs. ConNeg.
    - Fetch the primary anchor record (Crossref/DataCite for Work, ORCID for
      Person, ROR for Org, ISSN/DOAJ for Venue) to harvest secondary PIDs
      (`orcid`, `ror`, `issn`, `pmid`, `grant_id`).
