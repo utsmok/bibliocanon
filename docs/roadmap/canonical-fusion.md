@@ -1,3 +1,7 @@
+---
+title: "Canonical entity fusion architecture"
+---
+
 # Canonical entity fusion architecture
 
 *(Working name: `bibliocanon`, an orchestration, entity-resolution, and fusion
