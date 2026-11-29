@@ -1,14 +1,13 @@
 # Canonical entity fusion architecture
 
 *(Working name: `bibliocanon`, an orchestration, entity-resolution, and fusion
-library layered cleanly above `bibliofabric` and all single-source sibling
+library layered above `bibliofabric` and the single-source sibling
 clients.)*
 
 ## Design synthesis from scholarly knowledge graphs
 
 The architecture borrows proven patterns from major scholarly knowledge graphs
-while keeping local-first Python SDK ergonomics (no Spark or RDF triplestore
-required):
+while keeping the SDK local-first (no Spark or RDF triplestore required):
 
 | System | Pattern adopted | Pitfall avoided |
 |---|---|---|
