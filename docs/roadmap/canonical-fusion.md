@@ -15,12 +15,12 @@ while keeping the SDK local-first (no Spark or RDF triplestore required):
 
 | System | Pattern adopted | Pitfall avoided |
 |---|---|---|
-| **OpenAIRE Graph** | Multi-stage deduplication (blocking → similarity → transitive closure) + explicit per-assertion provenance & trust scores (`0.0 to 1.0`). | Heavy batch Hadoop/Spark coupling; must run both on-demand (async single-entity) and in local batch pipelines. |
-| **OpenAlex** | Flat, ergonomic canonical Pydantic models grounded in ROR, ORCID, ISSN-L, and DOI; CC0 openness. | Silent winner-takes-all overwrites where callers cannot inspect *which* source supplied a field or when. |
-| **OpenCitations Meta (OMID)** | Internal stable IDs decoupled from external PIDs + versioned provenance snapshots. | Triplestore/Blazegraph operational overhead; implement the data model in Pydantic + SQLite/DuckDB instead. |
-| **Wikidata / Scholia** | Claim-centric model `(value, qualifiers, source, confidence)` so conflicting claims coexist transparently. | Unbounded untyped schemas; preserve strict `ty`-checked Pydantic fields backed by a structured `claims` map. |
-| **CERIF / Research Graph** | First-class temporal, role-typed relationships (`Person` with an `[employed_at, 2020 to 2024]` edge to `Organization`). | CERIF-XML verbosity; represent edges as typed Pydantic models with optional export adapters. |
-| **CSL-JSON, BibTeX, Schema.org, Croissant** | Standard **lossy export projections** tailored to downstream tools. | Treating citation formats as the internal canonical schema (which drops affiliations, grants, OA policies, and provenance). |
+| OpenAIRE Graph | Multi-stage deduplication (blocking → similarity → transitive closure) + explicit per-assertion provenance & trust scores (`0.0 to 1.0`). | Heavy batch Hadoop/Spark coupling; must run both on-demand (async single-entity) and in local batch pipelines. |
+| OpenAlex | Flat, ergonomic canonical Pydantic models grounded in ROR, ORCID, ISSN-L, and DOI; CC0 openness. | Silent winner-takes-all overwrites where callers cannot inspect *which* source supplied a field or when. |
+| OpenCitations Meta (OMID) | Internal stable IDs decoupled from external PIDs + versioned provenance snapshots. | Triplestore/Blazegraph operational overhead; implement the data model in Pydantic + SQLite/DuckDB instead. |
+| Wikidata / Scholia | Claim-centric model `(value, qualifiers, source, confidence)` so conflicting claims coexist transparently. | Unbounded untyped schemas; preserve strict `ty`-checked Pydantic fields backed by a structured `claims` map. |
+| CERIF / Research Graph | First-class temporal, role-typed relationships (`Person` with an `[employed_at, 2020 to 2024]` edge to `Organization`). | CERIF-XML verbosity; represent edges as typed Pydantic models with optional export adapters. |
+| CSL-JSON, BibTeX, Schema.org, Croissant | Standard lossy export projections tailored to downstream tools. | Treating citation formats as the internal canonical schema (which drops affiliations, grants, OA policies, and provenance). |
 
 ## Layered architecture
 
@@ -63,16 +63,16 @@ effective minimum SPDX license.
 
 | Entity | Primary hard PIDs (anchors) | Secondary / crosswalk PIDs | Key canonical attributes |
 |---|---|---|---|
-| **Work** *(articles, preprints, books, chapters, proceedings)* | `doi`, `isbn13`, `arxiv`, `pmid`, `pmcid`, `handle`, `ark` | `openalex`, `openaire`, `s2`, `omid`, `wikidata`, `hal`, `oclc`, `lccn` | Title, subtitle, type (COAR/CSL), pub dates, abstract, language, ordered authorships (+ CRediT + affiliations), venue ref, citations/references, OA status/URLs, SPDX license, retraction/correction status, funding links, subjects. |
-| **Person / Author** | `orcid` | `isni`, `viaf`, `wikidata`, `gnd`, `lcnaf`, `idref`, `openalex`, `s2`, `scopus_author` | Canonical name + variants, bio, keywords, temporal employments/educations (ROR-linked), external profiles, disambiguated works. |
-| **Organization** | `ror` | `lei`, `isni`, `wikidata`, `grid`, `fundref`, `ringgold`, `gnd`, `eter`, `deqar`, `openalex` | Canonical name + aliases/acronyms/translations, types, geo (country/city/coords/continent), domains, temporal parent/child/successor links, corporate ownership (LEI). |
-| **Venue / Source** *(journals, series, conferences, repos)* | `issn_l`, `issn_p`, `issn_e` | `doaj`, `openalex`, `crossref_journal`, `jufo`, `kanalregister`, `mirabel`, `wikidata`, `isbn_prefix` | Key title + title history (predecessor/successor), venue type, publisher ref, OA model (Diamond/Gold/Hybrid/Closed), APC + currency, DOAJ Seal, Keepers preservation, Green OA policy, namespaced national ratings (HK-dir/JUFO). |
-| **Publisher** | `ror`, `lei`, `crossref_member` | `doi_prefix[]`, `isbn_prefix[]`, `isni`, `wikidata`, `kanalregister`, `jufo` | Canonical name, corporate parent (LEI/ROR), owned DOI/ISBN prefixes, imprint hierarchy, default archiving policies. |
-| **Funder** *(Organization role)* | `ror` *(2026 primary)* | `fundref` *(legacy `10.13039/...`)*, `wikidata`, `crossref_funder`, `openalex` | Organization core + funder type (gov/philanthropy/industry), country, OA mandate policy (Open Policy Finder), funded grants count. |
-| **Grant / Project** | `raid`, `doi` (grant DOI), `(funder_ror, award_number)` | `cordis`, `nih_core_project`, `nsf_award`, `ukri_gtr`, `arc_grant`, `snsf`, `openaire_project` | Title, abstract, funder ref, award number, start/end dates, budget + currency, PIs (ORCID), administering/partner orgs (ROR), linked outputs. |
-| **Dataset** | `doi`, `accession` (Identifiers.org CURIE), `ark` | `zenodo`, `dryad`, `figshare`, `openaire`, `openalex` | Work core + version chain (`isVersionOf`), files/distributions, checksums/format/size, SPDX license, funding, `isSupplementTo`, Croissant ML-structure fields. |
-| **Software** | `doi`, `swhid`, `repo_url` | `ascl`, `rrid`, `openaire`, `wikidata` | Name, version/release, repository URL, languages, SPDX license, authors/maintainers (ORCID), `CITATION.cff`/CodeMeta metadata, linked papers. |
-| **Concept / Subject** | Canonical URI (`mesh:`, `lcsh:`, `anzsrc:`, `unesco:`, `oecd_fos:`, `openalex_topic:`) | `wikidata`, `gnd`, `skos:exactMatch` / `closeMatch` | Preferred multilingual labels, altLabels, taxonomy scheme, broader/narrower hierarchy, tree code. |
+| Work *(articles, preprints, books, chapters, proceedings)* | `doi`, `isbn13`, `arxiv`, `pmid`, `pmcid`, `handle`, `ark` | `openalex`, `openaire`, `s2`, `omid`, `wikidata`, `hal`, `oclc`, `lccn` | Title, subtitle, type (COAR/CSL), pub dates, abstract, language, ordered authorships (+ CRediT + affiliations), venue ref, citations/references, OA status/URLs, SPDX license, retraction/correction status, funding links, subjects. |
+| Person / Author | `orcid` | `isni`, `viaf`, `wikidata`, `gnd`, `lcnaf`, `idref`, `openalex`, `s2`, `scopus_author` | Canonical name + variants, bio, keywords, temporal employments/educations (ROR-linked), external profiles, disambiguated works. |
+| Organization | `ror` | `lei`, `isni`, `wikidata`, `grid`, `fundref`, `ringgold`, `gnd`, `eter`, `deqar`, `openalex` | Canonical name + aliases/acronyms/translations, types, geo (country/city/coords/continent), domains, temporal parent/child/successor links, corporate ownership (LEI). |
+| Venue / Source *(journals, series, conferences, repos)* | `issn_l`, `issn_p`, `issn_e` | `doaj`, `openalex`, `crossref_journal`, `jufo`, `kanalregister`, `mirabel`, `wikidata`, `isbn_prefix` | Key title + title history (predecessor/successor), venue type, publisher ref, OA model (Diamond/Gold/Hybrid/Closed), APC + currency, DOAJ Seal, Keepers preservation, Green OA policy, namespaced national ratings (HK-dir/JUFO). |
+| Publisher | `ror`, `lei`, `crossref_member` | `doi_prefix[]`, `isbn_prefix[]`, `isni`, `wikidata`, `kanalregister`, `jufo` | Canonical name, corporate parent (LEI/ROR), owned DOI/ISBN prefixes, imprint hierarchy, default archiving policies. |
+| Funder *(Organization role)* | `ror` *(2026 primary)* | `fundref` *(legacy `10.13039/...`)*, `wikidata`, `crossref_funder`, `openalex` | Organization core + funder type (gov/philanthropy/industry), country, OA mandate policy (Open Policy Finder), funded grants count. |
+| Grant / Project | `raid`, `doi` (grant DOI), `(funder_ror, award_number)` | `cordis`, `nih_core_project`, `nsf_award`, `ukri_gtr`, `arc_grant`, `snsf`, `openaire_project` | Title, abstract, funder ref, award number, start/end dates, budget + currency, PIs (ORCID), administering/partner orgs (ROR), linked outputs. |
+| Dataset | `doi`, `accession` (Identifiers.org CURIE), `ark` | `zenodo`, `dryad`, `figshare`, `openaire`, `openalex` | Work core + version chain (`isVersionOf`), files/distributions, checksums/format/size, SPDX license, funding, `isSupplementTo`, Croissant ML-structure fields. |
+| Software | `doi`, `swhid`, `repo_url` | `ascl`, `rrid`, `openaire`, `wikidata` | Name, version/release, repository URL, languages, SPDX license, authors/maintainers (ORCID), `CITATION.cff`/CodeMeta metadata, linked papers. |
+| Concept / Subject | Canonical URI (`mesh:`, `lcsh:`, `anzsrc:`, `unesco:`, `oecd_fos:`, `openalex_topic:`) | `wikidata`, `gnd`, `skos:exactMatch` / `closeMatch` | Preferred multilingual labels, altLabels, taxonomy scheme, broader/narrower hierarchy, tree code. |
 
 ## Identity clustering and guarded links
 
@@ -100,20 +100,20 @@ Entity resolution maintains a bipartite equivalence graph
 
 | Entity | Field group | Winning authority hierarchy (1st → fallback) | Resolution strategy |
 |---|---|---|---|
-| **Work** | Bibliographic core (title, dates, container, issue/pages, type) | **Crossref** (journal/book DOIs) / **DataCite** (datasets/software/preprints) → **DOI ConNeg** (JaLC/mEDRA) → **OpenAlex** → **OpenAIRE** → **Semantic Scholar** | `authority_priority` |
-| **Work** | Abstracts | **PubMed / Europe PMC** → **Crossref** (JATS) → **OpenAIRE** → **Semantic Scholar** → **OpenAlex** | `authority_priority` |
-| **Work** | Citations & References | **OpenCitations** ∪ **Crossref** ∪ **OpenAlex** ∪ **Semantic Scholar** ∪ **OpenAIRE** *(keep per-index counts separate)* | `union_with_dedup` |
-| **Work** | OA Status, URLs & License | **Unpaywall / OpenAlex OA** ∪ **DOAJ** ∪ **Crossref** ∪ **OpenAIRE** *(normalized via **SPDX**)* | `union_with_dedup` + `authority_priority` |
-| **Work** | Retractions, Corrections & EoCs | **Retraction Watch (Crossref)** → **Crossref Crossmark** → **PubMed** → **OpenAlex** | `safety_monotonic` (`any_true_with_evidence`) |
-| **Work** | Funding links | **Crossref** ∪ **OpenAIRE** ∪ **NIH RePORTER / UKRI GtR** ∪ **OpenAlex** | `union_with_dedup` (tagged with confidence) |
-| **Person** | Name, Bio, Temporal Affiliations, Curated Works | **ORCID** → **Wikidata** → **Lobid-GND / VIAF / IdRef / LCNAF** → **OpenAlex** → **Semantic Scholar** | `authority_priority` + `union_with_dedup` |
-| **Organization** | Name, Hierarchy, Geo, Domains, Corporate Parent | **ROR v2** → **GLEIF LEI** *(legal form & parent corp)* → **Wikidata** → **DEQAR / ETER** → **OpenAlex** | `authority_priority` |
-| **Venue / Journal** | ISSN-L, Key Title, Title History, Preservation | **ISSN Portal** *(ISSN-L & Keepers)* → **DOAJ** → **Crossref Journals** → **OpenAlex Sources** | `authority_priority` |
-| **Venue / Journal** | OA Model, APC, Journal License, Peer Review | **DOAJ** → **Mir@bel** → **OpenAlex** | `authority_priority` |
-| **Venue / Journal** | Green OA / Self-Archiving & Embargo Policies | **Open Policy Finder (Jisc)** *(tagged `CC-BY-NC-ND-4.0`)* → **Mir@bel** → **DOAJ** | `authority_priority` (license-gated) |
-| **Venue / Journal** | National Quality Ratings / Book Publisher Tiers | **HK-dir (Kanalregisteret)**, **JUFO** *(stored as explicit namespaced ratings)* | `namespaced_map` |
-| **Grant / Project** | Award Budget, Dates, PIs, Linked Outputs | **Native Funder API** *(NIH/NSF/UKRI/ARC/SNSF/CORDIS)* → **RAiD** → **OpenAIRE Projects** → **Crossref Grants** | `authority_priority` |
-| **Dataset / Software** | Versions, Checksums, Files, License | **DataCite** / **Zenodo** / **Software Heritage** → **OpenAIRE** → **Crossref** → **OpenAlex** | `authority_priority` + `spdx_normalize` |
+| Work | Bibliographic core (title, dates, container, issue/pages, type) | Crossref (journal/book DOIs) / DataCite (datasets/software/preprints) → DOI ConNeg (JaLC/mEDRA) → OpenAlex → OpenAIRE → Semantic Scholar | `authority_priority` |
+| Work | Abstracts | PubMed / Europe PMC → Crossref (JATS) → OpenAIRE → Semantic Scholar → OpenAlex | `authority_priority` |
+| Work | Citations & References | OpenCitations ∪ Crossref ∪ OpenAlex ∪ Semantic Scholar ∪ OpenAIRE *(keep per-index counts separate)* | `union_with_dedup` |
+| Work | OA Status, URLs & License | OpenAlex OA ∪ DOAJ ∪ Crossref ∪ OpenAIRE *(normalized via SPDX)* | `union_with_dedup` + `authority_priority` |
+| Work | Retractions, Corrections & EoCs | Retraction Watch (Crossref) → Crossref Crossmark → PubMed → OpenAlex | `safety_monotonic` (`any_true_with_evidence`) |
+| Work | Funding links | Crossref ∪ OpenAIRE ∪ NIH RePORTER / UKRI GtR ∪ OpenAlex | `union_with_dedup` (tagged with confidence) |
+| Person | Name, Bio, Temporal Affiliations, Curated Works | ORCID → Wikidata → Lobid-GND / VIAF / IdRef / LCNAF → OpenAlex → Semantic Scholar | `authority_priority` + `union_with_dedup` |
+| Organization | Name, Hierarchy, Geo, Domains, Corporate Parent | ROR v2 → GLEIF LEI *(legal form & parent corp)* → Wikidata → DEQAR / ETER → OpenAlex | `authority_priority` |
+| Venue / Journal | ISSN-L, Key Title, Title History, Preservation | ISSN Portal *(ISSN-L & Keepers)* → DOAJ → Crossref Journals → OpenAlex Sources | `authority_priority` |
+| Venue / Journal | OA Model, APC, Journal License, Peer Review | DOAJ → Mir@bel → OpenAlex | `authority_priority` |
+| Venue / Journal | Green OA / Self-Archiving & Embargo Policies | Open Policy Finder (Jisc) *(tagged `CC-BY-NC-ND-4.0`)* → Mir@bel → DOAJ | `authority_priority` (license-gated) |
+| Venue / Journal | National Quality Ratings / Book Publisher Tiers | HK-dir (Kanalregisteret), JUFO *(stored as explicit namespaced ratings)* | `namespaced_map` |
+| Grant / Project | Award Budget, Dates, PIs, Linked Outputs | Native Funder API *(NIH/NSF/UKRI/ARC/SNSF/CORDIS)* → RAiD → OpenAIRE Projects → Crossref Grants | `authority_priority` |
+| Dataset / Software | Versions, Checksums, Files, License | DataCite / Zenodo / Software Heritage → OpenAIRE → Crossref → OpenAlex | `authority_priority` + `spdx_normalize` |
 
 ## `Claim` provenance, conflict resolution and license governance
 
