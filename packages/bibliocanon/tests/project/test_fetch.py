@@ -62,6 +62,17 @@ async def test_openalex_fetch_by_funder_and_award_id(openalex_client) -> None:  
     assert fetched.found[pid][0].id == "https://openalex.org/G7931441141"
 
 
+async def test_openalex_fetch_by_grant_doi(openalex_client) -> None:  # noqa: ANN001
+    mount(openalex_client, lambda request: route(str(request.url)))
+
+    pid = Pid.of("doi", "10.3030/856619")
+    assert pid is not None
+    fetched = await spec("openalex").fetch(openalex_client, [pid])
+
+    assert list(fetched.found) == [pid]
+    assert fetched.found[pid][0].id == "https://openalex.org/G7931441141"
+
+
 async def test_openaire_fetch_by_code(openaire_client) -> None:  # noqa: ANN001
     mount(openaire_client, lambda request: route(str(request.url)))
 

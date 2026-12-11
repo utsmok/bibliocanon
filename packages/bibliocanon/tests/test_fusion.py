@@ -2,10 +2,14 @@ from bibliocanon import (
     ConflictLevel,
     Funding,
     FusionPolicy,
+    Location,
+    LocationKind,
+    OrgRef,
     PartialDate,
     PersonRef,
     Pid,
     SourceMetrics,
+    Topic,
     VenueRef,
     Work,
     WorkType,
@@ -313,3 +317,104 @@ def test_policy_changes_the_winner_per_field(make_record):
     assert (default.type, default.source_type) == (WorkType.ARTICLE, "journal-article")
     assert (reviewed.type, reviewed.source_type) == (WorkType.REVIEW, "review")
     assert reviewed.provenance["type"].conflict is ConflictLevel.MINOR
+
+
+def test_locations_merge_by_url_and_later_sources_fill_gaps(make_record):
+    (work,) = fuse(
+        [
+            make_record(
+                "crossref",
+                "c",
+                same=[DOI],
+                locations=[Location(url="https://doi.org/10.1002/adma.201806590")],
+            ),
+            make_record(
+                "openalex",
+                "W1",
+                same=[DOI],
+                locations=[
+                    Location(
+                        url="http://doi.org/10.1002/adma.201806590/",
+                        kind=LocationKind.PUBLISHER,
+                        host="Advanced Materials",
+                        version="published",
+                        primary=True,
+                    ),
+                    Location(
+                        url="https://ris.utwente.nl/ws/files/1/adma.pdf",
+                        pdf=True,
+                        kind=LocationKind.REPOSITORY,
+                        is_oa=True,
+                    ),
+                ],
+            ),
+        ]
+    )
+    assert isinstance(work, Work)
+
+    publisher, repository = work.locations or []
+    # OpenAlex ranks first for locations, so its URL spelling and values stay.
+    assert publisher.url == "http://doi.org/10.1002/adma.201806590/"
+    assert publisher.kind is LocationKind.PUBLISHER
+    assert publisher.primary is True
+    assert publisher.sources == ["openalex", "crossref"]
+    assert repository.sources == ["openalex"]
+
+
+def test_topics_merge_per_scheme_with_their_sources(make_record):
+    (work,) = fuse(
+        [
+            make_record(
+                "openalex",
+                "W1",
+                same=[DOI],
+                topics=[
+                    Topic(name="Pain management", scheme="mesh", id="D059408"),
+                    Topic(name="Pain management", scheme="openalex-topic"),
+                ],
+            ),
+            make_record(
+                "europepmc",
+                "MED:1",
+                same=[DOI],
+                topics=[Topic(name="pain  Management", scheme="mesh")],
+            ),
+        ]
+    )
+    assert isinstance(work, Work)
+
+    mesh, topic = work.topics or []
+    assert (mesh.scheme, mesh.id, mesh.sources) == (
+        "mesh",
+        "D059408",
+        ["openalex", "europepmc"],
+    )
+    assert (topic.scheme, topic.sources) == ("openalex-topic", ["openalex"])
+
+
+def test_institutions_list_each_affiliation_with_its_authors(make_record):
+    twente = OrgRef(name="University of Twente", ror="006hf6230", country="NL")
+    (work,) = fuse(
+        [
+            make_record(
+                "openalex",
+                "W1",
+                same=[DOI],
+                authors=[
+                    _person("Ada Lovelace", affiliations=[twente]),
+                    _person("Alan Turing", affiliations=[OrgRef(name="Delft")]),
+                    _person(
+                        "Grace Hopper",
+                        affiliations=[OrgRef(name="Univ. Twente", ror="006hf6230")],
+                    ),
+                ],
+            )
+        ]
+    )
+    assert isinstance(work, Work)
+
+    assert [(i.org.ror or i.org.name, i.authors) for i in work.institutions] == [
+        ("006hf6230", [0, 2]),
+        ("Delft", [1]),
+    ]
+    assert work.model_dump(mode="json")["institutions"][0]["org"]["country"] == "NL"

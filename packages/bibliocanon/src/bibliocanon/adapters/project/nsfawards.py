@@ -17,7 +17,7 @@ from bibliocanon.record import SourceRecord
 from bibliocanon.vocab import clean_text
 from bibliofabric.nsfawards.models import Award
 
-from ._shared import person
+from ._shared import dates, person
 
 SOURCE = "nsfawards"
 
@@ -72,6 +72,12 @@ def _programme(model: Award) -> str | None:
     )
 
 
+def _keywords(model: Award) -> list[str] | None:
+    """The NSF program element the award runs under (``program``)."""
+    program = clean_text(model.program)
+    return [program] if program else None
+
+
 def _amount(model: Award) -> Amount | None:
     """The estimated total of the award; the obligated sum is a different kind."""
     value = model.estimated_total_amt
@@ -86,19 +92,23 @@ def to_record(
     model: Award, *, fetched_at: datetime, response_id: int | None = None
 ) -> SourceRecord:
     """Map one NSF award to a :class:`SourceRecord`."""
+    start, end = dates(
+        _date(model.amendment_date or model.start_date), _date(model.exp_date)
+    )
     facts = ProjectFacts(
         title=clean_text(model.title),
         code=model.id,
         funder=OrgRef(name="National Science Foundation"),
         programme=_programme(model),
-        start=_date(model.amendment_date or model.start_date),
-        end=_date(model.exp_date),
+        start=start,
+        end=end,
         amount=_amount(model),
         investigators=_investigators(model),
         participants=None
         if clean_text(model.awardee_name) is None
         else [OrgRef(name=clean_text(model.awardee_name))],
         abstract=clean_text(model.abstract_text),
+        keywords=_keywords(model),
     )
     return SourceRecord(
         source=SOURCE,

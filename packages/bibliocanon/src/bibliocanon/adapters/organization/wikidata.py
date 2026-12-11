@@ -10,10 +10,10 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Any
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 from ...model import Link, LinkKind, PartialDate, Pid
-from ...organization import OrganizationFacts, OrgType
+from ...organization import OrganizationFacts, OrgType, split_acronyms
 from ...record import SourceRecord
 from .ror import fundref_pid, isni_pid
 
@@ -30,8 +30,8 @@ class Row(BaseModel):
     """The QID (``Q129724``), not the entity URL."""
     official: str | None = None
     """Official name (P1448)."""
-    label: str | None = None
-    """English label of the item."""
+    label: str | None = Field(default=None, alias="itemLabel")
+    """English label of the item (the ``?itemLabel`` binding)."""
     short: str | None = None
     """Abbreviation (P1813)."""
     country: str | None = None
@@ -42,6 +42,9 @@ class Row(BaseModel):
     lei: str | None = None
     inception: str | None = None
     website: str | None = None
+    lat: float | None = None
+    """The latitude of the coordinates (P625), when the query binds them."""
+    lng: float | None = None
 
 
 def row_of(raw: dict[str, Any]) -> Row:
@@ -77,6 +80,10 @@ def to_record(
     other_names = [
         value for value in (model.label, model.official) if value and value != name
     ]
+    acronyms, short_names = split_acronyms(
+        [model.short] if model.short else [], names=[name, *other_names]
+    )
+    other_names = list(dict.fromkeys([*other_names, *short_names]))
     fundrefs = [
         pid.value
         for pid in (fundref_pid(v) for v in dict.fromkeys(model.fundref))
@@ -86,11 +93,14 @@ def to_record(
     facts = OrganizationFacts(
         name=name,
         other_names=other_names or None,
-        acronyms=[model.short] if model.short else None,
+        acronyms=acronyms or None,
         types=[OrgType.FUNDER] if fundrefs else None,
         funder=True if fundrefs else None,
         country=model.country,
+        latitude=model.lat,
+        longitude=model.lng,
         website=model.website,
+        urls=[model.website] if model.website else None,
         established=inception.year if inception else None,
     )
     return SourceRecord(

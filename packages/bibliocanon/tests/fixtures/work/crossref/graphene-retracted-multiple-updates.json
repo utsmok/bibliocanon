@@ -1,0 +1,309 @@
+{
+ "status": "ok",
+ "message-type": "work",
+ "message-version": "1.0.0",
+ "message": {
+  "indexed": {
+   "date-parts": [
+    [
+     2025,
+     12,
+     31
+    ]
+   ],
+   "date-time": "2025-12-31T03:09:04Z",
+   "timestamp": 1767150544280,
+   "version": "build-2238731810"
+  },
+  "update-to": [
+   {
+    "DOI": "10.1016/s1872-5805(08)60016-5",
+    "type": "withdrawal",
+    "label": "Withdrawal",
+    "source": "publisher",
+    "updated": {
+     "date-parts": [
+      [
+       2008,
+       6,
+       1
+      ]
+     ],
+     "date-time": "2008-06-01T00:00:00Z",
+     "timestamp": 1212278400000
+    }
+   }
+  ],
+  "reference-count": 0,
+  "publisher": "Elsevier BV",
+  "issue": "2",
+  "license": [
+   {
+    "start": {
+     "date-parts": [
+      [
+       2008,
+       6,
+       1
+      ]
+     ],
+     "date-time": "2008-06-01T00:00:00Z",
+     "timestamp": 1212278400000
+    },
+    "content-version": "tdm",
+    "delay-in-days": 0,
+    "URL": "https://www.elsevier.com/tdm/userlicense/1.0/"
+   },
+   {
+    "start": {
+     "date-parts": [
+      [
+       2008,
+       6,
+       1
+      ]
+     ],
+     "date-time": "2008-06-01T00:00:00Z",
+     "timestamp": 1212278400000
+    },
+    "content-version": "tdm",
+    "delay-in-days": 0,
+    "URL": "https://www.elsevier.com/legal/tdmrep-license"
+   }
+  ],
+  "content-domain": {
+   "domain": [
+    "elsevier.com",
+    "sciencedirect.com"
+   ],
+   "crossmark-restriction": true
+  },
+  "short-container-title": [
+   "New Carbon Materials"
+  ],
+  "published-print": {
+   "date-parts": [
+    [
+     2008,
+     6
+    ]
+   ]
+  },
+  "DOI": "10.1016/s1872-5805(08)60016-5",
+  "type": "journal-article",
+  "created": {
+   "date-parts": [
+    [
+     2008,
+     7,
+     7
+    ]
+   ],
+   "date-time": "2008-07-07T16:19:23Z",
+   "timestamp": 1215447563000
+  },
+  "page": "116-120",
+  "update-policy": "https://doi.org/10.1016/elsevier_cm_policy",
+  "source": "Crossref",
+  "is-referenced-by-count": 2,
+  "title": [
+   "WITHDRAWN: High yield synthesis and characterization of graphitic carbon nanofibers by spray pyrolysis"
+  ],
+  "prefix": "10.1016",
+  "volume": "23",
+  "author": [
+   {
+    "given": "Bipin Kumar",
+    "family": "Gupta",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   },
+   {
+    "given": "O.N.",
+    "family": "Srivastava",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   }
+  ],
+  "member": "78",
+  "updated-by": [
+   {
+    "DOI": "10.1016/s1872-5805(09)60010-x",
+    "type": "retraction",
+    "label": "Retraction",
+    "source": "retraction-watch",
+    "updated": {
+     "date-parts": [
+      [
+       2009,
+       7,
+       18
+      ]
+     ],
+     "date-time": "2009-07-18T00:00:00Z",
+     "timestamp": 1247875200000
+    },
+    "record-id": "17400"
+   },
+   {
+    "DOI": "10.1016/s1872-5805(09)60010-x",
+    "type": "erratum",
+    "label": "Erratum",
+    "source": "publisher",
+    "updated": {
+     "date-parts": [
+      [
+       2008,
+       3,
+       1
+      ]
+     ],
+     "date-time": "2008-03-01T00:00:00Z",
+     "timestamp": 1204329600000
+    }
+   },
+   {
+    "DOI": "10.1016/s1872-5805(08)60016-5",
+    "type": "withdrawal",
+    "label": "Withdrawal",
+    "source": "publisher",
+    "updated": {
+     "date-parts": [
+      [
+       2008,
+       6,
+       1
+      ]
+     ],
+     "date-time": "2008-06-01T00:00:00Z",
+     "timestamp": 1212278400000
+    }
+   }
+  ],
+  "container-title": [
+   "New Carbon Materials"
+  ],
+  "original-title": [],
+  "language": "en",
+  "link": [
+   {
+    "URL": "https://api.elsevier.com/content/article/PII:S1872580508600165?httpAccept=text/xml",
+    "content-type": "text/xml",
+    "content-version": "vor",
+    "intended-application": "text-mining"
+   },
+   {
+    "URL": "https://api.elsevier.com/content/article/PII:S1872580508600165?httpAccept=text/plain",
+    "content-type": "text/plain",
+    "content-version": "vor",
+    "intended-application": "text-mining"
+   }
+  ],
+  "deposited": {
+   "date-parts": [
+    [
+     2025,
+     10,
+     29
+    ]
+   ],
+   "date-time": "2025-10-29T11:11:31Z",
+   "timestamp": 1761736291000
+  },
+  "score": 1,
+  "resource": {
+   "primary": {
+    "URL": "https://linkinghub.elsevier.com/retrieve/pii/S1872580508600165"
+   }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+   "date-parts": [
+    [
+     2008,
+     6
+    ]
+   ]
+  },
+  "references-count": 0,
+  "journal-issue": {
+   "issue": "2",
+   "published-print": {
+    "date-parts": [
+     [
+      2008,
+      6
+     ]
+    ]
+   }
+  },
+  "alternative-id": [
+   "S1872580508600165"
+  ],
+  "URL": "https://doi.org/10.1016/s1872-5805(08)60016-5",
+  "relation": {},
+  "ISSN": [
+   "1872-5805"
+  ],
+  "issn-type": [
+   {
+    "value": "1872-5805",
+    "type": "print"
+   }
+  ],
+  "subject": [],
+  "published": {
+   "date-parts": [
+    [
+     2008,
+     6
+    ]
+   ]
+  },
+  "assertion": [
+   {
+    "value": "Elsevier",
+    "name": "publisher",
+    "label": "This article is maintained by"
+   },
+   {
+    "value": "WITHDRAWN: High yield synthesis and characterization of graphitic carbon nanofibers by spray pyrolysis",
+    "name": "articletitle",
+    "label": "Article Title"
+   },
+   {
+    "value": "New Carbon Materials",
+    "name": "journaltitle",
+    "label": "Journal Title"
+   },
+   {
+    "value": "https://doi.org/10.1016/S1872-5805(08)60016-5",
+    "name": "articlelink",
+    "label": "CrossRef DOI link to publisher maintained version"
+   },
+   {
+    "value": "article",
+    "name": "content_type",
+    "label": "Content Type"
+   },
+   {
+    "value": "Copyright \u00a9 2008 Institute of Coal Chemistry, Chinese Academy of Sciences. Published by Elsevier B.V. All rights reserved.",
+    "name": "copyright",
+    "label": "Copyright"
+   }
+  ]
+ }
+}

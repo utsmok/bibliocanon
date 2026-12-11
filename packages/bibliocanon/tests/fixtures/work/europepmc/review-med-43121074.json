@@ -1,0 +1,293 @@
+{
+  "id": "43121074",
+  "source": "MED",
+  "pmid": "43121074",
+  "pmcid": "PMC13824734",
+  "fullTextIdList": {
+    "fullTextId": [
+      "PMC13824734"
+    ]
+  },
+  "doi": "10.1111/cob.70129",
+  "title": "Endoscopic Sleeve Gastroplasty as a Multisystem Metabolic Intervention: A Systematic Evidence Mapping Study.",
+  "authorString": "de Quadros LG, Galvao Neto M, de Oliveira Az\u00f4r F, Dos Santos Neto MF, Pacca CC, Grecco E.",
+  "authorList": {
+    "author": [
+      {
+        "fullName": "de Quadros LG",
+        "lastName": "de Quadros",
+        "firstName": "Luiz Gustavo",
+        "initials": "LG",
+        "authorId": {
+          "type": "ORCID",
+          "value": "0000-0001-9586-8109"
+        },
+        "authorAffiliationDetailsList": {
+          "authorAffiliation": [
+            {
+              "affiliation": "Faculdade de Medicina de S\u00e3o Jos\u00e9 do Rio Preto-FAMERP, Programa de P\u00f3s-gradua\u00e7\u00e3o Em Ci\u00eancias da Sa\u00fade, S\u00e3o Jos\u00e9 do Rio Preto, Brazil."
+            },
+            {
+              "affiliation": "Kaiser Hospital, S\u00e3o Jos\u00e9 do Rio Preto, Brazil."
+            },
+            {
+              "affiliation": "Associa\u00e7\u00e3o Portuguesa de Benefic\u00eancia de SJRP, S\u00e3o Paulo, Brazil."
+            }
+          ]
+        }
+      },
+      {
+        "fullName": "Galvao Neto M",
+        "lastName": "Galvao Neto",
+        "firstName": "Manoel",
+        "initials": "M",
+        "authorId": {
+          "type": "ORCID",
+          "value": "0000-0003-4549-3606"
+        },
+        "authorAffiliationDetailsList": {
+          "authorAffiliation": [
+            {
+              "affiliation": "Orlando Health, Orlando, Fl\u00f3rida, USA."
+            }
+          ]
+        }
+      },
+      {
+        "fullName": "de Oliveira Az\u00f4r F",
+        "lastName": "de Oliveira Az\u00f4r",
+        "firstName": "Fernanda",
+        "initials": "F",
+        "authorAffiliationDetailsList": {
+          "authorAffiliation": [
+            {
+              "affiliation": "Faculdade de Medicina de S\u00e3o Jos\u00e9 do Rio Preto-FAMERP, Programa de P\u00f3s-gradua\u00e7\u00e3o Em Ci\u00eancias da Sa\u00fade, S\u00e3o Jos\u00e9 do Rio Preto, Brazil."
+            }
+          ]
+        }
+      },
+      {
+        "fullName": "Dos Santos Neto MF",
+        "lastName": "Dos Santos Neto",
+        "firstName": "Martins Fideles",
+        "initials": "MF",
+        "authorAffiliationDetailsList": {
+          "authorAffiliation": [
+            {
+              "affiliation": "Coordena\u00e7\u00e3o de Ensino-Instituto Nacional de C\u00e2ncer (INCA) / Minist\u00e9rio da Sa\u00fade. Grupo de Pesquisa GEISATEC - Gest\u00e3o & Tecnologia: Inova\u00e7\u00e3o Em Sa\u00fade-Hospital de C\u00e2ncer de Barretos, Rio de Janeiro, Brazil."
+            }
+          ]
+        }
+      },
+      {
+        "fullName": "Pacca CC",
+        "lastName": "Pacca",
+        "firstName": "Carolina Colombelli",
+        "initials": "CC",
+        "authorAffiliationDetailsList": {
+          "authorAffiliation": [
+            {
+              "affiliation": "Faculdade de Medicina de S\u00e3o Jos\u00e9 do Rio Preto-FAMERP, Programa de P\u00f3s-gradua\u00e7\u00e3o Em Ci\u00eancias da Sa\u00fade, S\u00e3o Jos\u00e9 do Rio Preto, Brazil."
+            }
+          ]
+        }
+      },
+      {
+        "fullName": "Grecco E",
+        "lastName": "Grecco",
+        "firstName": "Eduardo",
+        "initials": "E",
+        "authorAffiliationDetailsList": {
+          "authorAffiliation": [
+            {
+              "affiliation": "Faculdade de Medicina do ABC, Departamento de Endoscopia Digestiva, S\u00e3o Paulo, Brazil."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "authorIdList": {
+    "authorId": [
+      {
+        "type": "ORCID",
+        "value": "0000-0001-9586-8109"
+      },
+      {
+        "type": "ORCID",
+        "value": "0000-0003-4549-3606"
+      }
+    ]
+  },
+  "dataLinksTagsList": {
+    "dataLinkstag": [
+      "supporting_data"
+    ]
+  },
+  "journalInfo": {
+    "issue": "1",
+    "volume": "17",
+    "journalIssueId": 4320225,
+    "dateOfPublication": "2027 Feb",
+    "monthOfPublication": 2,
+    "yearOfPublication": 2027,
+    "journal": {
+      "medlineAbbreviation": "Clin Obes",
+      "title": "Clinical obesity",
+      "essn": "1758-8111",
+      "issn": "1758-8103",
+      "nlmid": "101560587",
+      "isoabbreviation": "Clin Obes"
+    },
+    "printPublicationDate": "2027-02-01"
+  },
+  "pubYear": "2027",
+  "pageInfo": "e70129",
+  "abstractText": "Endoscopic Sleeve Gastroplasty (ESG) is an established minimally invasive treatment for obesity, with emerging evidence suggesting benefits beyond weight loss. However, findings regarding obesity-related comorbidities remain dispersed across different clinical domains. To systematically map the available evidence on the clinical and metabolic outcomes associated with ESG and identify patterns of benefit across obesity-related comorbidities. Systematic evidence mapping study was conducted following PRISMA principles (PROSPERO CRD420251161090). Search was performed across major biomedical databases and grey literature sources. Eligible studies included adults undergoing ESG and reporting at least one obesity-related comorbidity or weight-loss outcome. Methodological quality was assessed using the Newcastle-Ottawa Scale and NIH Study Quality Assessment Tools. Evidence was synthesized through domain-based mapping and longitudinal analyses of weight-loss outcomes. Forty studies met the eligibility criteria. Most were rated as good methodological quality (70%), while the remainder were classified as fair. ESG was consistently associated with improvements in Type 2 diabetes mellitus, hypertension, dyslipidemia, insulin resistance, obstructive sleep apnea, metabolic syndrome, gastroesophageal disorders, and liver-related outcomes. Favourable findings predominated across the major clinical domains evaluated. Weight-loss analyses demonstrated progressive reductions during the first postoperative year, with maintenance of clinically meaningful total body weight loss during longer-term follow-up. Adverse events were uncommon and predominantly mild. Current evidence suggests that ESG functions as a multisystem metabolic intervention with benefits extending beyond weight loss alone. Consistent improvements across multiple obesity-related comorbidities, together with durable weight-loss outcomes and a favourable safety profile, support its role in contemporary obesity management.",
+  "affiliation": "Faculdade de Medicina de S\u00e3o Jos\u00e9 do Rio Preto-FAMERP, Programa de P\u00f3s-gradua\u00e7\u00e3o Em Ci\u00eancias da Sa\u00fade, S\u00e3o Jos\u00e9 do Rio Preto, Brazil.",
+  "publicationStatus": "ppublish",
+  "language": "eng",
+  "pubModel": "Print",
+  "pubTypeList": {
+    "pubType": [
+      "Systematic Review",
+      "review-article",
+      "Review",
+      "Journal Article"
+    ]
+  },
+  "meshHeadingList": {
+    "meshHeading": [
+      {
+        "majorTopic_YN": "N",
+        "descriptorName": "Humans"
+      },
+      {
+        "majorTopic_YN": "N",
+        "descriptorName": "Diabetes Mellitus, Type 2"
+      },
+      {
+        "majorTopic_YN": "Y",
+        "descriptorName": "Obesity",
+        "meshQualifierList": {
+          "meshQualifier": [
+            {
+              "majorTopic_YN": "N",
+              "abbreviation": "CO",
+              "qualifierName": "complications"
+            },
+            {
+              "majorTopic_YN": "N",
+              "abbreviation": "ME",
+              "qualifierName": "metabolism"
+            },
+            {
+              "majorTopic_YN": "N",
+              "abbreviation": "SU",
+              "qualifierName": "surgery"
+            }
+          ]
+        }
+      },
+      {
+        "majorTopic_YN": "N",
+        "descriptorName": "Weight Loss"
+      },
+      {
+        "majorTopic_YN": "N",
+        "descriptorName": "Treatment Outcome"
+      },
+      {
+        "majorTopic_YN": "Y",
+        "descriptorName": "Gastroplasty",
+        "meshQualifierList": {
+          "meshQualifier": [
+            {
+              "majorTopic_YN": "N",
+              "abbreviation": "MT",
+              "qualifierName": "methods"
+            }
+          ]
+        }
+      },
+      {
+        "majorTopic_YN": "N",
+        "descriptorName": "Adult"
+      },
+      {
+        "majorTopic_YN": "N",
+        "descriptorName": "Female"
+      }
+    ]
+  },
+  "keywordList": {
+    "keyword": [
+      "Obesity",
+      "Type 2 diabetes mellitus",
+      "metabolic syndrome",
+      "Endoscopic Sleeve Gastroplasty"
+    ]
+  },
+  "subsetList": {
+    "subset": [
+      {
+        "code": "IM",
+        "name": "Index Medicus"
+      }
+    ]
+  },
+  "fullTextUrlList": {
+    "fullTextUrl": [
+      {
+        "availability": "Subscription required",
+        "availabilityCode": "S",
+        "documentStyle": "doi",
+        "site": "DOI",
+        "url": "https://doi.org/10.1111/cob.70129"
+      },
+      {
+        "availability": "Open access",
+        "availabilityCode": "OA",
+        "documentStyle": "html",
+        "site": "Europe_PMC",
+        "url": "https://europepmc.org/articles/PMC13824734"
+      },
+      {
+        "availability": "Open access",
+        "availabilityCode": "OA",
+        "documentStyle": "pdf",
+        "site": "Europe_PMC",
+        "url": "https://europepmc.org/articles/PMC13824734?pdf=render"
+      }
+    ]
+  },
+  "isOpenAccess": "Y",
+  "inEPMC": "Y",
+  "inPMC": "Y",
+  "citedByCount": 0,
+  "hasReferences": "Y",
+  "hasTextMinedTerms": "Y",
+  "hasDbCrossReferences": "N",
+  "hasPDF": "Y",
+  "hasBook": "N",
+  "hasSuppl": "Y",
+  "hasLabsLinks": "N",
+  "hasData": "Y",
+  "license": "cc by",
+  "authMan": "N",
+  "epmcAuthMan": "N",
+  "nihAuthMan": "N",
+  "hasTMAccessionNumbers": "Y",
+  "tmAccessionTypeList": {
+    "accessionType": [
+      "doi"
+    ]
+  },
+  "dateOfCompletion": "2026-12-02",
+  "dateOfCreation": "2026-12-02",
+  "dateOfRevision": "2026-12-03",
+  "firstPublicationDate": "2027-02-01",
+  "firstIndexDate": "2026-12-02",
+  "fullTextReceivedDate": "2026-12-03",
+  "hasEvaluations": "N"
+}

@@ -16,7 +16,7 @@ from bibliocanon.adapters.venue import (
 )
 from bibliocanon.fusion import fuse_cluster
 from bibliocanon.identity import cluster
-from bibliocanon.model import ConflictLevel, Pid
+from bibliocanon.model import ConflictLevel, EntityKind, Pid
 from bibliocanon.venue import Venue, VenueFacts
 from bibliofabric.crossref.models import Journal
 from bibliofabric.issn.models import IssnLRecord, IssnRecord
@@ -102,3 +102,45 @@ def test_title_discrepancy_across_sources() -> None:
 def test_venue_facts_type_roundtrip() -> None:
     facts = VenueFacts(name="x", issns=["2041-1723"])
     assert facts.KIND.value == "venue"
+
+
+def test_venue_oa_model_follows_open_access_and_apc() -> None:
+    assert (
+        Venue(
+            canonical_id="urn:biblio:venue:issnl:0000-0000",
+            identifiers=[],
+            kind=EntityKind.VENUE,
+            open_access=True,
+            apc=None,
+        ).oa_model
+        == "gold"
+    )
+    assert Venue(
+        canonical_id="urn:biblio:venue:issnl:0000-0000",
+        identifiers=[],
+        kind=EntityKind.VENUE,
+        open_access=True,
+        apc={"value": 0, "currency": "USD"},
+    ).oa_model == ("diamond")
+    assert Venue(
+        canonical_id="urn:biblio:venue:issnl:0000-0000",
+        identifiers=[],
+        kind=EntityKind.VENUE,
+        open_access=True,
+        apc={"value": 2500, "currency": "EUR"},
+    ).oa_model == ("gold")
+    assert Venue(
+        canonical_id="urn:biblio:venue:issnl:0000-0000",
+        identifiers=[],
+        kind=EntityKind.VENUE,
+        open_access=False,
+        apc={"value": 0, "currency": "USD"},
+    ).oa_model is (None)
+    assert (
+        Venue(
+            canonical_id="urn:biblio:venue:issnl:0000-0000",
+            identifiers=[],
+            kind=EntityKind.VENUE,
+        ).oa_model
+        is None
+    )

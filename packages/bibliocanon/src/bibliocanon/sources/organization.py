@@ -38,7 +38,7 @@ _WIKIDATA_CHUNK = 100
 modest chunk keeps one query's answer small."""
 
 _SPARQL = """
-SELECT ?ror ?item ?itemLabel ?official ?short ?country ?isni ?grid ?fundref ?lei ?inception ?website WHERE {{
+SELECT ?ror ?item ?itemLabel ?official ?short ?country ?isni ?grid ?fundref ?lei ?inception ?website ?lat ?lng WHERE {{
   VALUES ?ror {{ {values} }}
   ?item wdt:P6782 ?ror .
   OPTIONAL {{ ?item wdt:P1448 ?official }}
@@ -49,6 +49,7 @@ SELECT ?ror ?item ?itemLabel ?official ?short ?country ?isni ?grid ?fundref ?lei
   OPTIONAL {{ ?item wdt:P1278 ?lei }}
   OPTIONAL {{ ?item wdt:P571 ?inception }}
   OPTIONAL {{ ?item wdt:P856 ?website }}
+  OPTIONAL {{ ?item wdt:P625 ?coord . BIND(geof:latitude(?coord) AS ?lat) BIND(geof:longitude(?coord) AS ?lng) }}
   OPTIONAL {{ ?item wdt:P17 ?c . ?c wdt:P297 ?country }}
   SERVICE wikibase:label {{ bd:serviceParam wikibase:language "en". }}
 }}

@@ -17,7 +17,7 @@ from bibliocanon.record import SourceRecord
 from bibliocanon.vocab import clean_text
 from bibliofabric.nihreporter.models import Project
 
-from ._shared import person
+from ._shared import dates, person
 
 SOURCE = "nihreporter"
 
@@ -92,13 +92,14 @@ def to_record(
 ) -> SourceRecord:
     """Map one NIH RePORTER application to a :class:`SourceRecord`."""
     code = _core_code(model)
+    start, end = dates(_date(model.project_start_date), _date(model.project_end_date))
     facts = ProjectFacts(
         title=clean_text(model.project_title),
         code=award_code("NIH", code) if code else None,
         funder=_funder(model),
         programme=clean_text(model.funding_mechanism),
-        start=_date(model.project_start_date),
-        end=_date(model.project_end_date),
+        start=start,
+        end=end,
         amount=_amount(model),
         investigators=_investigators(model),
         participants=_participants(model),

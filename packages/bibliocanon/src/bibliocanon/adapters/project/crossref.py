@@ -28,6 +28,16 @@ from ._shared import award_link
 
 SOURCE = "crossref"
 
+_EC_GRANT_PREFIX = "10.3030/"
+"""The Crossref DOI prefix of the European Commission's grant registrations.
+
+DOIs under this prefix name CORDIS projects, and the suffix is the CORDIS
+project code (``10.3030/856619``). The deposited record itself carries no
+funder entry, so the award pid has to come from the DOI.
+"""
+
+_EC_FUNDREF = "10.13039/501100000780"
+
 
 def _record_id(work: Work) -> str:
     doi = Pid.of("doi", work.doi)
@@ -37,10 +47,16 @@ def _record_id(work: Work) -> str:
 
 
 def _links(work: Work) -> list[Link]:
-    """The grant DOI and, when the record names funder and award, the ``award`` pid."""
+    """The grant DOI, the ``award`` pid when the record names funder and award,
+    and the EC award pid implied by a ``10.3030`` grant DOI."""
     links: dict[tuple[str, str], Link] = {}
     if (doi := Pid.of("doi", work.doi)) is not None:
         links[("doi", doi.value)] = Link(kind=LinkKind.SAME, pid=doi)
+        if doi.value.startswith(_EC_GRANT_PREFIX):
+            code = doi.value[len(_EC_GRANT_PREFIX) :]
+            link = award_link(fundref=_EC_FUNDREF, code=code)
+            if link is not None:
+                links.setdefault(("award", link.pid.value), link)
     for funder in work.funder:
         for award in funder.award:
             if award_key(award) is None:

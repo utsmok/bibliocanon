@@ -193,18 +193,60 @@ def text_key(raw: str | None) -> str:
     return text.removeprefix("the ")
 
 
+_PARTICLES = frozenset(
+    [
+        "de",
+        "van",
+        "von",
+        "der",
+        "den",
+        "la",
+        "le",
+        "del",
+        "di",
+        "da",
+        "dos",
+        "ter",
+        "el",
+        "al",
+        "bin",
+        "abu",
+    ]
+)
+
+
+def location_license(licenses: list[License] | None) -> License | None:
+    """The one license of a record, for its locations: several rights
+    statements often restate the same family (a name and a URL), so one
+    distinct family counts as one license."""
+    if not licenses:
+        return None
+    families = {license.family for license in licenses if license.family is not None}
+    if len(families) == 1:
+        family = next(iter(families))
+        return next(item for item in licenses if item.family == family)
+    if len(families) == 0 and len(licenses) == 1:
+        return licenses[0]
+    return None
+
+
 def split_name(full: str) -> tuple[str | None, str | None]:
     """Split a display name into ``(given, family)``.
 
     "Family, Given" (OpenAIRE, DataCite) splits at the comma; "Given Family"
-    (OpenAlex) splits before the last word.
+    (OpenAlex) splits before the last word, and a trailing particle stays
+    with the family ("de By", "van der Berg" -> family "van der Berg").
     """
     name = full.strip()
     if "," in name:
         family, _, given = name.partition(",")
         return given.strip() or None, family.strip() or None
     given, _, family = name.rpartition(" ")
-    return given.strip() or None, family.strip() or None
+    if given and family:
+        head, _, particle = given.rpartition(" ")
+        if particle.casefold() in _PARTICLES:
+            return head or None, f"{particle} {family}"
+    return given or None, family or None
 
 
 __all__ = [
@@ -213,6 +255,7 @@ __all__ = [
     "clean_text",
     "language_of",
     "license_of",
+    "location_license",
     "split_name",
     "text_key",
 ]

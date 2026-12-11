@@ -7,7 +7,7 @@ from pathlib import Path
 from bibliocanon.adapters.work import datacite
 from bibliocanon.model import LinkKind, PartialDate
 from bibliocanon.record import SourceRecord
-from bibliocanon.work import SourceMetrics, WorkFacts, WorkType
+from bibliocanon.work import Location, LocationKind, SourceMetrics, WorkFacts, WorkType
 from bibliofabric.datacite import DataCiteDoi
 from bibliofabric.unwrap import JsonApiUnwrapper
 
@@ -168,3 +168,97 @@ def test_dataverse_dataset_with_handle_and_year_only_issue_date() -> None:
     assert jaeger.affiliations[0].name == "Tilburg University"
     assert metrics.cited_by_count == 0
     assert metrics.references_count == 0
+
+
+def test_subjects_split_into_keywords_and_scheme_topics() -> None:
+    record = record_of("4tu-dataset-handle")
+    facts = facts_of(record)
+    assert facts.keywords == [
+        "Social Sciences",
+        "Physiognomy",
+        "Lay beliefs",
+        "Social perception",
+        "Trait inferences",
+        "Social decision-making",
+        "Tilburg University",
+    ]
+    assert facts.topics is None
+
+
+def test_scheme_subject_becomes_a_topic_with_its_code() -> None:
+    facts = facts_of(record_of("tuhh-ddc-relateditems"))
+    assert facts.keywords is None
+    assert [(topic.name, topic.scheme, topic.id) for topic in facts.topics or []] == [
+        ("Natural Sciences and Mathematics::530: Physics", "ddc", "5")
+    ]
+
+
+def test_landing_page_and_rights_make_locations_and_open_access() -> None:
+    facts = facts_of(record_of("tuhh-ddc-relateditems"))
+    assert facts.licenses is not None
+    license = facts.licenses[0]
+    assert license.family == "cc-by"
+    assert facts.locations == [
+        Location(
+            url="https://tore.tuhh.de/handle/11420/65811",
+            pdf=False,
+            kind=LocationKind.REPOSITORY,
+            license=license,
+        )
+    ]
+    assert facts.is_oa is None
+
+
+def test_open_access_rights_uri_sets_is_oa() -> None:
+    facts = facts_of(record_of("4tu-dataset-handle"))
+    assert facts.is_oa is True
+    assert facts.locations is not None
+    landing = facts.locations[0]
+    assert landing.kind is LocationKind.REPOSITORY
+    assert landing.license is not None
+    assert landing.license.family == "cc0"
+
+
+def test_related_item_identifiers_follow_the_same_scheme_filter() -> None:
+    record = record_of("osf-relateditem-doi")
+    links = {
+        (link.pid.scheme, link.pid.value, link.relation)
+        for link in record.links
+        if link.pid.scheme == "doi" and link.relation == "References"
+    }
+    assert links == {
+        ("doi", "10.5281/zenodo.25088246", "References"),
+        ("doi", "10.5281/zenodo.25090771", "References"),
+    }
+
+
+def test_references_and_cited_by_from_related_identifiers() -> None:
+    facts = facts_of(record_of("zenodo-references"))
+    assert facts.references is not None
+    assert {ref.doi for ref in facts.references if ref.doi} == {
+        "10.5281/zenodo.25058505"
+    }
+    arxiv = [
+        ref for ref in facts.references if ref.ids and ref.ids[0].scheme == "arxiv"
+    ]
+    assert [ref.ids[0].value for ref in arxiv] == ["2306.11875"]
+    assert facts.cited_by is None
+
+
+def test_semicolon_joined_keywords_split() -> None:
+    model = DataCiteDoi(
+        id="10.1234/example",
+        doi="10.1234/example",
+        subjects=[
+            {"subject": "Citation;License;; Scholarly communication"},
+            {"subject": "plain keyword"},
+        ],
+    )
+    keywords, topics = datacite._subjects(model)
+    assert keywords == [
+        "Citation",
+        "License",
+        "Scholarly communication",
+        "plain keyword",
+    ]
+    assert topics is None

@@ -201,9 +201,9 @@ def test_explain_sentences() -> None:
         == "Takes the value of the type field of the record that won it."
     )
 
-    subjects = explain(EntityKind.WORK, "subjects")
-    assert subjects.strategy is Strategy.UNION
-    assert subjects.description.startswith("Merges the items of every source")
+    keywords = explain(EntityKind.WORK, "keywords")
+    assert keywords.strategy is Strategy.UNION
+    assert keywords.description.startswith("Merges the items of every source")
 
     retracted = explain(EntityKind.WORK, "retracted")
     assert retracted.strategy is Strategy.ANY_TRUE
@@ -212,7 +212,7 @@ def test_explain_sentences() -> None:
     )
 
     fields = [info.field for info in explain_all(EntityKind.WORK)]
-    assert {"title", "subjects", "retracted"} <= set(fields)
+    assert {"title", "keywords", "retracted"} <= set(fields)
     assert fields.index("title") < fields.index("source_type")
 
     with pytest.raises(ValueError, match="no fusion rule"):

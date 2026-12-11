@@ -22,6 +22,7 @@ SCHUBERTH = "0000-0002-2110-9086"
 LOHSE = "0000-0003-4138-2255"
 MAO = "0000-0001-6039-0520"
 ZAIDAN = "0000-0001-7813-3362"
+PIWOWAR = "0000-0003-1613-5981"
 
 
 def load(name: str):
@@ -42,8 +43,12 @@ def openaire_person(orcid: str) -> Person:
 
 def wikidata_persons() -> dict[str, WikidataPerson]:
     """One parsed item per Wikidata QID; an ORCID can sit on two items."""
+    return wikidata_persons_of("orcids.json")
+
+
+def wikidata_persons_of(name: str) -> dict[str, WikidataPerson]:
     grouped: dict[str, list[dict]] = {}
-    for row in load("wikidata/orcids.json")["results"]["bindings"]:
+    for row in load(f"wikidata/{name}")["results"]["bindings"]:
         grouped.setdefault(row["item"]["value"], []).append(row)
     found = {}
     for rows in grouped.values():

@@ -47,6 +47,7 @@ from .model import (
     PersonRef,
     Pid,
     Strategy,
+    Topic,
     VenueRef,
 )
 from .organization import (
@@ -63,7 +64,17 @@ from .rules import DEFAULT_FIELD_ORDER, DEFAULT_ORDER, FusionPolicy
 from .sources import SOURCES, SourceSpec
 from .store import ResponseMeta, Store
 from .venue import Venue, VenueFacts, VenueType
-from .work import Location, SourceMetrics, Work, WorkFacts, WorkType
+from .work import (
+    InstitutionSummary,
+    Location,
+    LocationKind,
+    OaStatus,
+    SourceMetrics,
+    Work,
+    WorkFacts,
+    WorkRef,
+    WorkType,
+)
 
 __all__ = [
     "CORRECTIONS",
@@ -94,11 +105,14 @@ __all__ = [
     "Funding",
     "FusionPolicy",
     "IdentityConflict",
+    "InstitutionSummary",
     "JoinEdge",
     "License",
     "Link",
     "Location",
+    "LocationKind",
     "LinkKind",
+    "OaStatus",
     "OrgRef",
     "OrgStatus",
     "OrgType",
@@ -121,12 +135,14 @@ __all__ = [
     "SourceSpec",
     "Store",
     "Strategy",
+    "Topic",
     "Venue",
     "VenueFacts",
     "VenueRef",
     "VenueType",
     "Work",
     "WorkFacts",
+    "WorkRef",
     "WorkType",
     "agreement",
     "award_pid",

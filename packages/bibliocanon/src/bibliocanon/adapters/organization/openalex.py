@@ -9,8 +9,9 @@ from bibliofabric.openalex.models import Funder, Institution
 from bibliofabric.openalex.models.dehydrated import RelatedInstitution
 
 from ...model import Link, LinkKind, Pid
-from ...organization import OrganizationFacts, OrgMetrics, OrgType
+from ...organization import OrganizationFacts, OrgMetrics, OrgStatus, OrgType
 from ...record import SourceRecord
+from ..person.openalex import topics_of
 
 SOURCE = "openalex"
 
@@ -26,6 +27,12 @@ _TYPES: dict[str, OrgType] = {
         ("archive", OrgType.ARCHIVE),
         ("other", OrgType.OTHER),
     )
+}
+
+_STATUS: dict[str, OrgStatus] = {
+    "active": OrgStatus.ACTIVE,
+    "inactive": OrgStatus.INACTIVE,
+    "withdrawn": OrgStatus.WITHDRAWN,
 }
 
 _RELATION_KINDS: dict[str, LinkKind] = {
@@ -99,16 +106,25 @@ def institution_to_record(
         raise ValueError(f"OpenAlex institution with a malformed id: {model.id}")
     ids = model.ids
     links = _ids(model, ids) + _associated_links(model.associated_institutions)
+    geo = model.geo
     facts = OrganizationFacts(
         name=model.display_name,
         other_names=list(dict.fromkeys(model.display_name_alternatives)) or None,
         acronyms=list(dict.fromkeys(model.display_name_acronyms)) or None,
         types=[_TYPES[model.type]] if model.type in _TYPES else None,
         country=model.country_code,
+        city=geo.city if geo else None,
+        region=geo.region if geo else None,
+        latitude=geo.latitude if geo else None,
+        longitude=geo.longitude if geo else None,
         website=model.homepage_url,
+        urls=[model.homepage_url] if model.homepage_url else None,
+        topics=topics_of(model.topics),
+        status=_STATUS.get(model.status or ""),
         metrics=OrgMetrics(
             works_count=model.works_count,
             cited_by_count=model.cited_by_count,
+            h_index=model.summary_stats.h_index if model.summary_stats else None,
         ),
     )
     return SourceRecord(
@@ -161,9 +177,12 @@ def funder_to_record(
         funder=True,
         country=model.country_code,
         website=model.homepage_url,
+        urls=[model.homepage_url] if model.homepage_url else None,
         metrics=OrgMetrics(
             works_count=model.works_count,
             cited_by_count=model.cited_by_count,
+            grants_count=model.awards_count,
+            h_index=model.summary_stats.h_index if model.summary_stats else None,
         ),
     )
     return SourceRecord(

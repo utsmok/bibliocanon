@@ -1,0 +1,142 @@
+{
+  "results": [
+    {
+      "authors": [
+        {
+          "id": null,
+          "fullName": "Huber, \u0110uro",
+          "name": "\u0110uro",
+          "surname": "Huber",
+          "rank": 1,
+          "pid": null
+        }
+      ],
+      "openAccessColor": null,
+      "publiclyFunded": false,
+      "eoscIfGuidelines": null,
+      "type": "publication",
+      "language": {
+        "code": "hrv",
+        "label": "Croatian"
+      },
+      "countries": [
+        {
+          "code": "HR",
+          "label": "Croatia",
+          "provenance": null
+        }
+      ],
+      "subjects": [
+        {
+          "subject": {
+            "scheme": "FOS",
+            "value": "0106 biological sciences"
+          },
+          "provenance": null
+        },
+        {
+          "subject": {
+            "scheme": "keyword",
+            "value": "vuk; Minnesota; trend populacije"
+          },
+          "provenance": null
+        },
+        {
+          "subject": {
+            "scheme": "FOS",
+            "value": "01 natural sciences"
+          },
+          "provenance": null
+        }
+      ],
+      "mainTitle": "Za\u0161tita, topole i bjelorepani razmno\u017eili vukove",
+      "subTitle": null,
+      "descriptions": [
+        "Vukovi su u Sjedinjenim Dr\u017eavama opstali samo u Aljasci, a od ju\u017enih 48 dr\u017eava jedino ih je u Minnesoti pre\u017eivjelo 350 do 700 jedinki. Spa\u0161eni su stavljanjem na federalni popis ugro\u017eenih vrsta, odnosno zakonskom za\u0161titom 1974. godine. Da bi se vuka jednom moglo skinuti sa tog saveznog popisa postavljen je cilj da bi ih trebalo biti najmanje 1400 u Minnesoti, a u susjednim dr\u017eavama Wisconsinu i Michiganu po 80, i sve to tijekom najmanje 5 godina. O\u010dekivalo se da bi taj cilj mogao biti dosegnut 2005. godine. Me\u0111utim, ve\u0107 danas, odnosno \u0161est godina prije o\u010dekivanja, u Minnesoti \u017eivi oko 2500 vukova! Slu\u017ebena procjena iznosi 2445 &#38;#61617; 450! Smatra se da su tom porastu populacije pridonijeli (1) zakonska za\u0161tita, (2) pozitivna promjena javnog mnjenja i (3) promjene u stani\u0161tu. Ovdje bih pojasnio samo ovo posljednje, odnosno kako su promjene stani\u0161ta pogodovale populaciji vuka. Bijeli doseljenici su masovno sjekli autohtone \u010detinja\u010de na \u010dijem su mjestu izrasle topole, a to je pru\u017eilo obilnu hranu bjelorepim jelenima (Odocoileus virginianus) sa posljedi\u010dnim obiljem hrane za vukove. Zanimljivo je da je u razdoblju od 1978. do 1999. preko 150 vukova ubijeno u programu smanjivanja \u0161teta na stoci. Taj program se ostvaruje tako da dr\u017eavni slu\u017ebenik do\u0111e na farmu gdje su vukovi ponovljeno u\u010dinili \u0161tetu i postavlja zamke oko zaklane stoke. Vukove uhva\u0107ene u te zamke odstrjeljuje. Time se ciljano djeluje samo na one \u010dopore koji su se specijalizirali na prehranu doma\u0107im \u017eivotinjama, a program se primjenjuje samo u rubnim podru\u010djima rasprostranjenja vukova. Va\u017eno je napomenuti da dr\u017eava prosje\u010dno godi\u0161nje pla\u0107a oko 45.000 dolara u ime od\u0161teta za dokazane slu\u010dajeve napada vukova na stoku. Dakle program za\u0161tite je uspio i vuk uskoro vi\u0161e ne\u0107e biti na saveznom popisu ugro\u017eenih vrsta, ve\u0107 se stavlja me\u0111u one koje su rijetke i mogle bi (ponovo) postati ugro\u017eene. To zna\u010di da se, po ameri\u010dkim propisima, upravljanje vrstom prepu\u0161ta saveznoj dr\u017eavi koja je prema federaciji jedino du\u017ena jam\u010diti siguran opstanak vrste."
+      ],
+      "publicationDate": "1999-01-01",
+      "publisher": null,
+      "embargoEndDate": null,
+      "sources": null,
+      "formats": null,
+      "contributors": null,
+      "coverages": null,
+      "bestAccessRight": {
+        "code": "c_14cb",
+        "label": "CLOSED",
+        "scheme": "http://vocabularies.coar-repositories.org/documentation/access_rights/"
+      },
+      "container": null,
+      "documentationUrls": null,
+      "codeRepositoryUrl": null,
+      "programmingLanguage": null,
+      "contactPeople": null,
+      "contactGroups": null,
+      "tools": null,
+      "size": null,
+      "version": null,
+      "geoLocations": null,
+      "id": "57a035e5b1ae::001d3439223b7bb23ed89b9c8890d096",
+      "originalIds": [
+        "45930",
+        "50|57a035e5b1ae::001d3439223b7bb23ed89b9c8890d096"
+      ],
+      "pids": null,
+      "dateOfCollection": null,
+      "lastUpdateTimeStamp": null,
+      "indicators": {
+        "citationImpact": {
+          "citationCount": 0.0,
+          "influence": 2.1220412e-09,
+          "popularity": 2.0873824e-10,
+          "impulse": 0.0,
+          "citationClass": "C5",
+          "influenceClass": "C5",
+          "impulseClass": "C5",
+          "popularityClass": "C5"
+        }
+      },
+      "projects": null,
+      "organizations": null,
+      "communities": null,
+      "collectedFrom": [
+        {
+          "key": "openaire____::345c9d171ef3c5d706d08041d506428c",
+          "value": "Croatian Scientific Bibliography - CROSBI"
+        }
+      ],
+      "instances": [
+        {
+          "accessRight": {
+            "code": "c_14cb",
+            "label": "CLOSED",
+            "scheme": "http://vocabularies.coar-repositories.org/documentation/access_rights/",
+            "openAccessRoute": null
+          },
+          "type": "Review",
+          "urls": [
+            "https://www.bib.irb.hr/45930"
+          ],
+          "publicationDate": "1999-01-01",
+          "refereed": "nonPeerReviewed",
+          "hostedBy": {
+            "key": "openaire____::345c9d171ef3c5d706d08041d506428c",
+            "value": "Croatian Scientific Bibliography - CROSBI"
+          },
+          "collectedFrom": {
+            "key": "openaire____::345c9d171ef3c5d706d08041d506428c",
+            "value": "Croatian Scientific Bibliography - CROSBI"
+          }
+        }
+      ],
+      "links": null,
+      "otherTitles": [
+        "Protection, aspens and white-tailed deer helped to multiply wolves"
+      ],
+      "inDiamondJournal": false,
+      "green": false,
+      "isGreen": false,
+      "isInDiamondJournal": false
+    }
+  ]
+}

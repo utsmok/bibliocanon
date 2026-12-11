@@ -15,7 +15,7 @@ from bibliocanon.adapters.venue import (
     openalex_venue,
     wikidata_venue,
 )
-from bibliocanon.model import LinkKind, Pid
+from bibliocanon.model import Amount, LinkKind, Pid, Topic
 from bibliocanon.venue import VenueFacts, VenueType
 from bibliofabric.crossref.models import Journal
 from bibliofabric.doaj.models import Journal as DoajJournal
@@ -100,7 +100,7 @@ def test_issn_record_without_cluster_keeps_going() -> None:
 def test_issn_cancelled_issns_are_not_same() -> None:
     payload = load("issn", "0003-9276")
     payload["record"]["hasCancelledISSN-L"] = ["0302-8933"]
-    payload["record"]["identifiedBy"]["#ISSN"]["hasCancelledISSN"] = ["0123-4567"]
+    payload["record"]["identifiedBy"]["#ISSN"]["hasCancelledISSN"] = ["0123-4560"]
     record = issn_venue(
         PortalRecord(
             record=IssnRecord.model_validate(payload["record"]),
@@ -109,9 +109,9 @@ def test_issn_cancelled_issns_are_not_same() -> None:
         fetched_at=FETCHED_AT,
     )
     assert not has_same(record, "issn", "0302-8933")
-    assert not has_same(record, "issn", "0123-4567")
+    assert not has_same(record, "issn", "0123-4560")
     versions = [link for link in record.links if link.kind is LinkKind.VERSION]
-    assert {link.pid.value for link in versions} == {"0302-8933", "0123-4567"}
+    assert {link.pid.value for link in versions} == {"0302-8933", "0123-4560"}
 
 
 def test_doaj_nature_communications() -> None:
@@ -127,7 +127,8 @@ def test_doaj_nature_communications() -> None:
     assert venue.country == "GB"
     assert venue.open_access is True
     assert venue.in_doaj is True
-    assert venue.start_year == 2015
+    assert venue.oa_start == 2015
+    assert venue.start_year is None
     assert venue.licenses is not None
     assert {license.family for license in venue.licenses} == {"cc-by", "cc-by-nc-nd"}
 
@@ -177,6 +178,29 @@ def test_openalex_journal_with_publisher_ror() -> None:
     assert venue.metrics.works_count > 300_000
 
 
+def test_openalex_journal_carries_the_new_fields() -> None:
+    payload = load("openalex", "0028-0836")
+    record = openalex_venue(
+        OpenAlexSource(
+            source=Source.model_validate(payload["source"]),
+            host=HostOrg(name="Springer Nature", ror="0117jxy09"),
+        ),
+        fetched_at=FETCHED_AT,
+    )
+    venue = facts(record)
+    assert venue.start_year == 1869
+    assert venue.issns is not None and "0028-0836" in venue.issns
+    assert venue.publisher == "Springer Nature"
+    assert venue.apc_prices is not None
+    assert Amount(value=10850, currency="EUR") in venue.apc_prices
+    assert venue.topics is not None
+    topic = next(entry for entry in venue.topics if entry.scheme == "openalex-topic")
+    assert topic.id is not None and topic.id.startswith("T")
+    assert venue.metrics is not None
+    assert venue.metrics.h_index == 1983
+    assert venue.metrics.i10_index == 117720
+
+
 def test_openalex_repository_type() -> None:
     payload = load("openalex", "2331-8422")
     record = openalex_venue(
@@ -215,3 +239,59 @@ def test_wikidata_row_without_issn_l_keeps_record() -> None:
     record = wikidata_venue(row, fetched_at=FETCHED_AT)
     assert not any(link.pid.scheme == "issnl" for link in record.links)
     assert facts(record).issns == ["0302-8933"]
+
+
+def test_doaj_chargeless_journal_states_oa_start() -> None:
+    record = doaj_venue(
+        DoajJournal.model_validate(load("doaj", "2538-4449")), fetched_at=FETCHED_AT
+    )
+    venue = facts(record)
+    assert venue.start_year is None
+    assert venue.oa_start == 2007
+    assert venue.apc is None
+    assert venue.keywords == [
+        "medical laboratory",
+        "clinical pathology",
+        "parasitology",
+        "hematology",
+        "microbiology",
+        "virology",
+    ]
+    assert venue.topics == [Topic(name="Medicine", scheme="lcc", id="R")]
+    assert venue.preservation is None
+    assert venue.review_process == ["Double anonymous peer review"]
+
+
+def test_doaj_declared_no_apc_is_zero_with_a_declared_currency() -> None:
+    payload = load("doaj", "2538-4449")
+    payload["bibjson"]["apc"]["max"] = [{"currency": "USD"}]
+    record = doaj_venue(DoajJournal.model_validate(payload), fetched_at=FETCHED_AT)
+    venue = facts(record)
+    assert venue.apc == Amount(value=0, currency="USD")
+
+
+def test_doaj_lists_every_apc_price() -> None:
+    venue = facts(
+        doaj_venue(
+            DoajJournal.model_validate(load("doaj", "2041-1723")),
+            fetched_at=FETCHED_AT,
+        )
+    )
+    assert venue.apc_prices == [
+        Amount(value=6150, currency="EUR"),
+        Amount(value=7350, currency="USD"),
+        Amount(value=5490, currency="GBP"),
+    ]
+
+
+def test_wikidata_row_binds_homepage_and_language_codes() -> None:
+    rows = load("wikidata", "languages-0028-0836")
+    row = {
+        name: SparqlBindingValue.model_validate(bound)
+        for name, bound in rows[-1].items()
+    }
+    record = wikidata_venue(row, fetched_at=FETCHED_AT)
+    venue = facts(record)
+    assert venue.issns == ["0003-9276"]
+    assert venue.homepage == "http://link.springer.com/journal/203"
+    assert venue.languages == ["de", "en"]

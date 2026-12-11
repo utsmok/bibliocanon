@@ -242,7 +242,9 @@ def test_crossref_grant_doi() -> None:
 
     assert record.source == "crossref"
     assert record.record_id == "10.3030/856619"
-    assert same(record) == {("doi", "10.3030/856619")}
+    # The 10.3030 prefix is the European Commission's grant registry, so the
+    # DOI itself names the EC award even though no funder is deposited.
+    assert same(record) == {("doi", "10.3030/856619"), ("award", "EC/856619")}
 
     facts = facts_of(record)
     assert facts.title is None  # the EC deposits no title on grant works
@@ -250,8 +252,90 @@ def test_crossref_grant_doi() -> None:
     assert facts.url == "https://cordis.europa.eu/project/id/856619"
 
 
+def test_crossref_grant_doi_outside_the_ec_prefix_names_no_award() -> None:
+    body = fixture("crossref", "grant-10.3030-856619")
+    body["message"]["DOI"] = "10.1234/grant.example"
+    record = crossref.to_record(
+        Work.model_validate(body["message"]), fetched_at=FETCHED_AT
+    )
+
+    assert same(record) == {("doi", "10.1234/grant.example")}
+
+
 def test_same_pids_read_the_award_identifier() -> None:
     record = openaire_record()
     pid = Pid.of("award", "EC/856619")
     assert pid is not None
     assert pid in record.same_pids()
+
+
+def test_openaire_participants_come_from_the_links() -> None:
+    record = openaire.to_record(
+        OpenAireProject.model_validate(fixture("openaire", "get-ec-856619")),
+        fetched_at=FETCHED_AT,
+    )
+    facts = facts_of(record)
+    assert facts.participants is not None
+    by_name = {participant.name: participant for participant in facts.participants}
+    assert (
+        "Centro de Investigaciones Energéticas, Medioambientales y Tecnológicas"
+        in by_name
+    )
+    ciemat = by_name[
+        "Centro de Investigaciones Energéticas, Medioambientales y Tecnológicas"
+    ]
+    assert ciemat.ror == "05xx77y52"
+    assert ciemat.country == "ES"
+    assert by_name["Middle East Technical University"].ror == "014weej12"
+    assert by_name["German Aerospace Center"].country == "DE"
+
+
+def test_ukrigtr_topics_carry_their_schemes() -> None:
+    model = GtrProjectModel.model_validate(
+        fixture("ukrigtr", "get-13d8539d-building-banter")
+    )
+    record = ukrigtr.to_record(
+        ukrigtr.GtrProject(project=model, funds=[], persons=[], organisations=[]),
+        fetched_at=FETCHED_AT,
+    )
+    topics = facts_of(record).topics
+    assert topics is not None
+    names = {(topic.scheme, topic.name) for topic in topics}
+    assert ("ukri-topic", "Energy Efficiency") in names
+    assert ("ukri-topic", "Building Ops & Management") in names
+    assert ("ukri-subject", "Energy") in names
+    assert ("ukri-subject", "Management & Business Studies") in names
+    assert len([topic for topic in topics if topic.scheme == "ukri-topic"]) == 3
+    assert len([topic for topic in topics if topic.scheme == "ukri-subject"]) == 3
+
+
+def test_openalex_award_keeps_the_us_dollar_amount() -> None:
+    body = fixture("openalex", "search-ec-856619")
+    record = openalex.to_record(
+        Award.model_validate(body["results"][0]), fetched_at=FETCHED_AT
+    )
+    amount_usd = facts_of(record).amount_usd
+    assert amount_usd is not None
+    assert amount_usd.value == 898097.92
+    assert amount_usd.currency == "USD"
+
+
+def test_an_end_before_its_start_is_dropped() -> None:
+    body = fixture("openalex", "search-ec-856619")
+    body["results"][0]["end_date"] = "2019-01-01"
+    record = openalex.to_record(
+        Award.model_validate(body["results"][0]), fetched_at=FETCHED_AT
+    )
+    facts = facts_of(record)
+    assert facts.start == date(2020, 1, 1)
+    assert facts.end is None
+
+
+def test_nsf_program_element_is_a_keyword() -> None:
+    awards = fixture("nsfawards", "get-2138008")["response"]["award"]
+    record = nsfawards.to_record(
+        NsfAward.model_validate(awards[0]), fetched_at=FETCHED_AT
+    )
+    assert facts_of(record).keywords == [
+        "QUANTUM INFORMATION SCIENCE, Optics and Photonics"
+    ]

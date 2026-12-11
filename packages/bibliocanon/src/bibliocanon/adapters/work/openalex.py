@@ -13,14 +13,35 @@ from bibliocanon.model import (
     PartialDate,
     PersonRef,
     Pid,
+    Topic,
     VenueRef,
 )
 from bibliocanon.record import SourceRecord
 from bibliocanon.rules import url_key
-from bibliocanon.vocab import award_key, clean_text, language_of, license_of, split_name
-from bibliocanon.work import Location, SourceMetrics, WorkFacts, WorkType
+from bibliocanon.vocab import (
+    award_key,
+    clean_text,
+    language_of,
+    license_of,
+    split_name,
+    text_key,
+)
+from bibliocanon.work import (
+    Location,
+    LocationKind,
+    OaStatus,
+    SourceMetrics,
+    WorkFacts,
+    WorkRef,
+    WorkType,
+)
 from bibliofabric.openalex.models import Work
-from bibliofabric.openalex.models.common import Location as OpenAlexLocation
+from bibliofabric.openalex.models.common import (
+    DehydratedTopic,
+    Location as OpenAlexLocation,
+    YearCountBasic,
+)
+from bibliofabric.openalex.models.dehydrated import DehydratedSource
 
 SOURCE = "openalex"
 
@@ -34,6 +55,8 @@ TYPES: dict[str, WorkType] = {
     "reference-book": WorkType.BOOK,
     "proceedings": WorkType.PROCEEDINGS,
     "proceedings-article": WorkType.PROCEEDINGS_ARTICLE,
+    "conference-paper": WorkType.PROCEEDINGS_ARTICLE,
+    "reference-entry": WorkType.CHAPTER,
     "dataset": WorkType.DATASET,
     "software": WorkType.SOFTWARE,
     "dissertation": WorkType.DISSERTATION,
@@ -45,6 +68,23 @@ TYPES: dict[str, WorkType] = {
     "peer-review": WorkType.PEER_REVIEW,
     "paratext": WorkType.OTHER,
     "other": WorkType.OTHER,
+}
+
+OA_STATUS: dict[str, OaStatus] = {
+    "diamond": OaStatus.DIAMOND,
+    "gold": OaStatus.GOLD,
+    "hybrid": OaStatus.HYBRID,
+    "bronze": OaStatus.BRONZE,
+    "green": OaStatus.GREEN,
+    "closed": OaStatus.CLOSED,
+}
+
+LOCATION_KINDS: dict[str, LocationKind] = {
+    "journal": LocationKind.PUBLISHER,
+    "conference": LocationKind.PUBLISHER,
+    "ebook platform": LocationKind.PUBLISHER,
+    "repository": LocationKind.REPOSITORY,
+    "preprint": LocationKind.PREPRINT,
 }
 
 
@@ -113,6 +153,34 @@ def _venue(location: OpenAlexLocation | None) -> VenueRef | None:
     )
 
 
+def _publisher(location: OpenAlexLocation | None) -> str | None:
+    """The top-level publisher: the last name of the host organization lineage.
+
+    OpenAlex lists the lineage from the imprint up (``Cell Press``, then
+    ``Elsevier BV``). A repository source, or a lineage whose root is an
+    institution (an ``I`` id) rather than a publisher (a ``P`` id), names a
+    host, not a publisher.
+    """
+    if location is None or location.source is None:
+        return None
+    source = location.source
+    if source.type == "repository":
+        return None
+    lineage = source.host_organization_lineage or (
+        [source.host_organization] if source.host_organization else []
+    )
+    names = [
+        name
+        for raw in source.host_organization_lineage_names
+        if (name := clean_text(raw)) is not None
+    ] or [
+        name for name in [clean_text(source.host_organization_name)] if name is not None
+    ]
+    if lineage and not lineage[-1].rstrip("/").rsplit("/", 1)[-1].startswith("P"):
+        return None
+    return names[-1] if names else None
+
+
 def _pages(work: Work) -> str | None:
     biblio = work.biblio
     if biblio is None:
@@ -139,7 +207,13 @@ def _authors(work: Work) -> list[PersonRef] | None:
         affiliations = [
             org
             for institution in authorship.institutions
-            if (org := _org(clean_text(institution.display_name), institution.ror))
+            if (
+                org := _org(
+                    clean_text(institution.display_name),
+                    institution.ror,
+                    institution.country_code,
+                )
+            )
             is not None
         ]
         authors.append(
@@ -154,18 +228,29 @@ def _authors(work: Work) -> list[PersonRef] | None:
     return authors or None
 
 
-def _org(name: str | None, ror: str | None) -> OrgRef | None:
+def _org(
+    name: str | None, ror: str | None, country: str | None = None
+) -> OrgRef | None:
     ror_pid = Pid.of("ror", ror)
+    code = country.strip().upper() if country and country.strip() else None
     if name is None and ror_pid is None:
         return None
-    return OrgRef(name=name, ror=ror_pid.value if ror_pid is not None else None)
+    return OrgRef(
+        name=name, ror=ror_pid.value if ror_pid is not None else None, country=code
+    )
 
 
 def _licenses(work: Work) -> list[License] | None:
-    if work.primary_location is None:
-        return None
-    license = license_of(work.primary_location.license)
-    return [license] if license is not None else None
+    """The licenses of every location, deduplicated by license family."""
+    entries = [work.primary_location, work.best_oa_location, *work.locations]
+    licenses: dict[str, License] = {}
+    for entry in entries:
+        if entry is None:
+            continue
+        license = license_of(entry.license)
+        if license is not None:
+            licenses.setdefault(license.key, license)
+    return list(licenses.values()) or None
 
 
 def _funding(work: Work) -> list[Funding] | None:
@@ -200,28 +285,165 @@ VERSIONS: dict[str, str] = {
 }
 
 
+def _host_id(source: DehydratedSource | None) -> Pid | None:
+    """The host source's identifier: its ISSN-L, else its OpenAlex id."""
+    if source is None:
+        return None
+    issn_l = Pid.of("issnl", source.issn_l)
+    if issn_l is not None:
+        return issn_l
+    return Pid.of("openalex", source.id)
+
+
+def _host_org(source: DehydratedSource | None) -> OrgRef | None:
+    """The organization behind the host: the lineage root, else the host name.
+
+    ``host_organization_lineage_names`` runs from the imprint up, so the
+    root publisher is the last name. OpenAlex serves no ROR id on the
+    dehydrated source, so :attr:`OrgRef.ror` stays empty here.
+    """
+    if source is None:
+        return None
+    names = [
+        name
+        for raw in source.host_organization_lineage_names
+        if (name := clean_text(raw)) is not None
+    ] or [
+        name for name in [clean_text(source.host_organization_name)] if name is not None
+    ]
+    name = names[-1] if names else None
+    if name is None:
+        return None
+    return OrgRef(name=name)
+
+
 def _locations(work: Work) -> list[Location] | None:
     """Every landing page and full text the work's locations carry, one
-    URL each; when one URL serves both roles, the full text wins."""
+    URL each; when one URL serves both roles, the full text wins.
+
+    The primary and the best open access location carry their flags even
+    when their URLs repeat a plain ``locations`` entry.
+    """
+    entries: list[tuple[OpenAlexLocation, bool, bool]] = []
+    if work.primary_location is not None:
+        entries.append((work.primary_location, True, False))
+    if work.best_oa_location is not None:
+        entries.append((work.best_oa_location, False, True))
+    entries.extend((entry, False, False) for entry in work.locations)
+
     locations: dict[str, Location] = {}
-    for entry in work.locations:
-        host = entry.source.display_name if entry.source is not None else None
+    for entry, primary, best_oa in entries:
+        source = entry.source
+        kind = LOCATION_KINDS.get(source.type or "") if source is not None else None
+        host = clean_text(source.display_name) if source is not None else None
+        host_id = _host_id(source)
+        host_org = _host_org(source)
         version = VERSIONS.get(entry.version or "")
+        license = license_of(entry.license)
         for url, pdf in ((entry.pdf_url, True), (entry.landing_page_url, False)):
             if not url:
                 continue
-            locations.setdefault(
-                url_key(url),
-                Location(url=url, pdf=pdf, host=host, version=version),
-            )
+            key = url_key(url)
+            found = locations.get(key)
+            if found is None:
+                locations[key] = Location(
+                    url=url,
+                    pdf=pdf,
+                    kind=kind,
+                    host=host,
+                    host_id=host_id,
+                    host_org=host_org,
+                    version=version,
+                    license=license,
+                    is_oa=entry.is_oa,
+                    primary=primary or None,
+                    best_oa=best_oa or None,
+                )
+            else:
+                if primary:
+                    found.primary = True
+                if best_oa:
+                    found.best_oa = True
+                if pdf:
+                    found.pdf = True
     return list(locations.values()) or None
 
 
-def _subjects(work: Work) -> list[str] | None:
-    subjects = [
+def _openalex_id(raw: str | None) -> str | None:
+    """The bare id at the end of an OpenAlex or SDG URL (``T11190``)."""
+    if raw is None or not raw.strip():
+        return None
+    return raw.strip().rsplit("/", 1)[-1] or None
+
+
+def _topics(work: Work) -> list[Topic] | None:
+    """The controlled terms of the record, deduplicated per scheme.
+
+    A topic carries its subfield, field, and domain as terms of their own
+    schemes; the primary topic repeats ``topics[0]`` and deduplicates away.
+    """
+    topics: dict[tuple[str, str], Topic] = {}
+
+    def add(name: str | None, scheme: str, id: str | None, score: float | None) -> None:
+        text = clean_text(name)
+        if text is None:
+            return
+        key = (scheme, text_key(text))
+        if key not in topics:
+            topics[key] = Topic(name=text, scheme=scheme, id=id, score=score)
+
+    def add_topic(topic: DehydratedTopic) -> None:
+        add(topic.display_name, "openalex-topic", _openalex_id(topic.id), topic.score)
+        for part, scheme in (
+            (topic.subfield, "openalex-subfield"),
+            (topic.field, "openalex-field"),
+            (topic.domain, "openalex-domain"),
+        ):
+            if part is not None:
+                add(part.display_name, scheme, _openalex_id(part.id), None)
+
+    for topic in work.topics:
+        add_topic(topic)
+    if work.primary_topic is not None:
+        add_topic(work.primary_topic)
+    for concept in work.concepts:
+        add(
+            concept.display_name,
+            "openalex-concept",
+            _openalex_id(concept.id),
+            concept.score,
+        )
+    for term in work.mesh:
+        add(term.descriptor_name, "mesh", term.descriptor_ui or None, None)
+    for goal in work.sustainable_development_goals:
+        add(goal.display_name, "sdg", _openalex_id(goal.id), goal.score)
+    return list(topics.values()) or None
+
+
+def _keywords(work: Work) -> list[str] | None:
+    keywords = [
         name for keyword in work.keywords if (name := clean_text(keyword.display_name))
     ]
-    return list(dict.fromkeys(subjects)) or None
+    return list(dict.fromkeys(keywords)) or None
+
+
+def _references(work: Work) -> list[WorkRef] | None:
+    """``referenced_works`` as bare references, identified by their OpenAlex id."""
+    refs = [
+        WorkRef(ids=[pid])
+        for raw in work.referenced_works
+        if (pid := Pid.of("openalex", raw)) is not None
+    ]
+    return refs or None
+
+
+def _cited_by_year(counts: list[YearCountBasic]) -> dict[int, int] | None:
+    years = {
+        entry.year: entry.cited_by_count or 0
+        for entry in counts
+        if entry.year is not None
+    }
+    return years or None
 
 
 def to_record(
@@ -230,8 +452,9 @@ def to_record(
     """Map one OpenAlex work to a :class:`SourceRecord`."""
     issued, published_online = _dates(model)
     source_type = model.type or None
+    oa = model.open_access
     facts = WorkFacts(
-        title=clean_text(model.title),
+        title=clean_text(model.title) or clean_text(model.display_name),
         type=TYPES.get(model.type or "", WorkType.OTHER),
         source_type=source_type,
         issued=issued,
@@ -240,21 +463,33 @@ def to_record(
         volume=model.biblio.volume if model.biblio is not None else None,
         issue=model.biblio.issue if model.biblio is not None else None,
         pages=_pages(model),
+        publisher=_publisher(model.primary_location),
         abstract=clean_text(model.reconstructed_abstract),
         language=language_of(model.language),
         authors=_authors(model),
-        subjects=_subjects(model),
+        keywords=_keywords(model),
+        topics=_topics(model),
         licenses=_licenses(model),
         funding=_funding(model),
         locations=_locations(model),
+        is_oa=oa.is_oa if oa is not None else None,
+        oa_status=OA_STATUS.get((oa.oa_status or "").lower())
+        if oa is not None
+        else None,
+        references=_references(model),
         retracted=model.is_retracted,
         metrics=(
             SourceMetrics(
                 cited_by_count=model.cited_by_count,
                 references_count=model.referenced_works_count,
-                oa_status=model.open_access.oa_status
-                if model.open_access is not None
-                else None,
+                oa_status=oa.oa_status if oa is not None else None,
+                fwci=model.fwci,
+                citation_percentile=(
+                    model.citation_normalized_percentile.value
+                    if model.citation_normalized_percentile is not None
+                    else None
+                ),
+                cited_by_count_by_year=_cited_by_year(model.counts_by_year),
             )
         ),
     )

@@ -1,0 +1,791 @@
+{
+  "orcid-identifier": {
+    "uri": "https://orcid.org/0000-0003-1613-5981",
+    "path": "0000-0003-1613-5981",
+    "host": "orcid.org"
+  },
+  "preferences": {
+    "locale": "en"
+  },
+  "history": {
+    "creation-method": "WEBSITE",
+    "completion-date": {
+      "value": 1350153883683
+    },
+    "submission-date": {
+      "value": 1350148532021
+    },
+    "last-modified-date": {
+      "value": 1774540450957
+    },
+    "claimed": true,
+    "verified-email": true,
+    "verified-primary-email": true
+  },
+  "person": {
+    "last-modified-date": {
+      "value": 1772060024450
+    },
+    "name": {
+      "created-date": {
+        "value": 1460763790795
+      },
+      "last-modified-date": {
+        "value": 1460763790795
+      },
+      "visibility": "public",
+      "path": "0000-0003-1613-5981",
+      "given-names": {
+        "value": "Heather"
+      },
+      "family-name": {
+        "value": "Piwowar"
+      }
+    },
+    "other-names": {
+      "other-name": [],
+      "path": "/0000-0003-1613-5981/other-names"
+    },
+    "researcher-urls": {
+      "last-modified-date": {
+        "value": 1449624236021
+      },
+      "researcher-url": [
+        {
+          "created-date": {
+            "value": 1449624236021
+          },
+          "last-modified-date": {
+            "value": 1449624236021
+          },
+          "source": {
+            "source-orcid": {
+              "uri": "https://orcid.org/0000-0003-1613-5981",
+              "path": "0000-0003-1613-5981",
+              "host": "orcid.org"
+            },
+            "source-name": {
+              "value": "Heather Piwowar"
+            }
+          },
+          "visibility": "public",
+          "path": "/0000-0003-1613-5981/researcher-urls/589928",
+          "put-code": 589928,
+          "display-index": 0,
+          "url-name": "twitter",
+          "url": {
+            "value": "http://twitter.com/researchremix"
+          }
+        }
+      ],
+      "path": "/0000-0003-1613-5981/researcher-urls"
+    },
+    "emails": {
+      "last-modified-date": {
+        "value": 1361901000172
+      },
+      "email": [
+        {
+          "created-date": {
+            "value": 1361901000172
+          },
+          "last-modified-date": {
+            "value": 1361901000172
+          },
+          "source": {},
+          "visibility": "public",
+          "email": "hpiwowar@gmail.com",
+          "primary": true,
+          "verified": true
+        }
+      ],
+      "path": "/0000-0003-1613-5981/email"
+    },
+    "addresses": {
+      "last-modified-date": {
+        "value": 1772060024450
+      },
+      "address": [
+        {
+          "created-date": {
+            "value": 1453658823517
+          },
+          "last-modified-date": {
+            "value": 1772060024450
+          },
+          "source": {
+            "source-orcid": {
+              "uri": "https://orcid.org/0000-0003-1613-5981",
+              "path": "0000-0003-1613-5981",
+              "host": "orcid.org"
+            },
+            "source-name": {
+              "value": "Heather Piwowar"
+            }
+          },
+          "visibility": "public",
+          "path": "/0000-0003-1613-5981/address/49463",
+          "put-code": 49463,
+          "display-index": 2,
+          "country": {
+            "value": "US"
+          }
+        },
+        {
+          "created-date": {
+            "value": 1772060024437
+          },
+          "last-modified-date": {
+            "value": 1772060024437
+          },
+          "source": {
+            "source-orcid": {
+              "uri": "https://orcid.org/0000-0003-1613-5981",
+              "path": "0000-0003-1613-5981",
+              "host": "orcid.org"
+            },
+            "source-name": {
+              "value": "Heather Piwowar"
+            }
+          },
+          "visibility": "public",
+          "path": "/0000-0003-1613-5981/address/4091726",
+          "put-code": 4091726,
+          "display-index": 1,
+          "country": {
+            "value": "CA"
+          }
+        }
+      ],
+      "path": "/0000-0003-1613-5981/address"
+    },
+    "keywords": {
+      "last-modified-date": {
+        "value": 1637697440501
+      },
+      "keyword": [
+        {
+          "created-date": {
+            "value": 1361901000172
+          },
+          "last-modified-date": {
+            "value": 1637697440501
+          },
+          "source": {
+            "source-orcid": {
+              "uri": "https://orcid.org/0000-0003-1613-5981",
+              "path": "0000-0003-1613-5981",
+              "host": "orcid.org"
+            },
+            "source-name": {
+              "value": "Heather Piwowar"
+            }
+          },
+          "visibility": "public",
+          "path": "/0000-0003-1613-5981/keywords/12870",
+          "put-code": 12870,
+          "display-index": 1,
+          "content": "OurResearch, Unpaywall, Unsub, Impactstory, open access, open science, open data"
+        }
+      ],
+      "path": "/0000-0003-1613-5981/keywords"
+    },
+    "external-identifiers": {
+      "last-modified-date": {
+        "value": 1517873256636
+      },
+      "external-identifier": [
+        {
+          "created-date": {
+            "value": 1361901000172
+          },
+          "last-modified-date": {
+            "value": 1517873256636
+          },
+          "source": {
+            "source-client-id": {
+              "uri": "https://orcid.org/client/0000-0002-5982-8983",
+              "path": "0000-0002-5982-8983",
+              "host": "orcid.org"
+            },
+            "source-name": {
+              "value": "Scopus - Elsevier"
+            },
+            "assertion-origin-orcid": {
+              "uri": "https://orcid.org/0000-0003-1613-5981",
+              "path": "0000-0003-1613-5981",
+              "host": "orcid.org"
+            },
+            "assertion-origin-name": {
+              "value": "Heather Piwowar"
+            }
+          },
+          "visibility": "public",
+          "path": "/0000-0003-1613-5981/external-identifiers/133078",
+          "put-code": 133078,
+          "display-index": 0,
+          "external-id-type": "Scopus Author ID",
+          "external-id-value": "25122628200",
+          "external-id-url": {
+            "value": "http://www.scopus.com/inward/authorDetails.url?authorID=25122628200&partnerID=MN8TOARS"
+          },
+          "external-id-relationship": "self"
+        }
+      ],
+      "path": "/0000-0003-1613-5981/external-identifiers"
+    },
+    "path": "/0000-0003-1613-5981/person"
+  },
+  "activities-summary": {
+    "last-modified-date": {
+      "value": 1774540451256
+    },
+    "distinctions": {
+      "affiliation-group": [],
+      "path": "/0000-0003-1613-5981/distinctions"
+    },
+    "educations": {
+      "last-modified-date": {
+        "value": 1466696099728
+      },
+      "affiliation-group": [
+        {
+          "last-modified-date": {
+            "value": 1466696099728
+          },
+          "summaries": [
+            {
+              "education-summary": {
+                "created-date": {
+                  "value": 1466696095146
+                },
+                "last-modified-date": {
+                  "value": 1466696099728
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0003-1613-5981",
+                    "path": "0000-0003-1613-5981",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Heather Piwowar"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 1944722,
+                "department-name": "Biomedical Informatics",
+                "role-title": "PhD",
+                "start-date": {
+                  "year": {
+                    "value": "2005"
+                  },
+                  "month": null,
+                  "day": null
+                },
+                "end-date": {
+                  "year": {
+                    "value": "2010"
+                  },
+                  "month": null,
+                  "day": null
+                },
+                "organization": {
+                  "name": "University of Pittsburgh",
+                  "address": {
+                    "city": "Pittsburgh",
+                    "region": "PA",
+                    "country": "US"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "6614",
+                    "disambiguation-source": "RINGGOLD"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "0",
+                "visibility": "public",
+                "path": "/0000-0003-1613-5981/education/1944722"
+              }
+            }
+          ],
+          "external-ids": {
+            "external-id": []
+          }
+        },
+        {
+          "last-modified-date": {
+            "value": 1466696056846
+          },
+          "summaries": [
+            {
+              "education-summary": {
+                "created-date": {
+                  "value": 1449624173874
+                },
+                "last-modified-date": {
+                  "value": 1466696056846
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0003-1613-5981",
+                    "path": "0000-0003-1613-5981",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Heather Piwowar"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 1396539,
+                "department-name": null,
+                "role-title": "Bachelors, Masters in Electrical Engineering",
+                "start-date": {
+                  "year": {
+                    "value": "1991"
+                  },
+                  "month": null,
+                  "day": null
+                },
+                "end-date": {
+                  "year": {
+                    "value": "1996"
+                  },
+                  "month": null,
+                  "day": null
+                },
+                "organization": {
+                  "name": "Massachusetts Institute of Technology",
+                  "address": {
+                    "city": "Cambridge",
+                    "region": "MA",
+                    "country": "US"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "2167",
+                    "disambiguation-source": "RINGGOLD"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "0",
+                "visibility": "public",
+                "path": "/0000-0003-1613-5981/education/1396539"
+              }
+            }
+          ],
+          "external-ids": {
+            "external-id": []
+          }
+        }
+      ],
+      "path": "/0000-0003-1613-5981/educations"
+    },
+    "employments": {
+      "last-modified-date": {
+        "value": 1772060052317
+      },
+      "affiliation-group": [
+        {
+          "last-modified-date": {
+            "value": 1772060052317
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1589825758576
+                },
+                "last-modified-date": {
+                  "value": 1772060052317
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0003-1613-5981",
+                    "path": "0000-0003-1613-5981",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "Heather Piwowar"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 11075266,
+                "department-name": null,
+                "role-title": "cofounder",
+                "start-date": {
+                  "year": {
+                    "value": "2011"
+                  },
+                  "month": null,
+                  "day": null
+                },
+                "end-date": {
+                  "year": {
+                    "value": "2023"
+                  },
+                  "month": null,
+                  "day": null
+                },
+                "organization": {
+                  "name": "OurResearch",
+                  "address": {
+                    "city": "Vancouver",
+                    "region": "BC",
+                    "country": "CA"
+                  },
+                  "disambiguated-organization": null
+                },
+                "url": {
+                  "value": "https://ourresearch.org"
+                },
+                "external-ids": null,
+                "display-index": "0",
+                "visibility": "public",
+                "path": "/0000-0003-1613-5981/employment/11075266"
+              }
+            }
+          ],
+          "external-ids": {
+            "external-id": []
+          }
+        }
+      ],
+      "path": "/0000-0003-1613-5981/employments"
+    },
+    "fundings": {
+      "group": [],
+      "path": "/0000-0003-1613-5981/fundings"
+    },
+    "invited-positions": {
+      "affiliation-group": [],
+      "path": "/0000-0003-1613-5981/invited-positions"
+    },
+    "memberships": {
+      "affiliation-group": [],
+      "path": "/0000-0003-1613-5981/memberships"
+    },
+    "peer-reviews": {
+      "group": [],
+      "path": "/0000-0003-1613-5981/peer-reviews"
+    },
+    "qualifications": {
+      "affiliation-group": [],
+      "path": "/0000-0003-1613-5981/qualifications"
+    },
+    "research-resources": {
+      "group": [],
+      "path": "/0000-0003-1613-5981/research-resources"
+    },
+    "services": {
+      "affiliation-group": [],
+      "path": "/0000-0003-1613-5981/services"
+    },
+    "works": {
+      "last-modified-date": {
+        "value": 1774540451256
+      },
+      "group": [
+        {
+          "last-modified-date": {
+            "value": 1731357530116
+          },
+          "work-summary": [
+            {
+              "created-date": {
+                "value": 1731357530116
+              },
+              "last-modified-date": {
+                "value": 1731357530116
+              },
+              "source": {
+                "source-client-id": {
+                  "uri": "https://orcid.org/client/0000-0001-8099-6984",
+                  "path": "0000-0001-8099-6984",
+                  "host": "orcid.org"
+                },
+                "source-name": {
+                  "value": "DataCite"
+                }
+              },
+              "put-code": 171452224,
+              "path": "/0000-0003-1613-5981/work/171452224",
+              "visibility": "public",
+              "display-index": "1",
+              "title": {
+                "title": {
+                  "value": "OpenAlex Snapshot"
+                }
+              },
+              "journal-title": {
+                "value": "Zenodo"
+              },
+              "type": "data-set",
+              "publication-date": {
+                "year": {
+                  "value": "2024"
+                },
+                "month": {
+                  "value": "10"
+                },
+                "day": {
+                  "value": "16"
+                }
+              },
+              "external-ids": {
+                "external-id": [
+                  {
+                    "external-id-type": "doi",
+                    "external-id-value": "10.5281/zenodo.13941457",
+                    "external-id-normalized": {
+                      "value": "10.5281/zenodo.13941457",
+                      "transient": true
+                    },
+                    "external-id-relationship": "self"
+                  }
+                ]
+              }
+            }
+          ],
+          "external-ids": {
+            "external-id": [
+              {
+                "external-id-type": "doi",
+                "external-id-value": "10.5281/zenodo.13941457",
+                "external-id-normalized": {
+                  "value": "10.5281/zenodo.13941457",
+                  "transient": true
+                },
+                "external-id-normalized-error": null,
+                "external-id-url": null,
+                "external-id-relationship": "self"
+              }
+            ]
+          }
+        },
+        {
+          "last-modified-date": {
+            "value": 1731357530252
+          },
+          "work-summary": [
+            {
+              "created-date": {
+                "value": 1731357530134
+              },
+              "last-modified-date": {
+                "value": 1731357530134
+              },
+              "source": {
+                "source-client-id": {
+                  "uri": "https://orcid.org/client/0000-0001-8099-6984",
+                  "path": "0000-0001-8099-6984",
+                  "host": "orcid.org"
+                },
+                "source-name": {
+                  "value": "DataCite"
+                }
+              },
+              "put-code": 171452225,
+              "path": "/0000-0003-1613-5981/work/171452225",
+              "visibility": "public",
+              "display-index": "1",
+              "title": {
+                "title": {
+                  "value": "OpenAlex Snapshot"
+                }
+              },
+              "journal-title": {
+                "value": "Zenodo"
+              },
+              "type": "data-set",
+              "publication-date": {
+                "year": {
+                  "value": "2024"
+                },
+                "month": {
+                  "value": "10"
+                },
+                "day": {
+                  "value": "16"
+                }
+              },
+              "external-ids": {
+                "external-id": [
+                  {
+                    "external-id-type": "doi",
+                    "external-id-value": "10.5281/zenodo.13941458",
+                    "external-id-normalized": {
+                      "value": "10.5281/zenodo.13941458",
+                      "transient": true
+                    },
+                    "external-id-relationship": "self"
+                  }
+                ]
+              }
+            },
+            {
+              "created-date": {
+                "value": 1731357530252
+              },
+              "last-modified-date": {
+                "value": 1731357530252
+              },
+              "source": {
+                "source-client-id": {
+                  "uri": "https://orcid.org/client/0000-0001-8099-6984",
+                  "path": "0000-0001-8099-6984",
+                  "host": "orcid.org"
+                },
+                "source-name": {
+                  "value": "DataCite"
+                }
+              },
+              "put-code": 171452226,
+              "path": "/0000-0003-1613-5981/work/171452226",
+              "visibility": "public",
+              "display-index": "1",
+              "title": {
+                "title": {
+                  "value": "OpenAlex Snapshot"
+                }
+              },
+              "journal-title": {
+                "value": "Zenodo"
+              },
+              "type": "data-set",
+              "publication-date": {
+                "year": {
+                  "value": "2024"
+                },
+                "month": {
+                  "value": "10"
+                },
+                "day": {
+                  "value": "16"
+                }
+              },
+              "external-ids": {
+                "external-id": [
+                  {
+                    "external-id-type": "doi",
+                    "external-id-value": "10.5281/zenodo.13941458",
+                    "external-id-normalized": {
+                      "value": "10.5281/zenodo.13941458",
+                      "transient": true
+                    },
+                    "external-id-relationship": "self"
+                  }
+                ]
+              }
+            }
+          ],
+          "external-ids": {
+            "external-id": [
+              {
+                "external-id-type": "doi",
+                "external-id-value": "10.5281/zenodo.13941458",
+                "external-id-normalized": {
+                  "value": "10.5281/zenodo.13941458",
+                  "transient": true
+                },
+                "external-id-normalized-error": null,
+                "external-id-url": null,
+                "external-id-relationship": "self"
+              }
+            ]
+          }
+        },
+        {
+          "last-modified-date": {
+            "value": 1654074178953
+          },
+          "work-summary": [
+            {
+              "created-date": {
+                "value": 1623088566107
+              },
+              "last-modified-date": {
+                "value": 1654074178953
+              },
+              "source": {
+                "source-client-id": {
+                  "uri": "https://orcid.org/client/0000-0001-8099-6984",
+                  "path": "0000-0001-8099-6984",
+                  "host": "orcid.org"
+                },
+                "source-name": {
+                  "value": "DataCite"
+                }
+              },
+              "put-code": 95116182,
+              "path": "/0000-0003-1613-5981/work/95116182",
+              "visibility": "public",
+              "display-index": "0",
+              "title": {
+                "title": {
+                  "value": "Moving beyond mandates: Finding new ways of increasing open access"
+                }
+              },
+              "journal-title": {
+                "value": "Zenodo"
+              },
+              "type": "other",
+              "publication-date": {
+                "year": {
+                  "value": "2021"
+                },
+                "month": {
+                  "value": "06"
+                },
+                "day": {
+                  "value": "03"
+                }
+              },
+              "external-ids": {
+                "external-id": [
+                  {
+                    "external-id-type": "doi",
+                    "external-id-value": "10.5281/zenodo.4895674",
+                    "external-id-normalized": {
+                      "value": "10.5281/zenodo.4895674",
+                      "transient": true
+                    },
+                    "external-id-relationship": "self"
+                  }
+                ]
+              }
+            }
+          ],
+          "external-ids": {
+            "external-id": [
+              {
+                "external-id-type": "doi",
+                "external-id-value": "10.5281/zenodo.4895674",
+                "external-id-normalized": {
+                  "value": "10.5281/zenodo.4895674",
+                  "transient": true
+                },
+                "external-id-normalized-error": null,
+                "external-id-url": null,
+                "external-id-relationship": "self"
+              }
+            ]
+          }
+        }
+      ],
+      "path": "/0000-0003-1613-5981/works"
+    },
+    "path": "/0000-0003-1613-5981/activities"
+  },
+  "path": "/0000-0003-1613-5981"
+}

@@ -7,7 +7,13 @@ from pathlib import Path
 from bibliocanon.adapters.work import openaire
 from bibliocanon.model import LinkKind, PartialDate, Pid
 from bibliocanon.record import SourceRecord
-from bibliocanon.work import SourceMetrics, WorkFacts, WorkType
+from bibliocanon.work import (
+    LocationKind,
+    OaStatus,
+    SourceMetrics,
+    WorkFacts,
+    WorkType,
+)
 from bibliofabric.openaire import ResearchProduct
 from bibliofabric.openaire.unwrapper import OpenAireUnwrapper
 
@@ -169,3 +175,159 @@ def test_zenodo_concept_product_picks_the_first_instance_doi() -> None:
     assert facts.funding is None
     assert metrics.cited_by_count == 0
     assert metrics.oa_status == "open"
+
+
+def test_subjects_become_keywords_and_scheme_topics() -> None:
+    record = record_of("s41467-019-10468-7-folded")
+    facts = facts_of(record)
+
+    assert facts.keywords == [
+        "Science",
+        "Q",
+        "Materials Science",
+        "Materials Science (cond-mat.mtrl-sci)",
+        "Article",
+    ]
+    assert [(topic.name, topic.scheme) for topic in facts.topics or []] == [
+        ("Physical sciences", "fos"),
+        ("02 engineering and technology", "fos"),
+        ("0210 nano-technology", "fos"),
+        ("7. Clean energy", "sdg"),
+    ]
+
+
+def test_instances_become_locations() -> None:
+    facts = facts_of(record_of("s41467-019-10468-7-folded"))
+    locations = {location.url: location for location in facts.locations or []}
+
+    pdf = locations["https://www.nature.com/articles/s41467-019-10468-7.pdf"]
+    assert pdf.pdf is True
+    assert pdf.kind is LocationKind.PUBLISHER
+    assert pdf.host == "Nature Communications"
+    assert pdf.license is not None
+    assert pdf.license.raw == "CC BY"
+    assert pdf.is_oa is True
+
+    arxiv = locations["http://arxiv.org/abs/1902.06646"]
+    assert arxiv.pdf is False
+    assert arxiv.kind is LocationKind.PREPRINT
+    assert arxiv.host == "arXiv.org e-Print Archive"
+    assert arxiv.is_oa is True
+
+    pmc = locations["http://dx.doi.org/10.1038/s41467-019-10468-7"]
+    assert pmc.kind is LocationKind.REPOSITORY
+    assert pmc.host == "PubMed Central"
+    assert pmc.license is None
+    assert pmc.is_oa is True
+
+    unknown = locations["https://dx.doi.org/10.48550/arxiv.1902.06646"]
+    assert unknown.kind is LocationKind.REPOSITORY
+    assert unknown.host == "Unknown Repository"
+    assert unknown.is_oa is None
+
+
+def test_open_access_color_sets_the_status_under_the_open_gate() -> None:
+    facts = facts_of(record_of("s41467-019-10468-7-folded"))
+    assert facts.is_oa is True
+    assert facts.oa_status is OaStatus.GOLD
+    assert metrics_of(record_of("s41467-019-10468-7-folded")).access_right == "open"
+
+    # The Zenodo dataset has no color and no diamond flag; open stays bare.
+    zenodo = facts_of(record_of("zenodo-concept-versions"))
+    assert zenodo.oa_status is None
+
+    assert [(topic.name, topic.scheme) for topic in zenodo.topics or []] == [
+        (
+            "0202 electrical engineering, electronic engineering, information engineering",
+            "fos",
+        ),
+        ("02 engineering and technology", "fos"),
+    ]
+
+
+def _product(**fields: object) -> SourceRecord:
+    """One minimal in-memory product for the mappings no fixture carries."""
+    payload: dict[str, object] = {
+        "id": "openaire____::test",
+        "mainTitle": "Test",
+        "type": "publication",
+        "bestAccessRight": {"label": "OPEN", "code": "c_abf2"},
+    }
+    payload.update(fields)
+    return openaire.to_record(
+        ResearchProduct.model_validate(payload), fetched_at=FETCHED_AT
+    )
+
+
+def test_diamond_journal_and_closed_access() -> None:
+    diamond = _product(isInDiamondJournal=True, openAccessColor="gold")
+    facts = facts_of(diamond)
+    assert facts.oa_status is OaStatus.DIAMOND
+
+    closed = _product(bestAccessRight={"label": "CLOSED", "code": "c_16ec"})
+    facts = facts_of(closed)
+    assert facts.is_oa is False
+    assert facts.oa_status is OaStatus.CLOSED
+    assert metrics_of(closed).access_right == "closed"
+
+
+def test_review_data_paper_and_documentation_types() -> None:
+    assert facts_of(_product(instances=[{"type": "Review"}])).type is WorkType.REVIEW
+    assert (
+        facts_of(_product(instances=[{"type": "Data paper"}])).type is WorkType.ARTICLE
+    )
+    assert (
+        facts_of(_product(instances=[{"type": "Technical documentation"}])).type
+        is WorkType.REPORT
+    )
+
+
+def test_project_acronym_names_the_funder_without_one() -> None:
+    record = _product(projects=[{"code": "unidentified", "acronym": "NANOA"}])
+    facts = facts_of(record)
+    assert facts.funding is not None
+    assert facts.funding[0].funder_name == "NANOA"
+
+
+def test_mesh_scheme_subject_becomes_a_mesh_topic() -> None:
+    record = _product(
+        subjects=[{"subject": {"scheme": "MeSH", "value": "Neurons"}}],
+    )
+    facts = facts_of(record)
+    assert facts.keywords is None
+    assert [(topic.name, topic.scheme) for topic in facts.topics or []] == [
+        ("Neurons", "mesh")
+    ]
+
+
+def test_diamond_journal_article() -> None:
+    facts = facts_of(record_of("diamond-article"))
+    assert facts.is_oa is True
+    assert facts.oa_status is OaStatus.DIAMOND
+
+
+def test_review_instance_types_the_record_as_a_review() -> None:
+    facts = facts_of(record_of("review-article"))
+    assert facts.type is WorkType.REVIEW
+    assert facts.source_type == "Review"
+
+
+def test_semicolon_joined_keywords_split() -> None:
+    record = _product(
+        subjects=[
+            {
+                "subject": {
+                    "scheme": "keyword",
+                    "value": "Citation;License;; Scholarly communication",
+                }
+            },
+            {"subject": {"scheme": "keyword", "value": "plain keyword"}},
+        ],
+    )
+    facts = facts_of(record)
+    assert facts.keywords == [
+        "Citation",
+        "License",
+        "Scholarly communication",
+        "plain keyword",
+    ]

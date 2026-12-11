@@ -17,7 +17,7 @@ from bibliocanon.record import SourceRecord
 from bibliocanon.vocab import clean_text
 from bibliofabric.openaire.models.project import Project
 
-from ._shared import award_link
+from ._shared import award_link, dates
 
 SOURCE = "openaire"
 
@@ -79,21 +79,48 @@ def _keywords(model: Project) -> list[str] | None:
     return list(dict.fromkeys(keywords)) or None
 
 
+def _participants(model: Project) -> list[OrgRef] | None:
+    """The participant organizations of the ``hasParticipant`` links."""
+    found: dict[tuple[str | None, str | None], OrgRef] = {}
+    for link in model.links:
+        if link.header.relationClass != "hasParticipant":
+            continue
+        name = clean_text(link.legalname)
+        ror = next(
+            (
+                pid.value
+                for entry in link.pid
+                if entry.type_code.upper() == "ROR"
+                and (pid := Pid.of("ror", entry.value)) is not None
+            ),
+            None,
+        )
+        if name is None and ror is None:
+            continue
+        country = link.country.code or None
+        found.setdefault((name, ror), OrgRef(name=name, ror=ror, country=country))
+    return list(found.values()) or None
+
+
 def to_record(
     model: Project, *, fetched_at: datetime, response_id: int | None = None
 ) -> SourceRecord:
     """Map one OpenAIRE project to a :class:`SourceRecord`."""
+    start, end = dates(
+        PartialDate.parse(model.start_date), PartialDate.parse(model.end_date)
+    )
     facts = ProjectFacts(
         title=clean_text(model.title) or None,
         acronym=clean_text(model.acronym) or None,
         code=clean_text(model.code),
         funder=_funder(model),
         programme=_programme(model),
-        start=PartialDate.parse(model.start_date),
-        end=PartialDate.parse(model.end_date),
+        start=start,
+        end=end,
         amount=_amount(model),
         abstract=clean_text(model.summary) or None,
         keywords=_keywords(model),
+        participants=_participants(model),
         url=model.website_url,
     )
     return SourceRecord(

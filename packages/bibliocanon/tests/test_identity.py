@@ -134,3 +134,21 @@ def test_kinds_never_cluster_together(make_record):
 def test_pid_normalizes_and_rejects_malformed(scheme, raw, expected):
     pid = Pid.of(scheme, raw)
     assert (pid.value if pid else None) == expected
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        ("0028-0836", "0028-0836"),
+        ("2041-1723", "2041-1723"),
+        ("1234-5679", "1234-5679"),
+        ("1234-567X", None),
+        ("1234-5678", None),
+    ],
+)
+def test_pid_rejects_an_issn_with_a_wrong_check_digit(raw, expected):
+    """The mod-11 digit gates ``issn`` and ``issnl`` alike."""
+    pid = Pid.of("issn", raw)
+    issn_l = Pid.of("issnl", raw)
+    assert (pid.value if pid else None) == expected
+    assert (issn_l.value if issn_l else None) == expected

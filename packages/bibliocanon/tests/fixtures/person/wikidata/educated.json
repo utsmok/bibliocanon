@@ -1,0 +1,261 @@
+{
+  "head": {
+    "vars": [
+      "key",
+      "item",
+      "itemLabel",
+      "givenLabel",
+      "familyLabel",
+      "isni",
+      "viaf",
+      "gnd",
+      "scopus",
+      "employer",
+      "employerLabel",
+      "ror",
+      "educated",
+      "educatedLabel",
+      "educatedRor"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q40686082"
+        },
+        "educated": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q174710"
+        },
+        "educatedLabel": {
+          "xml:lang": "en",
+          "type": "literal",
+          "value": "University of California, Los Angeles"
+        },
+        "educatedRor": {
+          "type": "literal",
+          "value": "046rm7j60"
+        },
+        "employer": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q49115"
+        },
+        "employerLabel": {
+          "xml:lang": "en",
+          "type": "literal",
+          "value": "Cornell University"
+        },
+        "ror": {
+          "type": "literal",
+          "value": "05bnh6r87"
+        },
+        "familyLabel": {
+          "xml:lang": "en",
+          "type": "literal",
+          "value": "Tantillo"
+        },
+        "givenLabel": {
+          "xml:lang": "en",
+          "type": "literal",
+          "value": "Dean"
+        },
+        "key": {
+          "type": "literal",
+          "value": "0000-0002-2992-8844"
+        },
+        "viaf": {
+          "type": "literal",
+          "value": "114149617065203751315"
+        },
+        "gnd": {
+          "type": "literal",
+          "value": "1160630941"
+        },
+        "itemLabel": {
+          "xml:lang": "en",
+          "type": "literal",
+          "value": "Dean J Tantillo"
+        }
+      },
+      {
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q40686082"
+        },
+        "educated": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q174710"
+        },
+        "educatedLabel": {
+          "xml:lang": "en",
+          "type": "literal",
+          "value": "University of California, Los Angeles"
+        },
+        "educatedRor": {
+          "type": "literal",
+          "value": "046rm7j60"
+        },
+        "employer": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q129421"
+        },
+        "employerLabel": {
+          "xml:lang": "en",
+          "type": "literal",
+          "value": "University of California, Davis"
+        },
+        "ror": {
+          "type": "literal",
+          "value": "05rrcem69"
+        },
+        "familyLabel": {
+          "xml:lang": "en",
+          "type": "literal",
+          "value": "Tantillo"
+        },
+        "givenLabel": {
+          "xml:lang": "en",
+          "type": "literal",
+          "value": "Dean"
+        },
+        "key": {
+          "type": "literal",
+          "value": "0000-0002-2992-8844"
+        },
+        "viaf": {
+          "type": "literal",
+          "value": "114149617065203751315"
+        },
+        "gnd": {
+          "type": "literal",
+          "value": "1160630941"
+        },
+        "itemLabel": {
+          "xml:lang": "en",
+          "type": "literal",
+          "value": "Dean J Tantillo"
+        }
+      },
+      {
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q40686082"
+        },
+        "educated": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q13371"
+        },
+        "educatedLabel": {
+          "xml:lang": "en",
+          "type": "literal",
+          "value": "Harvard University"
+        },
+        "educatedRor": {
+          "type": "literal",
+          "value": "03vek6s52"
+        },
+        "employer": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q49115"
+        },
+        "employerLabel": {
+          "xml:lang": "en",
+          "type": "literal",
+          "value": "Cornell University"
+        },
+        "ror": {
+          "type": "literal",
+          "value": "05bnh6r87"
+        },
+        "familyLabel": {
+          "xml:lang": "en",
+          "type": "literal",
+          "value": "Tantillo"
+        },
+        "givenLabel": {
+          "xml:lang": "en",
+          "type": "literal",
+          "value": "Dean"
+        },
+        "key": {
+          "type": "literal",
+          "value": "0000-0002-2992-8844"
+        },
+        "viaf": {
+          "type": "literal",
+          "value": "114149617065203751315"
+        },
+        "gnd": {
+          "type": "literal",
+          "value": "1160630941"
+        },
+        "itemLabel": {
+          "xml:lang": "en",
+          "type": "literal",
+          "value": "Dean J Tantillo"
+        }
+      },
+      {
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q40686082"
+        },
+        "educated": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q13371"
+        },
+        "educatedLabel": {
+          "xml:lang": "en",
+          "type": "literal",
+          "value": "Harvard University"
+        },
+        "educatedRor": {
+          "type": "literal",
+          "value": "03vek6s52"
+        },
+        "employer": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q129421"
+        },
+        "employerLabel": {
+          "xml:lang": "en",
+          "type": "literal",
+          "value": "University of California, Davis"
+        },
+        "ror": {
+          "type": "literal",
+          "value": "05rrcem69"
+        },
+        "familyLabel": {
+          "xml:lang": "en",
+          "type": "literal",
+          "value": "Tantillo"
+        },
+        "givenLabel": {
+          "xml:lang": "en",
+          "type": "literal",
+          "value": "Dean"
+        },
+        "key": {
+          "type": "literal",
+          "value": "0000-0002-2992-8844"
+        },
+        "viaf": {
+          "type": "literal",
+          "value": "114149617065203751315"
+        },
+        "gnd": {
+          "type": "literal",
+          "value": "1160630941"
+        },
+        "itemLabel": {
+          "xml:lang": "en",
+          "type": "literal",
+          "value": "Dean J Tantillo"
+        }
+      }
+    ]
+  }
+}

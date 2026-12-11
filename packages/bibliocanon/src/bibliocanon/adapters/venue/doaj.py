@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from datetime import datetime
 
-from bibliocanon.model import Amount, License, Link, LinkKind, Pid
+from bibliocanon.model import Amount, License, Link, LinkKind, Pid, Topic
 from bibliocanon.record import SourceRecord
 from bibliocanon.venue import VenueFacts
 from bibliocanon.vocab import language_of, license_of
@@ -33,14 +33,55 @@ def _issn_links(journal: Journal) -> list[Link]:
 
 
 def _apc(journal: Journal) -> Amount | None:
-    """The APC maximum list price; DOAJ states none for a journal without charges."""
+    """The APC maximum list price; zero when DOAJ declares no charges.
+
+    A journal without charges has no price, so the zero amount takes the
+    currency of a declared price entry; without one, ``None`` stands for
+    the unknown currency of a chargeless journal.
+    """
     apc = journal.bibjson.apc
     if apc is None:
         return None
+    currency = next(
+        (
+            (entry.currency or "").strip().upper()
+            for entry in apc.max
+            if (entry.currency or "").strip()
+        ),
+        "",
+    )
+    if apc.has_apc is False:
+        return Amount(value=0, currency=currency) if currency else None
     for price in apc.max:
         if price.price is not None and price.currency:
             return Amount(value=price.price, currency=price.currency)
     return None
+
+
+def _apc_prices(journal: Journal) -> list[Amount] | None:
+    """Every declared APC price in its own currency."""
+    apc = journal.bibjson.apc
+    if apc is None:
+        return None
+    prices = [
+        Amount(value=entry.price, currency=(entry.currency or "").strip().upper())
+        for entry in apc.max
+        if entry.price is not None and (entry.currency or "").strip()
+    ]
+    return prices or None
+
+
+def _topics(journal: Journal) -> list[Topic] | None:
+    """The classification entries as topics, in the scheme the subject names."""
+    topics: dict[str, Topic] = {}
+    for subject in journal.bibjson.subject:
+        term = (subject.term or "").strip()
+        if not term:
+            continue
+        scheme = (subject.scheme or "").strip().lower() or None
+        entry = Topic(name=term, scheme=scheme, id=subject.code or None)
+        topics.setdefault(entry.name.casefold(), entry)
+    return list(topics.values()) or None
 
 
 def _licenses(journal: Journal) -> list[License] | None:
@@ -82,8 +123,24 @@ def doaj_venue(
         ),
         seal=model.admin.sealed if model.admin is not None else None,
         apc=_apc(model),
+        apc_prices=_apc_prices(model),
         licenses=_licenses(model),
-        start_year=bibjson.oa_start,
+        topics=_topics(model),
+        keywords=[
+            keyword
+            for keyword in (value.strip() for value in bibjson.keywords)
+            if keyword
+        ]
+        or None,
+        preservation=[service.strip() for service in bibjson.preservation.service]
+        or None
+        if bibjson.preservation is not None
+        else None,
+        review_process=[step.strip() for step in bibjson.editorial.review_process]
+        or None
+        if bibjson.editorial is not None
+        else None,
+        oa_start=bibjson.oa_start,
     )
     record_id = model.id or next(
         (link.pid.value for link in links if link.pid.scheme == "issn"), ""

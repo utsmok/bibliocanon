@@ -1,0 +1,356 @@
+{
+ "status": "ok",
+ "message-type": "work",
+ "message-version": "1.0.0",
+ "message": {
+  "indexed": {
+   "date-parts": [
+    [
+     2025,
+     12,
+     31
+    ]
+   ],
+   "date-time": "2025-12-31T17:17:43Z",
+   "timestamp": 1767201463551,
+   "version": "build-2238731810"
+  },
+  "reference-count": 16,
+  "publisher": "Informa UK Limited",
+  "issue": "4",
+  "content-domain": {
+   "domain": [],
+   "crossmark-restriction": false
+  },
+  "short-container-title": [
+   "Current Eye Research"
+  ],
+  "published-print": {
+   "date-parts": [
+    [
+     2011,
+     4
+    ]
+   ]
+  },
+  "DOI": "10.3109/02713683.2010.545499",
+  "type": "journal-article",
+  "created": {
+   "date-parts": [
+    [
+     2011,
+     2,
+     3
+    ]
+   ],
+   "date-time": "2011-02-03T09:36:54Z",
+   "timestamp": 1296725814000
+  },
+  "page": "364-369",
+  "source": "Crossref",
+  "is-referenced-by-count": 3,
+  "title": [
+   "RETRACTED: Results of Spectral-Domain Optical Coherence Tomography by Preferential Hyperacuity Perimeter in Patients after Idiopathic Epiretinal Membrane Surgery"
+  ],
+  "prefix": "10.3109",
+  "volume": "36",
+  "author": [
+   {
+    "given": "Ji Won",
+    "family": "Lim",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   }
+  ],
+  "member": "301",
+  "published-online": {
+   "date-parts": [
+    [
+     2011,
+     2,
+     3
+    ]
+   ]
+  },
+  "reference": [
+   {
+    "key": "CIT0001",
+    "doi-asserted-by": "crossref",
+    "first-page": "2961",
+    "DOI": "10.1167/iovs.04-1104",
+    "volume": "46",
+    "author": "Arimura E",
+    "year": "2005",
+    "journal-title": "Invest Ophthalmol Vis Sci"
+   },
+   {
+    "key": "CIT0002",
+    "doi-asserted-by": "crossref",
+    "first-page": "323",
+    "DOI": "10.1136/bjo.80.4.323",
+    "volume": "80",
+    "author": "Grewing R",
+    "year": "1996",
+    "journal-title": "Br J Ophthlmol"
+   },
+   {
+    "key": "CIT0003",
+    "doi-asserted-by": "crossref",
+    "first-page": "1652",
+    "DOI": "10.1167/iovs.02-0404",
+    "volume": "44",
+    "author": "Niwa T",
+    "year": "2003",
+    "journal-title": "Invest Ophthalmol Vis Sci"
+   },
+   {
+    "key": "CIT0004",
+    "doi-asserted-by": "crossref",
+    "first-page": "89",
+    "DOI": "10.1007/s00417-002-0613-5",
+    "volume": "241",
+    "author": "Bouwens MD",
+    "year": "2003",
+    "journal-title": "Graefes Arch Clin Exp Ophthalmol"
+   },
+   {
+    "key": "CIT0005",
+    "doi-asserted-by": "crossref",
+    "first-page": "869",
+    "DOI": "10.1016/j.ajo.2008.11.018",
+    "volume": "147",
+    "author": "Okamoto F",
+    "year": "2009",
+    "journal-title": "Am J Ophthalmol"
+   },
+   {
+    "key": "CIT0006",
+    "doi-asserted-by": "crossref",
+    "first-page": "296",
+    "DOI": "10.1097/00006982-200504000-00008",
+    "volume": "25",
+    "author": "Goldstein M",
+    "year": "2005",
+    "journal-title": "Retina"
+   },
+   {
+    "key": "CIT0007",
+    "doi-asserted-by": "crossref",
+    "first-page": "966",
+    "DOI": "10.1016/S0161-6420(03)00074-5",
+    "volume": "110",
+    "author": "Loewenstein A",
+    "year": "2003",
+    "journal-title": "Ophthalmology"
+   },
+   {
+    "key": "CIT0008",
+    "doi-asserted-by": "crossref",
+    "first-page": "1758",
+    "DOI": "10.1016/j.ophtha.2005.06.008",
+    "volume": "112",
+    "author": "Alster Y",
+    "year": "2005",
+    "journal-title": "Ophthalmology"
+   },
+   {
+    "key": "CIT0009",
+    "doi-asserted-by": "crossref",
+    "first-page": "567",
+    "DOI": "10.1097/00006324-198708000-00002",
+    "volume": "64",
+    "author": "Westheimer G",
+    "year": "1987",
+    "journal-title": "Am J Optom Physiol Opt."
+   },
+   {
+    "key": "CIT0010",
+    "doi-asserted-by": "crossref",
+    "first-page": "2012",
+    "DOI": "10.1167/iovs.04-0335",
+    "volume": "46",
+    "author": "Ishikawa H",
+    "year": "2005",
+    "journal-title": "Invest Ophthalmol Vis Sci"
+   },
+   {
+    "key": "CIT0011",
+    "doi-asserted-by": "crossref",
+    "first-page": "949",
+    "DOI": "10.1016/j.ophtha.2007.08.011",
+    "volume": "115",
+    "author": "Tan O",
+    "year": "2008",
+    "journal-title": "Ophthalmology"
+   },
+   {
+    "key": "CIT0012",
+    "doi-asserted-by": "crossref",
+    "first-page": "945",
+    "DOI": "10.1007/s00347-006-1381-0",
+    "volume": "103",
+    "author": "Klatt C",
+    "year": "2006",
+    "journal-title": "Ophthalmologe"
+   },
+   {
+    "key": "CIT0013",
+    "doi-asserted-by": "crossref",
+    "first-page": "1164",
+    "DOI": "10.1001/archopht.1984.01040030942019",
+    "volume": "102",
+    "author": "Enoch JM",
+    "year": "1984",
+    "journal-title": "Arch Ophthalmol"
+   },
+   {
+    "key": "CIT0014",
+    "doi-asserted-by": "crossref",
+    "first-page": "1788",
+    "DOI": "10.1016/j.ophtha.2009.04.046",
+    "volume": "116",
+    "author": "Watanabe A",
+    "year": "2009",
+    "journal-title": "Ophthalmology."
+   },
+   {
+    "key": "CIT0015",
+    "doi-asserted-by": "crossref",
+    "first-page": "43",
+    "DOI": "10.1016/B978-0-323-02598-0.50010-0",
+    "volume-title": "Retina",
+    "volume": "1",
+    "author": "Massey SC",
+    "year": "2006",
+    "edition": "4"
+   },
+   {
+    "key": "CIT0016",
+    "doi-asserted-by": "crossref",
+    "first-page": "270",
+    "DOI": "10.3928/15428877-20090430-08",
+    "volume": "40",
+    "author": "Falkner-Radler CI",
+    "year": "2009",
+    "journal-title": "Ophthalm Surg Lasers Imaging"
+   }
+  ],
+  "updated-by": [
+   {
+    "DOI": "10.3109/02713683.2011.587751",
+    "type": "retraction",
+    "label": "Retraction",
+    "source": "retraction-watch",
+    "updated": {
+     "date-parts": [
+      [
+       2011,
+       5,
+       18
+      ]
+     ],
+     "date-time": "2011-05-18T00:00:00Z",
+     "timestamp": 1305676800000
+    },
+    "record-id": "3669"
+   }
+  ],
+  "container-title": [
+   "Current Eye Research"
+  ],
+  "original-title": [],
+  "language": "en",
+  "link": [
+   {
+    "URL": "http://www.tandfonline.com/doi/pdf/10.3109/02713683.2010.545499",
+    "content-type": "unspecified",
+    "content-version": "vor",
+    "intended-application": "similarity-checking"
+   }
+  ],
+  "deposited": {
+   "date-parts": [
+    [
+     2019,
+     6,
+     8
+    ]
+   ],
+   "date-time": "2019-06-08T05:31:55Z",
+   "timestamp": 1559971915000
+  },
+  "score": 1,
+  "resource": {
+   "primary": {
+    "URL": "http://www.tandfonline.com/doi/full/10.3109/02713683.2010.545499"
+   }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+   "date-parts": [
+    [
+     2011,
+     2,
+     3
+    ]
+   ]
+  },
+  "references-count": 16,
+  "journal-issue": {
+   "issue": "4",
+   "published-online": {
+    "date-parts": [
+     [
+      2011,
+      3,
+      15
+     ]
+    ]
+   },
+   "published-print": {
+    "date-parts": [
+     [
+      2011,
+      4
+     ]
+    ]
+   }
+  },
+  "alternative-id": [
+   "10.3109/02713683.2010.545499"
+  ],
+  "URL": "https://doi.org/10.3109/02713683.2010.545499",
+  "relation": {},
+  "ISSN": [
+   "0271-3683",
+   "1460-2202"
+  ],
+  "issn-type": [
+   {
+    "value": "0271-3683",
+    "type": "print"
+   },
+   {
+    "value": "1460-2202",
+    "type": "electronic"
+   }
+  ],
+  "subject": [],
+  "published": {
+   "date-parts": [
+    [
+     2011,
+     2,
+     3
+    ]
+   ]
+  }
+ }
+}

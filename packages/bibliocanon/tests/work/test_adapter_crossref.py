@@ -9,7 +9,7 @@ import pytest
 from bibliocanon.adapters.work import crossref
 from bibliocanon.model import LinkKind, PartialDate, Pid
 from bibliocanon.record import SourceRecord
-from bibliocanon.work import SourceMetrics, WorkFacts, WorkType
+from bibliocanon.work import LocationKind, SourceMetrics, WorkFacts, WorkType
 from bibliofabric.crossref import Work
 from bibliofabric.crossref.unwrapper import CrossrefUnwrapper
 
@@ -249,3 +249,155 @@ def test_posted_content_preprint_with_supplement_and_reviews() -> None:
 def test_own_doi_is_same(name: str, doi: str) -> None:
     record = record_of(name)
     pid_of(record, "doi", doi)
+
+
+def payload_of(name: str) -> dict:
+    """The captured payload of one fixture, for small offline variants.
+
+    The newer fixtures are single-work responses, whose ``message`` is the
+    work itself instead of an ``items`` list.
+    """
+    body = json.loads((FIXTURES / f"{name}.json").read_text())
+    unwrapper = CrossrefUnwrapper()
+    items = unwrapper.results(body)
+    return items[0] if items else unwrapper.item(body)
+
+
+def record_payload(payload: dict) -> SourceRecord:
+    return crossref.to_record(Work.model_validate(payload), fetched_at=FETCHED_AT)
+
+
+def record_of_single(name: str) -> SourceRecord:
+    return record_payload(payload_of(name))
+
+
+def test_peerj_locations_skip_machine_links() -> None:
+    record = record_of_single("peerj.4375")
+    facts = facts_of(record)
+
+    locations = facts.locations
+    assert locations is not None
+    # Every full-text link of the record is text-mining or similarity
+    # checking, so only the two landing pages survive.
+    assert [location.url for location in locations] == [
+        "https://doi.org/10.7717/peerj.4375",
+        "https://peerj.com/articles/4375",
+    ]
+    for location in locations:
+        assert location.kind is LocationKind.PUBLISHER
+        assert location.host == "PeerJ"
+        assert location.primary is True
+        assert location.pdf is False
+
+
+def test_peerj_licenses_references_and_funding() -> None:
+    record = record_of_single("peerj.4375")
+    facts = facts_of(record)
+    licenses = facts.licenses
+    assert licenses is not None
+    assert [license.family for license in licenses] == ["cc-by"]
+    references = facts.references
+    assert references is not None
+    assert len(references) > 20
+    with_doi = [ref for ref in references if ref.doi]
+    assert all(ref.title is not None and ref.year is not None for ref in with_doi)
+    texts = [ref for ref in references if ref.doi is None]
+    assert texts and all(ref.raw is None and ref.title is not None for ref in texts)
+    metrics = metrics_of(record)
+    assert metrics.cited_by_count == 905
+    assert metrics.references_count == 52
+    # Key-only references the record carries without a DOI or a title
+    # cannot map, so the reference list is shorter than the count.
+    assert len(references) == 49
+
+
+def test_peerj_subjects_are_empty() -> None:
+    record = record_of_single("peerj.4375")
+    assert facts_of(record).topics is None
+
+
+def test_subject_terms_become_crossref_topics() -> None:
+    payload = payload_of("adma-funders-jats-abstract")
+    payload["subject"] = ["Neuroscience", "3D Printing", "neuroscience "]
+    facts = facts_of(record_payload(payload))
+    topics = facts.topics
+    assert topics is not None
+    assert [topic.name for topic in topics] == ["Neuroscience", "3D Printing"]
+    assert all(topic.scheme == "crossref-subject" for topic in topics)
+    assert all(topic.id is None and topic.score is None for topic in topics)
+
+
+def test_tdm_licenses_are_dropped() -> None:
+    # The chapter's CC-BY license arrives twice, as ``tdm`` and ``vor``;
+    # the tdm restatement is dropped and the vor entry survives.
+    record = record_of("springer-chapter-is-part-of")
+    licenses = facts_of(record).licenses
+    assert licenses is not None
+    assert len(licenses) == 1
+    assert licenses[0].spdx == "CC-BY-4.0"
+
+
+def test_funding_gains_ror_ids() -> None:
+    payload = payload_of("tim-has-preprint-funders")
+    payload["funder"][0]["id"].append(
+        {
+            "id": "https://ror.org/04z8jg394",
+            "id-type": "ROR",
+            "asserted-by": "publisher",
+        }
+    )
+    facts = facts_of(record_payload(payload))
+    funding = facts.funding
+    assert funding is not None
+    nsfc = next(f for f in funding if f.award == "62271250")
+    assert [(pid.scheme, pid.value) for pid in nsfc.funder_ids] == [
+        ("doi", "10.13039/501100001809"),
+        ("ror", "04z8jg394"),
+    ]
+
+
+def test_retraction_notice_prefers_a_publisher_notice() -> None:
+    record = record_of_single("graphene-retracted-multiple-updates")
+    facts = facts_of(record)
+    assert facts.retracted is True
+    # The publisher "withdrawal" entry names the record itself, which is
+    # not a notice; the Retraction Watch retraction notice survives.
+    assert facts.retraction_notice == "10.1016/s1872-5805(09)60010-x"
+
+
+def test_retraction_watch_notice() -> None:
+    record = record_of_single("csr-retraction-watch-retraction")
+    facts = facts_of(record)
+    assert facts.retracted is True
+    assert facts.retraction_notice == "10.3109/02713683.2011.587751"
+
+
+def test_not_retracted_records_carry_no_notice() -> None:
+    record = record_of("tim-has-preprint-funders")
+    facts = facts_of(record)
+    assert facts.retracted is None
+    assert facts.retraction_notice is None
+
+
+def test_posted_content_thesis_is_a_dissertation() -> None:
+    payload = payload_of("egusphere-posted-content-supplement")
+    payload["subtype"] = "thesis"
+    facts = facts_of(record_payload(payload))
+    assert facts.type is WorkType.DISSERTATION
+    payload["subtype"] = "preprint"
+    assert facts_of(record_payload(payload)).type is WorkType.PREPRINT
+
+
+def test_new_type_labels() -> None:
+    payload = payload_of("springer-chapter-is-part-of")
+    for source, expected in [
+        ("book-part", WorkType.CHAPTER),
+        ("book-section", WorkType.CHAPTER),
+        ("reference-entry", WorkType.CHAPTER),
+        ("data-paper", WorkType.ARTICLE),
+        ("proceedings-series", WorkType.PROCEEDINGS),
+        ("correction", WorkType.ERRATUM),
+        ("addendum", WorkType.ERRATUM),
+    ]:
+        payload["type"] = source
+        assert facts_of(record_payload(payload)).type is expected

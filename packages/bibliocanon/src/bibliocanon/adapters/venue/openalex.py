@@ -5,10 +5,10 @@ from __future__ import annotations
 from datetime import datetime
 from typing import NamedTuple
 
-from bibliocanon.model import Amount, Link, LinkKind, OrgRef, Pid
+from bibliocanon.model import Amount, Link, LinkKind, OrgRef, Pid, Topic
 from bibliocanon.record import SourceRecord
 from bibliocanon.venue import VenueFacts, VenueMetrics, VenueType
-from bibliofabric.openalex.models import Institution, Publisher, Source
+from bibliofabric.openalex.models import Source
 
 SOURCE = "openalex"
 
@@ -81,8 +81,8 @@ def openalex_venue(
         ),
         abbreviated_name=source.abbreviated_title,
         type=TYPES.get(source.type or "", VenueType.OTHER) if source.type else None,
-        issn_l=source.issn_l,
-        issns=source.issn or None,
+        issn_l=(issn_l.value if (issn_l := Pid.of("issnl", source.issn_l)) else None),
+        issns=_issns(source),
         publisher=publisher,
         publisher_org=publisher_org,
         country=source.country_code,
@@ -92,8 +92,14 @@ def openalex_venue(
         apc=Amount(value=source.apc_usd, currency="USD")
         if source.apc_usd is not None
         else None,
+        apc_prices=_apc_prices(source),
+        topics=_topics(source),
+        start_year=source.first_publication_year,
         metrics=VenueMetrics(
-            works_count=source.works_count, cited_by_count=source.cited_by_count
+            works_count=source.works_count,
+            cited_by_count=source.cited_by_count,
+            h_index=source.summary_stats.h_index if source.summary_stats else None,
+            i10_index=source.summary_stats.i10_index if source.summary_stats else None,
         ),
     )
     return SourceRecord(
@@ -106,10 +112,42 @@ def openalex_venue(
     )
 
 
-def _host(model: Institution | Publisher) -> HostOrg:
-    """The name and ROR id of an OpenAlex publisher or institution."""
-    ror = model.ids.ror if model.ids is not None else None
-    return HostOrg(name=model.display_name, ror=ror)
+def _issns(source: Source) -> list[str] | None:
+    """The member ISSNs, normalized; an invalid one is no ISSN."""
+    values = [
+        pid.value for raw in source.issn if (pid := Pid.of("issn", raw)) is not None
+    ]
+    return values or None
+
+
+def _apc_prices(source: Source) -> list[Amount] | None:
+    """Every listed APC price in the currency the publisher states."""
+    prices = [
+        Amount(value=entry.price, currency=entry.currency.strip().upper())
+        for entry in source.apc_prices
+        if entry.price is not None and entry.currency.strip()
+    ]
+    return prices or None
+
+
+def _topics(source: Source) -> list[Topic] | None:
+    """The journal's OpenAlex topics, typed as ``openalex-topic``."""
+    topics: dict[str, Topic] = {}
+    for entry in source.topics:
+        name = entry.display_name
+        key = Pid.of("openalex", entry.id)
+        if name is None or key is None:
+            continue
+        topics.setdefault(
+            key.value,
+            Topic(
+                name=name,
+                scheme="openalex-topic",
+                id=key.value,
+                score=entry.score,
+            ),
+        )
+    return list(topics.values()) or None
 
 
 __all__ = ["SOURCE", "HostOrg", "OpenAlexSource", "openalex_venue"]

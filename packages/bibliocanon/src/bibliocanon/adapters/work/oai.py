@@ -18,8 +18,20 @@ from bibliocanon.model import (
 )
 from bibliocanon.record import SourceRecord
 from bibliocanon.rules import url_key
-from bibliocanon.vocab import clean_text, language_of, license_of, split_name
-from bibliocanon.work import Location, SourceMetrics, WorkFacts, WorkType
+from bibliocanon.vocab import (
+    clean_text,
+    language_of,
+    license_of,
+    location_license,
+    split_name,
+)
+from bibliocanon.work import (
+    Location,
+    LocationKind,
+    SourceMetrics,
+    WorkFacts,
+    WorkType,
+)
 from bibliofabric.oai import OaiDublinCore, OaiRecord
 
 SOURCE = "oai"
@@ -95,6 +107,8 @@ _PMC_HOSTS = frozenset({"pmc.ncbi.nlm.nih.gov", "www.ncbi.nlm.nih.gov"})
 _GIVEN_COMMAS = re.compile(r",\s*")
 _SOURCE_ISSN = re.compile(r"^(?:e)?issn:\s*(?P<value>\S+)$", re.IGNORECASE)
 _JOURNAL_CITATION = re.compile(r"^(?P<title>.+),\s*\d{4}(?:\D|$)")
+_LEADING_YEAR = re.compile(r"^\d{4}\s+(?P<title>\S.*)$")
+_TRAILING_DOI = ".,;)]}>"
 _MAX_SOURCE_TITLE = 200
 _VERSION_TYPE = re.compile(
     r"^info:eu-repo/semantics/(?P<version>submitted|accepted|published)version$",
@@ -118,6 +132,12 @@ _PREFIX_FORMS: tuple[tuple[re.Pattern[str], str], ...] = (
 )
 
 
+def _strip_doi(value: str) -> str:
+    """Drop punctuation a citation sentence leaves on a DOI; ``10.1234/x.``
+    and ``10.1234/x`` are one DOI."""
+    return value.rstrip(_TRAILING_DOI)
+
+
 def classify_identifier(raw: str) -> tuple[str, str] | None:
     """Classify one dc:identifier or dc:relation value into ``(scheme, value)``.
 
@@ -133,9 +153,10 @@ def classify_identifier(raw: str) -> tuple[str, str] | None:
         return None
     for pattern, scheme in _PREFIX_FORMS:
         if match := pattern.match(text):
-            return scheme, match["value"] if "value" in match.groupdict() else text
+            value = match["value"] if "value" in match.groupdict() else text
+            return scheme, _strip_doi(value) if scheme == "doi" else value
     if _BARE_DOI_FORM.match(text):
-        return "doi", text
+        return "doi", _strip_doi(text)
     if _BARE_PMCID_FORM.match(text):
         return "pmcid", text
     if _BARE_ARXIV_FORM.match(text):
@@ -150,7 +171,7 @@ def _classify_url(text: str) -> tuple[str, str]:
     host = parts.hostname or ""
     path = parts.path or ""
     if host in _DOI_HOSTS:
-        return "doi", text
+        return "doi", _strip_doi(text)
     if host in _HANDLE_HOSTS:
         return "handle", path.strip("/")
     if host in _ARXIV_HOSTS and path.startswith("/abs/"):
@@ -267,18 +288,35 @@ def _version(values: list[str]) -> str | None:
     return None
 
 
-def _subjects(values: list[str]) -> list[str] | None:
-    subjects = [text for raw in values if (text := clean_text(raw))]
-    return list(dict.fromkeys(subjects)) or None
+def _keywords(values: list[str]) -> list[str] | None:
+    keywords: list[str] = []
+    for raw in values:
+        for text in _split_keywords(clean_text(raw) or ""):
+            if text not in keywords:
+                keywords.append(text)
+    return keywords or None
+
+
+def _split_keywords(name: str) -> list[str]:
+    """``;``-joined keyword lists split into their terms; a value without a
+    separator stays one keyword."""
+    if ";" not in name:
+        return [name]
+    return [text for part in name.split(";") if (text := part.strip())]
 
 
 def _locations(
-    identifiers: list[str], repository: str | None, version: str | None
+    identifiers: list[str],
+    repository: str | None,
+    version: str | None,
+    license: License | None,
 ) -> list[Location] | None:
     """The plain landing and full-text URLs as repository locations.
 
     Identifier URLs (doi.org, handles, arXiv abs pages) name the work;
     they do not serve it, so only the ``url`` and ``pdf`` classes count.
+    The repository's license, when the record states exactly one, applies
+    to every location it serves.
     """
     locations: dict[str, Location] = {}
     for raw in identifiers:
@@ -286,7 +324,12 @@ def _locations(
         if class_ is None or class_[0] not in _LOCATION_CLASSES:
             continue
         location = Location(
-            url=class_[1], pdf=class_[0] == "pdf", host=repository, version=version
+            url=class_[1],
+            pdf=class_[0] == "pdf",
+            kind=LocationKind.REPOSITORY,
+            host=repository,
+            version=version,
+            license=license,
         )
         locations.setdefault(url_key(location.url), location)
     return list(locations.values()) or None
@@ -370,8 +413,14 @@ def _journal_venue(sources: list[str]) -> tuple[str | None, list[str]]:
 
 
 def _journal_citation(text: str) -> str | None:
-    match = _JOURNAL_CITATION.match(text)
-    return match["title"].strip() if match is not None else None
+    """The journal title from a citation, with its year stripped: either the
+    ``Title, YEAR, ...`` form or a bare leading ``YEAR Title``."""
+    if match := _JOURNAL_CITATION.match(text):
+        return match["title"].strip()
+    if match := _LEADING_YEAR.match(text):
+        title = match["title"].strip()
+        return title or None
+    return None
 
 
 def oai_work(
@@ -403,6 +452,8 @@ def oai_work(
     work_type, source_type = _types(dc.type)
     version = _version(dc.type)
     has_venue = name is not None or bool(issns)
+    licenses = _licenses(dc.rights)
+    license = location_license(licenses)
     facts = WorkFacts(
         title=clean_text(dc.title[0]) if dc.title else None,
         type=work_type,
@@ -413,9 +464,10 @@ def oai_work(
         abstract=_abstract(dc.description),
         language=_language(dc.language),
         authors=_authors(dc.creator),
-        subjects=_subjects(dc.subject),
-        licenses=_licenses(dc.rights),
-        locations=_locations(dc.identifier, repository, version),
+        keywords=_keywords(dc.subject),
+        licenses=licenses,
+        locations=_locations(dc.identifier, repository, version, license),
+        is_oa=True if _oa_status(dc.rights) is not None else None,
         metrics=SourceMetrics(oa_status=_oa_status(dc.rights)),
     )
     return SourceRecord(

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import re
 from collections.abc import Sequence
 from datetime import datetime
 from typing import Any
@@ -18,6 +19,7 @@ from bibliocanon.model import (
 from bibliocanon.person import PersonFacts, PersonMetrics
 from bibliocanon.record import SourceRecord
 from bibliocanon.vocab import clean_text
+from bibliocanon.work import WorkRef
 from bibliofabric.orcid.models import OrcidRecord
 from bibliofabric.orcid.models.person import Person
 
@@ -78,21 +80,31 @@ def _org(organization: dict) -> OrgRef:
     disambiguated = organization.get("disambiguated-organization") or {}
     ror: str | None = None
     identifier = disambiguated.get("disambiguated-organization-identifier")
-    if identifier and disambiguated.get("disambiguation-source", "").upper() == "ROR":
-        ror_pid = Pid.of("ror", identifier)
-        ror = ror_pid.value if ror_pid is not None else None
+    # A ROR-shaped value is a ROR id whatever the declared source: ORCID
+    # migrated GRID keys to ROR and some records kept the old source label.
+    ror_pid = Pid.of("ror", identifier)
+    if ror_pid is not None:
+        ror = ror_pid.value
     elif identifier:
-        # Ringgold and GRID keys have no field on OrgRef; the name stays the tie.
+        # Ringgold keys have no field on OrgRef; the name stays the tie.
         logger.debug(
             "ORCID organization carries a %s key (%s); only ROR fits OrgRef",
             disambiguated.get("disambiguation-source"),
             identifier,
         )
-    return OrgRef(name=clean_text(organization.get("name")), ror=ror)
+    address = organization.get("address") or {}
+    country = address.get("country")
+    return OrgRef(
+        name=clean_text(organization.get("name")),
+        ror=ror,
+        country=country.upper()
+        if isinstance(country, str) and country.strip()
+        else None,
+    )
 
 
-def _affiliation(summary: dict, relation: str) -> Affiliation | None:
-    entry = summary.get(f"{relation}-summary")
+def _affiliation(summary: dict, wire: str, relation: str) -> Affiliation | None:
+    entry = summary.get(f"{wire}-summary")
     if not isinstance(entry, dict):
         return None
     organization = entry.get("organization")
@@ -112,9 +124,14 @@ def _affiliations(record: OrcidRecord) -> list[Affiliation] | None:
     if activities is None:
         return None
     found: list[Affiliation] = []
-    for section, relation in (
-        (activities.employments, "employment"),
-        (activities.educations, "education"),
+    for section, wire, relation in (
+        (activities.employments, "employment", "employment"),
+        (activities.educations, "education", "education"),
+        (activities.qualifications, "qualification", "education"),
+        (activities.memberships, "membership", "membership"),
+        (activities.invited_positions, "invited-position", "affiliation"),
+        (activities.services, "service", "affiliation"),
+        (activities.distinctions, "distinction", "affiliation"),
     ):
         if section is None:
             continue
@@ -122,7 +139,7 @@ def _affiliations(record: OrcidRecord) -> list[Affiliation] | None:
             affiliation
             for group in section.affiliation_group or []
             for summary in group.summaries or []
-            if (affiliation := _affiliation(summary, relation)) is not None
+            if (affiliation := _affiliation(summary, wire, relation)) is not None
         )
     return found or None
 
@@ -134,6 +151,77 @@ def _contents(items: Sequence[Any] | None) -> list[str]:
         if text:
             found.append(text)
     return found
+
+
+_KEYWORD_SEPARATOR = re.compile(r"[;,]")
+"""ORCID stores a profile's keywords as one comma-joined string."""
+
+
+def _keywords(items: Sequence[Any] | None) -> list[str]:
+    """The keywords, split on the commas and semicolons ORCID joins them with."""
+    found: list[str] = []
+    for item in _contents(items):
+        for part in _KEYWORD_SEPARATOR.split(item):
+            text = part.strip()
+            if text:
+                found.append(text)
+    return found
+
+
+_WORK_ID_SCHEMES = frozenset({"pmid", "pmcid", "arxiv"})
+"""External id types of an ORCID work that name the work itself.
+
+``doi`` goes to :attr:`WorkRef.doi`, and ``issn`` and ``source-*`` ids name
+the venue or the source, not the work.
+"""
+
+
+def _works(record: OrcidRecord) -> list[WorkRef] | None:
+    """One :class:`WorkRef` per ORCID work group, from the works summary."""
+    works = record.activities_summary.works if record.activities_summary else None
+    if works is None:
+        return None
+    found: list[WorkRef] = []
+    for group in works.group:
+        summary = next((item for item in group.work_summary if item), None)
+        if summary is None:
+            continue
+        doi: str | None = None
+        ids: list[Pid] = []
+        externals = summary.external_ids.external_id if summary.external_ids else []
+        for external in externals:
+            value = (
+                external.normalized.text
+                if external.normalized is not None and external.normalized.text
+                else external.value
+            )
+            scheme = (external.type or "").strip().lower()
+            if scheme == "doi":
+                pid = Pid.of("doi", value)
+                doi = pid.value if pid is not None else None
+            elif scheme in _WORK_ID_SCHEMES:
+                pid = Pid.of(scheme, value)
+                if pid is not None:
+                    ids.append(pid)
+        date = summary.publication_date
+        found.append(
+            WorkRef(
+                doi=doi,
+                ids=ids,
+                title=clean_text(summary.title.text if summary.title else None),
+                year=(
+                    int(year)
+                    if date is not None
+                    and date.year is not None
+                    and (year := date.year.text)
+                    else None
+                ),
+                venue=clean_text(
+                    summary.journal_title.text if summary.journal_title else None
+                ),
+            )
+        )
+    return found or None
 
 
 def _country(person: Person) -> str | None:
@@ -149,7 +237,7 @@ def _facts(record: OrcidRecord) -> PersonFacts:
     name = person.name if person is not None else None
     given = name.given_names.text if name is not None and name.given_names else None
     family = name.family_name.text if name is not None and name.family_name else None
-    keywords = _contents(
+    keywords = _keywords(
         person.keywords.keyword if person is not None and person.keywords else None
     )
     researcher_urls = person.researcher_urls if person is not None else None
@@ -173,6 +261,7 @@ def _facts(record: OrcidRecord) -> PersonFacts:
         country=_country(person) if person is not None else None,
         urls=urls or None,
         keywords=keywords or None,
+        works=_works(record),
         biography=(clean_text(biography.content) if biography is not None else None),
         metrics=PersonMetrics(works_count=len(works.group) if works else None),
     )

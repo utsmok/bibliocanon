@@ -6,7 +6,7 @@ from pathlib import Path
 
 from bibliocanon.adapters.organization import openalex
 from bibliocanon.model import LinkKind, Pid
-from bibliocanon.organization import OrganizationFacts, OrgType
+from bibliocanon.organization import OrganizationFacts, OrgStatus, OrgType
 from bibliocanon.record import SourceRecord
 from bibliofabric.openalex.models import Funder as OpenAlexFunder, Institution
 
@@ -113,3 +113,34 @@ def test_programme_funder_carries_only_its_own_fundref_doi() -> None:
 
     same_of(record, "doi:10.13039/100010269")
     not_same(record, "doi:10.13039/100004440")
+
+
+def test_institution_geo_status_topics_and_metrics() -> None:
+    record = institution_of("006hf6230.json")
+    facts = facts_of(record)
+
+    assert facts.city == "Enschede"
+    assert facts.region == "Overijssel"
+    assert facts.latitude is not None and abs(facts.latitude - 52.21833) < 1e-5
+    assert facts.longitude is not None and abs(facts.longitude - 6.89583) < 1e-5
+    assert facts.status is OrgStatus.ACTIVE
+    assert facts.topics is not None
+    assert {t.scheme for t in facts.topics} == {
+        "openalex-topic",
+        "openalex-subfield",
+        "openalex-field",
+        "openalex-domain",
+    }
+    assert ("openalex-topic", "Formal Methods in Verification") in {
+        (t.scheme, t.name) for t in facts.topics
+    }
+    assert facts.metrics is not None and facts.metrics.h_index == 547
+
+
+def test_funder_awards_count_and_metrics() -> None:
+    record = funder_of("501100003246.json")
+    facts = facts_of(record)
+
+    assert facts.metrics is not None
+    assert facts.metrics.grants_count == 46860
+    assert facts.metrics.h_index == 1011

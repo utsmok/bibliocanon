@@ -8,7 +8,7 @@ import pytest
 
 from bibliocanon.adapters.work.europepmc import SOURCE, TYPES, to_record
 from bibliocanon.model import LinkKind
-from bibliocanon.work import WorkType
+from bibliocanon.work import LocationKind, WorkType
 from bibliofabric.europepmc.models import Article
 
 FIXTURES = Path(__file__).parent.parent / "fixtures" / "work" / "europepmc"
@@ -114,3 +114,39 @@ def test_adma_entry() -> None:
 )
 def test_record_ids(name: str, record_id: str) -> None:
     assert record(name).record_id == record_id
+
+
+def test_review_beats_the_generic_journal_article() -> None:
+    record_ = record("review-med-43121074.json")
+    facts = record_.facts
+    assert facts.type is WorkType.REVIEW
+    assert facts.source_type == "Review"
+    assert facts.is_oa is True
+    assert facts.keywords == [
+        "Obesity",
+        "Type 2 diabetes mellitus",
+        "metabolic syndrome",
+        "Endoscopic Sleeve Gastroplasty",
+    ]
+    topics = facts.topics or []
+    assert topics
+    assert all(topic.scheme == "mesh" for topic in topics)
+    assert any(topic.name == "Obesity" for topic in topics)
+    locations = {location.url: location for location in facts.locations or []}
+    doi = locations["https://doi.org/10.1111/cob.70129"]
+    assert doi.pdf is False
+    assert doi.kind is LocationKind.PUBLISHER
+    assert doi.host == "DOI"
+    assert doi.is_oa is False
+    epmc = locations["https://europepmc.org/articles/PMC13824734"]
+    assert epmc.kind is LocationKind.AGGREGATOR
+    assert epmc.host == "Europe_PMC"
+    assert epmc.is_oa is True
+    assert epmc.pdf is False
+    pdf = locations["https://europepmc.org/articles/PMC13824734?pdf=render"]
+    assert pdf.pdf is True
+    assert pdf.is_oa is True
+    author = facts.authors[0]
+    assert author.affiliations
+    assert author.affiliations[0].ror is None
+    assert author.affiliations[0].name

@@ -2,27 +2,117 @@
 
 from __future__ import annotations
 
-from typing import Annotated, ClassVar, Literal
+from collections.abc import Sequence
+from typing import TYPE_CHECKING, Annotated, Any, ClassVar, Literal
 
 from pydantic import BaseModel
 
-from .model import Affiliation, Canonical, EntityKind, Facts
+from .model import (
+    Affiliation,
+    Canonical,
+    EntityKind,
+    Facts,
+    FieldProvenance,
+    OrgRef,
+    Topic,
+    dump,
+)
 from .rules import (
+    FusionPolicy,
+    Strategy,
     authority,
     compare_equal,
     compare_labels,
     compare_never,
-    org_key,
+    custom,
+    topic_key,
     union,
     url_key,
 )
 from .vocab import text_key
+from .work import WorkRef, work_ref_key
+
+if TYPE_CHECKING:
+    from .record import SourceRecord
 
 
-def affiliation_key(affiliation: Affiliation) -> tuple[object, ...]:
-    """One tie per organization, relation, and start year."""
-    start = affiliation.start.year if affiliation.start else None
-    return (org_key(affiliation.org), affiliation.relation, start)
+def _facts(record: SourceRecord) -> PersonFacts:
+    facts = record.facts
+    if not isinstance(facts, PersonFacts):
+        raise TypeError(f"{record.source} record {record.record_id} is not a person")
+    return facts
+
+
+def _sorted(
+    records: Sequence[SourceRecord], policy: FusionPolicy, name: str
+) -> list[SourceRecord]:
+    return sorted(
+        records, key=lambda record: policy.rank(EntityKind.PERSON, name, record.source)
+    )
+
+
+def _same_org(left: OrgRef, right: OrgRef) -> bool:
+    """One organization: the same ROR id, or the same normalized name when a
+    ROR id is missing on one side (an ORCID tie often names only the employer)."""
+    if left.ror is not None and right.ror is not None:
+        return left.ror == right.ror
+    if left.name and right.name:
+        return text_key(left.name) == text_key(right.name)
+    return False
+
+
+def fuse_affiliations(
+    records: Sequence[SourceRecord], policy: FusionPolicy, name: str
+) -> tuple[list[Affiliation] | None, FieldProvenance | None]:
+    """One tie per organization and relation, with every source on the entry.
+
+    Two entries are one when their relations match and their organizations
+    are one: the same ROR id, or (when one entry carries no ROR id, as ORCID
+    ties with only a Ringgold key often do) the same name. The first entry's
+    role and dates stay; a later entry fills what the first left out, and a
+    ROR id replaces a name-only organization reference.
+    """
+    merged: list[Affiliation] = []
+    values: dict[str, Any] = {}
+    contributors: list[str] = []
+    for record in _sorted(records, policy, name):
+        items = _facts(record).affiliations or []
+        if not items:
+            continue
+        values.setdefault(record.source, [dump(item) for item in items])
+        contributors.append(record.source)
+        for item in items:
+            match = next(
+                (
+                    known
+                    for known in merged
+                    if known.relation == item.relation
+                    and _same_org(known.org, item.org)
+                ),
+                None,
+            )
+            if match is None:
+                merged.append(
+                    item.model_copy(update={"sources": [record.source]}, deep=True)
+                )
+                continue
+            if match.role is None:
+                match.role = item.role
+            if match.start is None:
+                match.start = item.start
+            if match.end is None:
+                match.end = item.end
+            if item.org.ror is not None and match.org.ror is None:
+                match.org = item.org
+            if record.source not in match.sources:
+                match.sources.append(record.source)
+    if not merged:
+        return None, None
+    return merged, FieldProvenance(
+        strategy=Strategy.UNION,
+        chosen=list(dict.fromkeys(contributors)),
+        values=values,
+    )
 
 
 class PersonMetrics(BaseModel):
@@ -30,6 +120,8 @@ class PersonMetrics(BaseModel):
 
     works_count: int | None = None
     cited_by_count: int | None = None
+    h_index: int | None = None
+    i10_index: int | None = None
 
 
 class PersonCore(BaseModel):
@@ -41,7 +133,9 @@ class PersonCore(BaseModel):
     family: Annotated[str | None, authority(compare_labels)] = None
     other_names: Annotated[list[str] | None, union(text_key)] = None
     """Name variants, transliterations, and earlier names."""
-    affiliations: Annotated[list[Affiliation] | None, union(affiliation_key)] = None
+    affiliations: Annotated[
+        list[Affiliation] | None, custom(Strategy.UNION, fuse_affiliations)
+    ] = None
     observed_orcids: Annotated[list[str] | None, union()] = None
     """Other ORCID iDs the source sees on this person besides the linked one.
 
@@ -53,6 +147,12 @@ class PersonCore(BaseModel):
     """ISO 3166-1 alpha-2 code (``NO``)."""
     urls: Annotated[list[str] | None, union(url_key)] = None
     keywords: Annotated[list[str] | None, union(text_key)] = None
+    topics: Annotated[list[Topic] | None, union(topic_key)] = None
+    """Terms from controlled schemes: OpenAlex topics and their fields, or a
+    source's own subject scheme."""
+    works: Annotated[list[WorkRef] | None, union(work_ref_key)] = None
+    """The person's works, as the ORCID works summary lists them: one entry
+    per work, with its DOI or other identifier, title, year, and venue."""
     biography: Annotated[str | None, authority(compare_never)] = None
 
 
@@ -95,4 +195,4 @@ class Person(PersonCore, Canonical):
         return [a for a in self.affiliations or [] if a.end is None]
 
 
-__all__ = ["Person", "PersonCore", "PersonFacts", "PersonMetrics", "affiliation_key"]
+__all__ = ["Person", "PersonCore", "PersonFacts", "PersonMetrics", "fuse_affiliations"]

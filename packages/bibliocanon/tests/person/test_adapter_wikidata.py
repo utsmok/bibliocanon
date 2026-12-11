@@ -6,8 +6,16 @@ from bibliocanon.adapters.person.wikidata import SOURCE, to_record
 from bibliocanon.model import LinkKind, Pid
 from bibliocanon.person import PersonFacts
 from bibliocanon.record import SourceRecord
+from bibliofabric.sparql import SparqlBindingValue
 
-from .conftest import FETCHED_AT, WANG, wikidata_persons
+from .conftest import (
+    FETCHED_AT,
+    WANG,
+    load,
+    person_from_rows,
+    wikidata_persons,
+    wikidata_persons_of,
+)
 
 
 def record(qid: str) -> SourceRecord:
@@ -48,9 +56,47 @@ def test_wang_full_crosswalk() -> None:
     assert found[f"orcid:{WANG}"] is LinkKind.SAME
 
 
+def test_homepage_reaches_the_urls() -> None:
+    rows = load("wikidata/orcids.json")["results"]["bindings"]
+    row = dict(next(row for row in rows if row["item"]["value"].endswith("Q88450523")))
+    row["website"] = {"type": "uri", "value": "https://example.com/~wang"}
+    typed = {
+        name: SparqlBindingValue.model_validate(value) for name, value in row.items()
+    }
+    person = person_from_rows([typed])
+    assert person is not None
+    record_ = to_record(person, fetched_at=FETCHED_AT)
+    facts = record_.facts
+    assert isinstance(facts, PersonFacts)
+    assert facts.urls == ["https://example.com/~wang"]
+
+
 @pytest.mark.parametrize("qid", ["Q57413388", "Q88450523"])
 def test_every_link_is_shape_checked(qid: str) -> None:
     record_ = record(qid)
     for link in record_.links:
         assert link.kind is LinkKind.SAME
         assert Pid.of(link.pid.scheme, link.pid.value) == link.pid
+
+
+def test_educated_at_maps_to_education_affiliations() -> None:
+    [person] = wikidata_persons_of("educated.json").values()
+    facts = to_record(person, fetched_at=FETCHED_AT).facts
+    assert isinstance(facts, PersonFacts)
+    assert facts.affiliations is not None
+    by_relation = {
+        relation: {
+            (a.org.name, a.org.ror)
+            for a in facts.affiliations
+            if a.relation == relation
+        }
+        for relation in ("employment", "education")
+    }
+    assert by_relation["employment"] == {
+        ("Cornell University", "05bnh6r87"),
+        ("University of California, Davis", "05rrcem69"),
+    }
+    assert by_relation["education"] == {
+        ("University of California, Los Angeles", "046rm7j60"),
+        ("Harvard University", "03vek6s52"),
+    }

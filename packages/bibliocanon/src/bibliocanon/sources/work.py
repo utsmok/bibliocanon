@@ -56,8 +56,18 @@ async def _fetch_datacite(client: DataCiteClient, pids: list[Pid]) -> Fetched:
 
 
 async def _fetch_opencitations(client: OpenCitationsClient, pids: list[Pid]) -> Fetched:
+    """The Meta row of each DOI, wrapped with its Index references and citations."""
+
     async def one(pid: Pid) -> list[Any]:
-        return list(await client.meta.metadata(f"doi:{pid.value}"))
+        rows = await client.meta.metadata(f"doi:{pid.value}")
+        citations = await client.index.citations(f"doi:{pid.value}")
+        references = await client.index.references(f"doi:{pid.value}")
+        return [
+            opencitations.OpenCitationsWork(
+                meta=row, citations=citations, references=references
+            )
+            for row in rows
+        ]
 
     return await per_pid(one, pids)
 

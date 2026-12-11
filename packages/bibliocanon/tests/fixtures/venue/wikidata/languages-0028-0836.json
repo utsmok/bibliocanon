@@ -1,0 +1,146 @@
+[
+ {
+  "issn": {
+   "type": "literal",
+   "value": "0028-0836",
+   "xml_lang": null,
+   "datatype": null
+  },
+  "item": {
+   "type": "uri",
+   "value": "http://www.wikidata.org/entity/Q180445",
+   "xml_lang": null,
+   "datatype": null
+  },
+  "itemLabel": {
+   "type": "literal",
+   "value": "Nature",
+   "xml_lang": "en",
+   "datatype": null
+  },
+  "issnl": {
+   "type": "literal",
+   "value": "0028-0836",
+   "xml_lang": null,
+   "datatype": null
+  },
+  "publisherLabel": {
+   "type": "literal",
+   "value": "Springer Science+Business Media",
+   "xml_lang": "en",
+   "datatype": null
+  },
+  "cc": {
+   "type": "literal",
+   "value": "GB",
+   "xml_lang": null,
+   "datatype": null
+  },
+  "homepage": {
+   "type": "uri",
+   "value": "https://www.nature.com/",
+   "xml_lang": null,
+   "datatype": null
+  },
+  "langCodes": {
+   "type": "literal",
+   "value": "en",
+   "xml_lang": null,
+   "datatype": null
+  }
+ },
+ {
+  "issn": {
+   "type": "literal",
+   "value": "0028-0836",
+   "xml_lang": null,
+   "datatype": null
+  },
+  "item": {
+   "type": "uri",
+   "value": "http://www.wikidata.org/entity/Q180445",
+   "xml_lang": null,
+   "datatype": null
+  },
+  "itemLabel": {
+   "type": "literal",
+   "value": "Nature",
+   "xml_lang": "en",
+   "datatype": null
+  },
+  "issnl": {
+   "type": "literal",
+   "value": "0028-0836",
+   "xml_lang": null,
+   "datatype": null
+  },
+  "publisherLabel": {
+   "type": "literal",
+   "value": "Nature Portfolio",
+   "xml_lang": "en",
+   "datatype": null
+  },
+  "cc": {
+   "type": "literal",
+   "value": "GB",
+   "xml_lang": null,
+   "datatype": null
+  },
+  "homepage": {
+   "type": "uri",
+   "value": "https://www.nature.com/",
+   "xml_lang": null,
+   "datatype": null
+  },
+  "langCodes": {
+   "type": "literal",
+   "value": "en",
+   "xml_lang": null,
+   "datatype": null
+  }
+ },
+ {
+  "issn": {
+   "type": "literal",
+   "value": "0003-9276",
+   "xml_lang": null,
+   "datatype": null
+  },
+  "item": {
+   "type": "uri",
+   "value": "http://www.wikidata.org/entity/Q15762939",
+   "xml_lang": null,
+   "datatype": null
+  },
+  "itemLabel": {
+   "type": "literal",
+   "value": "Archives of Microbiology",
+   "xml_lang": "en",
+   "datatype": null
+  },
+  "publisherLabel": {
+   "type": "literal",
+   "value": "Springer Science+Business Media",
+   "xml_lang": "en",
+   "datatype": null
+  },
+  "cc": {
+   "type": "literal",
+   "value": "DE",
+   "xml_lang": null,
+   "datatype": null
+  },
+  "homepage": {
+   "type": "uri",
+   "value": "http://link.springer.com/journal/203",
+   "xml_lang": null,
+   "datatype": null
+  },
+  "langCodes": {
+   "type": "literal",
+   "value": "en de",
+   "xml_lang": null,
+   "datatype": null
+  }
+ }
+]

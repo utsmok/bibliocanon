@@ -17,7 +17,7 @@ from bibliocanon.harvest import get_records, harvest
 from bibliocanon.model import LinkKind, PartialDate, Pid, VenueRef
 from bibliocanon.record import SourceRecord
 from bibliocanon.venue import VenueFacts, VenueType
-from bibliocanon.work import Location, WorkFacts, WorkType
+from bibliocanon.work import Location, LocationKind, WorkFacts, WorkType
 from bibliofabric import BaseApiClient, BaseApiSettings, OaiPmhResource
 from bibliofabric.oai import OaiIdentify, OaiIdentifyResponse, OaiRecord
 
@@ -115,6 +115,10 @@ def pid_of(record: SourceRecord, scheme: str, value: str) -> Pid:
             "doi",
             "10.1080/02626667.2019.1620507",
         ),
+        # Citation punctuation on a DOI is not part of the DOI.
+        ("10.5281/zenodo.11187634.", "doi", "10.5281/zenodo.11187634"),
+        ("DOI: 10.5281/zenodo.11187634,", "doi", "DOI: 10.5281/zenodo.11187634"),
+        ("https://doi.org/10.5281/zenodo.11187634.", "doi", None),
     ],
 )
 def test_classify_identifier(raw: str, scheme: str, value: str | None) -> None:
@@ -201,7 +205,7 @@ async def test_hal_type_rights_dates_and_abstract(httpx_mock) -> None:
 async def test_hal_subjects_and_locations(httpx_mock) -> None:
     facts = facts_of(await record_of("hal-record", httpx_mock, repository="HAL"))
 
-    assert facts.subjects == [
+    assert facts.keywords == [
         "hydrology",
         "science questions",
         "knowledge gaps",
@@ -212,16 +216,34 @@ async def test_hal_subjects_and_locations(httpx_mock) -> None:
         "[SHS.SOCIO]Humanities and Social Sciences/Sociology",
     ]
     base = "https://institut-agro-rennes-angers.hal.science/hal-02280747"
+    # HAL states one license and marks the record open access.
+    assert facts.is_oa is True
+    assert facts.licenses is not None
+    assert facts.licenses[0].family == "cc-by-nc-nd"
+    license = facts.licenses[0]
     assert facts.locations == [
-        Location(url=base, host="HAL"),
-        Location(url=f"{base}v1/document", pdf=True, host="HAL"),
+        Location(
+            url=base,
+            kind=LocationKind.REPOSITORY,
+            host="HAL",
+            license=license,
+        ),
+        Location(
+            url=f"{base}v1/document",
+            pdf=True,
+            kind=LocationKind.REPOSITORY,
+            host="HAL",
+            license=license,
+        ),
         Location(
             url=(
                 f"{base}v1/file/Twenty%20three%20unsolved%20problems%20in"
                 "%20hydrology%20UPH%20a%20community%20perspective.pdf"
             ),
             pdf=True,
+            kind=LocationKind.REPOSITORY,
             host="HAL",
+            license=license,
         ),
     ]
 
@@ -253,12 +275,14 @@ def test_driver_version_tag_sets_the_location_version() -> None:
     assert facts.locations == [
         Location(
             url="https://example.org/hal-03061461",
+            kind=LocationKind.REPOSITORY,
             host="HAL",
             version="accepted",
         ),
         Location(
             url="https://example.org/hal-03061461v1/document",
             pdf=True,
+            kind=LocationKind.REPOSITORY,
             host="HAL",
             version="accepted",
         ),
@@ -473,3 +497,55 @@ async def test_get_records_skips_unknown_identifiers(
     assert [record.record_id for record in records] == ["oai:arXiv.org:1903.05794"]
     assert facts_of(records[0]).title is not None
     assert "idDoesNotExist" in caplog.text
+
+
+async def test_zenodo_rights_mark_the_record_open_with_one_license(httpx_mock) -> None:
+    facts = facts_of(await record_of("zenodo-record", httpx_mock))
+    assert facts.is_oa is True
+    assert facts.metrics is not None
+    assert facts.metrics.oa_status == "openaccess"
+    assert facts.licenses is not None
+    license = next(item for item in facts.licenses if item.family == "cc-by")
+    assert license.raw == "https://creativecommons.org/licenses/by/4.0/legalcode"
+    for location in facts.locations or []:
+        assert location.license == license
+
+
+def test_leading_year_citation_names_the_venue() -> None:
+    record = OaiRecord.model_validate(
+        {
+            "header": {
+                "identifier": "oai:example:2019abc",
+                "datestamp": "2026-06-01",
+            },
+            "metadata_prefix": "oai_dc",
+            "dublin_core": {
+                "source": ["2019 Hydrological Sciences Journal"],
+                "type": ["info:eu-repo/semantics/article"],
+            },
+        }
+    )
+    facts = facts_of(oai_work(record, fetched_at=FETCHED_AT))
+    assert facts.venue == VenueRef(name="Hydrological Sciences Journal")
+
+
+def test_semicolon_joined_dc_subjects_split() -> None:
+    record = OaiRecord.model_validate(
+        {
+            "header": {
+                "identifier": "oai:example:split",
+                "datestamp": "2026-06-01",
+            },
+            "metadata_prefix": "oai_dc",
+            "dublin_core": {
+                "subject": ["Citation;License;; Scholarly communication", "plain"],
+            },
+        }
+    )
+    facts = facts_of(oai_work(record, fetched_at=FETCHED_AT))
+    assert facts.keywords == [
+        "Citation",
+        "License",
+        "Scholarly communication",
+        "plain",
+    ]

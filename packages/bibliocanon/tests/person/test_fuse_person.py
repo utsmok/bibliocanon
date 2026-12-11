@@ -6,13 +6,22 @@ from bibliocanon.adapters.person.orcid import to_record as orcid_to_record
 from bibliocanon.adapters.person.wikidata import to_record as wikidata_to_record
 from bibliocanon.discrepancies import discrepancies
 from bibliocanon.fusion import fuse
-from bibliocanon.model import ConflictLevel, Link, LinkKind, Pid
-from bibliocanon.person import Person
+from bibliocanon.model import (
+    Affiliation,
+    ConflictLevel,
+    Link,
+    LinkKind,
+    OrgRef,
+    PartialDate,
+    Pid,
+)
+from bibliocanon.person import Person, PersonFacts
 from bibliocanon.record import SourceRecord
 
 from .conftest import (
     FETCHED_AT,
     MAO,
+    SCHUBERTH,
     WANG,
     ZAIDAN,
     openaire_person,
@@ -88,6 +97,75 @@ def test_name_discrepancy_across_sources() -> None:
     assert discrepancy.fix_at["openalex"].who
     # without minor disagreements the label difference is not reported
     assert not any(d.field == "name" for d in discrepancies([entity]))
+
+
+def test_affiliations_of_one_org_and_relation_merge() -> None:
+    orcid = orcid_to_record(orcid_record(SCHUBERTH), fetched_at=FETCHED_AT)
+    # Schuberth holds two ORCID employment rows for Twente; the shared key
+    # already folds them into one, with the role of the later row filled in.
+    [orcid_only] = fuse([orcid])
+    assert isinstance(orcid_only, Person)
+    twente = next(
+        affiliation
+        for affiliation in orcid_only.affiliations or []
+        if affiliation.org.ror == "006hf6230" and affiliation.relation == "employment"
+    )
+    other = SourceRecord(
+        source="openalex",
+        record_id="A5100779393",
+        fetched_at=FETCHED_AT,
+        links=[Link(kind=LinkKind.SAME, pid=Pid(scheme="orcid", value=SCHUBERTH))],
+        facts=PersonFacts(
+            affiliations=[
+                Affiliation(
+                    org=OrgRef(name="University of Twente", ror="006hf6230"),
+                    relation="employment",
+                    start=PartialDate(year=2010),
+                )
+            ]
+        ),
+    )
+    [fused] = fuse([orcid, other])
+    assert isinstance(fused, Person)
+    merged = [
+        affiliation
+        for affiliation in fused.affiliations or []
+        if affiliation.org.ror == "006hf6230" and affiliation.relation == "employment"
+    ]
+    assert len(merged) == 1
+    # ORCID ranks first: its role and dates stay, the other source only
+    # contributes its name to sources
+    assert merged[0].role == twente.role
+    assert merged[0].start == twente.start
+    assert merged[0].end == twente.end
+    assert merged[0].sources == ["orcid", "openalex"]
+
+
+def test_name_only_tie_joins_the_same_org_with_a_ror_id() -> None:
+    orcid = orcid_to_record(orcid_record(SCHUBERTH), fetched_at=FETCHED_AT)
+    other = SourceRecord(
+        source="wikidata",
+        record_id="Q123",
+        fetched_at=FETCHED_AT,
+        links=[Link(kind=LinkKind.SAME, pid=Pid(scheme="orcid", value=SCHUBERTH))],
+        facts=PersonFacts(
+            affiliations=[
+                Affiliation(
+                    org=OrgRef(name="University of Twente", ror="006hf6230"),
+                    relation="employment",
+                )
+            ]
+        ),
+    )
+    [fused] = fuse([orcid, other])
+    assert isinstance(fused, Person)
+    employment = [
+        affiliation
+        for affiliation in fused.affiliations or []
+        if affiliation.org.ror == "006hf6230" and affiliation.relation == "employment"
+    ]
+    assert len(employment) == 1
+    assert employment[0].sources == ["orcid", "wikidata"]
 
 
 def test_affiliation_views_differ_per_source() -> None:

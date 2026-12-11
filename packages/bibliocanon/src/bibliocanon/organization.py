@@ -2,19 +2,22 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from enum import StrEnum
 from typing import Annotated, ClassVar, Literal
 
 from pydantic import BaseModel
 
-from .model import Canonical, EntityKind, Facts
+from .model import Canonical, EntityKind, Facts, Topic
 from .rules import (
     ANY_TRUE,
     authority,
     compare_equal,
     compare_labels,
     compare_urls,
+    topic_key,
     union,
+    url_key,
 )
 from .vocab import text_key
 
@@ -49,6 +52,36 @@ class OrgMetrics(BaseModel):
     works_count: int | None = None
     cited_by_count: int | None = None
     grants_count: int | None = None
+    h_index: int | None = None
+
+
+_SHORT_ACRONYM = 10
+"""A short value reads as an acronym even when it carries spaces (``U PENN``)."""
+
+
+def split_acronyms(
+    candidates: Sequence[str], *, names: Sequence[str | None]
+) -> tuple[list[str], list[str]]:
+    """Split candidate short names into acronyms and extra names.
+
+    A value is an acronym when it does not repeat one of ``names`` (compared
+    casefolded) and reads like one: no whitespace, or short enough to be a
+    compression rather than a second spelling. Everything else is a label in
+    its own right and belongs with the other names; OpenAIRE's
+    ``legalShortName`` is often the full legal name, and Wikidata's P1813
+    sometimes spells the institution out.
+    """
+    known = {name.strip().casefold() for name in names if name}
+    acronyms: list[str] = []
+    extra_names: list[str] = []
+    for value in dict.fromkeys(candidate.strip() for candidate in candidates):
+        if not value:
+            continue
+        if value.casefold() in known or (" " in value and len(value) > _SHORT_ACRONYM):
+            extra_names.append(value)
+        else:
+            acronyms.append(value)
+    return acronyms, extra_names
 
 
 class OrganizationCore(BaseModel):
@@ -64,7 +97,18 @@ class OrganizationCore(BaseModel):
     country: Annotated[str | None, authority(compare_equal)] = None
     """ISO 3166-1 alpha-2 code (``NO``)."""
     city: Annotated[str | None, authority(compare_labels)] = None
+    region: Annotated[str | None, authority(compare_labels)] = None
+    """The state or province, as the source spells it (``Overijssel``)."""
+    latitude: Annotated[float | None, authority(compare_equal)] = None
+    longitude: Annotated[float | None, authority(compare_equal)] = None
+    domains: Annotated[list[str] | None, union(text_key)] = None
+    """The internet domains of the organization's own web addresses (``utwente.nl``)."""
+    topics: Annotated[list[Topic] | None, union(topic_key)] = None
+    """Terms from controlled schemes: OpenAlex topics and their fields."""
     website: Annotated[str | None, authority(compare_urls)] = None
+    urls: Annotated[list[str] | None, union(url_key)] = None
+    """Every web address the sources carry, of any type; :attr:`website`
+    stays the one homepage."""
     established: Annotated[int | None, authority(compare_equal)] = None
     """The year the organization was founded."""
     status: Annotated[OrgStatus | None, authority(compare_equal)] = None
@@ -116,4 +160,5 @@ __all__ = [
     "Organization",
     "OrganizationCore",
     "OrganizationFacts",
+    "split_acronyms",
 ]

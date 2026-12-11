@@ -18,7 +18,7 @@ from bibliocanon.record import SourceRecord
 from bibliocanon.vocab import clean_text
 from bibliofabric.openalex.models.award import Award
 
-from ._shared import award_link, org, person
+from ._shared import award_link, dates, org, person
 
 SOURCE = "openalex"
 
@@ -111,18 +111,29 @@ def _amount(model: Award) -> Amount | None:
     return Amount(value=model.amount, currency=model.currency.strip().upper())
 
 
+def _amount_usd(model: Award) -> Amount | None:
+    """The sum converted to US dollars, when the funder or OpenAlex converts it."""
+    if model.amount_usd is None:
+        return None
+    return Amount(value=model.amount_usd, currency="USD")
+
+
 def to_record(
     model: Award, *, fetched_at: datetime, response_id: int | None = None
 ) -> SourceRecord:
     """Map one OpenAlex award to a :class:`SourceRecord`."""
+    start, end = dates(
+        PartialDate.parse(model.start_date), PartialDate.parse(model.end_date)
+    )
     facts = ProjectFacts(
         title=clean_text(model.display_name),
         code=clean_text(model.funder_award_id),
         funder=_funder(model),
         programme=clean_text(model.funder_scheme),
-        start=PartialDate.parse(model.start_date),
-        end=PartialDate.parse(model.end_date),
+        start=start,
+        end=end,
         amount=_amount(model),
+        amount_usd=_amount_usd(model),
         investigators=_investigators(model),
         participants=_participants(model),
         abstract=clean_text(model.description),

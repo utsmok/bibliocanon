@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from datetime import datetime
 
+from pydantic import BaseModel
+
 from bibliocanon.model import (
     Link,
     LinkKind,
@@ -14,14 +16,30 @@ from bibliocanon.model import (
 )
 from bibliocanon.record import SourceRecord
 from bibliocanon.vocab import clean_text, split_name
-from bibliocanon.work import WorkFacts, WorkType
+from bibliocanon.work import SourceMetrics, WorkFacts, WorkRef, WorkType
 from bibliofabric.opencitations.ids import ParsedIdentifier
-from bibliofabric.opencitations.models import MetadataRecord
+from bibliofabric.opencitations.models import Citation, MetadataRecord
 
 SOURCE = "opencitations"
 
 #: Identifier schemes in a row's ``id`` field that name the record itself.
 SAME_SCHEMES = frozenset({"doi", "pmid", "pmcid", "omid", "openalex", "isbn"})
+
+
+class OpenCitationsWork(BaseModel):
+    """One Meta row with the Index citation and reference lists of the same DOI.
+
+    The fetcher asks Meta for the record and the Index API for its
+    references and citations; this wrapper keeps them together so the
+    adapter still sees one object per record.
+    """
+
+    meta: MetadataRecord
+    citations: list[Citation] = []
+    """Incoming citations: each row's ``citing`` entity cites the record."""
+    references: list[Citation] = []
+    """Outgoing references: each row's ``cited`` entity is a reference of the record."""
+
 
 TYPES: dict[str, WorkType] = {
     "journal article": WorkType.ARTICLE,
@@ -118,26 +136,98 @@ def _person(entry: str) -> PersonRef | None:
     )
 
 
+def _ref_target(identifiers: list[ParsedIdentifier]) -> WorkRef | None:
+    """One citing or cited entity of an Index row, as a bare reference.
+
+    The DOI, when the entity carries one, and its OMIDs go in; the entity's
+    title and year are not in the row.
+    """
+    doi: str | None = None
+    omids: list[Pid] = []
+    for identifier in identifiers:
+        if identifier.scheme == "doi" and doi is None:
+            pid = Pid.of("doi", identifier.value)
+            if pid is not None:
+                doi = pid.value
+        elif identifier.scheme == "omid":
+            pid = Pid.of("omid", identifier.value)
+            if pid is not None and pid not in omids:
+                omids.append(pid)
+    if doi is None and not omids:
+        return None
+    return WorkRef(doi=doi, ids=omids)
+
+
+def _entities(rows: list[Citation], *, citing: bool) -> list[WorkRef] | None:
+    """One bare reference per distinct entity in the rows' ``citing`` or ``cited`` slot.
+
+    Outgoing reference rows name the referenced work in ``cited``;
+    incoming citation rows name the citing work in ``citing``.
+    """
+    refs: dict[tuple[str, str], WorkRef] = {}
+    for row in rows:
+        identifiers = row.citing_identifiers if citing else row.cited_identifiers
+        ref = _ref_target(identifiers)
+        if ref is None:
+            continue
+        key = ("doi", ref.doi) if ref.doi else ("omid", str(ref.ids[0]))
+        refs.setdefault(key, ref)
+    return list(refs.values()) or None
+
+
+def _references(rows: list[Citation]) -> list[WorkRef] | None:
+    """The ``cited`` entity of each outgoing reference row."""
+    return _entities(rows, citing=False)
+
+
+def _cited_by(rows: list[Citation]) -> list[WorkRef] | None:
+    """The ``citing`` entity of each incoming citation row."""
+    return _entities(rows, citing=True)
+
+
 def to_record(
-    model: MetadataRecord, *, fetched_at: datetime, response_id: int | None = None
+    model: MetadataRecord | OpenCitationsWork,
+    *,
+    fetched_at: datetime,
+    response_id: int | None = None,
 ) -> SourceRecord:
-    """Map one OpenCitations Meta row to a :class:`SourceRecord`."""
-    identifiers = model.identifiers
-    source_type = model.type or None
+    """Map one OpenCitations Meta row to a :class:`SourceRecord`.
+
+    The fetcher wraps the Meta row with the Index citation and reference
+    lists; a bare :class:`MetadataRecord` (as in stored fixtures) carries
+    neither, and then the record has no citation metrics.
+    """
+    record = (
+        model if isinstance(model, OpenCitationsWork) else OpenCitationsWork(meta=model)
+    )
+    row = record.meta
+    identifiers = row.identifiers
+    source_type = row.type or None
     authors = [
-        person for entry in model.authors if (person := _person(entry)) is not None
+        person for entry in row.authors if (person := _person(entry)) is not None
     ]
+    metrics = (
+        SourceMetrics(
+            cited_by_count=len(record.citations),
+            references_count=len(record.references),
+        )
+        if isinstance(model, OpenCitationsWork)
+        else None
+    )
     facts = WorkFacts(
-        title=clean_text(model.title),
-        type=TYPES.get(model.type.lower(), WorkType.OTHER),
+        title=clean_text(row.title),
+        type=TYPES.get(row.type.lower(), WorkType.OTHER),
         source_type=source_type,
-        issued=PartialDate.parse(model.pub_date),
-        venue=_venue(model),
-        volume=model.volume or None,
-        issue=model.issue or None,
-        pages=model.page or None,
-        publisher=clean_text(_before_brackets(model.publisher)),
+        issued=PartialDate.parse(row.pub_date),
+        venue=_venue(row),
+        volume=row.volume or None,
+        issue=row.issue or None,
+        pages=row.page or None,
+        publisher=clean_text(_before_brackets(row.publisher)),
         authors=authors or None,
+        references=_references(record.references),
+        cited_by=_cited_by(record.citations),
+        metrics=metrics,
     )
     return SourceRecord(
         source=SOURCE,

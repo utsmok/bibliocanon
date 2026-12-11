@@ -2,9 +2,24 @@
 
 from __future__ import annotations
 
-from bibliocanon.model import Link, LinkKind, OrgRef, PersonRef, Pid
+from bibliocanon.model import Link, LinkKind, OrgRef, PartialDate, PersonRef, Pid
 from bibliocanon.project import award_pid, funder_code
 from bibliocanon.vocab import clean_text
+
+
+def dates(
+    start: PartialDate | None, end: PartialDate | None
+) -> tuple[PartialDate | None, PartialDate | None]:
+    """The project dates; an end that sorts before its start is a source
+    error and is dropped."""
+    if (
+        start is not None
+        and end is not None
+        and (end.year, end.month or 0, end.day or 0)
+        < (start.year, start.month or 0, start.day or 0)
+    ):
+        return start, None
+    return start, end
 
 
 def award_link(

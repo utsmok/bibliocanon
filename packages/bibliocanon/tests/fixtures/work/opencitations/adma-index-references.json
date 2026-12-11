@@ -1,0 +1,47 @@
+[
+ {
+  "oci": "062602624023-061202085383",
+  "citing": "omid:br/062602624023 pmid:30702785 doi:10.1002/adma.201806590 openalex:W2911923471",
+  "cited": "omid:br/061202085383 openalex:W2511743252 pmid:27530322 doi:10.1158/0008-5472.can-16-0144",
+  "creation": "2019-01-31",
+  "timespan": "P2Y3M30D",
+  "journal_sc": "no",
+  "author_sc": "no"
+ },
+ {
+  "oci": "062602624023-061301643260",
+  "citing": "omid:br/062602624023 pmid:30702785 doi:10.1002/adma.201806590 openalex:W2911923471",
+  "cited": "omid:br/061301643260 openalex:W2462818054 doi:10.1242/jcs.188102 pmid:27663511",
+  "creation": "2019-01-31",
+  "timespan": "P3Y",
+  "journal_sc": "no",
+  "author_sc": "no"
+ },
+ {
+  "oci": "062602624023-061302016764",
+  "citing": "omid:br/062602624023 pmid:30702785 doi:10.1002/adma.201806590 openalex:W2911923471",
+  "cited": "omid:br/061302016764 pmid:29363044 doi:10.1007/s12035-018-0880-8 openalex:W2784350211",
+  "creation": "2019-01-31",
+  "timespan": "P1Y0M8D",
+  "journal_sc": "no",
+  "author_sc": "no"
+ },
+ {
+  "oci": "062602624023-061401967288",
+  "citing": "omid:br/062602624023 pmid:30702785 doi:10.1002/adma.201806590 openalex:W2911923471",
+  "cited": "omid:br/061401967288 pmid:28714025 doi:10.3892/mmr.2017.6995 openalex:W2735722924",
+  "creation": "2019-01-31",
+  "timespan": "P1Y10M",
+  "journal_sc": "no",
+  "author_sc": "no"
+ },
+ {
+  "oci": "062602624023-06140981453",
+  "citing": "omid:br/062602624023 pmid:30702785 doi:10.1002/adma.201806590 openalex:W2911923471",
+  "cited": "omid:br/06140981453 pmid:18364000 doi:10.1111/j.1600-065x.2008.00607.x openalex:W1996213381",
+  "creation": "2019-01-31",
+  "timespan": "P10Y9M",
+  "journal_sc": "no",
+  "author_sc": "no"
+ }
+]

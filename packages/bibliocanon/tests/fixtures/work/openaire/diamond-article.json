@@ -1,0 +1,203 @@
+{
+  "results": [
+    {
+      "authors": [
+        {
+          "id": null,
+          "fullName": "Silva, Helena Patr\u00edcia Campos da",
+          "name": "Helena Patri\u0301cia Campos Da",
+          "surname": "Silva",
+          "rank": 1,
+          "pid": null
+        },
+        {
+          "id": null,
+          "fullName": "Maligno, Francisco",
+          "name": "Francisco",
+          "surname": "Maligno",
+          "rank": 2,
+          "pid": null
+        },
+        {
+          "id": null,
+          "fullName": "Pinho, Jo\u00e3o Carlos",
+          "name": "Joa\u0303o Carlos",
+          "surname": "Pinho",
+          "rank": 3,
+          "pid": null
+        },
+        {
+          "id": null,
+          "fullName": "Pinho, Ol\u00edvia",
+          "name": "Oli\u0301via",
+          "surname": "Pinho",
+          "rank": 4,
+          "pid": null
+        }
+      ],
+      "openAccessColor": null,
+      "publiclyFunded": false,
+      "eoscIfGuidelines": null,
+      "type": "publication",
+      "language": {
+        "code": "eng",
+        "label": "English"
+      },
+      "countries": null,
+      "subjects": [
+        {
+          "subject": {
+            "scheme": "FOS",
+            "value": "03 medical and health sciences"
+          },
+          "provenance": null
+        },
+        {
+          "subject": {
+            "scheme": "keyword",
+            "value": "Occupational Stress"
+          },
+          "provenance": null
+        },
+        {
+          "subject": {
+            "scheme": "FOS",
+            "value": "0302 clinical medicine"
+          },
+          "provenance": null
+        },
+        {
+          "subject": {
+            "scheme": "keyword",
+            "value": "Burnout"
+          },
+          "provenance": null
+        },
+        {
+          "subject": {
+            "scheme": "keyword",
+            "value": "Workload"
+          },
+          "provenance": null
+        },
+        {
+          "subject": {
+            "scheme": "keyword",
+            "value": "Physiotherapy"
+          },
+          "provenance": null
+        }
+      ],
+      "mainTitle": "Mandibular advancement devices: a real alternative to CPAP therapy? Protocol for a systematic review",
+      "subTitle": null,
+      "descriptions": [
+        "Background: Obstructive sleep apnea syndrome (OSAS) is characterized by interruption of breath during sleep. OSAS is related to hypertension, type II diabetes and obesity. This disease has various implications on patient\u2019s quality of life. The gold standard for OSAS treatment is continuous positive airway pressure (CPAP). Due to the high level of patients that complain about CPAP therapy, mandibular advancement devices could play an important role in OSAS treatment. Objectives: The purpose of this review is to appraise scientific evidence concerning the effectiveness of Mandibular Advancement Devices (MADs) for OSAS treatment and look over MADs designs that are currently being used scanning for its efficacy. Data sources: Five databases will be accessed (SCOPUS, PubMed, Web of Science, Science Direct and Wiley Online Library) and 6 keywords will be combined. Study eligibility and criteria: This systematic review will only include study\u2019s developed with humans diagnosed with OSAS and with more than eighteen years old. English is the only language accepted. Study appraisal and synthesis methods: Studies assessment will be made by two authors (HCS and FM) and organized in three different parts: screen all articles; screen all abstracts, screen all full texts. In all phases articles that don\u2019t have interest for this systematic review will be excluded. Two review authors (HCS and FM) will also assess the risk of bias and the quality of evidence, taking as a reference the Cochrane Collaboration\u2019s Tool."
+      ],
+      "publicationDate": "2020-04-20",
+      "publisher": "SPOSHO | Sociedade Portuguesa de Seguran\u00e7a e Higiene Ocupacionais",
+      "embargoEndDate": null,
+      "sources": [
+        "International Journal of Occupational and Environmental Safety; Vol. 4 No. 1 (2020); 128-136",
+        "2184-0954",
+        "10.24840/2184-0954_004.001"
+      ],
+      "formats": [
+        "application/pdf"
+      ],
+      "contributors": null,
+      "coverages": null,
+      "bestAccessRight": {
+        "code": "c_abf2",
+        "label": "OPEN",
+        "scheme": "http://vocabularies.coar-repositories.org/documentation/access_rights/"
+      },
+      "container": {
+        "name": "International Journal of Occupational and Environmental Safety",
+        "issnPrinted": "2184-0954",
+        "issnOnline": null,
+        "issnLinking": null,
+        "ep": null,
+        "iss": null,
+        "sp": null,
+        "vol": null,
+        "edition": null,
+        "conferencePlace": null,
+        "conferenceDate": null
+      },
+      "documentationUrls": null,
+      "codeRepositoryUrl": null,
+      "programmingLanguage": null,
+      "contactPeople": null,
+      "contactGroups": null,
+      "tools": null,
+      "size": null,
+      "version": null,
+      "geoLocations": null,
+      "id": "688e356c54aa::2bb49adcff60f23a770f880e22537297",
+      "originalIds": [
+        "50|688e356c54aa::2bb49adcff60f23a770f880e22537297",
+        "oai:ojs.pkp.sfu.ca:article/318"
+      ],
+      "pids": null,
+      "dateOfCollection": null,
+      "lastUpdateTimeStamp": null,
+      "indicators": {
+        "citationImpact": {
+          "citationCount": 0.0,
+          "influence": 2.1220412e-09,
+          "popularity": 1.0590705e-09,
+          "impulse": 0.0,
+          "citationClass": "C5",
+          "influenceClass": "C5",
+          "impulseClass": "C5",
+          "popularityClass": "C5"
+        }
+      },
+      "projects": null,
+      "organizations": null,
+      "communities": null,
+      "collectedFrom": [
+        {
+          "key": "openaire____::f691b5dbac525203e3246bdc23666249",
+          "value": "Journals@Biblioteca da FEUP"
+        }
+      ],
+      "instances": [
+        {
+          "alternateIdentifiers": [
+            {
+              "scheme": "doi",
+              "value": "10.24840/2184-0954_004.001_0010"
+            }
+          ],
+          "accessRight": {
+            "code": "c_abf2",
+            "label": "OPEN",
+            "scheme": "http://vocabularies.coar-repositories.org/documentation/access_rights/",
+            "openAccessRoute": "gold"
+          },
+          "type": "Article",
+          "urls": [
+            "https://journalsojs3.fe.up.pt/index.php/ijooes/article/view/2184-0954_004.001_0010"
+          ],
+          "publicationDate": "2020-04-20",
+          "refereed": "nonPeerReviewed",
+          "hostedBy": {
+            "key": "doajarticles::50d50f0358b06caed0876ab3b5a179ff",
+            "value": "International Journal of Occupational and Environment Safety"
+          },
+          "collectedFrom": {
+            "key": "openaire____::f691b5dbac525203e3246bdc23666249",
+            "value": "Journals@Biblioteca da FEUP"
+          }
+        }
+      ],
+      "links": null,
+      "otherTitles": null,
+      "inDiamondJournal": true,
+      "green": false,
+      "isGreen": false,
+      "isInDiamondJournal": true
+    }
+  ]
+}

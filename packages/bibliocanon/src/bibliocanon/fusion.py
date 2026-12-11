@@ -190,6 +190,35 @@ def _authority(
     )
 
 
+def _sourced(item: Any, source: str) -> Any:
+    """``item`` with ``source`` in its ``sources`` field, when it has one."""
+    if isinstance(item, BaseModel) and "sources" in type(item).model_fields:
+        sources: list[str] = item.__dict__["sources"]
+        if source not in sources:
+            return item.model_copy(update={"sources": [*sources, source]})
+    return item
+
+
+def _merge_item(kept: Any, item: Any, source: str) -> Any:
+    """Fill the empty fields of ``kept`` from ``item``, an item with the same key.
+
+    Only models with a ``sources`` field merge: the first-ranked source's
+    values stay, a later source adds what the first one left out, and the
+    later source joins ``sources``.
+    """
+    if not isinstance(kept, BaseModel) or "sources" not in type(kept).model_fields:
+        return kept
+    update: dict[str, Any] = {}
+    for field in type(kept).model_fields:
+        if field == "sources":
+            continue
+        current, other = getattr(kept, field), getattr(item, field)
+        if (current is None or current == []) and other not in (None, []):
+            update[field] = other
+    merged = kept.model_copy(update=update) if update else kept
+    return _sourced(merged, source)
+
+
 def _union(
     rule: Rule,
     kind: EntityKind,
@@ -210,8 +239,10 @@ def _union(
         for item in items:
             item_key = key(item)
             if item_key not in merged:
-                merged[item_key] = item
+                merged[item_key] = _sourced(item, record.source)
                 added = True
+            else:
+                merged[item_key] = _merge_item(merged[item_key], item, record.source)
         if added or record.source not in contributors:
             contributors.append(record.source)
     if not merged:

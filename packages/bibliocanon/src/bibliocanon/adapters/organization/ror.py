@@ -116,6 +116,7 @@ def to_record(
         (link.value for link in model.links if link.type == "website" and link.value),
         None,
     )
+    urls = [link.value for link in model.links if link.value]
     facts = OrganizationFacts(
         name=display,
         other_names=other_names or None,
@@ -124,7 +125,12 @@ def to_record(
         funder=True if "funder" in model.types else None,
         country=location.country_code if location else None,
         city=location.name if location else None,
+        region=location.country_subdivision_name if location else None,
+        latitude=location.lat if location else None,
+        longitude=location.lng if location else None,
+        domains=list(dict.fromkeys(model.domains)) or None,
         website=website,
+        urls=list(dict.fromkeys(urls)) or None,
         established=model.established,
         status=_STATUS.get(model.status or ""),
     )

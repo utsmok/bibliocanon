@@ -7,8 +7,15 @@ from pathlib import Path
 import pytest
 
 from bibliocanon.adapters.work.openalex import SOURCE, TYPES, to_record
-from bibliocanon.model import LinkKind, OrgRef
-from bibliocanon.work import Location, WorkType
+from bibliocanon.model import License, LinkKind, OrgRef, Pid, Topic
+from bibliocanon.work import (
+    Location,
+    LocationKind,
+    OaStatus,
+    WorkFacts,
+    WorkRef,
+    WorkType,
+)
 from bibliofabric.openalex.models import Work
 
 FIXTURES = Path(__file__).parent.parent / "fixtures" / "work" / "openalex"
@@ -70,7 +77,7 @@ def test_perovskite_authors_abstract_and_metrics() -> None:
     assert facts.authors[0].orcid == "0000-0002-3658-8497"
     assert sum(1 for author in facts.authors if author.orcid) == 7
     assert facts.authors[0].affiliations == [
-        OrgRef(name="Eindhoven University of Technology", ror="02c2kyt77")
+        OrgRef(name="Eindhoven University of Technology", ror="02c2kyt77", country="NL")
     ]
     assert facts.abstract is not None
     assert facts.abstract.startswith("Metal halide perovskites are promising")
@@ -82,39 +89,154 @@ def test_perovskite_authors_abstract_and_metrics() -> None:
     assert metrics.cited_by_count == 905
     assert metrics.references_count == 89
     assert metrics.oa_status == "gold"
+    assert metrics.fwci == pytest.approx(23.9592)
+    assert metrics.citation_percentile == pytest.approx(0.99865425)
+    assert metrics.cited_by_count_by_year == {
+        2026: 159,
+        2025: 164,
+        2024: 162,
+        2023: 135,
+        2022: 99,
+        2021: 89,
+        2020: 88,
+        2019: 7,
+        2018: 1,
+    }
+    assert facts.is_oa is True
+    assert facts.oa_status is OaStatus.GOLD
 
 
-def test_perovskite_subjects_and_locations() -> None:
+def _schemes(facts: WorkFacts) -> dict[tuple[str, str], Topic]:
+    topics = facts.topics
+    assert topics is not None
+    return {(topic.scheme or "", topic.name): topic for topic in topics}
+
+
+def test_perovskite_keywords_and_topics() -> None:
     facts = record("s41467-019-10468-7.json").facts
 
-    subjects = facts.subjects
-    assert subjects is not None
-    assert len(subjects) == 12
-    assert subjects[0] == "halide perovskites"
-    assert subjects[-1] == "perovskite optoelectronics"
+    keywords = facts.keywords
+    assert keywords is not None
+    assert len(keywords) == 12
+    assert keywords[0] == "halide perovskites"
+    assert keywords[-1] == "perovskite optoelectronics"
 
+    topics = _schemes(facts)
+    primary = topics[("openalex-topic", "Perovskite Materials and Applications")]
+    assert primary.id == "T10247"
+    assert primary.score == pytest.approx(0.9990000128746033)
+    assert topics[
+        ("openalex-subfield", "Electrical and Electronic Engineering")
+    ].id == ("2208")
+    assert topics[("openalex-field", "Engineering")].id == "22"
+    assert topics[("openalex-domain", "Physical Sciences")].id == "3"
+    concept = topics[("openalex-concept", "Halide")]
+    assert concept.id == "C171560689"
+    assert concept.score == pytest.approx(0.8210999965667725)
+    assert not [key for key in topics if key[0] in ("mesh", "sdg")]
+
+
+def test_adma_mesh_and_sdg_topics() -> None:
+    facts = record("adma.201806590.json").facts
+    topics = _schemes(facts)
+    mesh = topics[("mesh", "Glioblastoma")]
+    assert mesh.id == "D005909"
+    sdg = topics[("sdg", "Good health and well-being")]
+    assert sdg.id == "3"
+    assert sdg.score == pytest.approx(0.9391000270843506)
+
+
+def test_locations_carry_host_kind_and_flags() -> None:
+    facts = record("s41467-019-10468-7.json").facts
     locations = facts.locations
     assert locations is not None
     assert len(locations) == 15
-    assert locations[0] == Location(
+
+    by_url = {location.url: location for location in locations}
+    primary = by_url["https://www.nature.com/articles/s41467-019-10468-7.pdf"]
+    assert primary == Location(
         url="https://www.nature.com/articles/s41467-019-10468-7.pdf",
         pdf=True,
+        kind=LocationKind.PUBLISHER,
         host="Nature Communications",
+        host_id=Pid.of("issnl", "2041-1723"),
+        host_org=OrgRef(name="Springer Nature"),
         version="published",
+        license=License(raw="cc-by", family="cc-by"),
+        is_oa=True,
+        primary=True,
+        best_oa=True,
     )
-    assert locations[1] == Location(
-        url="https://doi.org/10.1038/s41467-019-10468-7",
-        host="Nature Communications",
-        version="published",
-    )
-    assert (
-        Location(
-            url="https://arxiv.org/pdf/1902.06646",
-            pdf=True,
-            host="arXiv",
-            version="submitted",
-        )
-        in locations
+    landing = by_url["https://doi.org/10.1038/s41467-019-10468-7"]
+    assert landing.primary is True
+    assert landing.pdf is False
+
+    repository = by_url["https://pmc.ncbi.nlm.nih.gov/articles/PMC6561953/"]
+    assert repository.kind is LocationKind.REPOSITORY
+    assert repository.host == "PubMed Central"
+    assert repository.host_id == Pid.of("openalex", "S2764455111")
+    assert repository.host_org == OrgRef(name="National Institutes of Health")
+    assert repository.primary is None
+
+    arxiv = by_url["https://arxiv.org/pdf/1902.06646"]
+    assert arxiv.kind is LocationKind.REPOSITORY
+    assert arxiv.version == "submitted"
+
+
+def test_peerj_multi_source_locations() -> None:
+    facts = record("peerj.4375.json").facts
+    assert facts.is_oa is True
+    assert facts.oa_status is OaStatus.GOLD
+    assert facts.metrics is not None
+    assert facts.metrics.cited_by_count == 1838
+    assert facts.metrics.references_count == 42
+    locations = facts.locations
+    assert locations is not None
+    assert len(locations) == 14
+    kinds = {location.kind for location in locations}
+    assert kinds == {LocationKind.PUBLISHER, LocationKind.REPOSITORY, None}
+    repositories = [
+        location for location in locations if location.kind is LocationKind.REPOSITORY
+    ]
+    assert {location.host for location in repositories} >= {
+        "PubMed Central",
+        "HAL",
+        "Summit (Simon Fraser University)",
+    }
+    pdfs = [location.url for location in locations if location.pdf]
+    assert "https://pmc.ncbi.nlm.nih.gov/articles/PMC5815332/pdf/" in pdfs
+
+
+def test_licenses_union_over_all_locations() -> None:
+    # The primary location carries no license; a repository copy is cc-by.
+    facts = record("adma.201806590.json").facts
+    licenses = facts.licenses
+    assert licenses is not None
+    assert [license.raw for license in licenses] == ["other-oa"]
+    peerj = record("peerj.4375.json").facts
+    assert [license.family for license in peerj.licenses] == ["cc-by"]
+
+
+def test_references_are_openalex_identified() -> None:
+    facts = record("adma.201806590.json").facts
+    references = facts.references
+    assert references is not None
+    assert len(references) == 33
+    assert references[0] == WorkRef(ids=[Pid(scheme="openalex", value="W1980485314")])
+    assert facts.cited_by is None
+    assert facts.retraction_notice is None
+
+
+def test_title_falls_back_to_display_name() -> None:
+    payload = json.loads((FIXTURES / "adma.201806590.json").read_text())
+    payload["title"] = None
+    facts = to_record(Work.model_validate(payload), fetched_at=FETCHED_AT).facts
+    assert isinstance(facts, WorkFacts)
+    # The fallback is the record's display_name, whose casing differs from
+    # the title the earlier tests assert on.
+    assert facts.title == (
+        "3D‐Bioprinted Mini‐Brain: A Glioblastoma Model to Study "
+        "Cellular Interactions and Therapeutics"
     )
 
 
@@ -139,6 +261,38 @@ def test_adma_funding() -> None:
     assert facts.metrics is not None
     assert facts.metrics.cited_by_count == 362
     assert facts.metrics.oa_status == "bronze"
+
+
+def _with_source(source: dict) -> WorkFacts:
+    payload = json.loads((FIXTURES / "adma.201806590.json").read_text())
+    payload["primary_location"]["source"] |= source
+    facts = to_record(Work.model_validate(payload), fetched_at=FETCHED_AT).facts
+    assert isinstance(facts, WorkFacts)
+    return facts
+
+
+def test_publisher_is_the_lineage_root() -> None:
+    assert record("adma.201806590.json").facts.publisher == "Wiley"
+    imprint = _with_source(
+        {
+            "host_organization": "https://openalex.org/P4310315673",
+            "host_organization_lineage": [
+                "https://openalex.org/P4310315673",
+                "https://openalex.org/P4310320990",
+            ],
+            "host_organization_lineage_names": ["Cell Press", "Elsevier BV"],
+        }
+    )
+    assert imprint.publisher == "Elsevier BV"
+    repository = _with_source(
+        {
+            "type": "repository",
+            "host_organization": "https://openalex.org/I94624287",
+            "host_organization_lineage": ["https://openalex.org/I94624287"],
+            "host_organization_lineage_names": ["University of Twente"],
+        }
+    )
+    assert repository.publisher is None
 
 
 @pytest.mark.parametrize(

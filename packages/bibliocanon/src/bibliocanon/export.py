@@ -1,6 +1,7 @@
 """Write a fused :class:`~bibliocanon.model.Work` as CSL-JSON or BibTeX.
 
-Both formats are lossy: they drop provenance, funding, metrics, and links.
+Both formats are lossy: they drop provenance, funding, metrics, links, and
+every location but one.
 """
 
 from __future__ import annotations
@@ -61,6 +62,18 @@ def _full_title(work: Work) -> str | None:
     return work.title
 
 
+def _url(work: Work) -> str | None:
+    """The primary location's URL, else the best free-to-read one, else the first."""
+    locations = work.locations or []
+    for location in locations:
+        if location.primary:
+            return location.url
+    for location in locations:
+        if location.best_oa:
+            return location.url
+    return locations[0].url if locations else None
+
+
 def to_csl_json(work: Work) -> dict[str, Any]:
     """Return the work as one CSL-JSON item."""
     item: dict[str, Any] = {
@@ -80,6 +93,8 @@ def to_csl_json(work: Work) -> dict[str, Any]:
         "DOI": work.pid("doi"),
         "PMID": work.pid("pmid"),
         "PMCID": work.pid("pmcid"),
+        "URL": _url(work),
+        "keyword": ", ".join(work.keywords) if work.keywords else None,
     }
     item.update({key: value for key, value in optional.items() if value})
     issued = work.issued or work.published_online or work.published_print
@@ -138,6 +153,8 @@ def to_bibtex(work: Work) -> str:
         "publisher": work.publisher,
         "doi": work.pid("doi"),
         "issn": work.venue.issn_l if work.venue else None,
+        "url": _url(work),
+        "keywords": ", ".join(work.keywords) if work.keywords else None,
     }
     body = ",\n".join(
         f"  {name} = {{{_bibtex_escape(value)}}}"

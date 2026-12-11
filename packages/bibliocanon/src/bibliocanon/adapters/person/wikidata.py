@@ -58,7 +58,19 @@ class WikidataPerson:
     viafs: list[str] = field(default_factory=list)
     gnds: list[str] = field(default_factory=list)
     scopus_ids: list[str] = field(default_factory=list)
+    website: str | None = None
+    """The homepage (P856), when the item carries one."""
     employers: list[OrgRef] = field(default_factory=list)
+    schools: list[OrgRef] = field(default_factory=list)
+
+
+def _organization(label: str | None, ror: str | None) -> OrgRef | None:
+    ror_pid = Pid.of("ror", ror)
+    org = OrgRef(
+        name=clean_text(label),
+        ror=ror_pid.value if ror_pid is not None else None,
+    )
+    return org if org.name or org.ror else None
 
 
 def person_from_rows(rows: Sequence[SparqlBinding]) -> WikidataPerson | None:
@@ -73,6 +85,7 @@ def person_from_rows(rows: Sequence[SparqlBinding]) -> WikidataPerson | None:
         merged.label = merged.label or clean_text(_text(row, "itemLabel"))
         merged.given = merged.given or clean_text(_text(row, "givenLabel"))
         merged.family = merged.family or clean_text(_text(row, "familyLabel"))
+        merged.website = merged.website or _text(row, "website")
         for name, target in (
             ("orcid", merged.orcids),
             ("isni", merged.isnis),
@@ -84,13 +97,15 @@ def person_from_rows(rows: Sequence[SparqlBinding]) -> WikidataPerson | None:
             if value and value not in target:
                 target.append(value)
         if _qid(row, "employer") is not None:
-            ror_pid = Pid.of("ror", _text(row, "ror"))
-            employer = OrgRef(
-                name=clean_text(_text(row, "employerLabel")),
-                ror=ror_pid.value if ror_pid is not None else None,
-            )
-            if (employer.name or employer.ror) and employer not in merged.employers:
+            employer = _organization(_text(row, "employerLabel"), _text(row, "ror"))
+            if employer is not None and employer not in merged.employers:
                 merged.employers.append(employer)
+        if _qid(row, "educated") is not None:
+            school = _organization(
+                _text(row, "educatedLabel"), _text(row, "educatedRor")
+            )
+            if school is not None and school not in merged.schools:
+                merged.schools.append(school)
     return merged
 
 
@@ -121,10 +136,17 @@ def to_record(
             name=model.label,
             given=model.given,
             family=model.family,
-            affiliations=[
-                Affiliation(org=employer, relation="employment")
-                for employer in model.employers
-            ]
+            urls=[model.website] if model.website else None,
+            affiliations=(
+                [
+                    Affiliation(org=employer, relation="employment")
+                    for employer in model.employers
+                ]
+                + [
+                    Affiliation(org=school, relation="education")
+                    for school in model.schools
+                ]
+            )
             or None,
         ),
         response_id=response_id,

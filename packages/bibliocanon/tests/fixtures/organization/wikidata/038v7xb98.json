@@ -1,9 +1,11 @@
 {
   "item": "Q644820",
+  "lat": "52.22361",
+  "lng": "6.88556",
+  "ror": "038v7xb98",
   "isni": "0000000093894306",
   "grid": "grid.466856.f",
   "inception": "1950-01-01T00:00:00Z",
   "website": "https://www.itc.nl/",
-  "itemLabel": "ITC Enschede",
-  "ror": "038v7xb98"
+  "itemLabel": "ITC Enschede"
 }

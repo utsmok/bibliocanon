@@ -5,9 +5,9 @@ from __future__ import annotations
 from enum import StrEnum
 from typing import Annotated, ClassVar, Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, computed_field
 
-from .model import Amount, Canonical, EntityKind, Facts, License, OrgRef
+from .model import Amount, Canonical, EntityKind, Facts, License, OrgRef, Topic
 from .rules import (
     ANY_TRUE,
     authority,
@@ -16,6 +16,7 @@ from .rules import (
     compare_labels,
     compare_orgs,
     compare_urls,
+    topic_key,
     union,
 )
 from .vocab import text_key
@@ -42,6 +43,8 @@ class VenueMetrics(BaseModel):
 
     works_count: int | None = None
     cited_by_count: int | None = None
+    h_index: int | None = None
+    i10_index: int | None = None
 
 
 class VenueCore(BaseModel):
@@ -68,10 +71,21 @@ class VenueCore(BaseModel):
     """A quality seal a source grants, such as the DOAJ Seal."""
     apc: Annotated[Amount | None, authority(compare_amounts)] = None
     """The article processing charge; zero for a journal without charges."""
+    apc_prices: Annotated[list[Amount] | None, union()] = None
+    """Every listed APC price in its own currency."""
     licenses: Annotated[list[License] | None, union(_license_key)] = None
     start_year: Annotated[int | None, authority(compare_equal)] = None
     end_year: Annotated[int | None, authority(compare_equal)] = None
     """The year the venue ceased, when it did."""
+    oa_start: Annotated[int | None, authority(compare_equal)] = None
+    """The year from which every new content is open access, when the source
+    tracks it (DOAJ ``oa_start``)."""
+    keywords: Annotated[list[str] | None, union(text_key)] = None
+    topics: Annotated[list[Topic] | None, union(topic_key)] = None
+    preservation: Annotated[list[str] | None, union()] = None
+    """The digital preservation services that archive the venue, such as ``CLOCKSS``."""
+    review_process: Annotated[list[str] | None, union()] = None
+    """The peer review descriptions a source publishes."""
     status: Annotated[str | None, authority(compare_equal)] = None
     """The ISSN status, such as ``register`` or ``cancelled``, when the source tracks it."""
 
@@ -110,6 +124,16 @@ class Venue(VenueCore, Canonical):
     kind: Literal[EntityKind.VENUE] = EntityKind.VENUE
     metrics: dict[str, VenueMetrics] = {}
     """Per-source counts, keyed by source."""
+
+    @computed_field
+    @property
+    def oa_model(self) -> str | None:
+        """The open access model: ``diamond`` without charges, ``gold`` with them."""
+        if self.open_access is not True:
+            return None
+        if self.apc is not None and self.apc.value == 0:
+            return "diamond"
+        return "gold"
 
 
 __all__ = ["Venue", "VenueCore", "VenueFacts", "VenueMetrics", "VenueType"]

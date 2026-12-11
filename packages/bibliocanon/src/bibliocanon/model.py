@@ -31,6 +31,21 @@ from bibliofabric.ids import (
 _ORCID_SHAPE = re.compile(r"^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$")
 _ISSN_SHAPE = re.compile(r"^\d{4}-\d{3}[\dX]$")
 _DIGITS = re.compile(r"^\d+$")
+
+_ISSN_X_DIGIT = 10
+"""The ISSN check digit 10 prints as ``X``."""
+
+
+def _issn_checksum(value: str) -> bool:
+    """The mod-11 ISSN check digit validates the value; ``X`` is the digit 10."""
+    core = value.replace("-", "")
+    if not re.fullmatch(r"\d{7}[\dX]", core):
+        return False
+    total = sum(int(digit) * (8 - index) for index, digit in enumerate(core[:7]))
+    check = (11 - total % 11) % 11
+    return core[7] == ("X" if check == _ISSN_X_DIGIT else str(check))
+
+
 _PMCID_SHAPE = re.compile(r"^PMC\d+$")
 _ROR_SHAPE = re.compile(r"^0[a-z0-9]{6}\d{2}$")
 _FUNDREF_PREFIX = "10.13039/"
@@ -54,15 +69,22 @@ def _upper(value: str) -> str:
     return value.strip().upper()
 
 
-_NORMALIZERS: dict[str, tuple[Callable[[str], str], re.Pattern[str] | None]] = {
+def _issn_shape_ok(value: str) -> bool:
+    """The ISSN shape plus the check digit; a wrong digit is no ISSN."""
+    return _ISSN_SHAPE.match(value) is not None and _issn_checksum(value)
+
+
+_NORMALIZERS: dict[
+    str, tuple[Callable[[str], str], re.Pattern[str] | Callable[[str], bool] | None]
+] = {
     "doi": (normalize_doi, None),
     "pmid": (normalize_pmid, _DIGITS),
     "pmcid": (normalize_pmcid, _PMCID_SHAPE),
     "arxiv": (normalize_arxiv, None),
     "orcid": (lambda v: normalize_orcid(v).upper(), _ORCID_SHAPE),
     "ror": (normalize_ror, _ROR_SHAPE),
-    "issn": (normalize_issn, _ISSN_SHAPE),
-    "issnl": (normalize_issn, _ISSN_SHAPE),
+    "issn": (normalize_issn, _issn_shape_ok),
+    "issnl": (normalize_issn, _issn_shape_ok),
     "isbn": (normalize_isbn, None),
     "isni": (_compact_isni, _ISNI_SHAPE),
     "researcherid": (_upper, _RESEARCHERID_SHAPE),
@@ -92,7 +114,8 @@ class Pid(BaseModel):
 
         Schemes with a normalizer in :mod:`bibliofabric.ids` are normalized and
         shape-checked (a DOI must look like ``10.<prefix>/<suffix>``, an ORCID
-        like ``0000-0002-1825-0097``). Other schemes keep the trimmed value.
+        like ``0000-0002-1825-0097``, an ISSN must carry a valid mod-11 check
+        digit). Other schemes keep the trimmed value.
         """
         if raw is None or not raw.strip():
             return None
@@ -105,7 +128,9 @@ class Pid(BaseModel):
             return cls(scheme=scheme, value=raw.strip())
         function, shape = normalizer
         value = function(raw)
-        if shape is not None and not shape.match(value):
+        if shape is not None and not (
+            shape.match(value) if isinstance(shape, re.Pattern) else shape(value)
+        ):
             return None
         return cls(scheme=scheme, value=value)
 
@@ -207,6 +232,8 @@ class OrgRef(BaseModel):
 
     name: str | None = None
     ror: str | None = None
+    country: str | None = None
+    """ISO 3166-1 alpha-2 code (``NO``), when the source gives one."""
 
 
 class PersonRef(BaseModel):
@@ -270,6 +297,28 @@ class Affiliation(BaseModel):
     """``employment``, ``education``, ``membership``, or ``affiliation`` when the source does not say."""
     start: PartialDate | None = None
     end: PartialDate | None = None
+    sources: list[str] = []
+    """Sources that assert this affiliation; filled by fusion."""
+
+
+class Topic(BaseModel):
+    """A subject term from a controlled scheme: a topic, field, MeSH heading, or SDG.
+
+    Free keywords that belong to no scheme are plain strings in a ``keywords``
+    field instead.
+    """
+
+    name: str
+    scheme: str | None = None
+    """The vocabulary, lower case: ``openalex-topic``, ``openalex-subfield``,
+    ``openalex-field``, ``openalex-domain``, ``mesh``, ``sdg``, ``fos``,
+    ``ddc``, ``asjc``, or the source's own scheme name."""
+    id: str | None = None
+    """The term's id within :attr:`scheme`, such as a MeSH descriptor id."""
+    score: float | None = None
+    """The source's confidence, between 0 and 1, when it gives one."""
+    sources: list[str] = []
+    """Sources that assert this topic; filled by fusion."""
 
 
 class Amount(BaseModel):
@@ -448,6 +497,7 @@ __all__ = [
     "PersonRef",
     "Pid",
     "Strategy",
+    "Topic",
     "VenueRef",
     "dump",
 ]

@@ -85,6 +85,22 @@ def test_nwo_funder_record() -> None:
     assert ("related", "ror:01bfm7b69") in relations_of(record, LinkKind.RELATED)
 
 
+def test_location_domains_and_links() -> None:
+    record = record_of("04jsz6e67.json")
+    facts = facts_of(record)
+
+    assert facts.region == "South Holland"
+    assert facts.latitude is not None and abs(facts.latitude - 52.07667) < 1e-5
+    assert facts.longitude is not None and abs(facts.longitude - 4.29861) < 1e-5
+    assert facts.domains == ["nwo.nl"]
+    # every ROR link lands in urls, of any type; website stays the homepage
+    assert facts.urls == [
+        "https://www.nwo.nl",
+        "https://en.wikipedia.org/wiki/Netherlands_Organisation_for_Scientific_Research",
+    ]
+    assert facts.website == "https://www.nwo.nl"
+
+
 def test_university_record_carries_names_location_and_relationships() -> None:
     record = record_of("006hf6230.json")
     facts = facts_of(record)

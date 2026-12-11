@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Sequence
+from collections.abc import Hashable, Iterable, Sequence
 from enum import StrEnum
 from typing import TYPE_CHECKING, Annotated, Any, ClassVar, Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, computed_field
 
 from .model import (
     Canonical,
@@ -19,7 +19,9 @@ from .model import (
     OrgRef,
     PartialDate,
     PersonRef,
+    Pid,
     Strategy,
+    Topic,
     VenueRef,
     dump,
 )
@@ -34,6 +36,8 @@ from .rules import (
     compare_text,
     custom,
     follows,
+    org_key,
+    topic_key,
     union,
     url_key,
 )
@@ -64,12 +68,37 @@ class WorkType(StrEnum):
     OTHER = "other"
 
 
+class OaStatus(StrEnum):
+    """Open access status of a work, in the Unpaywall vocabulary plus diamond."""
+
+    DIAMOND = "diamond"
+    """Free to read in a journal that charges authors nothing."""
+    GOLD = "gold"
+    """Free to read in a fully open access journal."""
+    HYBRID = "hybrid"
+    """Free to read under an open license in a subscription journal."""
+    BRONZE = "bronze"
+    """Free to read at the publisher without an open license."""
+    GREEN = "green"
+    """Free to read only in a repository."""
+    CLOSED = "closed"
+
+
 class SourceMetrics(BaseModel):
     """Counts and statuses that differ by source definition and are never combined."""
 
     cited_by_count: int | None = None
     references_count: int | None = None
     oa_status: str | None = None
+    """The source's own open access label, before mapping to :class:`OaStatus`."""
+    access_right: str | None = None
+    """The source's access label for the work, such as OpenAIRE's ``embargo``."""
+    fwci: float | None = None
+    """Field-weighted citation impact, when the source computes it."""
+    citation_percentile: float | None = None
+    """The work's citation percentile among works of its field and year, 0 to 1."""
+    cited_by_count_by_year: dict[int, int] | None = None
+    """Citations received per year, as the source counts them."""
 
 
 def compare_venues(values: list[VenueRef]) -> ConflictLevel:
@@ -342,21 +371,87 @@ def fuse_funding(
     )
 
 
+class LocationKind(StrEnum):
+    """Who serves a location."""
+
+    PUBLISHER = "publisher"
+    """The publisher's own site or platform."""
+    REPOSITORY = "repository"
+    """An institutional or subject repository."""
+    PREPRINT = "preprint"
+    """A preprint server."""
+    AGGREGATOR = "aggregator"
+    """A service that indexes or mirrors full texts, such as Europe PMC or CORE."""
+    OTHER = "other"
+
+
 class Location(BaseModel):
-    """One place that serves the work: a landing page or a full text."""
+    """One place that serves the work: a landing page or a full text.
+
+    Fusion merges locations with the same URL: the best-ranked source's
+    values stay, later sources fill the fields it left empty, and
+    :attr:`sources` lists every source that names the URL.
+    """
 
     url: str
     pdf: bool = False
     """Whether ``url`` serves the full text rather than a landing page."""
+    kind: LocationKind | None = None
     host: str | None = None
-    """The repository or publisher that serves the URL, by name."""
+    """The journal, repository, or server that serves the URL, by name."""
+    host_id: Pid | None = None
+    """The host's identifier: ``issnl``, ``issn``, ``opendoar``, ``openalex``, or ``re3data``."""
+    host_org: OrgRef | None = None
+    """The organization that runs the host, such as the publisher or the university."""
     version: str | None = None
     """``submitted``, ``accepted``, or ``published``, when the source says."""
+    license: License | None = None
+    is_oa: bool | None = None
+    """Whether the URL is free to read."""
+    primary: bool | None = None
+    """Whether the source names this as the work's primary location (the version of record)."""
+    best_oa: bool | None = None
+    """Whether the source names this as the best free-to-read location."""
+    sources: list[str] = []
+    """Sources that name this URL; filled by fusion."""
 
 
 def location_key(location: Location) -> str:
     """Locations are one when their URLs are, ignoring scheme and ``www.``."""
     return url_key(location.url)
+
+
+class WorkRef(BaseModel):
+    """Another work, as a reference list or a citation list names it."""
+
+    doi: str | None = None
+    ids: list[Pid] = []
+    """Identifiers other than the DOI: ``openalex``, ``pmid``, ``omid``, ``arxiv``."""
+    title: str | None = None
+    year: int | None = None
+    venue: str | None = None
+    first_author: str | None = None
+    raw: str | None = None
+    """The unstructured citation text, when the source gives only that."""
+    sources: list[str] = []
+    """Sources that list this work; filled by fusion."""
+
+
+def work_ref_key(ref: WorkRef) -> Hashable:
+    """References are one when their DOIs are, else their first identifiers, else their texts."""
+    if ref.doi:
+        return ("doi", ref.doi)
+    if ref.ids:
+        return ("pid", str(ref.ids[0]))
+    return ("text", text_key(ref.title or ref.raw or ""))
+
+
+class InstitutionSummary(BaseModel):
+    """One organization the authors of a work are affiliated with."""
+
+    org: OrgRef
+    authors: list[int]
+    """Positions, from zero, of the authors affiliated with :attr:`org`."""
 
 
 class WorkCore(BaseModel):
@@ -387,10 +482,21 @@ class WorkCore(BaseModel):
     funding: Annotated[list[Funding] | None, custom(Strategy.UNION, fuse_funding)] = (
         None
     )
-    subjects: Annotated[list[str] | None, union(text_key)] = None
-    """Keywords and subject terms, as each source writes them."""
+    keywords: Annotated[list[str] | None, union(text_key)] = None
+    """Free keywords, as each source writes them."""
+    topics: Annotated[list[Topic] | None, union(topic_key)] = None
+    """Terms from controlled schemes: OpenAlex topics, MeSH headings, SDGs, fields of science."""
     locations: Annotated[list[Location] | None, union(location_key)] = None
+    is_oa: Annotated[bool | None, ANY_TRUE] = None
+    """Whether any source finds the work free to read."""
+    oa_status: Annotated[OaStatus | None, authority(compare_equal)] = None
+    references: Annotated[list[WorkRef] | None, union(work_ref_key)] = None
+    """The works this work cites."""
+    cited_by: Annotated[list[WorkRef] | None, union(work_ref_key)] = None
+    """The works that cite this work, from sources that list citations."""
     retracted: Annotated[bool | None, ANY_TRUE] = None
+    retraction_notice: Annotated[str | None, authority(compare_equal)] = None
+    """The DOI of the retraction notice."""
 
     @property
     def year(self) -> int | None:
@@ -430,9 +536,28 @@ class Work(WorkCore, Canonical):
     metrics: dict[str, SourceMetrics] = {}
     """Per-source counts and statuses, keyed by source."""
 
+    @computed_field
+    @property
+    def institutions(self) -> list[InstitutionSummary]:
+        """Every organization in the authors' affiliations, with the authors it holds."""
+        found: dict[Hashable, InstitutionSummary] = {}
+        for position, author in enumerate(self.authors or []):
+            for org in author.affiliations:
+                summary = found.setdefault(
+                    org_key(org), InstitutionSummary(org=org, authors=[])
+                )
+                if summary.org.ror is None and org.ror is not None:
+                    summary.org = org
+                if position not in summary.authors:
+                    summary.authors.append(position)
+        return list(found.values())
+
 
 __all__ = [
+    "InstitutionSummary",
     "Location",
+    "LocationKind",
+    "OaStatus",
     "SourceMetrics",
     "Work",
     "WorkCore",
@@ -443,6 +568,8 @@ __all__ = [
     "compare_work_types",
     "fuse_authors",
     "location_key",
+    "work_ref_key",
+    "WorkRef",
     "fuse_funding",
     "fuse_licenses",
 ]

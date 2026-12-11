@@ -97,3 +97,46 @@ def test_or_batch_attributes_each_profile_to_its_orcid() -> None:
 )
 def test_author_counts(name: str, expected: int) -> None:
     assert len(records(name)) == expected
+
+
+def test_topics_metrics_and_affiliation_years() -> None:
+    [record_] = records("de-by-topics")
+    facts = record_.facts
+    assert isinstance(facts, PersonFacts)
+    assert facts.metrics is not None
+    assert facts.metrics.h_index == 19
+    assert facts.metrics.i10_index == 32
+    assert facts.topics is not None
+    assert {t.scheme for t in facts.topics} == {
+        "openalex-topic",
+        "openalex-subfield",
+        "openalex-field",
+        "openalex-domain",
+    }
+    assert ("openalex-topic", "Remote Sensing in Agriculture") in {
+        (t.scheme, t.name) for t in facts.topics
+    }
+
+
+def test_affiliations_carry_years_and_country() -> None:
+    [record_] = records("de-by-topics")
+    facts = record_.facts
+    assert isinstance(facts, PersonFacts)
+    assert facts.affiliations is not None
+    by_ror = {a.org.ror: a for a in facts.affiliations}
+    itc = by_ror["038v7xb98"]
+    twente = by_ror["006hf6230"]
+    assert itc.start is not None and itc.start.year == 1998
+    assert itc.end is not None and itc.end.year == 2026
+    assert twente.start is not None and twente.start.year == 1993
+    assert twente.end is not None and twente.end.year == 2026
+    assert itc.org.country == "NL" and twente.org.country == "NL"
+
+
+def test_last_known_institutions_do_not_duplicate_affiliations() -> None:
+    # both last-known institutions are already in the affiliation years list
+    [record_] = records("de-by-topics")
+    facts = record_.facts
+    assert isinstance(facts, PersonFacts)
+    assert facts.affiliations is not None
+    assert len(facts.affiliations) == 2

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+from collections.abc import Hashable
 from datetime import datetime
 
 from bibliocanon.model import (
@@ -13,22 +15,35 @@ from bibliocanon.model import (
     PartialDate,
     PersonRef,
     Pid,
+    Topic,
     VenueRef,
 )
 from bibliocanon.record import SourceRecord
+from bibliocanon.rules import url_key
 from bibliocanon.vocab import (
     award_key,
     clean_text,
     language_of,
     license_of,
+    location_license,
     split_name,
+    text_key,
 )
-from bibliocanon.work import SourceMetrics, WorkFacts, WorkType
+from bibliocanon.work import (
+    Location,
+    LocationKind,
+    SourceMetrics,
+    WorkFacts,
+    WorkRef,
+    WorkType,
+    work_ref_key,
+)
 from bibliofabric.datacite.models.doi import (
     Affiliation,
     Creator,
     DataCiteDoi,
     Publisher,
+    RelatedItem,
 )
 
 SOURCE = "datacite"
@@ -41,6 +56,8 @@ VERSION_RELATIONS = (
 )
 PART_RELATIONS = ("IsPartOf", "HasPart")
 SUPPLEMENT_RELATIONS = ("IsSupplementTo", "IsSupplementedBy")
+REFERENCE_RELATIONS = ("References",)
+CITED_BY_RELATIONS = ("IsReferencedBy", "IsCitedBy")
 
 #: ``relatedIdentifierType`` / ``alternateIdentifierType`` values bibliocanon
 #: keeps; anything else (URL, ISSN, ...) names no persistent identifier.
@@ -102,7 +119,29 @@ def _links(doi: Pid, model: DataCiteDoi) -> list[Link]:
             (pid.scheme, pid.value, relation),
             Link(kind=kind, pid=pid, relation=relation),
         )
+    for item in model.relatedItems:
+        pid = _item_pid(item)
+        if pid is None:
+            continue
+        kind = _link_kind(item.relationType or "")
+        relation = item.relationType or None
+        links.setdefault(
+            (pid.scheme, pid.value, relation),
+            Link(kind=kind, pid=pid, relation=relation),
+        )
     return list(links.values())
+
+
+def _item_pid(item: RelatedItem) -> Pid | None:
+    """The related item's identifier under the same scheme filter as
+    ``relatedIdentifiers``: only persistent ids become links."""
+    identifier = item.relatedItemIdentifier
+    if identifier is None:
+        return None
+    scheme = SCHEMES.get(identifier.relatedItemIdentifierType or "")
+    if scheme is None:
+        return None
+    return Pid.of(scheme, identifier.relatedItemIdentifier)
 
 
 def _link_kind(relation: str) -> LinkKind:
@@ -263,6 +302,101 @@ def _abstract(model: DataCiteDoi) -> str | None:
     return None
 
 
+def _subjects(model: DataCiteDoi) -> tuple[list[str] | None, list[Topic] | None]:
+    """``(keywords, topics)``: a subject with a ``subjectScheme`` is a topic
+    of that scheme, its id the classification code or the value URI; the
+    rest are free keywords, and ``;``-joined lists split."""
+    keywords: list[str] = []
+    topics: list[Topic] = []
+    seen: set[tuple[str, str]] = set()
+    for subject in model.subjects:
+        name = clean_text(subject.subject)
+        if name is None:
+            continue
+        scheme = (subject.subjectScheme or "").strip().lower()
+        if not scheme:
+            for keyword in _split_keywords(name):
+                if keyword not in keywords:
+                    keywords.append(keyword)
+            continue
+        id_ = clean_text(subject.classificationCode) or clean_text(subject.valueUri)
+        key = (scheme, text_key(name))
+        if key in seen:
+            continue
+        seen.add(key)
+        topics.append(Topic(name=name, scheme=scheme, id=id_))
+    return keywords or None, topics or None
+
+
+def _split_keywords(name: str) -> list[str]:
+    """``;``-joined keyword lists split into their terms; a value without a
+    separator stays one keyword."""
+    if ";" not in name:
+        return [name]
+    return [text for part in name.split(";") if (text := part.strip())]
+
+
+_PDF_URL = re.compile(r"\.pdf(?:[?#].*)?$", re.IGNORECASE)
+
+
+def _locations(model: DataCiteDoi, license: License | None) -> list[Location] | None:
+    """The record's landing page and the files of ``contentUrl`` as
+    repository locations; DataCite DOIs are minted by repositories, so the
+    landing kind stays ``repository`` even when the publisher hosts the
+    page. The record's single license, when there is one, applies to both."""
+    locations: dict[str, Location] = {}
+    urls = [clean_text(model.url), *(clean_text(raw) for raw in model.contentUrl)]
+    for url in urls:
+        if url is None:
+            continue
+        locations.setdefault(
+            url_key(url),
+            Location(
+                url=url,
+                pdf=bool(_PDF_URL.search(url)),
+                kind=LocationKind.REPOSITORY,
+                license=license,
+            ),
+        )
+    return list(locations.values()) or None
+
+
+_OPEN_RIGHTS = "info:eu-repo/semantics/openaccess"
+
+
+def _is_open_rights(model: DataCiteDoi) -> bool | None:
+    """``True`` when a rights statement carries the open-access marker."""
+    for rights in model.rightsList:
+        values = (rights.rightsUri, rights.rights, rights.rightsIdentifier)
+        if any((value or "").strip().casefold() == _OPEN_RIGHTS for value in values):
+            return True
+    return None
+
+
+def _work_refs(model: DataCiteDoi) -> tuple[list[WorkRef] | None, list[WorkRef] | None]:
+    """``(references, cited_by)`` from the ``References`` and
+    ``IsReferencedBy``/``IsCitedBy`` relations."""
+    references: dict[Hashable, WorkRef] = {}
+    cited_by: dict[Hashable, WorkRef] = {}
+    for related in model.relatedIdentifiers:
+        scheme = SCHEMES.get(related.relatedIdentifierType or "")
+        pid = Pid.of(scheme, related.relatedIdentifier) if scheme else None
+        if pid is None:
+            continue
+        relation = related.relationType or ""
+        if relation in REFERENCE_RELATIONS:
+            bucket = references
+        elif relation in CITED_BY_RELATIONS:
+            bucket = cited_by
+        else:
+            continue
+        ref = WorkRef(doi=pid.value) if pid.scheme == "doi" else WorkRef(ids=[pid])
+        key = work_ref_key(ref)
+        if key not in bucket:
+            bucket[key] = ref
+    return list(references.values()) or None, list(cited_by.values()) or None
+
+
 def to_record(
     model: DataCiteDoi, *, fetched_at: datetime, response_id: int | None = None
 ) -> SourceRecord:
@@ -275,6 +409,10 @@ def to_record(
         publisher.name if isinstance(publisher, Publisher) else publisher
     )
     container = model.container
+    licenses = _licenses(model)
+    license = location_license(licenses)
+    keywords, topics = _subjects(model)
+    references, cited_by = _work_refs(model)
     facts = WorkFacts(
         title=clean_text(model.title),
         subtitle=next(
@@ -303,8 +441,14 @@ def to_record(
             if (person := _author(creator)) is not None
         ]
         or None,
-        licenses=_licenses(model),
+        keywords=keywords,
+        topics=topics,
+        licenses=licenses,
         funding=_funding(model),
+        locations=_locations(model, license),
+        is_oa=_is_open_rights(model),
+        references=references,
+        cited_by=cited_by,
         metrics=SourceMetrics(
             cited_by_count=model.citationCount,
             references_count=model.referenceCount,

@@ -13,13 +13,15 @@ from bibliocanon.model import (
     PartialDate,
     PersonRef,
     Pid,
+    Topic,
 )
 from bibliocanon.project import ProjectFacts, award_pid
 from bibliocanon.record import SourceRecord
 from bibliocanon.vocab import award_key, clean_text
+from bibliofabric.ukrigtr.models.common import TopicCategory
 from bibliofabric.ukrigtr.models.records import Fund, Organisation, Person, Project
 
-from ._shared import person
+from ._shared import dates, person
 
 SOURCE = "ukrigtr"
 
@@ -83,7 +85,7 @@ def _project_dates(
         if dated:
             start = start or _date(dated[0].start)
             end = end or _date(dated[-1].end)
-    return start, end
+    return dates(start, end)
 
 
 def _amount(funds: list[Fund]) -> Amount | None:
@@ -135,6 +137,35 @@ def _participants(organisations: list[Organisation]) -> list[OrgRef] | None:
     return list(found.values()) or None
 
 
+def _topics(project: Project) -> list[Topic] | None:
+    """The research topics and subjects, typed as ``ukri-topic``/``ukri-subject``."""
+    entries: list[tuple[str, list[TopicCategory]]] = [
+        (
+            "ukri-topic",
+            project.research_topics.research_topic
+            if project.research_topics is not None
+            else [],
+        ),
+        (
+            "ukri-subject",
+            project.research_subjects.research_subject
+            if project.research_subjects is not None
+            else [],
+        ),
+    ]
+    topics: dict[tuple[str, str], Topic] = {}
+    for scheme, list_ in entries:
+        for entry in list_:
+            name = clean_text(entry.text)
+            if name is None:
+                continue
+            topics.setdefault(
+                (scheme, name.casefold()),
+                Topic(name=name, scheme=scheme, id=entry.id),
+            )
+    return list(topics.values()) or None
+
+
 def to_record(
     model: GtrProject, *, fetched_at: datetime, response_id: int | None = None
 ) -> SourceRecord:
@@ -155,6 +186,7 @@ def to_record(
         investigators=_investigators(model.persons),
         participants=_participants(model.organisations),
         abstract=clean_text(project.abstract_text),
+        topics=_topics(project),
     )
     return SourceRecord(
         source=SOURCE,

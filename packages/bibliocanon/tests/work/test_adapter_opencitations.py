@@ -6,10 +6,15 @@ from pathlib import Path
 
 import pytest
 
-from bibliocanon.adapters.work.opencitations import SOURCE, TYPES, to_record
+from bibliocanon.adapters.work.opencitations import (
+    SOURCE,
+    TYPES,
+    OpenCitationsWork,
+    to_record,
+)
 from bibliocanon.model import LinkKind
 from bibliocanon.work import WorkType
-from bibliofabric.opencitations.models import MetadataRecord
+from bibliofabric.opencitations.models import Citation, MetadataRecord
 
 FIXTURES = Path(__file__).parent.parent / "fixtures" / "work" / "opencitations"
 FETCHED_AT = datetime(2026, 12, 11, tzinfo=UTC)
@@ -104,3 +109,58 @@ def test_adma_row() -> None:
 )
 def test_record_ids(name: str, record_id: str) -> None:
     assert record(name).record_id == record_id
+
+
+def index_work(name: str, citations: str, references: str):
+    """One Meta row wrapped with the Index rows the fetcher pairs it with."""
+    row = MetadataRecord.model_validate(json.loads((FIXTURES / name).read_text()))
+    work = OpenCitationsWork(
+        meta=row,
+        citations=[
+            Citation.model_validate(entry)
+            for entry in json.loads((FIXTURES / citations).read_text())
+        ],
+        references=[
+            Citation.model_validate(entry)
+            for entry in json.loads((FIXTURES / references).read_text())
+        ],
+    )
+    return to_record(work, fetched_at=FETCHED_AT)
+
+
+def test_index_references_and_citations() -> None:
+    record_ = index_work(
+        "adma.201806590.json",
+        "adma-index-citations.json",
+        "adma-index-references.json",
+    )
+    facts = record_.facts
+    metrics = facts.metrics
+    assert metrics is not None
+    assert metrics.references_count == 5
+    assert metrics.cited_by_count == 5
+
+    references = facts.references
+    assert references is not None
+    assert len(references) == 5
+    first = references[0]
+    assert first.doi == "10.1158/0008-5472.can-16-0144"
+    assert [str(pid) for pid in first.ids] == ["omid:br/061202085383"]
+
+    cited_by = facts.cited_by
+    assert cited_by is not None
+    assert len(cited_by) == 5
+    assert cited_by[0].doi == "10.3390/cells14080562"
+    assert [str(pid) for pid in cited_by[0].ids] == ["omid:br/06010127379"]
+
+    # The record's own row still maps the Meta fields unchanged.
+    assert record_.record_id == "br/062602624023"
+    assert facts.title.startswith("3D‐Bioprinted Mini‐Brain")
+
+
+def test_bare_meta_row_has_no_citation_metrics() -> None:
+    record_ = record("adma.201806590.json")
+    facts = record_.facts
+    assert facts.references is None
+    assert facts.cited_by is None
+    assert facts.metrics is None

@@ -34,7 +34,7 @@ _WIKIDATA_PROPERTY = {
 
 _WIKIDATA_QUERY = """
 SELECT ?key ?item ?itemLabel ?givenLabel ?familyLabel ?isni ?viaf ?gnd
-       ?scopus ?employer ?employerLabel ?ror
+       ?scopus ?website ?employer ?employerLabel ?ror ?educated ?educatedLabel ?educatedRor
 WHERE {{
   VALUES ?key {{ {values} }}
   {{ ?item wdt:{property} ?key }}
@@ -44,12 +44,18 @@ WHERE {{
   OPTIONAL {{ ?item wdt:P227 ?gnd }}
   OPTIONAL {{ ?item wdt:P1153 ?scopus }}
   OPTIONAL {{ ?item wdt:P4012 ?scopus }}
+  OPTIONAL {{ ?item wdt:P856 ?website }}
   OPTIONAL {{ ?item wdt:P735 ?given . ?given rdfs:label ?givenLabel . FILTER(LANG(?givenLabel) = "en") }}
   OPTIONAL {{ ?item wdt:P734 ?family . ?family rdfs:label ?familyLabel . FILTER(LANG(?familyLabel) = "en") }}
   OPTIONAL {{
     ?item wdt:P108 ?employer .
     ?employer rdfs:label ?employerLabel . FILTER(LANG(?employerLabel) = "en")
     OPTIONAL {{ ?employer wdt:P6782 ?ror }}
+  }}
+  OPTIONAL {{
+    ?item wdt:P69 ?educated .
+    ?educated rdfs:label ?educatedLabel . FILTER(LANG(?educatedLabel) = "en")
+    OPTIONAL {{ ?educated wdt:P6782 ?educatedRor }}
   }}
   SERVICE wikibase:label {{ bd:serviceParam wikibase:language "en". }}
 }}

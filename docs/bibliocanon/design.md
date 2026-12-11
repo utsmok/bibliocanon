@@ -166,10 +166,17 @@ table lists the work fields; the other kinds use the same strategies.
 
 |Strategy|Fields|Rule|
 |---|---|---|
-|`authority`|title, subtitle, type, dates, venue, volume, issue, pages, publisher, abstract, language|take the value of the highest-ranked source that has one|
-|`union`|identifiers, licenses, funding, subjects|merge the values of every source, deduplicated, each item listing its sources|
-|`per_source`|citation counts, reference counts, open-access status|keep one value per source side by side and never combine them|
-|`any_true`|retracted|true when any source says true, with that source as evidence|
+|`authority`|title, subtitle, type, dates, venue, volume, issue, pages, publisher, abstract, language, open-access status, retraction notice|take the value of the highest-ranked source that has one|
+|`union`|identifiers, licenses, funding, keywords, topics, locations, references, citing works|merge the values of every source, deduplicated, each item listing its sources|
+|`per_source`|citation counts, reference counts, each source's own open-access label, FWCI|keep one value per source side by side and never combine them|
+|`any_true`|retracted, free to read|true when any source says true, with that source as evidence|
+
+A union item that several sources name is one item: a location is one URL,
+a topic is one name within one scheme (MeSH, OpenAlex topics, SDGs), and a
+reference is one DOI. The highest-ranked source's values for the item stay,
+and each later source fills the fields it left empty. A repository copy that
+OpenAlex lists without a license gets the license from OpenAIRE, and the
+item's `sources` lists both.
 
 The default authority order for bibliographic fields is Crossref, DataCite,
 OpenAlex, OpenAIRE, then OpenCitations Meta. A DOI is registered with exactly
@@ -183,15 +190,19 @@ of a *Nature Energy* article as *Dietetics*, and of a *Nature Communications*
 article as *Sociology of Islam*. For one thesis it gives only the subtitle as
 the title.
 
-### Values that never combine
+### Counts and labels that never combine
 
 Citation counts differ by design. OpenAlex counted 1.0 to 1.6 times the
 Crossref count for every sampled article that has both (for example 362
 against 229 for `10.1002/adma.201806590`). Open-access status disagrees as
 often: OpenAlex and OpenAIRE use different definitions, and 8 works that
-OpenAlex calls `green` are `hybrid` in OpenAIRE. Both fields stay
-`per_source`. ut-publication-dashboard and journal-browser reached the same
-rule after merged counts produced wrong totals.
+OpenAlex calls `green` are `hybrid` in OpenAIRE. Counts therefore stay
+`per_source`, and so does each source's own open-access label in
+`metrics`. ut-publication-dashboard and journal-browser reached the same rule
+after merged counts produced wrong totals. The fused `oa_status` takes
+OpenAlex's value first, because OpenAlex derives it from Unpaywall, which
+checks every location; a source that disagrees shows up as a conflict on the
+field.
 
 ### Dates are several fields
 
@@ -314,7 +325,22 @@ holds the library crosswalk: ISNI, VIAF, and GND.
   institution name the same organization in 10 of 14 cases where both carry
   a ROR id. The other four are different views of now, such as an employer
   and its merged predecessor. Affiliations are a union with the source and
-  dates on each entry, never one chosen value.
+  dates on each entry, never one chosen value. One entry covers one
+  organization and one relation: two sources that both place the person at
+  an organization in the same role share an entry, and the later source
+  fills the role or dates the first left out, and a name-only organization
+  joins the same organization that another source carries with a ROR id. An
+  ORCID disambiguation id
+  counts as a ROR id whenever its value is one, whatever source label the
+  record declares, because ORCID migrated GRID keys to ROR.
+- **Keywords and links.** ORCID stores a profile's keywords as one
+  comma-joined string; they are split on commas and semicolons into the
+  `keywords` field. The `urls` field carries the ORCID researcher URLs and
+  Wikidata's homepage (P856), and the Wikidata QID stays an identifier.
+- **Works.** The `works` field lists `WorkRef` entries built from the ORCID
+  works summary the record already carries: DOI, other work identifiers
+  (PMID, PMCID, arXiv), title, year, and venue. No person source ships a
+  works list beyond ORCID, so no new fetch happens for it.
 - **Counts.** ORCID lists more works than OpenAlex for 10 of 29 persons and
   fewer for 19, from 4 against 148 to 516 against 499. Counts stay per
   source.
@@ -342,7 +368,17 @@ same way. Funders are never resolved by a name search in ROR: the query
 
 Inactive ROR records keep their relationships, and a ROR record's
 `successor` relation is kept as a link, so a merged organization stays
-resolvable.
+resolvable. Parent, child, related, successor, and predecessor relations of
+ROR and of OpenAlex's associated institutions live in `links` as typed
+`ClusterLink` entries (`part`, `version`, `related`) with the relation names
+of each source.
+
+Short names become acronyms only when they do not repeat a name (compared
+casefolded) and read like acronyms: no whitespace, or short. OpenAIRE's
+`legalShortName` often spells the full legal name out, and Wikidata's P1813
+sometimes does the same; such values land in `other_names`. The `urls`
+field gathers every web address the sources carry: the ROR website and
+Wikipedia links, Wikidata P856, and the OpenAIRE and OpenAlex homepages.
 
 ## Venues
 
@@ -362,7 +398,14 @@ on all 40.
   a type disagreement is reported.
 - **Open access.** DOAJ membership matched OpenAlex `is_in_doaj` on all 40.
   APC amounts come in three vocabularies (DOAJ, OpenAlex `apc_usd`, JUFO),
-  so they stay per source.
+  so they stay per source; the listed prices in every currency live in
+  `apc_prices`, and a computed `oa_model` names a journal `diamond` (open,
+  without charges) or `gold`. DOAJ's `oa_start` year (every new content
+  open) has its own `oa_start` field, next to `start_year` and `end_year`
+  for the venue's own lifetime. Keywords, typed subjects, the preservation
+  services, and the review process of DOAJ fill the `keywords`, `topics`,
+  `preservation`, and `review_process` fields, and OpenAlex adds its topic
+  list and `summary_stats` h and i10 indexes.
 
 ## Projects
 
@@ -380,12 +423,26 @@ cost, including training and center grants that OpenAlex misses.
 - **Amounts** are near but never equal. EC grant `101057699` is 5,838,580
   EUR in OpenAIRE and 5,838,576 in OpenAlex, and NSF `2138008` is 255,427
   USD funded so far in OpenAIRE against a 375,000 USD total in OpenAlex.
-  Amounts keep their currency and are compared, never added. Two sums in
-  one currency within 1% of each other are a minor conflict, because the
-  gap is rounding; a larger gap is a conflict.
+  Amounts keep their currency and are compared, never added; OpenAlex's
+  dollar conversion lands in `amount_usd`. Two sums in one currency within
+  1% of each other are a minor conflict, because the gap is rounding; a
+  larger gap is a conflict. An end date that sorts before its start is a
+  source error and is dropped.
+- **Grant DOIs.** A grant DOI reaches every project source that can answer
+  it. OpenAlex indexes award DOIs directly, so a `doi` pid answers there
+  without funder and code. The European Commission registers its grant DOIs
+  under the `10.3030` prefix with the CORDIS code as suffix; the Crossref
+  adapter turns such a DOI into the `award` pid `EC/<code>` (the deposited
+  record carries no funder), and OpenAIRE, which cannot look projects up by
+  DOI, is asked for that award.
 - **Outputs** never agree in count (91 against 170 works for one EC grant).
   Works join a project through the funding entries of the works, not
   through the project's count.
+- **Participants and topics.** OpenAIRE's `hasParticipant` links name the
+  participant organizations with their countries and ROR ids. Typed
+  subjects become `topics` (UKRI research topics and subjects under
+  `ukri-topic` and `ukri-subject`); free terms such as NIH terms and the
+  NSF program element become `keywords`.
 
 RAiD has no search by funder or award code, so it serves only when a RAiD
 is already known.

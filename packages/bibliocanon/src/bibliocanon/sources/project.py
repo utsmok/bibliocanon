@@ -101,6 +101,13 @@ async def _fetch_openalex(client: OpenAlexClient, pids: list[Pid]) -> Fetched:
     async def one(pid: Pid) -> list[Any]:
         if pid.scheme == "openalex":
             return [await client.awards.get(pid.value)]
+        if pid.scheme == "doi":
+            # OpenAlex indexes grant DOIs directly, so an award answers for
+            # its own DOI without knowing the funder and code.
+            page = await client.awards.search(
+                filters=AwardsFilters(doi=pid.value), page_size=5
+            )
+            return [award for award in page.results if Pid.of("doi", award.doi) == pid]
         funder, code = _award_parts(pid)
         entry = next((f for f in FUNDERS if f.code == funder), None)
         if code is None or funder is None or entry is None or not entry.fundrefs:
@@ -234,7 +241,7 @@ SPECS: tuple[SourceSpec, ...] = (
     SourceSpec(
         "openalex",
         KIND,
-        frozenset({"award", "openalex"}),
+        frozenset({"award", "openalex", "doi"}),
         OpenAlexClient,
         _fetch_openalex,
         openalex.to_record,

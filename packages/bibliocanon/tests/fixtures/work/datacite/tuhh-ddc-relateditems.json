@@ -1,0 +1,314 @@
+{
+  "data": {
+    "id": "10.15480/882.19382",
+    "type": "dois",
+    "attributes": {
+      "doi": "10.15480/882.19382",
+      "identifiers": [
+        {
+          "identifier": "Nature Materials (in Press): (2026)",
+          "identifierType": "citation"
+        },
+        {
+          "identifier": "https://hdl.handle.net/11420/65811",
+          "identifierType": "uri"
+        }
+      ],
+      "alternateIdentifiers": [
+        {
+          "alternateIdentifierType": "citation",
+          "alternateIdentifier": "Nature Materials (in Press): (2026)"
+        },
+        {
+          "alternateIdentifierType": "uri",
+          "alternateIdentifier": "https://hdl.handle.net/11420/65811"
+        }
+      ],
+      "creators": [
+        {
+          "name": "Heimig, Connor",
+          "nameType": "Personal",
+          "givenName": "Connor",
+          "familyName": "Heimig",
+          "affiliation": [],
+          "nameIdentifiers": []
+        },
+        {
+          "name": "Weber, Thomas",
+          "nameType": "Personal",
+          "givenName": "Thomas",
+          "familyName": "Weber",
+          "nameIdentifiers": [
+            {
+              "schemeUri": "https://d-nb.info/gnd/",
+              "nameIdentifier": "1384097120",
+              "nameIdentifierScheme": "GND"
+            }
+          ],
+          "affiliation": []
+        },
+        {
+          "name": "Cruciano, Cristina",
+          "nameType": "Personal",
+          "givenName": "Cristina",
+          "familyName": "Cruciano",
+          "nameIdentifiers": [
+            {
+              "schemeUri": "https://orcid.org",
+              "nameIdentifier": "https://orcid.org/0009-0002-0855-270X",
+              "nameIdentifierScheme": "ORCID"
+            }
+          ],
+          "affiliation": []
+        },
+        {
+          "name": "Genco, Armando",
+          "nameType": "Personal",
+          "givenName": "Armando",
+          "familyName": "Genco",
+          "nameIdentifiers": [
+            {
+              "schemeUri": "https://orcid.org",
+              "nameIdentifier": "https://orcid.org/0000-0002-1292-2614",
+              "nameIdentifierScheme": "ORCID"
+            }
+          ],
+          "affiliation": []
+        },
+        {
+          "name": "Possmayer, Thomas",
+          "nameType": "Personal",
+          "givenName": "Thomas",
+          "familyName": "Possmayer",
+          "nameIdentifiers": [
+            {
+              "schemeUri": "https://orcid.org",
+              "nameIdentifier": "https://orcid.org/0009-0004-3618-3539",
+              "nameIdentifierScheme": "ORCID"
+            }
+          ],
+          "affiliation": []
+        },
+        {
+          "name": "Sortino, Luca",
+          "nameType": "Personal",
+          "givenName": "Luca",
+          "familyName": "Sortino",
+          "nameIdentifiers": [
+            {
+              "schemeUri": "https://orcid.org",
+              "nameIdentifier": "https://orcid.org/0000-0002-6284-6955",
+              "nameIdentifierScheme": "ORCID"
+            }
+          ],
+          "affiliation": []
+        },
+        {
+          "name": "Valentini, Gianluca",
+          "nameType": "Personal",
+          "givenName": "Gianluca",
+          "familyName": "Valentini",
+          "nameIdentifiers": [
+            {
+              "schemeUri": "https://orcid.org",
+              "nameIdentifier": "https://orcid.org/0000-0002-6340-3021",
+              "nameIdentifierScheme": "ORCID"
+            }
+          ],
+          "affiliation": []
+        },
+        {
+          "name": "Manzoni, Cristian",
+          "nameType": "Personal",
+          "givenName": "Cristian",
+          "familyName": "Manzoni",
+          "nameIdentifiers": [
+            {
+              "schemeUri": "https://orcid.org",
+              "nameIdentifier": "https://orcid.org/0000-0002-4169-8869",
+              "nameIdentifierScheme": "ORCID"
+            }
+          ],
+          "affiliation": []
+        },
+        {
+          "name": "Gorkunov, Maxim V.",
+          "nameType": "Personal",
+          "givenName": "Maxim V.",
+          "familyName": "Gorkunov",
+          "nameIdentifiers": [
+            {
+              "schemeUri": "https://orcid.org",
+              "nameIdentifier": "https://orcid.org/0000-0002-0461-243X",
+              "nameIdentifierScheme": "ORCID"
+            }
+          ],
+          "affiliation": []
+        },
+        {
+          "name": "Cerullo, Giulio",
+          "nameType": "Personal",
+          "givenName": "Giulio",
+          "familyName": "Cerullo",
+          "nameIdentifiers": [
+            {
+              "schemeUri": "https://orcid.org",
+              "nameIdentifier": "https://orcid.org/0000-0002-9534-2702",
+              "nameIdentifierScheme": "ORCID"
+            }
+          ],
+          "affiliation": []
+        },
+        {
+          "name": "Antonov, Alexander A.",
+          "nameType": "Personal",
+          "givenName": "Alexander A.",
+          "familyName": "Antonov",
+          "nameIdentifiers": [
+            {
+              "schemeUri": "https://orcid.org",
+              "nameIdentifier": "https://orcid.org/0000-0002-8119-4008",
+              "nameIdentifierScheme": "ORCID"
+            }
+          ],
+          "affiliation": []
+        },
+        {
+          "name": "Tittl, Andreas",
+          "nameType": "Personal",
+          "givenName": "Andreas",
+          "familyName": "Tittl",
+          "nameIdentifiers": [
+            {
+              "schemeUri": "https://orcid.org",
+              "nameIdentifier": "https://orcid.org/0000-0003-3191-7164",
+              "nameIdentifierScheme": "ORCID"
+            },
+            {
+              "schemeUri": "https://d-nb.info/gnd/",
+              "nameIdentifier": "1075296978",
+              "nameIdentifierScheme": "GND"
+            }
+          ],
+          "affiliation": []
+        }
+      ],
+      "titles": [
+        {
+          "title": "Topological control of polaritonic flatbands in anisotropic van der Waals metasurfaces"
+        }
+      ],
+      "publisher": "Nature Research",
+      "container": {
+        "type": "Series",
+        "identifier": "1476-4660",
+        "identifierType": "ISSN",
+        "title": "Nature materials"
+      },
+      "publicationYear": 2026,
+      "subjects": [
+        {
+          "subject": "Natural Sciences and Mathematics::530: Physics",
+          "subjectScheme": "DDC",
+          "classificationCode": "5"
+        }
+      ],
+      "contributors": [
+        {
+          "name": "TUHH Universit\u00e4tsbibliothek",
+          "contributorType": "DataManager",
+          "affiliation": [],
+          "nameIdentifiers": []
+        },
+        {
+          "name": "TUHH Universit\u00e4tsbibliothek",
+          "contributorType": "HostingInstitution",
+          "affiliation": [],
+          "nameIdentifiers": []
+        }
+      ],
+      "dates": [
+        {
+          "date": "2026-11-11",
+          "dateType": "Accepted"
+        },
+        {
+          "date": "2026-11-11",
+          "dateType": "Available"
+        },
+        {
+          "date": "2026-10-29",
+          "dateType": "Issued"
+        }
+      ],
+      "language": "en",
+      "types": {
+        "ris": "JOUR",
+        "bibtex": "article",
+        "citeproc": "article-journal",
+        "schemaOrg": "ScholarlyArticle",
+        "resourceType": "Journal Article",
+        "resourceTypeGeneral": "JournalArticle"
+      },
+      "relatedIdentifiers": [
+        {
+          "relationType": "IsIdenticalTo",
+          "relatedIdentifier": "10.1038/s41563-026-02776-3",
+          "relatedIdentifierType": "DOI"
+        }
+      ],
+      "relatedItems": [
+        {
+          "titles": [
+            {
+              "title": "Nature materials"
+            }
+          ],
+          "creators": [],
+          "publisher": "Nature Research",
+          "contributors": [],
+          "relationType": "IsPublishedIn",
+          "publicationYear": "2026",
+          "relatedItemType": "Journal",
+          "relatedItemIdentifier": {
+            "relatedItemIdentifier": "1476-4660",
+            "relatedItemIdentifierType": "ISSN"
+          }
+        }
+      ],
+      "sizes": [],
+      "formats": [],
+      "version": null,
+      "rightsList": [
+        {
+          "rights": "Creative Commons Attribution 4.0 International",
+          "rightsUri": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "schemeUri": "https://spdx.org/licenses/",
+          "rightsIdentifier": "cc-by-4.0",
+          "rightsIdentifierScheme": "SPDX"
+        }
+      ],
+      "descriptions": [
+        {
+          "description": "Anisotropic van der Waals materials exhibit direction-dependent optical and electronic properties, enabling tailored directional light\u2013matter interactions. Rhenium disulfide (ReS2) stands out among them for its strong in-plane anisotropy and thickness-independent direct-bandgap excitons. These excitons can hybridize with light to form exciton\u2013polaritons, rendering ReS2 a compelling material for nanophotonic integration. Metasurfaces are arrays of subwavelength resonators and can support ultrasharp quasi-bound states in the continuum resonances. Topological transformations of their band structure can give rise to flatbands, which host dispersionless states with quenched kinetic energy and vanishing group velocity. Here we show that structuring ReS2 into a resonant metasurface reshapes its photonic band topology, splitting the integer topological charge of the quasi-bound states in the continuum into two half-integer polarization singularities and driving the formation of directional far-field flatbands. Tuned into resonance with the linearly polarized excitonic transitions of ReS2, these flatband states hybridize into distinct directionally polarized exciton\u2013polaritons. This points towards a scalable route to polarization-resolved quantum emitters, flatband-enhanced nonlinear optics and low-threshold polariton devices.",
+          "descriptionType": "Abstract"
+        }
+      ],
+      "fundingReferences": [
+        {
+          "schemeUri": "https://www.crossref.org/services/funder-registry/",
+          "awardTitle": "EXC 3120 - BlueMat - Wassergesteuerte Materialien",
+          "funderName": "Deutsche Forschungsgemeinschaft (DFG)",
+          "awardNumber": "EXC 3120/1",
+          "funderIdentifier": "https://doi.org/10.13039/501100001659",
+          "funderIdentifierType": "Crossref Funder ID"
+        }
+      ],
+      "url": "https://tore.tuhh.de/handle/11420/65811",
+      "contentUrl": null,
+      "state": "findable",
+      "referenceCount": 0,
+      "citationCount": 0
+    }
+  }
+}

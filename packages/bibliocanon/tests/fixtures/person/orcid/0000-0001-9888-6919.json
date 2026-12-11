@@ -1,0 +1,1140 @@
+{
+  "orcid-identifier": {
+    "uri": "https://orcid.org/0000-0001-9888-6919",
+    "path": "0000-0001-9888-6919",
+    "host": "orcid.org"
+  },
+  "preferences": {
+    "locale": "en"
+  },
+  "history": {
+    "creation-method": "DIRECT",
+    "completion-date": null,
+    "submission-date": {
+      "value": 1567698750178
+    },
+    "last-modified-date": {
+      "value": 1796323331341
+    },
+    "claimed": true,
+    "source": null,
+    "deactivation-date": null,
+    "verified-email": true,
+    "verified-primary-email": true
+  },
+  "person": {
+    "last-modified-date": {
+      "value": 1567699512625
+    },
+    "name": {
+      "created-date": {
+        "value": 1567698750436
+      },
+      "last-modified-date": {
+        "value": 1567698750436
+      },
+      "given-names": {
+        "value": "William"
+      },
+      "family-name": {
+        "value": "Phillips"
+      },
+      "credit-name": null,
+      "source": null,
+      "visibility": "public",
+      "path": "0000-0001-9888-6919"
+    },
+    "other-names": {
+      "last-modified-date": {
+        "value": 1567698999360
+      },
+      "other-name": [
+        {
+          "created-date": {
+            "value": 1567698999360
+          },
+          "last-modified-date": {
+            "value": 1567698999360
+          },
+          "source": {
+            "source-orcid": {
+              "uri": "https://orcid.org/0000-0001-9888-6919",
+              "path": "0000-0001-9888-6919",
+              "host": "orcid.org"
+            },
+            "source-client-id": null,
+            "source-name": {
+              "value": "William Phillips"
+            },
+            "assertion-origin-orcid": null,
+            "assertion-origin-client-id": null,
+            "assertion-origin-name": null
+          },
+          "content": "Bill Phillips",
+          "visibility": "public",
+          "path": "/0000-0001-9888-6919/other-names/1287635",
+          "put-code": 1287635,
+          "display-index": 1
+        }
+      ],
+      "path": "/0000-0001-9888-6919/other-names"
+    },
+    "biography": null,
+    "researcher-urls": {
+      "last-modified-date": null,
+      "researcher-url": [],
+      "path": "/0000-0001-9888-6919/researcher-urls"
+    },
+    "emails": {
+      "last-modified-date": null,
+      "email": [],
+      "path": "/0000-0001-9888-6919/email"
+    },
+    "addresses": {
+      "last-modified-date": {
+        "value": 1567699390456
+      },
+      "address": [
+        {
+          "created-date": {
+            "value": 1567699390455
+          },
+          "last-modified-date": {
+            "value": 1567699390456
+          },
+          "source": {
+            "source-orcid": {
+              "uri": "https://orcid.org/0000-0001-9888-6919",
+              "path": "0000-0001-9888-6919",
+              "host": "orcid.org"
+            },
+            "source-client-id": null,
+            "source-name": {
+              "value": "William Phillips"
+            },
+            "assertion-origin-orcid": null,
+            "assertion-origin-client-id": null,
+            "assertion-origin-name": null
+          },
+          "country": {
+            "value": "US"
+          },
+          "visibility": "public",
+          "path": "/0000-0001-9888-6919/address/1357634",
+          "put-code": 1357634,
+          "display-index": 1
+        }
+      ],
+      "path": "/0000-0001-9888-6919/address"
+    },
+    "keywords": {
+      "last-modified-date": {
+        "value": 1567699512625
+      },
+      "keyword": [
+        {
+          "created-date": {
+            "value": 1567699512625
+          },
+          "last-modified-date": {
+            "value": 1567699512625
+          },
+          "source": {
+            "source-orcid": {
+              "uri": "https://orcid.org/0000-0001-9888-6919",
+              "path": "0000-0001-9888-6919",
+              "host": "orcid.org"
+            },
+            "source-client-id": null,
+            "source-name": {
+              "value": "William Phillips"
+            },
+            "assertion-origin-orcid": null,
+            "assertion-origin-client-id": null,
+            "assertion-origin-name": null
+          },
+          "content": "laser cooling; atom trapping;  cold atomic gases; fundamental constants; quantum information; ",
+          "visibility": "public",
+          "path": "/0000-0001-9888-6919/keywords/1349604",
+          "put-code": 1349604,
+          "display-index": 1
+        }
+      ],
+      "path": "/0000-0001-9888-6919/keywords"
+    },
+    "external-identifiers": {
+      "last-modified-date": null,
+      "external-identifier": [],
+      "path": "/0000-0001-9888-6919/external-identifiers"
+    },
+    "path": "/0000-0001-9888-6919/person"
+  },
+  "activities-summary": {
+    "last-modified-date": {
+      "value": 1796323331369
+    },
+    "distinctions": {
+      "last-modified-date": {
+        "value": 1576026471998
+      },
+      "affiliation-group": [
+        {
+          "last-modified-date": {
+            "value": 1576026471998
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "distinction-summary": {
+                "created-date": {
+                  "value": 1567699334955
+                },
+                "last-modified-date": {
+                  "value": 1576026471998
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0001-9888-6919",
+                    "path": "0000-0001-9888-6919",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "William Phillips"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 8603750,
+                "department-name": null,
+                "role-title": "Nobel Prize in Physics",
+                "start-date": {
+                  "year": {
+                    "value": "1997"
+                  },
+                  "month": null,
+                  "day": null
+                },
+                "end-date": null,
+                "organization": {
+                  "name": "Nobel Foundation",
+                  "address": {
+                    "city": "Stockholm",
+                    "region": null,
+                    "country": "SE"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "56773",
+                    "disambiguation-source": "RINGGOLD"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "1",
+                "visibility": "public",
+                "path": "/0000-0001-9888-6919/distinction/8603750"
+              }
+            }
+          ]
+        }
+      ],
+      "path": "/0000-0001-9888-6919/distinctions"
+    },
+    "educations": {
+      "last-modified-date": {
+        "value": 1567699126541
+      },
+      "affiliation-group": [
+        {
+          "last-modified-date": {
+            "value": 1567699065566
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "education-summary": {
+                "created-date": {
+                  "value": 1567699065566
+                },
+                "last-modified-date": {
+                  "value": 1567699065566
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0001-9888-6919",
+                    "path": "0000-0001-9888-6919",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "William Phillips"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 8603712,
+                "department-name": "Physics",
+                "role-title": "Ph. D.",
+                "start-date": {
+                  "year": {
+                    "value": "1970"
+                  },
+                  "month": null,
+                  "day": null
+                },
+                "end-date": {
+                  "year": {
+                    "value": "1976"
+                  },
+                  "month": null,
+                  "day": null
+                },
+                "organization": {
+                  "name": "Massachusetts Institute of Technology",
+                  "address": {
+                    "city": "Cambridge",
+                    "region": "MA",
+                    "country": "US"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "2167",
+                    "disambiguation-source": "RINGGOLD"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "1",
+                "visibility": "public",
+                "path": "/0000-0001-9888-6919/education/8603712"
+              }
+            }
+          ]
+        },
+        {
+          "last-modified-date": {
+            "value": 1567699126541
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "education-summary": {
+                "created-date": {
+                  "value": 1567699126541
+                },
+                "last-modified-date": {
+                  "value": 1567699126541
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0001-9888-6919",
+                    "path": "0000-0001-9888-6919",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "William Phillips"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 8603721,
+                "department-name": "Physics",
+                "role-title": "B.S.",
+                "start-date": {
+                  "year": {
+                    "value": "1966"
+                  },
+                  "month": null,
+                  "day": null
+                },
+                "end-date": {
+                  "year": {
+                    "value": "1970"
+                  },
+                  "month": null,
+                  "day": null
+                },
+                "organization": {
+                  "name": "Juniata College",
+                  "address": {
+                    "city": "Huntingdon",
+                    "region": "PA",
+                    "country": "US"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "4031",
+                    "disambiguation-source": "RINGGOLD"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "1",
+                "visibility": "public",
+                "path": "/0000-0001-9888-6919/education/8603721"
+              }
+            }
+          ]
+        }
+      ],
+      "path": "/0000-0001-9888-6919/educations"
+    },
+    "employments": {
+      "last-modified-date": {
+        "value": 1567700288305
+      },
+      "affiliation-group": [
+        {
+          "last-modified-date": {
+            "value": 1567700253100
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1567700253100
+                },
+                "last-modified-date": {
+                  "value": 1567700253100
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0001-9888-6919",
+                    "path": "0000-0001-9888-6919",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "William Phillips"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 8603888,
+                "department-name": "Physics and IPST",
+                "role-title": "Distinguished University Professor",
+                "start-date": null,
+                "end-date": null,
+                "organization": {
+                  "name": "University of Maryland Foundation",
+                  "address": {
+                    "city": "College Park",
+                    "region": "MD",
+                    "country": "US"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "457229",
+                    "disambiguation-source": "RINGGOLD"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "1",
+                "visibility": "public",
+                "path": "/0000-0001-9888-6919/employment/8603888"
+              }
+            }
+          ]
+        },
+        {
+          "last-modified-date": {
+            "value": 1567700288305
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1567700288305
+                },
+                "last-modified-date": {
+                  "value": 1567700288305
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0001-9888-6919",
+                    "path": "0000-0001-9888-6919",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "William Phillips"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 8603896,
+                "department-name": null,
+                "role-title": "Fellow",
+                "start-date": {
+                  "year": {
+                    "value": "2006"
+                  },
+                  "month": null,
+                  "day": null
+                },
+                "end-date": null,
+                "organization": {
+                  "name": "Joint Quantum Institute",
+                  "address": {
+                    "city": "College Park",
+                    "region": "MD",
+                    "country": "US"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "338988",
+                    "disambiguation-source": "RINGGOLD"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "1",
+                "visibility": "public",
+                "path": "/0000-0001-9888-6919/employment/8603896"
+              }
+            }
+          ]
+        },
+        {
+          "last-modified-date": {
+            "value": 1567698965268
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "employment-summary": {
+                "created-date": {
+                  "value": 1567698965268
+                },
+                "last-modified-date": {
+                  "value": 1567698965268
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0001-9888-6919",
+                    "path": "0000-0001-9888-6919",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "William Phillips"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 8603700,
+                "department-name": "Quantum Measurement Division",
+                "role-title": "Physicist",
+                "start-date": {
+                  "year": {
+                    "value": "1978"
+                  },
+                  "month": {
+                    "value": "10"
+                  },
+                  "day": {
+                    "value": "01"
+                  }
+                },
+                "end-date": null,
+                "organization": {
+                  "name": "National Institute of Standards and Technology",
+                  "address": {
+                    "city": "Gaithersburg",
+                    "region": "MD",
+                    "country": "US"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "10833",
+                    "disambiguation-source": "RINGGOLD"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "1",
+                "visibility": "public",
+                "path": "/0000-0001-9888-6919/employment/8603700"
+              }
+            }
+          ]
+        }
+      ],
+      "path": "/0000-0001-9888-6919/employments"
+    },
+    "fundings": {
+      "last-modified-date": null,
+      "group": [],
+      "path": "/0000-0001-9888-6919/fundings"
+    },
+    "invited-positions": {
+      "last-modified-date": {
+        "value": 1567699282738
+      },
+      "affiliation-group": [
+        {
+          "last-modified-date": {
+            "value": 1567699282738
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "invited-position-summary": {
+                "created-date": {
+                  "value": 1567699282738
+                },
+                "last-modified-date": {
+                  "value": 1567699282738
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0001-9888-6919",
+                    "path": "0000-0001-9888-6919",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "William Phillips"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 8603738,
+                "department-name": "Physics",
+                "role-title": "Eastman Professor",
+                "start-date": {
+                  "year": {
+                    "value": "2002"
+                  },
+                  "month": null,
+                  "day": null
+                },
+                "end-date": {
+                  "year": {
+                    "value": "2003"
+                  },
+                  "month": null,
+                  "day": null
+                },
+                "organization": {
+                  "name": "University of Oxford Balliol College",
+                  "address": {
+                    "city": "Oxford",
+                    "region": "Oxfordshire",
+                    "country": "GB"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "61465",
+                    "disambiguation-source": "RINGGOLD"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "1",
+                "visibility": "public",
+                "path": "/0000-0001-9888-6919/invited-position/8603738"
+              }
+            }
+          ]
+        },
+        {
+          "last-modified-date": {
+            "value": 1567699222586
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "invited-position-summary": {
+                "created-date": {
+                  "value": 1567699222586
+                },
+                "last-modified-date": {
+                  "value": 1567699222586
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0001-9888-6919",
+                    "path": "0000-0001-9888-6919",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "William Phillips"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 8603732,
+                "department-name": null,
+                "role-title": "Visiting Professor",
+                "start-date": {
+                  "year": {
+                    "value": "1989"
+                  },
+                  "month": null,
+                  "day": null
+                },
+                "end-date": {
+                  "year": {
+                    "value": "1990"
+                  },
+                  "month": null,
+                  "day": null
+                },
+                "organization": {
+                  "name": "Ecole Normale supérieure Département de Physique",
+                  "address": {
+                    "city": "Paris",
+                    "region": "Île-de-France",
+                    "country": "FR"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "153808",
+                    "disambiguation-source": "RINGGOLD"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "1",
+                "visibility": "public",
+                "path": "/0000-0001-9888-6919/invited-position/8603732"
+              }
+            }
+          ]
+        }
+      ],
+      "path": "/0000-0001-9888-6919/invited-positions"
+    },
+    "memberships": {
+      "last-modified-date": {
+        "value": 1567699922110
+      },
+      "affiliation-group": [
+        {
+          "last-modified-date": {
+            "value": 1567699748442
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "membership-summary": {
+                "created-date": {
+                  "value": 1567699748442
+                },
+                "last-modified-date": {
+                  "value": 1567699748442
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0001-9888-6919",
+                    "path": "0000-0001-9888-6919",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "William Phillips"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 8603805,
+                "department-name": null,
+                "role-title": "Fellow",
+                "start-date": null,
+                "end-date": null,
+                "organization": {
+                  "name": "American Physical Society",
+                  "address": {
+                    "city": "College Park",
+                    "region": "MD",
+                    "country": "US"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "172290",
+                    "disambiguation-source": "RINGGOLD"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "1",
+                "visibility": "public",
+                "path": "/0000-0001-9888-6919/membership/8603805"
+              }
+            }
+          ]
+        },
+        {
+          "last-modified-date": {
+            "value": 1567699783450
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "membership-summary": {
+                "created-date": {
+                  "value": 1567699783450
+                },
+                "last-modified-date": {
+                  "value": 1567699783450
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0001-9888-6919",
+                    "path": "0000-0001-9888-6919",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "William Phillips"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 8603814,
+                "department-name": null,
+                "role-title": "Honorary Member",
+                "start-date": null,
+                "end-date": null,
+                "organization": {
+                  "name": "Optical Society",
+                  "address": {
+                    "city": "Washington D.C.",
+                    "region": "District of Columbia",
+                    "country": "US"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "grid.246886.6",
+                    "disambiguation-source": "GRID"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "1",
+                "visibility": "public",
+                "path": "/0000-0001-9888-6919/membership/8603814"
+              }
+            }
+          ]
+        },
+        {
+          "last-modified-date": {
+            "value": 1567699890814
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "membership-summary": {
+                "created-date": {
+                  "value": 1567699890814
+                },
+                "last-modified-date": {
+                  "value": 1567699890814
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0001-9888-6919",
+                    "path": "0000-0001-9888-6919",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "William Phillips"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 8603836,
+                "department-name": null,
+                "role-title": "Fellow",
+                "start-date": null,
+                "end-date": null,
+                "organization": {
+                  "name": "American Academy of Arts and Sciences",
+                  "address": {
+                    "city": "Cambridge",
+                    "region": "MA",
+                    "country": "US"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "67173",
+                    "disambiguation-source": "RINGGOLD"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "1",
+                "visibility": "public",
+                "path": "/0000-0001-9888-6919/membership/8603836"
+              }
+            }
+          ]
+        },
+        {
+          "last-modified-date": {
+            "value": 1567699837046
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "membership-summary": {
+                "created-date": {
+                  "value": 1567699837046
+                },
+                "last-modified-date": {
+                  "value": 1567699837046
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0001-9888-6919",
+                    "path": "0000-0001-9888-6919",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "William Phillips"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 8603826,
+                "department-name": "Physics",
+                "role-title": null,
+                "start-date": null,
+                "end-date": null,
+                "organization": {
+                  "name": "National Academy of Sciences",
+                  "address": {
+                    "city": "Washington D.C.",
+                    "region": "District of Columbia",
+                    "country": "US"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "grid.275752.0",
+                    "disambiguation-source": "GRID"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "1",
+                "visibility": "public",
+                "path": "/0000-0001-9888-6919/membership/8603826"
+              }
+            }
+          ]
+        },
+        {
+          "last-modified-date": {
+            "value": 1567699922110
+          },
+          "external-ids": {
+            "external-id": []
+          },
+          "summaries": [
+            {
+              "membership-summary": {
+                "created-date": {
+                  "value": 1567699922110
+                },
+                "last-modified-date": {
+                  "value": 1567699922110
+                },
+                "source": {
+                  "source-orcid": {
+                    "uri": "https://orcid.org/0000-0001-9888-6919",
+                    "path": "0000-0001-9888-6919",
+                    "host": "orcid.org"
+                  },
+                  "source-client-id": null,
+                  "source-name": {
+                    "value": "William Phillips"
+                  },
+                  "assertion-origin-orcid": null,
+                  "assertion-origin-client-id": null,
+                  "assertion-origin-name": null
+                },
+                "put-code": 8603841,
+                "department-name": null,
+                "role-title": null,
+                "start-date": null,
+                "end-date": null,
+                "organization": {
+                  "name": "Pontifical Academy of Sciences",
+                  "address": {
+                    "city": "Vatican City",
+                    "region": null,
+                    "country": "VA"
+                  },
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "grid.473724.1",
+                    "disambiguation-source": "GRID"
+                  }
+                },
+                "url": null,
+                "external-ids": null,
+                "display-index": "1",
+                "visibility": "public",
+                "path": "/0000-0001-9888-6919/membership/8603841"
+              }
+            }
+          ]
+        }
+      ],
+      "path": "/0000-0001-9888-6919/memberships"
+    },
+    "peer-reviews": {
+      "last-modified-date": null,
+      "group": [],
+      "path": "/0000-0001-9888-6919/peer-reviews"
+    },
+    "qualifications": {
+      "last-modified-date": null,
+      "affiliation-group": [],
+      "path": "/0000-0001-9888-6919/qualifications"
+    },
+    "research-resources": {
+      "last-modified-date": null,
+      "group": [],
+      "path": "/0000-0001-9888-6919/research-resources"
+    },
+    "services": {
+      "last-modified-date": null,
+      "affiliation-group": [],
+      "path": "/0000-0001-9888-6919/services"
+    },
+    "works": {
+      "last-modified-date": {
+        "value": 1796323331369
+      },
+      "group": [
+        {
+          "last-modified-date": {
+            "value": 1796323331369
+          },
+          "external-ids": {
+            "external-id": [
+              {
+                "external-id-type": "doi",
+                "external-id-value": "10.65398/JMCD8966",
+                "external-id-normalized": {
+                  "value": "10.65398/jmcd8966",
+                  "transient": true
+                },
+                "external-id-normalized-error": null,
+                "external-id-url": {
+                  "value": "https://doi.org/10.65398/JMCD8966"
+                },
+                "external-id-relationship": "self"
+              }
+            ]
+          },
+          "work-summary": [
+            {
+              "put-code": 235499530,
+              "created-date": {
+                "value": 1796323331369
+              },
+              "last-modified-date": {
+                "value": 1796323331369
+              },
+              "source": {
+                "source-orcid": null,
+                "source-client-id": {
+                  "uri": "https://orcid.org/client/0000-0001-9884-1913",
+                  "path": "0000-0001-9884-1913",
+                  "host": "orcid.org"
+                },
+                "source-name": {
+                  "value": "Crossref"
+                },
+                "assertion-origin-orcid": null,
+                "assertion-origin-client-id": null,
+                "assertion-origin-name": null
+              },
+              "title": {
+                "title": {
+                  "value": "Quantum Science and Technology: Recent Advances and New Perspectives"
+                },
+                "subtitle": {
+                  "value": "Proceedings of the Workshop 30 November - 2 December 2023"
+                },
+                "translated-title": null
+              },
+              "external-ids": {
+                "external-id": [
+                  {
+                    "external-id-type": "doi",
+                    "external-id-value": "10.65398/JMCD8966",
+                    "external-id-normalized": {
+                      "value": "10.65398/jmcd8966",
+                      "transient": true
+                    },
+                    "external-id-normalized-error": null,
+                    "external-id-url": {
+                      "value": "https://doi.org/10.65398/JMCD8966"
+                    },
+                    "external-id-relationship": "self"
+                  }
+                ]
+              },
+              "url": {
+                "value": "https://doi.org/10.65398/JMCD8966"
+              },
+              "type": "book",
+              "publication-date": {
+                "year": {
+                  "value": "2026"
+                },
+                "month": {
+                  "value": "12"
+                },
+                "day": null
+              },
+              "journal-title": null,
+              "visibility": "public",
+              "path": "/0000-0001-9888-6919/work/235499530",
+              "display-index": "1"
+            }
+          ]
+        }
+      ],
+      "path": "/0000-0001-9888-6919/works"
+    },
+    "path": "/0000-0001-9888-6919/activities"
+  },
+  "path": "/0000-0001-9888-6919"
+}

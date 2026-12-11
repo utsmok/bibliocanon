@@ -9,12 +9,15 @@ from bibliocanon.model import (
     License,
     Link,
     LinkKind,
+    OrgRef,
     PartialDate,
     PersonRef,
     Pid,
+    Topic,
     VenueRef,
 )
 from bibliocanon.record import SourceRecord
+from bibliocanon.rules import url_key
 from bibliocanon.vocab import (
     award_key,
     clean_text,
@@ -22,13 +25,19 @@ from bibliocanon.vocab import (
     license_of,
     split_name,
 )
-from bibliocanon.work import SourceMetrics, WorkFacts, WorkType
-from bibliofabric.europepmc.models import Article
+from bibliocanon.work import (
+    Location,
+    LocationKind,
+    SourceMetrics,
+    WorkFacts,
+    WorkType,
+)
+from bibliofabric.europepmc.models import Article, Author
 
 SOURCE = "europepmc"
 
-#: ``pubTypeList`` labels that map to a canonical type; the first label of a
-#: record that appears here decides the type.
+#: ``pubTypeList`` labels that map to a canonical type; the most specific
+#: label of a record decides the type.
 TYPES: dict[str, WorkType] = {
     "journal article": WorkType.ARTICLE,
     "research-article": WorkType.ARTICLE,
@@ -51,10 +60,21 @@ TYPES: dict[str, WorkType] = {
 }
 
 
+#: ``pubTypeList`` labels that name a broad type; a specific label found on
+#: the same record wins, because PubMed lists "Journal Article" first.
+GENERIC_TYPE_LABELS = frozenset({"journal article", "research-article"})
+
+
 def _type(rec: Article) -> tuple[WorkType, str | None]:
     labels = rec.pub_type_list or []
-    for label in labels:
-        if (known := TYPES.get(label.lower())) is not None:
+    lowered = [(label, label.lower()) for label in labels]
+    for label, low in lowered:
+        if low in GENERIC_TYPE_LABELS:
+            continue
+        if (known := TYPES.get(low)) is not None:
+            return known, label
+    for label, low in lowered:
+        if (known := TYPES.get(low)) is not None:
             return known, label
     return WorkType.OTHER, labels[0] if labels else None
 
@@ -80,7 +100,11 @@ def _venue(rec: Article) -> VenueRef | None:
             if pid is not None and pid.value not in issns:
                 issns.append(pid.value)
     if name is None and not issns:
-        return None
+        # A book or report names no journal; its book title is the venue.
+        book = rec.book_or_report_details
+        name = clean_text(book.book_title) if book is not None else None
+        if name is None:
+            return None
     return VenueRef(name=name, issns=issns)
 
 
@@ -106,20 +130,95 @@ def _authors(rec: Article) -> list[PersonRef] | None:
         orcid = None
         if author.author_id is not None and author.author_id.type == "ORCID":
             orcid = Pid.of("orcid", author.author_id.value)
+        affiliations = _affiliations(author)
         people.append(
             PersonRef(
                 name=name,
                 given=given or parsed_given,
                 family=family or parsed_family,
                 orcid=orcid.value if orcid is not None else None,
+                affiliations=affiliations,
             )
         )
     return people or None
 
 
+def _affiliations(author: Author) -> list[OrgRef]:
+    """The author's affiliations as organization refs; Europe PMC gives
+    affiliation strings and no ROR ids."""
+    details = getattr(author, "author_affiliation_details_list", None)
+    if details is None:
+        return []
+    affiliations: list[OrgRef] = []
+    seen: set[str] = set()
+    for entry in details.author_affiliation or []:
+        name = clean_text(entry.affiliation)
+        if name is not None and name not in seen:
+            seen.add(name)
+            affiliations.append(OrgRef(name=name))
+    return affiliations
+
+
 def _licenses(rec: Article) -> list[License] | None:
     license = license_of(rec.license)
     return [license] if license is not None else None
+
+
+def _subjects(rec: Article) -> tuple[list[str] | None, list[Topic] | None]:
+    """``(keywords, topics)``: the keyword list is free text, the MeSH
+    headings are topics of the ``mesh`` scheme."""
+    keywords: list[str] = []
+    for raw in (rec.keyword_list.keyword if rec.keyword_list else None) or []:
+        if (text := clean_text(raw)) is not None and text not in keywords:
+            keywords.append(text)
+    topics: list[Topic] = []
+    seen: set[str] = set()
+    headings = (
+        rec.mesh_heading_list.mesh_heading if rec.mesh_heading_list else None
+    ) or []
+    for heading in headings:
+        name = clean_text(heading.descriptor_name)
+        if name is not None and name not in seen:
+            seen.add(name)
+            topics.append(Topic(name=name, scheme="mesh"))
+    return keywords or None, topics or None
+
+
+#: Full-text ``site`` values with a known kind; other sites stay untyped.
+LOCATION_KINDS: dict[str, LocationKind] = {
+    "europe_pmc": LocationKind.AGGREGATOR,
+    "doi": LocationKind.PUBLISHER,
+}
+
+_OPEN_AVAILABILITY = frozenset({"OA", "F"})
+
+
+def _locations(rec: Article) -> list[Location] | None:
+    """One Location per full-text URL: ``documentStyle`` marks PDFs, the
+    availability code says whether the URL is free to read, and the site
+    names the host."""
+    entries = (
+        rec.full_text_url_list.full_text_url if rec.full_text_url_list else None
+    ) or []
+    locations: dict[str, Location] = {}
+    for entry in entries:
+        url = (entry.url or "").strip()
+        if not url:
+            continue
+        code = (entry.availability_code or "").strip().upper()
+        is_oa = True if code in _OPEN_AVAILABILITY else (False if code == "S" else None)
+        site = (entry.site or "").strip()
+        locations.setdefault(
+            url_key(url),
+            Location(
+                url=url,
+                pdf=(entry.document_style or "").strip().casefold() == "pdf",
+                kind=LOCATION_KINDS.get(site.casefold()),
+                host=clean_text(site),
+                is_oa=is_oa,
+            ),
+        )
+    return list(locations.values()) or None
 
 
 def _funding(rec: Article) -> list[Funding] | None:
@@ -152,6 +251,7 @@ def to_record(
     identifier = model.id or ""
     if not source or not identifier:
         raise ValueError(f"Europe PMC record without source or id: {model.doi}")
+    keywords, topics = _subjects(model)
     facts = WorkFacts(
         title=clean_text(model.title),
         type=_type(model)[0],
@@ -170,8 +270,12 @@ def to_record(
         abstract=clean_text(model.abstract_text),
         language=language_of(model.language),
         authors=_authors(model),
+        keywords=keywords,
+        topics=topics,
         licenses=_licenses(model),
         funding=_funding(model),
+        locations=_locations(model),
+        is_oa=model.is_open_access,
         metrics=SourceMetrics(cited_by_count=model.cited_by_count),
     )
     links: list[Link] = []

@@ -1,0 +1,112 @@
+{
+ "id": "00023bea7c1444e9aa224df27beff895",
+ "bibjson": {
+  "title": "Medical Laboratory Journal",
+  "alternative_title": null,
+  "publisher": {
+   "name": "Golestan University of Medical Sciences",
+   "country": "IR"
+  },
+  "license": [
+   {
+    "type": "CC BY-NC",
+    "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "by": true,
+    "nc": true,
+    "nd": false,
+    "sa": false
+   }
+  ],
+  "pissn": null,
+  "eissn": "2538-4449",
+  "language": [
+   "EN"
+  ],
+  "subject": [
+   {
+    "scheme": "LCC",
+    "code": "R",
+    "term": "Medicine"
+   }
+  ],
+  "keywords": [
+   "medical laboratory",
+   "clinical pathology",
+   "parasitology",
+   "hematology",
+   "microbiology",
+   "virology"
+  ],
+  "oa_start": 2007,
+  "publication_time_weeks": 4,
+  "boai": true,
+  "editorial": {
+   "review_process": [
+    "Double anonymous peer review"
+   ],
+   "review_url": "http://mlj.goums.ac.ir/page/12/About-the-Journal",
+   "board_url": "http://mlj.goums.ac.ir/page/13/Editorial-Board"
+  },
+  "pid_scheme": {
+   "has_pid_scheme": true,
+   "scheme": [
+    "DOI"
+   ]
+  },
+  "copyright": {
+   "author_retains": true,
+   "url": "http://mlj.goums.ac.ir/page/12/About-the-Journal"
+  },
+  "plagiarism": {
+   "detection": true,
+   "url": "http://mlj.goums.ac.ir/content/48/Plagiarism"
+  },
+  "preservation": {
+   "has_preservation": false,
+   "service": [],
+   "url": null
+  },
+  "deposit_policy": {
+   "has_policy": false,
+   "service": [],
+   "url": null
+  },
+  "article": {
+   "license_display": [
+    "Embed"
+   ],
+   "license_display_example_url": "http://mlj.goums.ac.ir/article-1-1284-en.pdf"
+  },
+  "apc": {
+   "has_apc": false,
+   "max": [],
+   "url": "http://mlj.goums.ac.ir/page/12/About-the-Journal"
+  },
+  "other_charges": {
+   "has_other_charges": false,
+   "url": null
+  },
+  "waiver": {
+   "has_waiver": true,
+   "url": "http://mlj.goums.ac.ir/page/12/About-the-Journal"
+  },
+  "ref": {
+   "aims_scope": "http://mlj.goums.ac.ir/page/14/Aims--YW_AND-amp;-Scopes",
+   "journal": "http://mlj.goums.ac.ir/index.php",
+   "oa_statement": "http://mlj.goums.ac.ir/page/12/About-the-Journal",
+   "author_instructions": "http://mlj.goums.ac.ir/page/19/Instruction-to-Authors",
+   "license_terms": "http://mlj.goums.ac.ir/page/12/About-the-Journal"
+  }
+ },
+ "admin": {
+  "in_doaj": null,
+  "publisher_record_id": null,
+  "sealed": null,
+  "ticked": true,
+  "last_full_review": "2022-03-01"
+ },
+ "created_date": "2021-06-25T09:58:25Z",
+ "last_updated": "2026-09-17T10:38:46Z",
+ "last_manual_update": null,
+ "es_type": null
+}

@@ -7,7 +7,7 @@ from datetime import datetime
 from bibliofabric.openaire.models import Organization
 
 from ...model import Link, LinkKind, Pid
-from ...organization import OrganizationFacts
+from ...organization import OrganizationFacts, split_acronyms
 from ...record import SourceRecord
 from .ror import fundref_pid, isni_pid
 
@@ -50,14 +50,18 @@ def to_record(
         typed = _typed_pid(pid.scheme or "", pid.value or "")
         if typed is not None:
             links.append(Link(kind=LinkKind.SAME, pid=typed))
-    other_names = list(dict.fromkeys(model.alternative_names))
-    if model.legal_short_name:
-        other_names.append(model.legal_short_name)
+    alternative_names = list(dict.fromkeys(model.alternative_names))
+    acronyms, short_names = split_acronyms(
+        [model.legal_short_name] if model.legal_short_name else [],
+        names=[model.legal_name, *alternative_names],
+    )
     facts = OrganizationFacts(
         name=model.legal_name or None,
-        other_names=list(dict.fromkeys(other_names)) or None,
+        other_names=list(dict.fromkeys([*alternative_names, *short_names])) or None,
+        acronyms=acronyms or None,
         country=model.country_code,
         website=model.website_url,
+        urls=[model.website_url] if model.website_url else None,
         funder=True if model.fundings else None,
     )
     return SourceRecord(

@@ -58,6 +58,18 @@ def test_nwo_row() -> None:
     assert facts.established == 1950
     assert facts.website == "https://www.nwo.nl"
     assert facts.types is not None and OrgType.FUNDER in facts.types
+
+
+def test_short_name_that_spells_the_name_is_no_acronym() -> None:
+    body = json.loads((FIXTURES / "wikidata" / "006hf6230.json").read_text())
+    body["short"] = "University of Twente"
+    record = wikidata.to_record(wikidata.row_of(body), fetched_at=FETCHED_AT)
+    facts = facts_of(record)
+
+    # P1813 sometimes spells the institution out; a label is not an acronym.
+    assert facts.acronyms is None
+    assert facts.other_names is not None
+    assert "University of Twente" in facts.other_names
     assert facts.funder is True
 
 
@@ -83,3 +95,15 @@ def test_duplicate_fundref_bindings_collapse_to_one_link() -> None:
         pid for pid in relations_of(record, LinkKind.SAME) if "10.13039" in pid
     ]
     assert sorted(doi_links) == ["doi:10.13039/501100003246"]
+
+
+def test_coordinates_map_when_the_query_binds_them() -> None:
+    record = record_of("029s44460.json")
+    facts = facts_of(record)
+
+    assert record.record_id == "Q317269"
+    same_of(record, "ror:029s44460")
+    assert facts.name == "IZA Institute of Labor Economics"
+    assert facts.latitude is not None and abs(facts.latitude - 50.7301) < 1e-5
+    assert facts.longitude is not None and abs(facts.longitude - 7.109358) < 1e-5
+    assert facts.urls == ["http://www.iza.org/"]

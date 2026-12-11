@@ -25,6 +25,7 @@ from .model import (
     PartialDate,
     PersonRef,
     Strategy,
+    Topic,
 )
 from .vocab import text_key
 
@@ -170,6 +171,11 @@ def person_key(person: PersonRef) -> Hashable:
     return ("orcid", person.orcid) if person.orcid else ("name", text_key(person.name))
 
 
+def topic_key(topic: Topic) -> Hashable:
+    """Two topics with the same scheme and normalized name are one topic."""
+    return (topic.scheme or "", text_key(topic.name))
+
+
 DEFAULT_ORDER: dict[EntityKind, tuple[str, ...]] = {
     EntityKind.WORK: (
         "crossref",
@@ -216,6 +222,22 @@ DEFAULT_FIELD_ORDER: dict[str, tuple[str, ...]] = {
         "opencitations",
         "oai",
     ),
+    "work.oa_status": (
+        "openalex",
+        "openaire",
+        "europepmc",
+        "crossref",
+        "datacite",
+        "oai",
+    ),
+    "work.locations": (
+        "openalex",
+        "openaire",
+        "crossref",
+        "datacite",
+        "europepmc",
+        "oai",
+    ),
     "organization.name": ("crossref", "ror", "openalex", "openaire", "wikidata"),
     "venue.apc": ("doaj", "openalex"),
     "venue.licenses": ("doaj", "crossref", "openalex"),
@@ -227,6 +249,13 @@ OpenAIRE ranks before OpenAlex because, in the lab trial, OpenAlex's ORCID
 was never the one whose ORCID record lists the work when the two disagreed
 (0 of 7), and OpenAIRE's was in 4 of 7. A claim that OpenAIRE marks
 ``orcid_pending`` ranks after every confirmed claim.
+
+``work.oa_status``: OpenAlex derives its status from Unpaywall, which checks
+every location; OpenAIRE's color comes next.
+
+``work.locations``: OpenAlex classifies each location (publisher or
+repository, version, license, free to read), so its values stay when two
+sources name one URL; later sources add what it left empty.
 
 ``venue.apc`` and ``venue.licenses``: DOAJ collects charges and licenses
 from the journal's own application.
@@ -282,5 +311,6 @@ __all__ = [
     "custom",
     "follows",
     "texts_agree",
+    "topic_key",
     "union",
 ]

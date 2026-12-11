@@ -1,8 +1,9 @@
 """OpenAIRE person adapter tests against a captured batch response."""
 
 from bibliocanon.adapters.person.openaire import SOURCE, to_record
-from bibliocanon.model import LinkKind
+from bibliocanon.model import LinkKind, Topic
 from bibliocanon.person import PersonFacts
+from bibliofabric.openaire.models import Person
 
 from .conftest import FETCHED_AT, MAO, SCHUBERTH, WANG, ZAIDAN, openaire_person
 
@@ -57,3 +58,29 @@ def test_schuberth_and_facts() -> None:
     assert facts.name == "Florian Schuberth"
     assert facts.metrics is None
     assert facts.affiliations is None
+
+
+def test_subjects_split_by_scheme() -> None:
+    # the Graph API no longer serves subjects on person records; this pins
+    # the mapping with a model-level payload
+    payload = {
+        "id": "openaire____::58f4b2c1",
+        "originalId": [SCHUBERTH],
+        "givenName": "Florian",
+        "familyName": "Schuberth",
+        "subject": [
+            {"value": "Photonics", "schema": "fos"},
+            {"value": "Educational assessment", "schema": "keyword"},
+            {"value": "SDG 4", "schema": "sdg"},
+        ],
+    }
+    person = Person.model_validate(payload)
+    record_ = to_record(person, fetched_at=FETCHED_AT)
+    assert record_.record_id == SCHUBERTH
+    facts = record_.facts
+    assert isinstance(facts, PersonFacts)
+    assert facts.keywords == ["Educational assessment"]
+    assert facts.topics == [
+        Topic(name="Photonics", scheme="fos"),
+        Topic(name="SDG 4", scheme="sdg"),
+    ]

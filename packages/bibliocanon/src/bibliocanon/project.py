@@ -24,6 +24,7 @@ from .model import (
     PartialDate,
     PersonRef,
     Pid,
+    Topic,
 )
 from .rules import (
     authority,
@@ -36,6 +37,7 @@ from .rules import (
     compare_urls,
     org_key,
     person_key,
+    topic_key,
     union,
 )
 from .vocab import award_key, text_key
@@ -281,6 +283,9 @@ class ProjectCore(BaseModel):
     end: Annotated[PartialDate | None, authority(compare_dates)] = None
     amount: Annotated[Amount | None, authority(compare_amounts)] = None
     """The awarded sum as the source states it; sources differ on totals and per-year sums."""
+    amount_usd: Annotated[Amount | None, authority(compare_amounts)] = None
+    """The awarded sum converted to US dollars, when the source converts it."""
+    topics: Annotated[list[Topic] | None, union(topic_key)] = None
     investigators: Annotated[list[PersonRef] | None, union(person_key)] = None
     participants: Annotated[list[OrgRef] | None, union(org_key)] = None
     abstract: Annotated[str | None, authority(compare_never)] = None

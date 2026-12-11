@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from datetime import datetime
 
 from bibliocanon.model import (
@@ -12,13 +13,34 @@ from bibliocanon.model import (
     PartialDate,
     PersonRef,
     Pid,
+    Topic,
     VenueRef,
 )
 from bibliocanon.record import SourceRecord
-from bibliocanon.vocab import award_key, clean_text, language_of, license_of, split_name
-from bibliocanon.work import SourceMetrics, WorkFacts, WorkType
+from bibliocanon.rules import url_key
+from bibliocanon.vocab import (
+    award_key,
+    clean_text,
+    language_of,
+    license_of,
+    split_name,
+    text_key,
+)
+from bibliocanon.work import (
+    Location,
+    LocationKind,
+    OaStatus,
+    SourceMetrics,
+    WorkFacts,
+    WorkType,
+)
 from bibliofabric.openaire.models.base import Pid as OpenAirePid
-from bibliofabric.openaire.models.research_product import Instance, ResearchProduct
+from bibliofabric.openaire.models.research_product import (
+    AccessRight,
+    BestAccessRight,
+    Instance,
+    ResearchProduct,
+)
 
 SOURCE = "openaire"
 
@@ -53,6 +75,9 @@ TYPES: dict[str, WorkType] = {
     "Software": WorkType.SOFTWARE,
     "Other literature type": WorkType.OTHER,
     "Lecture": WorkType.OTHER,
+    "Review": WorkType.REVIEW,
+    "Data paper": WorkType.ARTICLE,
+    "Technical documentation": WorkType.REPORT,
     "publication": WorkType.ARTICLE,
     "dataset": WorkType.DATASET,
     "software": WorkType.SOFTWARE,
@@ -225,7 +250,9 @@ def _funding(model: ResearchProduct) -> list[Funding] | None:
         award = project.code
         if award is not None and award_key(award) is None:
             award = None
-        key = (clean_text(project.funder), award)
+        # Some records name the grant only by its acronym; that beats nothing.
+        name = clean_text(project.funder) or clean_text(project.acronym)
+        key = (name, award)
         funding.setdefault(key, Funding(funder_name=key[0], funder_ids=[], award=award))
     return list(funding.values()) or None
 
@@ -235,6 +262,126 @@ def _abstract(model: ResearchProduct) -> str | None:
         if (text := clean_text(description)) is not None:
             return text
     return None
+
+
+#: ``subjects[].subject.scheme`` values that name a controlled scheme;
+#: everything else (``keyword`` and friends) is a free keyword.
+TOPIC_SCHEMES: dict[str, str] = {"fos": "fos", "sdg": "sdg", "mesh": "mesh"}
+
+_SCHEME_LABEL = re.compile(
+    r"^(?P<label>FOS|SDG|MeSH):\s*(?P<rest>\S.*)$", re.IGNORECASE
+)
+
+
+def _subjects(model: ResearchProduct) -> tuple[list[str] | None, list[Topic] | None]:
+    """``(keywords, topics)``: scheme-carrying subjects become topics, and
+    Zenodo-style ``FOS: ...`` labels move to their scheme too. Some records
+    pack several keywords into one ``;``-joined value; those split."""
+    keywords: list[str] = []
+    topics: list[Topic] = []
+    seen_topics: set[tuple[str, str]] = set()
+    for subject in model.subjects:
+        entry = subject.subject
+        if entry is None:
+            continue
+        name = clean_text(entry.value)
+        if name is None:
+            continue
+        scheme = TOPIC_SCHEMES.get((entry.scheme or "").strip().lower())
+        if scheme is None and (label := _SCHEME_LABEL.match(name)):
+            scheme = TOPIC_SCHEMES.get(label["label"].lower())
+            name = label["rest"].strip()
+        if scheme is None:
+            for keyword in _split_keywords(name):
+                if keyword not in keywords:
+                    keywords.append(keyword)
+            continue
+        key = (scheme, text_key(name))
+        if key not in seen_topics:
+            seen_topics.add(key)
+            topics.append(Topic(name=name, scheme=scheme))
+    return keywords or None, topics or None
+
+
+def _split_keywords(name: str) -> list[str]:
+    """``;``-joined keyword lists split into their terms; a value without a
+    separator stays one keyword."""
+    if ";" not in name:
+        return [name]
+    return [text for part in name.split(";") if (text := part.strip())]
+
+
+_PDF_URL = re.compile(r"\.pdf(?:[?#].*)?$", re.IGNORECASE)
+
+_OPEN_ACCESS_RIGHTS = frozenset({"open"})
+_CLOSED_ACCESS_RIGHTS = frozenset({"closed", "restricted", "embargo"})
+
+
+def _instance_is_oa(access_right: AccessRight | BestAccessRight) -> bool | None:
+    label = (access_right.label or "").strip().casefold()
+    if label in _OPEN_ACCESS_RIGHTS:
+        return True
+    if label in _CLOSED_ACCESS_RIGHTS:
+        return False
+    return None
+
+
+def _location_kind(
+    instance: Instance, host: str | None, venue: str | None
+) -> LocationKind:
+    """A preprint instance sits on a preprint server; a host that is the
+    venue itself is the publisher; everything else is a repository."""
+    if (instance.type or "").strip().casefold() == "preprint":
+        return LocationKind.PREPRINT
+    if host is not None and venue is not None and text_key(host) == text_key(venue):
+        return LocationKind.PUBLISHER
+    return LocationKind.REPOSITORY
+
+
+def _locations(model: ResearchProduct) -> list[Location] | None:
+    """One Location per instance URL: the full text wins no role here, the
+    URL shape decides between a landing page and a PDF."""
+    venue = clean_text(model.container.name)
+    locations: dict[str, Location] = {}
+    for instance in model.instances:
+        host = clean_text(instance.hosted_by.value)
+        kind = _location_kind(instance, host, venue)
+        license = license_of(instance.license)
+        is_oa = _instance_is_oa(instance.access_right)
+        for raw in instance.urls:
+            url = raw.strip()
+            if not url:
+                continue
+            locations.setdefault(
+                url_key(url),
+                Location(
+                    url=url,
+                    pdf=bool(_PDF_URL.search(url)),
+                    kind=kind,
+                    host=host,
+                    license=license,
+                    is_oa=is_oa,
+                ),
+            )
+    return list(locations.values()) or None
+
+
+def _oa_status(model: ResearchProduct) -> OaStatus | None:
+    """The open access color under the open gate: the color counts only
+    when the work is open, and a diamond journal outranks it. A closed or
+    missing access right maps to ``closed`` or ``None``."""
+    label = (model.best_access_right.label or "").strip().casefold()
+    if not label:
+        return None
+    if label != "open":
+        return OaStatus.CLOSED
+    if model.is_in_diamond_journal or model.in_diamond_journal:
+        return OaStatus.DIAMOND
+    color = (model.open_access_color or "").strip().casefold()
+    try:
+        return OaStatus(color)
+    except ValueError:
+        return None
 
 
 def to_record(
@@ -247,6 +394,8 @@ def to_record(
         source_type or "", TYPES.get(model.type or "", WorkType.OTHER)
     )
     citation_count = model.indicators.citation_impact.citation_count
+    keywords, topics = _subjects(model)
+    access_right = (model.best_access_right.label or "").strip().casefold() or None
     facts = WorkFacts(
         title=clean_text(model.main_title),
         subtitle=clean_text(model.sub_title),
@@ -261,11 +410,17 @@ def to_record(
         abstract=_abstract(model),
         language=language_of(model.language.code),
         authors=_authors(model),
+        keywords=keywords,
+        topics=topics,
         licenses=_licenses(model),
         funding=_funding(model),
+        locations=_locations(model),
+        is_oa=_instance_is_oa(model.best_access_right),
+        oa_status=_oa_status(model),
         metrics=SourceMetrics(
             cited_by_count=int(citation_count) if citation_count is not None else None,
             oa_status=model.best_access_right.label.lower() or None,
+            access_right=access_right,
         ),
     )
     return SourceRecord(

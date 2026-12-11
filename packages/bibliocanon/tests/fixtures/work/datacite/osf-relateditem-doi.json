@@ -1,0 +1,249 @@
+{
+  "data": {
+    "id": "10.17605/osf.io/zpy7b",
+    "type": "dois",
+    "attributes": {
+      "doi": "10.17605/osf.io/zpy7b",
+      "identifiers": [
+        {
+          "identifier": "https://osf.io/zpy7b",
+          "identifierType": "URL"
+        }
+      ],
+      "creators": [
+        {
+          "name": "Emile Boullineau",
+          "nameType": "Personal",
+          "givenName": null,
+          "familyName": null,
+          "lang": null,
+          "nameIdentifiers": [
+            {
+              "nameIdentifier": "https://osf.io/35kxm",
+              "nameIdentifierScheme": "URL",
+              "schemeUri": null
+            }
+          ],
+          "affiliation": []
+        }
+      ],
+      "titles": [
+        {
+          "title": "Allegiance and the Justification of Violence: A Preregistered Reanalysis of Westwood et al. (2022) as an Indirect Test of Motivated Violation Construction",
+          "titleType": null,
+          "lang": null
+        }
+      ],
+      "publisher": "OSF Registries",
+      "container": {
+        "type": null,
+        "identifier": null,
+        "identifierType": null,
+        "title": null,
+        "volume": null,
+        "issue": null,
+        "firstPage": null,
+        "lastPage": null
+      },
+      "publicationYear": 2026,
+      "subjects": [
+        {
+          "subject": "Social Psychology",
+          "subjectScheme": "bepress Digital Commons Three-Tiered Taxonomy",
+          "schemeUri": null,
+          "valueUri": null,
+          "classificationCode": null,
+          "lang": null
+        },
+        {
+          "subject": "Social and Behavioral Sciences",
+          "subjectScheme": "bepress Digital Commons Three-Tiered Taxonomy",
+          "schemeUri": null,
+          "valueUri": null,
+          "classificationCode": null,
+          "lang": null
+        },
+        {
+          "subject": "Psychology",
+          "subjectScheme": "bepress Digital Commons Three-Tiered Taxonomy",
+          "schemeUri": null,
+          "valueUri": null,
+          "classificationCode": null,
+          "lang": null
+        },
+        {
+          "subject": "motivated violation construction",
+          "subjectScheme": null,
+          "schemeUri": null,
+          "valueUri": null,
+          "classificationCode": null,
+          "lang": null
+        },
+        {
+          "subject": "political violence",
+          "subjectScheme": null,
+          "schemeUri": null,
+          "valueUri": null,
+          "classificationCode": null,
+          "lang": null
+        },
+        {
+          "subject": "secondary analysis",
+          "subjectScheme": null,
+          "schemeUri": null,
+          "valueUri": null,
+          "classificationCode": null,
+          "lang": null
+        },
+        {
+          "subject": "staged outcome access",
+          "subjectScheme": null,
+          "schemeUri": null,
+          "valueUri": null,
+          "classificationCode": null,
+          "lang": null
+        }
+      ],
+      "contributors": [
+        {
+          "name": "Center for Open Science",
+          "nameType": "Organizational",
+          "givenName": null,
+          "familyName": null,
+          "lang": null,
+          "nameIdentifiers": [
+            {
+              "nameIdentifier": "https://cos.io/",
+              "nameIdentifierScheme": "URL",
+              "schemeUri": null
+            },
+            {
+              "nameIdentifier": "https://ror.org/05d5mza29",
+              "nameIdentifierScheme": "ROR",
+              "schemeUri": "https://ror.org"
+            }
+          ],
+          "affiliation": [],
+          "contributorType": "HostingInstitution"
+        }
+      ],
+      "dates": [
+        {
+          "date": "2026-12-11",
+          "dateType": "Created",
+          "dateInformation": null
+        },
+        {
+          "date": "2026-12-11",
+          "dateType": "Updated",
+          "dateInformation": null
+        }
+      ],
+      "language": null,
+      "types": {
+        "resourceTypeGeneral": "StudyRegistration",
+        "resourceType": "Pre-registration",
+        "bibtex": "misc",
+        "citeproc": "article",
+        "schemaOrg": "CreativeWork",
+        "ris": "GEN"
+      },
+      "relatedIdentifiers": [
+        {
+          "relatedIdentifier": "10.5281/zenodo.25088246",
+          "relatedIdentifierType": "DOI",
+          "relationType": "References",
+          "resourceTypeGeneral": null,
+          "relatedMetadataScheme": null,
+          "schemeUri": null,
+          "schemeType": null
+        },
+        {
+          "relatedIdentifier": "10.5281/zenodo.25090771",
+          "relatedIdentifierType": "DOI",
+          "relationType": "References",
+          "resourceTypeGeneral": null,
+          "relatedMetadataScheme": null,
+          "schemeUri": null,
+          "schemeType": null
+        }
+      ],
+      "relatedItems": [
+        {
+          "relatedItemIdentifier": {
+            "relatedItemIdentifier": "10.5281/zenodo.25088246",
+            "relatedItemIdentifierType": "DOI"
+          },
+          "relatedItemType": "Text",
+          "relationType": "References",
+          "creators": [],
+          "titles": [],
+          "volume": null,
+          "issue": null,
+          "number": null,
+          "firstPage": null,
+          "lastPage": null,
+          "publisher": "OSF",
+          "publicationYear": null,
+          "edition": null,
+          "contributors": [],
+          "subjects": []
+        },
+        {
+          "relatedItemIdentifier": {
+            "relatedItemIdentifier": "10.5281/zenodo.25090771",
+            "relatedItemIdentifierType": "DOI"
+          },
+          "relatedItemType": "Text",
+          "relationType": "References",
+          "creators": [],
+          "titles": [],
+          "volume": null,
+          "issue": null,
+          "number": null,
+          "firstPage": null,
+          "lastPage": null,
+          "publisher": "OSF",
+          "publicationYear": null,
+          "edition": null,
+          "contributors": [],
+          "subjects": []
+        }
+      ],
+      "sizes": [],
+      "formats": [],
+      "version": null,
+      "rightsList": [
+        {
+          "rights": "Creative Commons Zero v1.0 Universal",
+          "rightsUri": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+          "schemeUri": "https://spdx.org/licenses/",
+          "rightsIdentifier": "cc0-1.0",
+          "rightsIdentifierScheme": "SPDX",
+          "lang": null
+        }
+      ],
+      "descriptions": [
+        {
+          "description": "A preregistered secondary analysis of the public data of Westwood et al. (2022), who ran survey experiments in which respondents read a news report of an act of partisan violence and said whether it was justified and whether the perpetrator should face charges. The plan tests an indirect implication of Motivated Violation Construction, that a positive stance toward an actor raises the threshold at which the actor's behaviour is classified as a violation. The primary test is whether the political version aligned with the respondent's party raises the odds that the act is rated justified, relative to the apolitical version. The registration fixes the estimator, a smallest effect of interest of odds ratio 1.50, a five-verdict decision rule and a staged outcome-access procedure. The outcome columns stay sealed until this plan, the staged script and the Stage A manifest are public. No data file has been opened.",
+          "descriptionType": "Abstract",
+          "lang": null
+        }
+      ],
+      "fundingReferences": [],
+      "url": "https://osf.io/zpy7b/",
+      "contentUrl": [],
+      "state": "findable",
+      "referenceCount": 5,
+      "citationCount": 0,
+      "alternateIdentifiers": [
+        {
+          "identifier": null,
+          "identifierType": null,
+          "alternateIdentifierType": "URL",
+          "alternateIdentifier": "https://osf.io/zpy7b"
+        }
+      ]
+    }
+  }
+}

@@ -2,9 +2,11 @@
 
 One SPARQL query with a ``VALUES`` clause over the queried ISSNs answers
 rows that bind ``?issn`` (P236), ``?item``, ``?itemLabel``, ``?issnl``
-(P7363), ``?publisherLabel`` (P123), and ``?cc`` (the ISO 3166-1 alpha-2
-code of P495). Several items can carry one ISSN; every row becomes its own
-record and clustering joins them over the shared ISSN.
+(P7363), ``?publisherLabel`` (P123), ``?cc`` (the ISO 3166-1 alpha-2 code
+of P495), ``?homepage`` (P856), and ``?langCodes`` (the ISO 639-1 codes of
+P424 on the P407 languages, space-separated by ``GROUP_CONCAT``). Several
+items can carry one ISSN; every row becomes its own record and clustering
+joins them over the shared ISSN.
 """
 
 from __future__ import annotations
@@ -52,12 +54,17 @@ def wikidata_venue(
     if issn is not None:
         links.append(Link(kind=LinkKind.SAME, pid=issn))
     country = _value(model, "cc")
+    codes = (_value(model, "langCodes") or "").split()
+    languages = sorted({code for code in codes if _ISO_CODE.match(code)})
+    homepage = _value(model, "homepage")
     facts = VenueFacts(
         name=_value(model, "itemLabel"),
         issn_l=issn_l.value if issn_l is not None else None,
         issns=[issn.value] if issn is not None else None,
         publisher=_value(model, "publisherLabel"),
         country=country if country is not None and _ISO_CODE.match(country) else None,
+        homepage=homepage,
+        languages=languages or None,
     )
     return SourceRecord(
         source=SOURCE,

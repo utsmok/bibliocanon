@@ -1,0 +1,142 @@
+{
+  "data": {
+    "id": "10.5281/zenodo.24987838",
+    "type": "dois",
+    "attributes": {
+      "doi": "10.5281/zenodo.24987838",
+      "identifiers": [],
+      "alternateIdentifiers": [],
+      "creators": [
+        {
+          "name": "Farland, Joseph S.",
+          "nameType": "Personal",
+          "givenName": "Joseph S.",
+          "familyName": "Farland",
+          "nameIdentifiers": [
+            {
+              "nameIdentifier": "0009-0007-6809-804X",
+              "nameIdentifierScheme": "ORCID"
+            }
+          ],
+          "affiliation": []
+        }
+      ],
+      "titles": [
+        {
+          "title": "QuarticGauss: a Lean 4 formalization of the pinned quartic Gauss sums as class sums"
+        }
+      ],
+      "publisher": "Zenodo",
+      "container": {},
+      "publicationYear": 2026,
+      "subjects": [
+        {
+          "subject": "Lean 4"
+        },
+        {
+          "subject": "Mathlib"
+        },
+        {
+          "subject": "quartic Gauss sums"
+        },
+        {
+          "subject": "Gauss sums"
+        },
+        {
+          "subject": "Jacobi sums"
+        },
+        {
+          "subject": "quartic characters"
+        },
+        {
+          "subject": "formal verification"
+        }
+      ],
+      "contributors": [],
+      "dates": [
+        {
+          "date": "2026-12-11",
+          "dateType": "Issued"
+        }
+      ],
+      "language": "en",
+      "types": {
+        "ris": "COMP",
+        "bibtex": "misc",
+        "citeproc": "article",
+        "schemaOrg": "SoftwareSourceCode",
+        "resourceType": "",
+        "resourceTypeGeneral": "Software"
+      },
+      "relatedIdentifiers": [
+        {
+          "relationType": "IsSupplementTo",
+          "relatedIdentifier": "https://github.com/jkfarland-bot/QuarticGauss",
+          "resourceTypeGeneral": "Software",
+          "relatedIdentifierType": "URL"
+        },
+        {
+          "relationType": "IsSupplementTo",
+          "relatedIdentifier": "10.5281/zenodo.24988607",
+          "resourceTypeGeneral": "Preprint",
+          "relatedIdentifierType": "DOI"
+        },
+        {
+          "relationType": "References",
+          "relatedIdentifier": "arXiv:2306.11875",
+          "relatedIdentifierType": "arXiv"
+        },
+        {
+          "relationType": "References",
+          "relatedIdentifier": "10.5281/zenodo.25058505",
+          "resourceTypeGeneral": "Software",
+          "relatedIdentifierType": "DOI"
+        },
+        {
+          "relationType": "HasVersion",
+          "relatedIdentifier": "10.5281/zenodo.24987839",
+          "relatedIdentifierType": "DOI"
+        },
+        {
+          "relationType": "HasVersion",
+          "relatedIdentifier": "10.5281/zenodo.25091718",
+          "relatedIdentifierType": "DOI"
+        },
+        {
+          "relationType": "HasVersion",
+          "relatedIdentifier": "10.5281/zenodo.25058766",
+          "relatedIdentifierType": "DOI"
+        }
+      ],
+      "relatedItems": [],
+      "sizes": [],
+      "formats": [],
+      "version": "v1.2.1",
+      "rightsList": [
+        {
+          "rights": "Apache License 2.0",
+          "rightsUri": "http://www.apache.org/licenses/LICENSE-2.0",
+          "schemeUri": "https://spdx.org/licenses/",
+          "rightsIdentifier": "apache-2.0",
+          "rightsIdentifierScheme": "SPDX"
+        }
+      ],
+      "descriptions": [
+        {
+          "description": "Lean 4 / Mathlib formalization accompanying the paper 'Pinned quartic Gauss sums as class sums, and the dictionary with Dirichlet Gauss sums, formalized in Lean'. For c = a + bi with a^2 + b^2 = p prime, the development defines the quartic residue symbol (d/c)_4 (the power of i congruent to d^((N(c)-1)/4) modulo c, 0 if c | d) and the quartic Gauss sum g4(nu, c) = sum over the residue ring Z[i]/(c) of (d/c)_4 e~(nu d/c), e~(z) = exp(2 pi i (z + conj z)), in the normalization of David, Dunn, Hamieh and Lin. It proves: the integers 0, ..., p - 1 represent Z[i]/(c); g4(nu, c) is the corresponding sum over ZMod p. For p odd (c not an associate of 1 + i), it proves: the symbol is multiplicative, restricts to a character chi of ZMod p, takes the values i^Q at i and (-1)^Q at -1 (Q = (p - 1)/4), and (conj d/conj c)_4 = conj((d/c)_4); for nu prime to c, g4(nu, c) = conj((2a nu/c)_4) tau(chi) with tau(chi) Mathlib's Gauss sum for the standard additive character; the twist rule and the conjugation rule. These need p odd: at c = 1 + i and nu = 1, g4(1, c) = 1 while the right side of the dictionary is 0, since c divides 2a nu = 2. For p = 5 mod 8 and c pinned by (2/c)_4 = i, with the value (a/c)_4 = i^{Q+1} taken as a hypothesis, it proves both class-sum identities: tau(chi)/sqrt(p) (c/sqrt p)^n (m/c)_4 and eta(p) Re(tau(chi)/sqrt(p) (c/sqrt p)^n), eta(p) = (-1)^{(p-5)/8}, are sums of g4(nu, c')/sqrt(p) (c'/sqrt p)^n over c' in {c, conj c} with the numerators -i m^3, -8i m^3 and 1. The earlier statements remain: the trace identity, the dictionary for Gauss sums over ZMod p, the normalization arithmetic, and the algebraic reductions. Version 1.2 includes, in QuarticGauss/Reciprocity, the files of the Reciprocity development, which prove quartic reciprocity over Z[i]: it proves (a/c)_4 = i^{Q+1} for c primary (b even, a = 3 mod 4), and both class-sum identities for primary c without that hypothesis. For p = 5 mod 8 and chi quartic with chi(2) = i it proves that the Jacobi sum J(chi, chi) = a + bi has a^2 + b^2 = p, induces chi, and has a = 3 mod 4 and b = 6 mod 8, and both class-sum identities at c = J(chi, chi) with hypotheses only on p and chi. Finally it proves g4(1, c)^2/p = -c/|c| for every primary c of odd prime norm, using Gauss's theorem on the sign of the quadratic Gauss sum from those files. The twelve statements of those files are also stated in QuarticGauss/Challenge.lean, in the namespace Reciprocity, so that comparator checks them with the rest. The quartic reciprocity law among them holds for any two distinct primary primes of Z[i], including inert primes such as -3, of norm 9. The other eleven are restricted individually: Euler's criterion, multiplicativity, the value at -1, the Jacobi sum, the rational laws, the value of (a/pi)_4 and the supplements for 1 + i and 2 are for pi = a + bi of odd prime norm p (with b even, or pi primary, where stated), and Gauss's theorem on the sign of the quadratic Gauss sum is for an odd prime p. The 44 selected theorem statements, with the definitions they use, are checked against the proofs by Lean's comparator and replayed in the Lean, nanoda and con-ron kernels. No sorry, no native_decide; standard axioms only.",
+          "descriptionType": "Abstract"
+        },
+        {
+          "description": "AI assistance: the Lean code and the Python script in the folder numerics were drafted and repaired by Claude (Anthropic), an AI model, and compiled locally with lake. Every proof is checked by the Lean kernel, and Lean's comparator checks the statements against the proofs. The author, Joseph S. Farland, chose the scope, directed the work, and is responsible for the contents. A separate instance of Claude Sonnet (Anthropic), with no part in writing the development, compared the 10 statements of version 1.0.0 with the companion paper on 8 December 2026 (review/challenge_review_2026-12-08.md). A second instance reviewed the 22 statements added since on 10 December 2026 (review/challenge_review_2026-12-10.md). No external human reviewer has checked the formalization.",
+          "descriptionType": "Other"
+        }
+      ],
+      "fundingReferences": [],
+      "url": "https://zenodo.org/doi/10.5281/zenodo.24987838",
+      "contentUrl": null,
+      "state": "findable",
+      "referenceCount": 1,
+      "citationCount": 7
+    }
+  }
+}
