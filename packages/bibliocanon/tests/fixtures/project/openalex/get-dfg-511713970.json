@@ -1,0 +1,467 @@
+{
+  "id": "https://openalex.org/G829312312",
+  "display_name": "SFB 1639: NuMeriQS: Numerische Methoden zur Untersuchung von Dynamik und Strukturbildung in Quantensystemen",
+  "description": "Die SFB-Initiative NuMeriQS bringt Forscher aus den Gebieten der theoretischen Kern-, Teilchen- und Festk\u00f6rperphysik sowie der theoretischen Chemie mit Forschern aus der Mathematik und der Informatik mit dem Ziel zusammen, mit einem interdisziplin\u00e4ren Ansatz unser Verst\u00e4ndnis der Dynamik und Strukturbildung in Quantensystemen mit Hilfe von Algorithmen und unter Nutzung von Hochleistungsrechnern voran zu bringen. Die Idee ist, die in den einzelnen Feldern speziell und separat entwickelten numerischen Methoden miteinander und mit neuesten Entwicklungen in der Mathematik und Informatik zusammen zu bringen, um Fortschritt in unserem Verst\u00e4ndnis von Quantensystemen zu erm\u00f6glichen. NuMeriQS kommt zu einer Zeit, in der die ersten Exascale Computerinstallationen den Betrieb aufnehmen und die ersten digitalen Quantencomputer entwickelt werden. Diese Technologien er\u00f6ffnen die M\u00f6glichkeit f\u00fcr gro\u00dfe, wenn nicht bahnbrechende Fortschritte in den an NuMeriQS beteiligten Feldern aus Physik und Chemie.",
+  "funder_award_id": "511713970",
+  "alternate_funder_award_ids": [],
+  "funder": {
+    "id": "https://openalex.org/F4320320879",
+    "display_name": "Deutsche Forschungsgemeinschaft",
+    "ror": "https://ror.org/018mejw64",
+    "doi": "https://doi.org/10.13039/501100001659"
+  },
+  "funded_outputs": [
+    "https://openalex.org/W4396696651",
+    "https://openalex.org/W4396798201",
+    "https://openalex.org/W4400038306",
+    "https://openalex.org/W4400363111",
+    "https://openalex.org/W4401171714",
+    "https://openalex.org/W4402225866",
+    "https://openalex.org/W4402391854",
+    "https://openalex.org/W4402698708",
+    "https://openalex.org/W4403524656",
+    "https://openalex.org/W4403829886",
+    "https://openalex.org/W4404354928",
+    "https://openalex.org/W4404562167",
+    "https://openalex.org/W4404636366",
+    "https://openalex.org/W4405070775",
+    "https://openalex.org/W4405070806",
+    "https://openalex.org/W4406990859",
+    "https://openalex.org/W4407091866",
+    "https://openalex.org/W4407110160",
+    "https://openalex.org/W4407151021",
+    "https://openalex.org/W4407151233",
+    "https://openalex.org/W4407177596",
+    "https://openalex.org/W4407208759",
+    "https://openalex.org/W4407229401",
+    "https://openalex.org/W4407230817",
+    "https://openalex.org/W4407253215",
+    "https://openalex.org/W4407253677",
+    "https://openalex.org/W4407259154",
+    "https://openalex.org/W4407325279",
+    "https://openalex.org/W4407380837",
+    "https://openalex.org/W4407540108",
+    "https://openalex.org/W4407644734",
+    "https://openalex.org/W4407654965",
+    "https://openalex.org/W4407770205",
+    "https://openalex.org/W4407813196",
+    "https://openalex.org/W4407813229",
+    "https://openalex.org/W4407819681",
+    "https://openalex.org/W4407920416",
+    "https://openalex.org/W4408150253",
+    "https://openalex.org/W4409151448",
+    "https://openalex.org/W4409169696",
+    "https://openalex.org/W4409476019",
+    "https://openalex.org/W4409741322",
+    "https://openalex.org/W4409764148",
+    "https://openalex.org/W4409898949",
+    "https://openalex.org/W4409994451",
+    "https://openalex.org/W4410038629",
+    "https://openalex.org/W4410040344",
+    "https://openalex.org/W4410120753",
+    "https://openalex.org/W4411089308",
+    "https://openalex.org/W4411605963",
+    "https://openalex.org/W4412568778",
+    "https://openalex.org/W4412599294",
+    "https://openalex.org/W4412695809",
+    "https://openalex.org/W4412930066",
+    "https://openalex.org/W4413041027",
+    "https://openalex.org/W4413141011",
+    "https://openalex.org/W4414129319",
+    "https://openalex.org/W4414192712",
+    "https://openalex.org/W4414599917",
+    "https://openalex.org/W4414689697",
+    "https://openalex.org/W4414756592",
+    "https://openalex.org/W4414787909",
+    "https://openalex.org/W4414880754",
+    "https://openalex.org/W4415046936",
+    "https://openalex.org/W4415595081",
+    "https://openalex.org/W4415636075",
+    "https://openalex.org/W4415882169",
+    "https://openalex.org/W4415913555",
+    "https://openalex.org/W4415914849",
+    "https://openalex.org/W4415999861",
+    "https://openalex.org/W4416066476",
+    "https://openalex.org/W4416186773",
+    "https://openalex.org/W4416403329",
+    "https://openalex.org/W4416414312",
+    "https://openalex.org/W4416940370",
+    "https://openalex.org/W4416947262",
+    "https://openalex.org/W4416951499",
+    "https://openalex.org/W4416968969",
+    "https://openalex.org/W4416971681",
+    "https://openalex.org/W4417016804",
+    "https://openalex.org/W4417060312",
+    "https://openalex.org/W4417133655",
+    "https://openalex.org/W4417414035",
+    "https://openalex.org/W4417476416",
+    "https://openalex.org/W4417525771",
+    "https://openalex.org/W4417539483",
+    "https://openalex.org/W6891908665",
+    "https://openalex.org/W6966552715",
+    "https://openalex.org/W6967109356",
+    "https://openalex.org/W7063975955",
+    "https://openalex.org/W7084083184",
+    "https://openalex.org/W7084966001",
+    "https://openalex.org/W7090899256",
+    "https://openalex.org/W7103175389",
+    "https://openalex.org/W7115000893",
+    "https://openalex.org/W7115567602",
+    "https://openalex.org/W7116073303",
+    "https://openalex.org/W7117542232",
+    "https://openalex.org/W7118165419",
+    "https://openalex.org/W7119052622"
+  ],
+  "funded_outputs_count": 170,
+  "parent_awards": [],
+  "sub_awards": [
+    {
+      "asserted_by": "funder",
+      "display_name": "Hochpr\u00e4zise St\u00f6rungsrechnungen mit Hilfe von Quadraturverfahren",
+      "funder": {
+        "id": "https://openalex.org/F4320320879",
+        "display_name": "Deutsche Forschungsgemeinschaft"
+      },
+      "id": "https://openalex.org/G1025484542",
+      "relationship": "component"
+    },
+    {
+      "asserted_by": "funder",
+      "display_name": "Integration von HPC Simulationen mit Datenanalyse zur Strukturbildungsuntersuchung in der Chemie",
+      "funder": {
+        "id": "https://openalex.org/F4320320879",
+        "display_name": "Deutsche Forschungsgemeinschaft"
+      },
+      "id": "https://openalex.org/G1967193516",
+      "relationship": "component"
+    },
+    {
+      "asserted_by": "funder",
+      "display_name": "Quadraturverfahren h\u00f6herer Ordnung f\u00fcr hochdimensionale Integrationsprobleme der Gitterfeldheorie",
+      "funder": {
+        "id": "https://openalex.org/F4320320879",
+        "display_name": "Deutsche Forschungsgemeinschaft"
+      },
+      "id": "https://openalex.org/G236459764",
+      "relationship": "component"
+    },
+    {
+      "asserted_by": "funder",
+      "display_name": "QuasiTeilchen Dynamik in niederdimensionalen topologischen Systemen",
+      "funder": {
+        "id": "https://openalex.org/F4320320879",
+        "display_name": "Deutsche Forschungsgemeinschaft"
+      },
+      "id": "https://openalex.org/G2570936140",
+      "relationship": "component"
+    },
+    {
+      "asserted_by": "funder",
+      "display_name": "Hybride Ans\u00e4tze f\u00fcr Quantenvielteilchenprobleme",
+      "funder": {
+        "id": "https://openalex.org/F4320320879",
+        "display_name": "Deutsche Forschungsgemeinschaft"
+      },
+      "id": "https://openalex.org/G261255712",
+      "relationship": "component"
+    },
+    {
+      "asserted_by": "funder",
+      "display_name": "Eigenzust\u00e4nde periodisch getriebener QuantenVielteilchensysteme fernab des Gleichgewichts",
+      "funder": {
+        "id": "https://openalex.org/F4320320879",
+        "display_name": "Deutsche Forschungsgemeinschaft"
+      },
+      "id": "https://openalex.org/G2802675817",
+      "relationship": "component"
+    },
+    {
+      "asserted_by": "funder",
+      "display_name": "Kombinierte Lagrange'sche und Hamilton'sche Ans\u00e4tze f\u00fcr GitterEichtheorien",
+      "funder": {
+        "id": "https://openalex.org/F4320320879",
+        "display_name": "Deutsche Forschungsgemeinschaft"
+      },
+      "id": "https://openalex.org/G3301519316",
+      "relationship": "component"
+    },
+    {
+      "asserted_by": "funder",
+      "display_name": "Ein neuartiger Ansatz zur Analyse des BaryonSpektrums basierend auf stochastischen Methoden",
+      "funder": {
+        "id": "https://openalex.org/F4320320879",
+        "display_name": "Deutsche Forschungsgemeinschaft"
+      },
+      "id": "https://openalex.org/G4750047025",
+      "relationship": "component"
+    },
+    {
+      "asserted_by": "funder",
+      "display_name": "Unsicherheitsquantifizierung f\u00fcr Computergest\u00fctzte Chemie",
+      "funder": {
+        "id": "https://openalex.org/F4320320879",
+        "display_name": "Deutsche Forschungsgemeinschaft"
+      },
+      "id": "https://openalex.org/G5718046536",
+      "relationship": "component"
+    },
+    {
+      "asserted_by": "funder",
+      "display_name": "Automatische Erzeugung von hochoptimiertem Computer Code f\u00fcr komplexe Vielteilchen Algorithmen auf HochleistungsrechnerArchitekturen",
+      "funder": {
+        "id": "https://openalex.org/F4320320879",
+        "display_name": "Deutsche Forschungsgemeinschaft"
+      },
+      "id": "https://openalex.org/G5939956681",
+      "relationship": "component"
+    },
+    {
+      "asserted_by": "funder",
+      "display_name": "Gitterfeldtheorien an der Schwelle zur Exascale\u00c4ra",
+      "funder": {
+        "id": "https://openalex.org/F4320320879",
+        "display_name": "Deutsche Forschungsgemeinschaft"
+      },
+      "id": "https://openalex.org/G6486968710",
+      "relationship": "component"
+    },
+    {
+      "asserted_by": "funder",
+      "display_name": "Umgehung des Vorzeichenproblems in Gittereichtheorien mit topologischen Termen",
+      "funder": {
+        "id": "https://openalex.org/F4320320879",
+        "display_name": "Deutsche Forschungsgemeinschaft"
+      },
+      "id": "https://openalex.org/G6989132867",
+      "relationship": "component"
+    },
+    {
+      "asserted_by": "funder",
+      "display_name": "Zentralprojekt H\u00f6chstleistungsrechnen, Codesign und Leistungsoptimierung",
+      "funder": {
+        "id": "https://openalex.org/F4320320879",
+        "display_name": "Deutsche Forschungsgemeinschaft"
+      },
+      "id": "https://openalex.org/G7251250642",
+      "relationship": "component"
+    },
+    {
+      "asserted_by": "funder",
+      "display_name": "Optimierung der Realzeitentwicklung in QuantenSpinsystemen mit Trotter Verfahren h\u00f6herer Ordnung",
+      "funder": {
+        "id": "https://openalex.org/F4320320879",
+        "display_name": "Deutsche Forschungsgemeinschaft"
+      },
+      "id": "https://openalex.org/G7391116550",
+      "relationship": "component"
+    },
+    {
+      "asserted_by": "funder",
+      "display_name": "Mehrstufige iterative L\u00f6ser f\u00fcr den Gitter DiracOperator",
+      "funder": {
+        "id": "https://openalex.org/F4320320879",
+        "display_name": "Deutsche Forschungsgemeinschaft"
+      },
+      "id": "https://openalex.org/G7441669287",
+      "relationship": "component"
+    },
+    {
+      "asserted_by": "funder",
+      "display_name": "Moderne Monte Carlo Verfahren mit ML Potentialen f\u00fcr Anwendungen in den Materialwissenschaften",
+      "funder": {
+        "id": "https://openalex.org/F4320320879",
+        "display_name": "Deutsche Forschungsgemeinschaft"
+      },
+      "id": "https://openalex.org/G7864549615",
+      "relationship": "component"
+    },
+    {
+      "asserted_by": "funder",
+      "display_name": "Administration",
+      "funder": {
+        "id": "https://openalex.org/F4320320879",
+        "display_name": "Deutsche Forschungsgemeinschaft"
+      },
+      "id": "https://openalex.org/G7950399751",
+      "relationship": "component"
+    }
+  ],
+  "sub_awards_count": 17,
+  "amount": null,
+  "currency": null,
+  "amount_usd": null,
+  "amount_usd_basis": null,
+  "amounts_by_year": [],
+  "recipients": [],
+  "recipient_countries": [],
+  "recipient_regions": [],
+  "research_scope": {
+    "is_research": true,
+    "basis": "funder_default",
+    "tier": 1
+  },
+  "funding_type": "research",
+  "funder_scheme": "Sonderforschungsbereiche",
+  "start_date": "2024-01-01",
+  "end_date": null,
+  "start_year": 2024,
+  "end_year": null,
+  "landing_page_url": "https://gepris.dfg.de/gepris/projekt/511713970",
+  "doi": null,
+  "proposals": [],
+  "provenance": "gepris",
+  "lead_investigator": {
+    "given_name": null,
+    "family_name": null,
+    "orcid": null,
+    "role_start": null,
+    "affiliation": {
+      "name": "Rheinische Friedrich-Wilhelms-Universit\u00e4t Bonn",
+      "country": "Germany",
+      "ids": null
+    },
+    "author": null,
+    "institutions": [
+      {
+        "id": "https://openalex.org/I135140700",
+        "display_name": "University of Bonn",
+        "ror": "https://ror.org/041nas322",
+        "country_code": "DE",
+        "type": "education",
+        "lineage": [
+          "https://openalex.org/I135140700"
+        ]
+      }
+    ]
+  },
+  "co_lead_investigator": null,
+  "investigators": null,
+  "works_api_url": "https://api.openalex.org/works?filter=awards.id:G829312312",
+  "primary_topic": {
+    "id": "https://openalex.org/T11804",
+    "display_name": "Quantum many-body systems",
+    "score": 0.5791,
+    "subfield": {
+      "id": "https://openalex.org/subfields/3107",
+      "display_name": "Atomic and Molecular Physics, and Optics"
+    },
+    "field": {
+      "id": "https://openalex.org/fields/31",
+      "display_name": "Physics and Astronomy"
+    },
+    "domain": {
+      "id": "https://openalex.org/domains/3",
+      "display_name": "Physical Sciences"
+    }
+  },
+  "topics": [
+    {
+      "id": "https://openalex.org/T11804",
+      "display_name": "Quantum many-body systems",
+      "score": 0.5791,
+      "subfield": {
+        "id": "https://openalex.org/subfields/3107",
+        "display_name": "Atomic and Molecular Physics, and Optics"
+      },
+      "field": {
+        "id": "https://openalex.org/fields/31",
+        "display_name": "Physics and Astronomy"
+      },
+      "domain": {
+        "id": "https://openalex.org/domains/3",
+        "display_name": "Physical Sciences"
+      }
+    },
+    {
+      "id": "https://openalex.org/T10002",
+      "display_name": "Advanced Chemical Physics Studies",
+      "score": 0.1366,
+      "subfield": {
+        "id": "https://openalex.org/subfields/3107",
+        "display_name": "Atomic and Molecular Physics, and Optics"
+      },
+      "field": {
+        "id": "https://openalex.org/fields/31",
+        "display_name": "Physics and Astronomy"
+      },
+      "domain": {
+        "id": "https://openalex.org/domains/3",
+        "display_name": "Physical Sciences"
+      }
+    },
+    {
+      "id": "https://openalex.org/T11416",
+      "display_name": "Numerical Solvers for Ordinary Differential Equations",
+      "score": 0.0959,
+      "subfield": {
+        "id": "https://openalex.org/subfields/2612",
+        "display_name": "Numerical Analysis"
+      },
+      "field": {
+        "id": "https://openalex.org/fields/26",
+        "display_name": "Mathematics"
+      },
+      "domain": {
+        "id": "https://openalex.org/domains/3",
+        "display_name": "Physical Sciences"
+      }
+    }
+  ],
+  "keywords": [
+    {
+      "id": "https://openalex.org/keywords/quantum-dynamics",
+      "display_name": "quantum dynamics",
+      "score": 0.585
+    },
+    {
+      "id": "https://openalex.org/keywords/quantum-many-body-systems",
+      "display_name": "quantum many-body systems",
+      "score": 0.652
+    },
+    {
+      "id": "https://openalex.org/keywords/exascale-computing",
+      "display_name": "exascale computing",
+      "score": 0.802
+    },
+    {
+      "id": "https://openalex.org/keywords/interdisciplinary-collaboration",
+      "display_name": "interdisciplinary collaboration",
+      "score": 0.469
+    },
+    {
+      "id": "https://openalex.org/keywords/quantum-chemistry",
+      "display_name": "quantum chemistry",
+      "score": 0.441
+    },
+    {
+      "id": "https://openalex.org/keywords/nuclear-physics",
+      "display_name": "nuclear physics",
+      "score": 0.603
+    },
+    {
+      "id": "https://openalex.org/keywords/particle-physics",
+      "display_name": "particle physics",
+      "score": 0.912
+    },
+    {
+      "id": "https://openalex.org/keywords/solid-state-physics",
+      "display_name": "solid state physics",
+      "score": 0.665
+    }
+  ],
+  "sustainable_development_goals": [],
+  "institution_awarded": [
+    {
+      "id": "https://openalex.org/I135140700",
+      "display_name": "University of Bonn",
+      "ror": "https://ror.org/041nas322",
+      "country_code": "DE",
+      "type": "education",
+      "lineage": [
+        "https://openalex.org/I135140700"
+      ]
+    }
+  ],
+  "updated_date": "2026-12-10T00:01:01.000Z",
+  "created_date": "2026-07-13T04:19:57.000Z"
+}

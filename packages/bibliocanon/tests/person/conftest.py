@@ -48,17 +48,22 @@ def wikidata_persons() -> dict[str, WikidataPerson]:
 
 
 def wikidata_persons_of(name: str) -> dict[str, WikidataPerson]:
+    """One parsed item per Wikidata QID; an ORCID can sit on two items."""
+    return wikidata_persons_of_rows(load(f"wikidata/{name}")["results"]["bindings"])
+
+
+def wikidata_persons_of_rows(rows: list[dict]) -> dict[str, WikidataPerson]:
     grouped: dict[str, list[dict]] = {}
-    for row in load(f"wikidata/{name}")["results"]["bindings"]:
+    for row in rows:
         grouped.setdefault(row["item"]["value"], []).append(row)
     found = {}
-    for rows in grouped.values():
+    for item_rows in grouped.values():
         typed = [
             {
                 name: SparqlBindingValue.model_validate(value)
                 for name, value in row.items()
             }
-            for row in rows
+            for row in item_rows
         ]
         person = person_from_rows(typed)
         assert person is not None

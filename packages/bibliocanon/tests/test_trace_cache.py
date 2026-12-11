@@ -8,6 +8,9 @@ from pathlib import Path
 
 import httpx
 import pytest
+from bibliofabric.crossref.models import Work as CrossrefWork
+from bibliofabric.datacite import DataCiteDoi
+from bibliofabric.openalex.models import Work as OpenAlexWork
 from pytest_httpx import HTTPXMock
 
 from bibliocanon import (
@@ -23,10 +26,10 @@ from bibliocanon import (
     explain_all,
     join_evidence,
 )
-from bibliocanon.model import Link, LinkKind
-from bibliocanon.record import SourceRecord
+from bibliocanon.adapters.work.crossref import to_record as crossref_to_record
+from bibliocanon.adapters.work.datacite import to_record as datacite_to_record
+from bibliocanon.adapters.work.openalex import to_record as openalex_to_record
 from bibliocanon.resolver import Resolver, SourceFailure
-from bibliocanon.work import WorkFacts
 
 FIXTURES = Path(__file__).parent / "fixtures" / "work"
 OAI_FIXTURES = FIXTURES / "oai"
@@ -40,17 +43,21 @@ def _fixture(path: str) -> dict:
     return json.loads((FIXTURES / path).read_text())
 
 
-def _record(
-    source: str, record_id: str, same: list[Pid], response_id: int | None = None
-) -> SourceRecord:
-    return SourceRecord(
-        source=source,
-        record_id=record_id,
-        fetched_at=datetime(2026, 12, 11, tzinfo=UTC),
-        facts=WorkFacts(title="A title"),
-        links=[Link(kind=LinkKind.SAME, pid=pid) for pid in same],
-        response_id=response_id,
-    )
+FETCHED = datetime(2026, 12, 11, tzinfo=UTC)
+
+
+def _work_record(name: str):
+    """Parse a real fixture payload with the real adapter; no shortcuts."""
+    path = FIXTURES / name
+    payload = json.loads(path.read_text())
+    if name.startswith("crossref/"):
+        model = CrossrefWork.model_validate(payload.get("message", payload))
+        return crossref_to_record(model, fetched_at=FETCHED)
+    if name.startswith("openalex/"):
+        model = OpenAlexWork.model_validate(payload)
+        return openalex_to_record(model, fetched_at=FETCHED)
+    model = DataCiteDoi.model_validate(payload["data"])
+    return datacite_to_record(model, fetched_at=FETCHED)
 
 
 async def test_cache_reuse_skips_http_and_emits_cached_asks(
@@ -306,35 +313,50 @@ def test_explain_sentences() -> None:
 
 
 def test_join_evidence_lists_shared_identifiers() -> None:
-    doi = Pid.of("doi", DOI)
-    arxiv = Pid.of("arxiv", "2401.12345")
-    assert doi is not None and arxiv is not None
+    # The Crossref and OpenAlex records of PeerJ 4375 share the article DOI;
+    # two copies of the same DataCite record share all of their identifiers.
+    datacite = _work_record("datacite/zenodo-funding-cc-by-nc.json")
     edges = join_evidence(
         [
-            _record("crossref", "one", [doi]),
-            _record("openalex", "two", [doi, arxiv]),
-            _record("datacite", "three", [arxiv]),
-            _record("datacite", "three", [arxiv]),
+            _work_record("crossref/peerj.4375.json"),
+            _work_record("openalex/peerj.4375.json"),
+            datacite,
+            datacite,
         ]
     )
-    assert {(edge.left, edge.right, edge.pid.scheme) for edge in edges} == {
-        ("crossref:one", "openalex:two", "doi"),
-        ("datacite:three", "openalex:two", "arxiv"),
-    }
+    assert {edge.pid.scheme for edge in edges} == {"doi"}
+    crossref_openalex = [
+        edge
+        for edge in edges
+        if edge.left.startswith("crossref:") and edge.right.startswith("openalex:")
+    ]
+    assert len(crossref_openalex) == 1
+    assert crossref_openalex[0].pid.scheme == "doi"
+    # The DataCite copy pair shares its three DOI links; its arXiv links
+    # carry a related, not a same, kind and do not join.
+    # Two copies of one record share a single record key, so they add no
+    # edges, and the DataCite DOIs match nothing else in the list.
+    assert len(edges) == 1
 
 
 def test_join_evidence_without_shared_identifiers() -> None:
-    doi = Pid.of("doi", DOI)
-    assert doi is not None
-    assert join_evidence([_record("crossref", "one", [doi])]) == []
+    assert (
+        join_evidence(
+            [
+                _work_record("crossref/peerj.4375.json"),
+                _work_record("datacite/4tu-dataset-handle.json"),
+            ]
+        )
+        == []
+    )
 
 
 def test_store_forget_and_stats() -> None:
-    doi = Pid.of("doi", DOI)
-    assert doi is not None
+    record = _work_record("datacite/4tu-dataset-handle.json")
+    doi = record.links[0].pid
     with Store() as store:
         response_id = store.add_response(
-            "crossref",
+            "datacite",
             httpx.Response(
                 200,
                 content=b"{}",
@@ -342,14 +364,14 @@ def test_store_forget_and_stats() -> None:
                 request=httpx.Request("GET", "https://api.crossref.org/works/x"),
             ),
         )
-        store.add_records([_record("crossref", "one", [doi], response_id)])
+        store.add_records([record])
         store.add_ask(
-            source="crossref",
+            source="datacite",
             entity=str(EntityKind.WORK),
             scheme=doi.scheme,
             value=doi.value,
             outcome="found",
-            record_keys=[("crossref", "work", "one")],
+            record_keys=[("datacite", "work", record.record_id)],
             response_ids=[response_id],
             asked_at=datetime(2026, 12, 10, tzinfo=UTC),
         )
@@ -359,17 +381,17 @@ def test_store_forget_and_stats() -> None:
         assert stats["asks"] == 1
         sources = stats["sources"]
         assert isinstance(sources, dict)
-        assert sources == {"crossref": {"responses": 1, "records": 1, "asks": 1}}
+        assert sources == {"datacite": {"responses": 1, "records": 1, "asks": 1}}
 
         removed = store.forget(
-            source="crossref", older_than=datetime(2026, 12, 11, tzinfo=UTC)
+            source="datacite", older_than=datetime(2026, 12, 11, tzinfo=UTC)
         )
         assert removed == 1
         assert store.stats()["asks"] == 0
         assert store.stats()["records"] == 1
 
         assert store.forget(source="nobody") == 0
-        assert store.forget(source="crossref") == 3
+        assert store.forget(source="datacite") == 4
         assert store.stats() == {
             "responses": 0,
             "records": 0,
@@ -382,11 +404,9 @@ def test_store_forget_and_stats() -> None:
 
 
 def test_store_forget_keeps_recent_rows() -> None:
-    doi = Pid.of("doi", DOI)
-    assert doi is not None
     with Store() as store:
-        store.add_records([_record("crossref", "one", [doi])])
+        store.add_records([_work_record("datacite/4tu-dataset-handle.json")])
         assert store.forget(older_than=datetime(2026, 12, 11, tzinfo=UTC)) == 0
         assert store.stats()["records"] == 1
         assert store.forget(kind=EntityKind.PERSON) == 0
-        assert store.forget(kind=EntityKind.WORK) == 2
+        assert store.forget(kind=EntityKind.WORK) == 3

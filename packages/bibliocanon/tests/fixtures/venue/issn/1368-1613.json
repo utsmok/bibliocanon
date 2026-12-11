@@ -1,0 +1,126 @@
+{
+  "record": {
+    "@context": {
+      "@base": "http://issn.org/resource/ISSN/1368-1613",
+      "@import": "https://raw.githubusercontent.com/sparna-git/issn-jsonld-context/main/issn-jsonld-context.json"
+    },
+    "alternateName": [],
+    "format": "medium:Online",
+    "hasCancelledISSN-L": [],
+    "hasIncorrectISSN": [],
+    "id": "",
+    "identifiedBy": {
+      "#ISSN": {
+        "hasCancelledISSN": [],
+        "status": "idStatus:Valid",
+        "type": "bf:Issn",
+        "value": "1368-1613"
+      },
+      "#ISSN-L": {
+        "status": "idStatus:Valid",
+        "type": "bf:IssnL",
+        "value": "1368-1613"
+      },
+      "#KeyTitle": {
+        "mainTitle": {
+          "@language": "und-Latn",
+          "@value": "Information research"
+        },
+        "type": [
+          "bf:Identifier",
+          "bf:KeyTitle"
+        ],
+        "value": "Information research"
+      }
+    },
+    "identifier": "1368-1613",
+    "isPartOf": [
+      {
+        "id": "http://issn.org/resource/ISSN-L/1368-1613",
+        "identifiedBy": {
+          "#ISSN-L": {
+            "status": "idStatus:Valid",
+            "type": "bf:IssnL",
+            "value": "1368-1613"
+          }
+        }
+      }
+    ],
+    "issnBibo": "1368-1613",
+    "issnSchema": "1368-1613",
+    "mainEntityOf": {
+      "generatedBy": {
+        "created": "",
+        "generated": [
+          "#KeyTitle",
+          "#ISSN-L",
+          "#ISSN",
+          "#Record"
+        ],
+        "id": "#RecordCreation",
+        "type": "prov:Activity",
+        "wasAssociatedWith": "issnCenter:_2"
+      },
+      "id": "#Record",
+      "modified": "2025-01-16",
+      "status": "recordStatus:Register",
+      "type": "schema:CreativeWork",
+      "wasAttributedTo": {
+        "id": "issnCenter:_f",
+        "type": "schema:Organization"
+      }
+    },
+    "mainTitle": "Information research :",
+    "name": [
+      "Information research :",
+      "Information research"
+    ],
+    "spatial": [
+      "https://www.iso.org/obp/ui/#iso:code:3166:SE",
+      "https://id.loc.gov/vocabulary/countries/sw.html"
+    ],
+    "title": [
+      "#KeyTitle",
+      {
+        "mainTitle": {
+          "@language": "und-Latn",
+          "@value": "Information research :"
+        },
+        "type": "bf:Title"
+      }
+    ],
+    "type": [
+      "bf:Work",
+      "bf:Instance",
+      "schema:Periodical"
+    ],
+    "typeDct": "formofmaterial:a",
+    "url": [
+      "https://publicera.kb.se/ir"
+    ]
+  },
+  "issn_l": {
+    "@context": {
+      "@base": "http://issn.org/resource/ISSN-L/1368-1613",
+      "@import": "https://raw.githubusercontent.com/sparna-git/issn-jsonld-context/main/issn-jsonld-context.json"
+    },
+    "hasPart": [
+      {
+        "format": "medium:Online",
+        "id": "resource:ISSN/1368-1613",
+        "identifier": "1368-1613"
+      }
+    ],
+    "id": "",
+    "identifiedBy": {
+      "id": "resource:ISSN/1368-1613#ISSN-L",
+      "status": "idStatus:Valid",
+      "type": "bf:IssnL",
+      "value": "1368-1613"
+    },
+    "type": [
+      "bf:Instance",
+      "bf:Work"
+    ]
+  }
+}

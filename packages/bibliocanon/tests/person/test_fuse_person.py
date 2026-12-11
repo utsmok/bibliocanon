@@ -8,15 +8,7 @@ from bibliocanon.adapters.person.orcid import to_record as orcid_to_record
 from bibliocanon.adapters.person.wikidata import to_record as wikidata_to_record
 from bibliocanon.discrepancies import discrepancies
 from bibliocanon.fusion import fuse
-from bibliocanon.model import (
-    Affiliation,
-    ConflictLevel,
-    Link,
-    LinkKind,
-    OrgRef,
-    PartialDate,
-    Pid,
-)
+from bibliocanon.model import ConflictLevel, PartialDate
 from bibliocanon.person import Person, PersonFacts
 from bibliocanon.record import SourceRecord
 
@@ -31,6 +23,7 @@ from .conftest import (
     openalex_authors,
     orcid_record,
     wikidata_persons,
+    wikidata_persons_of_rows,
 )
 
 
@@ -121,53 +114,31 @@ def test_affiliations_of_one_org_and_relation_merge() -> None:
         "Associate Professor",
         "Assistant Professor",
     }
-    other = SourceRecord(
-        source="openalex",
-        record_id="A5100779393",
-        fetched_at=FETCHED_AT,
-        links=[Link(kind=LinkKind.SAME, pid=Pid(scheme="orcid", value=SCHUBERTH))],
-        facts=PersonFacts(
-            affiliations=[
-                Affiliation(
-                    org=OrgRef(name="University of Twente", ror="006hf6230"),
-                    relation="affiliation",
-                    start=PartialDate(year=2010),
-                )
-            ]
-        ),
-    )
+    other = openalex_to_record(openalex_authors(SCHUBERTH)[0], fetched_at=FETCHED_AT)
     [fused] = fuse([orcid, other])
     assert isinstance(fused, Person)
-    # OpenAlex's generic "affiliation" for the same organization joins the
-    # first employment entry: its dates fill in, the relation stays.
+    # OpenAlex's generic "affiliation" for Twente (years 2016 to 2026) joins
+    # the first employment entry: its dates fill in, the relation stays.
     merged = [
         affiliation
         for affiliation in fused.affiliations or []
-        if affiliation.org.ror == "006hf6230" and affiliation.relation == "employment"
+        if affiliation.org.name == "University of Twente"
+        and affiliation.relation == "employment"
     ]
-    assert len(merged) == 2
+    assert len(merged) == 3
     assert merged[0].sources == ["orcid", "openalex"]
     assert merged[0].role is None
-    assert merged[0].start == PartialDate(year=2010)
+    assert merged[0].start == PartialDate(year=2016)
+    assert merged[0].end == PartialDate(year=2026)
+    assert merged[1].sources == ["orcid"]
 
 
 def test_name_only_tie_joins_the_same_org_with_a_ror_id() -> None:
     orcid = orcid_to_record(orcid_record(SCHUBERTH), fetched_at=FETCHED_AT)
-    other = SourceRecord(
-        source="wikidata",
-        record_id="Q123",
-        fetched_at=FETCHED_AT,
-        links=[Link(kind=LinkKind.SAME, pid=Pid(scheme="orcid", value=SCHUBERTH))],
-        facts=PersonFacts(
-            affiliations=[
-                Affiliation(
-                    org=OrgRef(name="University of Twente", ror="006hf6230"),
-                    relation="employment",
-                )
-            ]
-        ),
+    wikidata = wikidata_to_record(
+        wikidata_persons()["Q87722142"], fetched_at=FETCHED_AT
     )
-    [fused] = fuse([orcid, other])
+    [fused] = fuse([orcid, wikidata])
     assert isinstance(fused, Person)
     employment = [
         affiliation
@@ -175,12 +146,26 @@ def test_name_only_tie_joins_the_same_org_with_a_ror_id() -> None:
         if affiliation.org.name == "University of Twente"
         and affiliation.relation == "employment"
     ]
-    # Three ORCID tenures stay separate; the Wikidata tie joins the first
-    # and its ROR id fills the name-only assistant professorship row.
+    # Three ORCID tenures stay separate; the Wikidata employer tie (P108)
+    # joins the first and its ROR id fills the name-only current row.
     assert len(employment) == 3
     assert employment[0].sources == ["orcid", "wikidata"]
     assert employment[0].org.ror == "006hf6230"
-    assert employment[2].org.ror is None
+    assert employment[1].sources == ["orcid"]
+    # The Wikidata item also names the doctoral employer with a ROR id the
+    # ORCID record lacks (RINGGOLD only), and it fills that entry too.
+    wuerzburg = [
+        affiliation
+        for affiliation in fused.affiliations or []
+        if "Würzburg" in (affiliation.org.name or "")
+        and affiliation.relation == "employment"
+    ]
+    # ORCID writes the German name without a ROR id; Wikidata's English name
+    # carries one. Different names keep the entries apart (union).
+    assert len(wuerzburg) == 2
+    by_source = {affiliation.sources[0]: affiliation for affiliation in wuerzburg}
+    assert by_source["wikidata"].org.ror == "00fbnyb24"
+    assert by_source["orcid"].org.ror is None
 
 
 def test_orcid_credit_name_is_the_display_name() -> None:
@@ -250,18 +235,30 @@ def test_crosswalk_identifiers_reach_the_canonical_record() -> None:
 
 
 def test_identity_conflict_on_two_same_orcids() -> None:
-    """A record that carries a second SAME orcid is reported, not joined."""
-    other = orcid_to_record(orcid_record(WANG), fetched_at=FETCHED_AT)
-    swapped = other.model_copy(update={"links": list(other.links)})
-    # forge a record that claims another person's ORCID alongside Wang's data
-    swapped.links.append(
-        Link(
-            kind=LinkKind.SAME,
-            pid=Pid(scheme="orcid", value=WANG.replace("592", "591")),
-        )
+    """An item that carries a second ORCID iD is reported, not joined.
+
+    Wikidata items can carry two P496 statements after an upstream merge;
+    the adapter maps both, clustering refuses to join them with the ORCID
+    record, and the conflict names the records involved.
+    """
+    rows = load("wikidata/orcids.json")["results"]["bindings"]
+    extra = {
+        "item": {"type": "uri", "value": "http://www.wikidata.org/entity/Q87722142"},
+        "orcid": {"type": "literal", "value": WANG},
+        "itemLabel": {"type": "literal", "value": "Florian Schuberth"},
+    }
+    grouped: dict[str, list[dict]] = {}
+    for row in [*rows, extra]:
+        grouped.setdefault(row["item"]["value"], []).append(row)
+    record = wikidata_to_record(
+        wikidata_persons_of_rows([*rows, extra])["Q87722142"],
+        fetched_at=FETCHED_AT,
     )
-    fused = fuse(wang_records() + [swapped])
+    fused = fuse(
+        [orcid_to_record(orcid_record(SCHUBERTH), fetched_at=FETCHED_AT), record]
+    )
     conflicts = [c for entity in fused for c in entity.identity_conflicts]
     assert conflicts
     assert conflicts[0].scheme == "orcid"
-    assert len(conflicts[0].values) == 2
+    assert set(conflicts[0].values) == {SCHUBERTH, WANG}
+    assert "wikidata:Q87722142" in conflicts[0].records
