@@ -164,6 +164,30 @@ full-text locations. A repository record without a DOI stays its own work.
 Pass `enrich=False` to fuse the harvested records without asking other
 sources.
 
+### CERIF repositories
+
+Dutch CRIS repositories such as Pure expose the OpenAIRE CERIF-XML profile
+under the `oai_cerif_openaire` metadata prefix. That format carries
+structured authors with ORCID iDs and affiliations, funding, DOIs, handles,
+and open-access statements that Dublin Core cannot. For those repositories,
+pass the prefix:
+
+```python
+works = await canon.harvest(
+    "https://ris.utwente.nl/ws/oai",
+    metadata_prefix="oai_cerif_openaire",
+    set_spec="openaire_cris_publications",
+    limit=100,
+)
+```
+
+`oai_dc` stays the default prefix for every repository. Under the CERIF
+prefix, publications become works, products (datasets and software) become
+works of that type, and person and organisation-unit records become person
+and organization records; a project record is logged and skipped, because
+projects come from the dedicated project sources. COAR resource type URIs
+map to the canonical work types, and COAR access right URIs set `is_oa`.
+
 ## Keep the raw data and re-fuse offline
 
 With a store, `Canon` saves every HTTP response body and every source record

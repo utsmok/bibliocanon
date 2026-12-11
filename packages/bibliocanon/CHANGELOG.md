@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-11
+
+### Added
+
+- `metadata_prefix="oai_cerif_openaire"` in `Canon.harvest`, `harvest`, and
+  `get_records`: OpenAIRE CERIF-XML records (Dutch CRIS repositories such as
+  Pure) map to works with structured authors, ORCID iDs, affiliations,
+  venue with ISSNs, volume, issue, pages, publisher, funding, COAR types
+  and access rights, and DOI/handle/PMCID identifiers. Person and
+  organisation-unit records map to person and organization records;
+  project records are skipped with a log line. `oai_dc` stays the default.
+
+### Changed
+
+- Requires bibliofabric 0.18.0 or later, which parses CERIF-XML.
+
 ## [0.1.0] - 2026-12-11
 
 ### Added

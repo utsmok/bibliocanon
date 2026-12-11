@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd https://www.openaire.eu/cerif-profile/1.2/ https://www.openaire.eu/schema/cris/1.2/openaire-cerif-profile.xsd">
+  <responseDate>2026-12-11T21:44:29Z</responseDate>
+  <request metadataPrefix="oai_cerif_openaire" set="publications:year2024" verb="ListRecords">https://ris.utwente.nl/ws/oai</request>
+  <ListRecords>
+    <record>
+      <header>
+        <identifier>oai:ris.utwente.nl:publications/ab47c73e-9350-4de5-8b8d-56de0e8b6a9b</identifier>
+        <datestamp>2026-11-13T05:40:45Z</datestamp>
+        <setSpec>publications:all</setSpec>
+        <setSpec>publications:withFiles</setSpec>
+        <setSpec>publications:year2024</setSpec>
+        <setSpec>publications:year2024:withFiles</setSpec>
+      </header>
+      <metadata>
+        <cerif:Publication xmlns:sc="https://www.openaire.eu/cerif-profile/vocab/OpenAIRE_Service_Compatibility" xmlns:ar="http://purl.org/coar/access_right" xmlns:pubt="https://www.openaire.eu/cerif-profile/vocab/COAR_Publication_Types" xmlns:prot="https://www.openaire.eu/cerif-profile/vocab/COAR_Product_Types" xmlns:funt="https://www.openaire.eu/cerif-profile/vocab/OpenAIRE_Funding_Types" xmlns:patt="https://www.openaire.eu/cerif-profile/vocab/COAR_Patent_Types" xmlns:cerif="https://www.openaire.eu/cerif-profile/1.2/" id="publications/ab47c73e-9350-4de5-8b8d-56de0e8b6a9b">
+          <pubt:Type xmlns:pure="https://pure.elsevier.com/schema/extensions/oai_cerif_openaire" pure:peerReviewed="true" pure:publicationCategory="/dk/atira/pure/researchoutput/category/academic">http://purl.org/coar/resource_type/c_6501</pubt:Type>
+          <cerif:Language>en</cerif:Language>
+          <cerif:Title xml:lang="en">More than mundane matters</cerif:Title>
+          <cerif:Subtitle xml:lang="en">an exploration of how schools organize professional learning teams</cerif:Subtitle>
+          <cerif:PublishedIn>
+            <cerif:Publication id="29bc79a6-bf50-448b-a8de-b0b55953652d">
+              <pubt:Type>http://purl.org/coar/resource_type/c_0640</pubt:Type>
+              <cerif:Title xml:lang="en">International journal of leadership in education</cerif:Title>
+            </cerif:Publication>
+          </cerif:PublishedIn>
+          <cerif:PublicationDate>2024-01-02</cerif:PublicationDate>
+          <cerif:Volume>27</cerif:Volume>
+          <cerif:Issue>1</cerif:Issue>
+          <cerif:StartPage>1</cerif:StartPage>
+          <cerif:EndPage>20</cerif:EndPage>
+          <cerif:DOI>10.1080/13603124.2020.1790668</cerif:DOI>
+          <cerif:ISSN medium="http://issn.org/vocabularies/Medium#Print">1360-3124</cerif:ISSN>
+          <cerif:ISSN medium="http://issn.org/vocabularies/Medium#Online">1464-5092</cerif:ISSN>
+          <cerif:URL>https://research.utwente.nl/en/publications/ab47c73e-9350-4de5-8b8d-56de0e8b6a9b</cerif:URL>
+          <cerif:Authors>
+            <cerif:Author>
+              <cerif:Person id="7c76d860-ed8e-4c5d-b359-0b68cacb3ec9">
+                <cerif:PersonName>
+                  <cerif:FamilyNames>Wolthuis</cerif:FamilyNames>
+                  <cerif:FirstNames>Fenna</cerif:FirstNames>
+                </cerif:PersonName>
+              </cerif:Person>
+              <cerif:Affiliation>
+                <cerif:OrgUnit id="db43e9a0-fc93-43fa-8d51-6db95a03e8a9">
+                  <cerif:Acronym>RUG</cerif:Acronym>
+                  <cerif:Name xml:lang="en">University of Groningen</cerif:Name>
+                </cerif:OrgUnit>
+              </cerif:Affiliation>
+            </cerif:Author>
+            <cerif:Author>
+              <cerif:Person id="b5e7db91-825d-488f-80d6-477ba6740874">
+                <cerif:PersonName>
+                  <cerif:FamilyNames>Hubers</cerif:FamilyNames>
+                  <cerif:FirstNames>Mireille D.</cerif:FirstNames>
+                </cerif:PersonName>
+              </cerif:Person>
+              <cerif:Affiliation>
+                <cerif:OrgUnit id="35290573-5ca6-4e62-819c-cf1509e238f3">
+                  <cerif:Name xml:lang="en">Professional Learning &amp; Technology</cerif:Name>
+                </cerif:OrgUnit>
+              </cerif:Affiliation>
+            </cerif:Author>
+            <cerif:Author>
+              <cerif:Person>
+                <cerif:PersonName>
+                  <cerif:FamilyNames>de Vries</cerif:FamilyNames>
+                  <cerif:FirstNames>Siebrich</cerif:FirstNames>
+                </cerif:PersonName>
+              </cerif:Person>
+            </cerif:Author>
+            <cerif:Author>
+              <cerif:Person>
+                <cerif:PersonName>
+                  <cerif:FamilyNames>van Veen</cerif:FamilyNames>
+                  <cerif:FirstNames>Klaas</cerif:FirstNames>
+                </cerif:PersonName>
+              </cerif:Person>
+            </cerif:Author>
+          </cerif:Authors>
+          <cerif:Publishers>
+            <cerif:Publisher>
+              <cerif:OrgUnit>
+                <cerif:Name xml:lang="en">Routledge</cerif:Name>
+              </cerif:OrgUnit>
+            </cerif:Publisher>
+          </cerif:Publishers>
+          <cerif:License scheme="/dk/atira/pure/core/document/licenses">cc_by_nc_nd</cerif:License>
+          <cerif:Abstract xml:lang="en">&lt;p&gt;Organizational tasks and processes are preconditions for organizing professional learning teams but are often neglected in research. In nine schools, we examined which organizational tasks and processes were set up for lesson study, a form of a professional learning team, and in what way. Schools set up three organizational tasks and processes: recruiting participants, giving credit for time-investment, and scheduling meetings. Recruitment of participants was sometimes difficult when potential participants worked autonomously within their departments or teams. Credit for time-investment was often constrained as schools gave credit in a way that made lesson study an additional workload. Scheduling meetings was very challenging. The scheduled meetings were considered satisfactory in only one school. Here, the school leader collaborated and communicated with her teachers to plan useful and uninterrupted meetings in the timetable. Our results show that organizational work is not mundane and simple but complex and vital for embedding professional development in schools.&lt;/p&gt;</cerif:Abstract>
+          <cerif:Status scheme="/dk/atira/pure/researchoutput/status">published</cerif:Status>
+          <cerif:OriginatesFrom>
+            <cerif:Funding>
+              <cerif:Description xml:lang="en">This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.</cerif:Description>
+            </cerif:Funding>
+          </cerif:OriginatesFrom>
+          <ar:Access>http://purl.org/coar/access_right/c_abf2</ar:Access>
+          <cerif:FileLocations>
+            <cerif:Medium>
+              <cerif:Type scheme="/dk/atira/pure/researchoutput/electronicversion/versiontype">publishersversion</cerif:Type>
+              <cerif:Title xml:lang="en">Wolthuis_2020_More_than_mundane_matters_an_explor.pdf</cerif:Title>
+              <cerif:URI>https://research.utwente.nl/files/240017890/Wolthuis_2020_More_than_mundane_matters_an_explor.pdf</cerif:URI>
+              <cerif:MimeType>application/pdf</cerif:MimeType>
+              <cerif:Size>685463</cerif:Size>
+              <ar:Access>http://purl.org/coar/access_right/c_abf2</ar:Access>
+              <cerif:License scheme="/dk/atira/pure/core/document/licenses">cc_by_nc_nd</cerif:License>
+            </cerif:Medium>
+          </cerif:FileLocations>
+        </cerif:Publication>
+      </metadata>
+    </record>
+    <record>
+      <header>
+        <identifier>oai:ris.utwente.nl:publications/d62946a8-18e6-4b94-98e5-bc86bda0c80f</identifier>
+        <datestamp>2026-11-13T07:56:41Z</datestamp>
+        <setSpec>publications:all</setSpec>
+        <setSpec>publications:withFiles</setSpec>
+        <setSpec>publications:year2024</setSpec>
+        <setSpec>publications:year2024:withFiles</setSpec>
+      </header>
+      <metadata>
+        <cerif:Publication xmlns:sc="https://www.openaire.eu/cerif-profile/vocab/OpenAIRE_Service_Compatibility" xmlns:ar="http://purl.org/coar/access_right" xmlns:pubt="https://www.openaire.eu/cerif-profile/vocab/COAR_Publication_Types" xmlns:prot="https://www.openaire.eu/cerif-profile/vocab/COAR_Product_Types" xmlns:funt="https://www.openaire.eu/cerif-profile/vocab/OpenAIRE_Funding_Types" xmlns:patt="https://www.openaire.eu/cerif-profile/vocab/COAR_Patent_Types" xmlns:cerif="https://www.openaire.eu/cerif-profile/1.2/" id="publications/d62946a8-18e6-4b94-98e5-bc86bda0c80f">
+          <pubt:Type xmlns:pure="https://pure.elsevier.com/schema/extensions/oai_cerif_openaire" pure:peerReviewed="true" pure:publicationCategory="/dk/atira/pure/researchoutput/category/academic">http://purl.org/coar/resource_type/c_6501</pubt:Type>
+          <cerif:Language>en</cerif:Language>
+          <cerif:Title xml:lang="en">Categorizing Behavioral and Formed Concepts in Sports Marketing Research</cerif:Title>
+          <cerif:Subtitle xml:lang="en"></cerif:Subtitle>
+          <cerif:PublishedIn>
+            <cerif:Publication id="47dbda2d-d316-4e71-b4df-2d9507b5e7ad">
+              <pubt:Type>http://purl.org/coar/resource_type/c_0640</pubt:Type>
+              <cerif:Title xml:lang="en">International journal of sports marketing &amp; sponsorship</cerif:Title>
+            </cerif:Publication>
+          </cerif:PublishedIn>
+          <cerif:PublicationDate>2024-03-19</cerif:PublicationDate>
+          <cerif:Volume>25</cerif:Volume>
+          <cerif:Issue>2</cerif:Issue>
+          <cerif:StartPage>310</cerif:StartPage>
+          <cerif:EndPage>329</cerif:EndPage>
+          <cerif:DOI>10.1108/IJSMS-10-2022-0188</cerif:DOI>
+          <cerif:SCP-Number>85184465946</cerif:SCP-Number>
+          <cerif:ISSN medium="http://issn.org/vocabularies/Medium#Print">1464-6668</cerif:ISSN>
+          <cerif:URL>https://research.utwente.nl/en/publications/d62946a8-18e6-4b94-98e5-bc86bda0c80f</cerif:URL>
+          <cerif:Authors>
+            <cerif:Author>
+              <cerif:Person id="4487c59c-5bbc-4310-ab8e-e95d63fefe8e">
+                <cerif:PersonName>
+                  <cerif:FamilyNames>Müller</cerif:FamilyNames>
+                  <cerif:FirstNames>Tobias</cerif:FirstNames>
+                </cerif:PersonName>
+              </cerif:Person>
+              <cerif:Affiliation>
+                <cerif:OrgUnit id="798c7325-9410-418f-ab22-d7e35ac56b9c">
+                  <cerif:Acronym>Product—Market Relations</cerif:Acronym>
+                  <cerif:Name xml:lang="en">Product–Market Relations</cerif:Name>
+                </cerif:OrgUnit>
+              </cerif:Affiliation>
+            </cerif:Author>
+            <cerif:Author>
+              <cerif:Person id="ffd495e2-f84b-4331-bce9-1c1de6c853f2">
+                <cerif:PersonName>
+                  <cerif:FamilyNames>Schuberth</cerif:FamilyNames>
+                  <cerif:FirstNames>Florian</cerif:FirstNames>
+                </cerif:PersonName>
+              </cerif:Person>
+              <cerif:Affiliation>
+                <cerif:OrgUnit id="798c7325-9410-418f-ab22-d7e35ac56b9c">
+                  <cerif:Acronym>Product—Market Relations</cerif:Acronym>
+                  <cerif:Name xml:lang="en">Product–Market Relations</cerif:Name>
+                </cerif:OrgUnit>
+              </cerif:Affiliation>
+            </cerif:Author>
+            <cerif:Author>
+              <cerif:Person id="1df86f3d-d193-4c42-8853-636b510e4095">
+                <cerif:PersonName>
+                  <cerif:FamilyNames>Henseler</cerif:FamilyNames>
+                  <cerif:FirstNames>Jörg</cerif:FirstNames>
+                </cerif:PersonName>
+              </cerif:Person>
+              <cerif:Affiliation>
+                <cerif:OrgUnit id="798c7325-9410-418f-ab22-d7e35ac56b9c">
+                  <cerif:Acronym>Product—Market Relations</cerif:Acronym>
+                  <cerif:Name xml:lang="en">Product–Market Relations</cerif:Name>
+                </cerif:OrgUnit>
+              </cerif:Affiliation>
+            </cerif:Author>
+          </cerif:Authors>
+          <cerif:Publishers>
+            <cerif:Publisher>
+              <cerif:OrgUnit>
+                <cerif:Name xml:lang="en">Emerald</cerif:Name>
+              </cerif:OrgUnit>
+            </cerif:Publisher>
+          </cerif:Publishers>
+          <cerif:License scheme="/dk/atira/pure/core/document/licenses">cc_by</cerif:License>
+          <cerif:Keyword xml:lang="en">UT-Hybrid-D</cerif:Keyword>
+          <cerif:Keyword xml:lang="en">Behavioral concept</cerif:Keyword>
+          <cerif:Keyword xml:lang="en">Emergent variable</cerif:Keyword>
+          <cerif:Keyword xml:lang="en">Composite model</cerif:Keyword>
+          <cerif:Keyword xml:lang="en">Measurement</cerif:Keyword>
+          <cerif:Keyword xml:lang="en">Latent variable</cerif:Keyword>
+          <cerif:Keyword xml:lang="en">Formed concept</cerif:Keyword>
+          <cerif:Abstract xml:lang="en">&lt;p&gt;Purpose: Sports marketing and sponsorship research is located at the intersection of behavioral and design research, which means that it analyzes the current world and shapes a future world. This dual focus poses challenges for formulating and testing theories of sports marketing.&lt;/p&gt;&lt;p&gt;Design/methodology/approach: This article develops criteria for categorizing theoretical concepts as either behavioral or formed as different ways of expressing ideas of sports marketing research. It emphasizes the need for clear concept categorization for proper operationalization and applies these criteria to selected theoretical concepts of sports marketing and sponsorship research.&lt;/p&gt;&lt;p&gt;Findings: The study defines three criteria to categorize theoretical concepts, namely (1) the guiding idea of research, (2) the role of observed variables, and (3) the relationship among observed variables. Applying these criteria to concepts of sports marketing research manifests the relevance of categorizing theoretical concepts as either behavioral or formed to operationalize concepts correctly.&lt;/p&gt;&lt;p&gt;Originality/value: This study is the first in sports marketing to clearly categorize theoretical concepts as either behavioral or formed, and to formulate guidelines on how to differentiate behavioral concepts from formed concepts.&lt;/p&gt;</cerif:Abstract>
+          <cerif:Status scheme="/dk/atira/pure/researchoutput/status">published</cerif:Status>
+          <ar:Access>http://purl.org/coar/access_right/c_abf2</ar:Access>
+          <cerif:FileLocations>
+            <cerif:Medium>
+              <cerif:Type scheme="/dk/atira/pure/researchoutput/electronicversion/versiontype">publishersversion</cerif:Type>
+              <cerif:Title xml:lang="en">10-1108_IJSMS-10-2022-0188.pdf</cerif:Title>
+              <cerif:URI>https://research.utwente.nl/files/352064085/10-1108_IJSMS-10-2022-0188.pdf</cerif:URI>
+              <cerif:MimeType>application/pdf</cerif:MimeType>
+              <cerif:Size>307678</cerif:Size>
+              <ar:Access>http://purl.org/coar/access_right/c_abf2</ar:Access>
+              <cerif:License scheme="/dk/atira/pure/core/document/licenses">cc_by</cerif:License>
+            </cerif:Medium>
+          </cerif:FileLocations>
+        </cerif:Publication>
+      </metadata>
+    </record>
+    
+    <resumptionToken cursor="0" completeListSize="4932">oai_cerif_openaire/4932/583623334/100/0/324821262/publications:year2024/x/x</resumptionToken>
+  </ListRecords>
+</OAI-PMH>

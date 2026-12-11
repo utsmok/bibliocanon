@@ -1,6 +1,6 @@
 [project]
 name = "bibliocanon"
-version = "0.1.0"
+version = "0.2.0"
 description = "Fuse the records of many bibliofabric clients into one typed canonical work with per-field provenance"
 readme = "README.md"
 authors = [
@@ -20,7 +20,7 @@ classifiers = [
 ]
 requires-python = ">=3.12"
 dependencies = [
-    "bibliofabric>=0.17.0",
+    "bibliofabric>=0.18.0",
     "httpx>=0.27.0",
     "pydantic>=2.9.0",
 ]

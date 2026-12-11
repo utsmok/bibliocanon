@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd https://www.openaire.eu/cerif-profile/1.2/ https://www.openaire.eu/schema/cris/1.2/openaire-cerif-profile.xsd">
+  <responseDate>2026-12-11T21:44:04Z</responseDate>
+  <request metadataPrefix="oai_cerif_openaire" set="openaire_cris_products" verb="ListRecords">https://ris.utwente.nl/ws/oai</request>
+  <ListRecords>
+    <record>
+      <header>
+        <identifier>oai:ris.utwente.nl:openaire_cris_products/abf8a6d1-ddad-4ce5-9fb1-cbb9b66f5c38</identifier>
+        <datestamp>2025-01-02T13:12:10Z</datestamp>
+        <setSpec>openaire_cris_products</setSpec>
+      </header>
+      <metadata>
+        <cerif:Product xmlns:sc="https://www.openaire.eu/cerif-profile/vocab/OpenAIRE_Service_Compatibility" xmlns:ar="http://purl.org/coar/access_right" xmlns:pubt="https://www.openaire.eu/cerif-profile/vocab/COAR_Publication_Types" xmlns:prot="https://www.openaire.eu/cerif-profile/vocab/COAR_Product_Types" xmlns:funt="https://www.openaire.eu/cerif-profile/vocab/OpenAIRE_Funding_Types" xmlns:patt="https://www.openaire.eu/cerif-profile/vocab/COAR_Patent_Types" xmlns:cerif="https://www.openaire.eu/cerif-profile/1.2/" id="openaire_cris_products/abf8a6d1-ddad-4ce5-9fb1-cbb9b66f5c38">
+          <prot:Type xmlns:pure="https://pure.elsevier.com/schema/extensions/oai_cerif_openaire" pure:publicationCategory="/dk/atira/pure/researchoutput/category/other">http://purl.org/coar/resource_type/c_7ad9</prot:Type>
+          <cerif:Name xml:lang="nl">Waarom de politie geen hoger opgeleiden kan vasthouden</cerif:Name>
+          <cerif:URL>https://research.utwente.nl/en/publications/abf8a6d1-ddad-4ce5-9fb1-cbb9b66f5c38</cerif:URL>
+          <cerif:Creators>
+            <cerif:Creator>
+              <cerif:Person id="7df076bf-0124-47e2-8c76-ca3b831f2dcb">
+                <cerif:PersonName>
+                  <cerif:FamilyNames>Meershoek</cerif:FamilyNames>
+                  <cerif:FirstNames>Augustinus J.J.</cerif:FirstNames>
+                </cerif:PersonName>
+              </cerif:Person>
+              <cerif:Affiliation>
+                <cerif:OrgUnit id="319aab64-efcd-4933-a3f7-9429ae8f2fdf">
+                  <cerif:Name xml:lang="en">Public Administration</cerif:Name>
+                </cerif:OrgUnit>
+              </cerif:Affiliation>
+            </cerif:Creator>
+          </cerif:Creators>
+          <cerif:Publishers>
+            <cerif:Publisher>
+              <cerif:OrgUnit>
+                <cerif:Name xml:lang="en">NRC</cerif:Name>
+              </cerif:OrgUnit>
+            </cerif:Publisher>
+          </cerif:Publishers>
+          <cerif:Keyword xml:lang="en">METIS-320992</cerif:Keyword>
+          <cerif:Keyword xml:lang="en">IR-103072</cerif:Keyword>
+          <ar:Access>http://purl.org/coar/access_right/c_abf2</ar:Access>
+        </cerif:Product>
+      </metadata>
+    </record>
+    <record>
+      <header>
+        <identifier>oai:ris.utwente.nl:openaire_cris_products/df1ca007-0ffe-4a1c-b7c3-99f768a4d08b</identifier>
+        <datestamp>2025-01-02T13:11:26Z</datestamp>
+        <setSpec>openaire_cris_products</setSpec>
+      </header>
+      <metadata>
+        <cerif:Product xmlns:sc="https://www.openaire.eu/cerif-profile/vocab/OpenAIRE_Service_Compatibility" xmlns:ar="http://purl.org/coar/access_right" xmlns:pubt="https://www.openaire.eu/cerif-profile/vocab/COAR_Publication_Types" xmlns:prot="https://www.openaire.eu/cerif-profile/vocab/COAR_Product_Types" xmlns:funt="https://www.openaire.eu/cerif-profile/vocab/OpenAIRE_Funding_Types" xmlns:patt="https://www.openaire.eu/cerif-profile/vocab/COAR_Patent_Types" xmlns:cerif="https://www.openaire.eu/cerif-profile/1.2/" id="openaire_cris_products/df1ca007-0ffe-4a1c-b7c3-99f768a4d08b">
+          <prot:Type xmlns:pure="https://pure.elsevier.com/schema/extensions/oai_cerif_openaire" pure:publicationCategory="/dk/atira/pure/researchoutput/category/other">http://purl.org/coar/resource_type/c_7ad9</prot:Type>
+          <cerif:Name xml:lang="und">Kleine middelbare scholen vaak helemaal niet beter</cerif:Name>
+          <cerif:URL>https://research.utwente.nl/en/publications/df1ca007-0ffe-4a1c-b7c3-99f768a4d08b</cerif:URL>
+          <cerif:Creators>
+            <cerif:Creator>
+              <cerif:Person id="f4dce188-9bfd-40a8-ac11-631f51325a66">
+                <cerif:PersonName>
+                  <cerif:FamilyNames>Luyten</cerif:FamilyNames>
+                  <cerif:FirstNames>Johannes W.</cerif:FirstNames>
+                </cerif:PersonName>
+              </cerif:Person>
+            </cerif:Creator>
+          </cerif:Creators>
+          <cerif:Publishers>
+            <cerif:Publisher>
+              <cerif:OrgUnit>
+                <cerif:Name xml:lang="en">RTL 4</cerif:Name>
+              </cerif:OrgUnit>
+            </cerif:Publisher>
+          </cerif:Publishers>
+          <cerif:Keyword xml:lang="en">IR-84065</cerif:Keyword>
+          <cerif:Keyword xml:lang="en">METIS-293598</cerif:Keyword>
+        </cerif:Product>
+      </metadata>
+    </record>
+    
+    <resumptionToken cursor="0" completeListSize="2461">oai_cerif_openaire/2461/583623334/100/0/5944224/openaire_cris_products/x/x</resumptionToken>
+  </ListRecords>
+</OAI-PMH>

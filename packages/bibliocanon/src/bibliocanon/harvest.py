@@ -12,6 +12,7 @@ from pydantic_settings import SettingsConfigDict
 
 from .adapters.venue.oai import oai_venue
 from .adapters.work.oai import SOURCE, oai_work
+from .adapters.work.oai_cerif import oai_cerif_record
 from .record import SourceRecord
 from .store import Store
 
@@ -59,14 +60,24 @@ def _client(endpoint: str) -> BaseApiClient:
     )
 
 
-def _work_record(
+def _source_record(
     record: OaiRecord, fetched_at: datetime, repository: str | None
 ) -> SourceRecord | None:
-    """The record as a work; deleted records and adapter failures are skipped."""
+    """The record as a source record of its entity kind.
+
+    Deleted records and adapter failures are skipped. Under ``oai_dc``
+    the adapter maps works; under ``oai_cerif_openaire`` the CERIF
+    adapter maps publications and products to works, and persons and
+    organisation units to their own kinds.
+    """
     header = record.header
     if header is None or header.deleted:
         return None
     try:
+        if record.cerif is not None:
+            return oai_cerif_record(
+                record, fetched_at=fetched_at, repository=repository
+            )
         return oai_work(record, fetched_at=fetched_at, repository=repository)
     except Exception as error:  # noqa: BLE001 - one bad record must not kill a harvest
         logger.warning("Skipping OAI record %s: %s", header.identifier, error)
@@ -87,9 +98,13 @@ async def harvest(
 
     The list starts with exactly one venue record from ``Identify``, whose
     repository name also stands in as the venue of works without a journal
-    in dc:source. Deleted records are skipped, and a record whose adapter
+    in dc:source. ``metadata_prefix`` is ``oai_dc`` by default; use
+    ``oai_cerif_openaire`` for repositories that speak the OpenAIRE CERIF
+    profile (Dutch CRIS systems such as Pure), which carries structured
+    authors, affiliations, funding, and identifiers that Dublin Core
+    cannot. Deleted records are skipped, and a record whose adapter
     raises is logged and skipped rather than ending the walk. ``limit``
-    caps the number of work records in the result; the venue record does
+    caps the number of records in the result; the venue record does
     not count. With a ``store``, every HTTP response goes in and each
     record keeps the id of the response that carried it.
     """
@@ -120,22 +135,24 @@ async def harvest(
         ):
             response_id = capture.latest() if capture is not None else None
             for item in page.records:
-                work = _work_record(item, fetched_at, repository)
-                if work is not None:
-                    work.response_id = response_id
-                    records.append(work)
+                item_record = _source_record(item, fetched_at, repository)
+                if item_record is not None:
+                    item_record.response_id = response_id
+                    records.append(item_record)
                     taken += 1
                 if limit is not None and taken >= limit:
                     return records
     return records
 
 
-async def get_records(endpoint: str, identifiers: list[str]) -> list[SourceRecord]:
+async def get_records(
+    endpoint: str, identifiers: list[str], *, metadata_prefix: str = "oai_dc"
+) -> list[SourceRecord]:
     """Fetch the named records via ``GetRecord``.
 
-    Unknown identifiers, deleted records, and records whose adapter raises
-    are logged and skipped, so the result can be shorter than
-    ``identifiers``.
+    ``metadata_prefix`` works as in :func:`harvest`. Unknown identifiers,
+    deleted records, and records whose adapter raises are logged and
+    skipped, so the result can be shorter than ``identifiers``.
     """
     records: list[SourceRecord] = []
     async with _client(endpoint) as client:
@@ -143,14 +160,14 @@ async def get_records(endpoint: str, identifiers: list[str]) -> list[SourceRecor
         fetched_at = datetime.now(UTC)
         for identifier in identifiers:
             try:
-                answer = await resource.get_record(identifier, "oai_dc")
+                answer = await resource.get_record(identifier, metadata_prefix)
             except Exception as error:  # noqa: BLE001 - same policy as harvest
                 logger.warning("Skipping OAI GetRecord %s: %s", identifier, error)
                 continue
             if answer.record is None:
                 logger.warning("Skipping OAI GetRecord %s: no record", identifier)
                 continue
-            record = _work_record(answer.record, fetched_at, None)
+            record = _source_record(answer.record, fetched_at, None)
             if record is not None:
                 records.append(record)
     return records
