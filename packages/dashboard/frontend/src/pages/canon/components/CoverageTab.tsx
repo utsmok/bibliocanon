@@ -16,14 +16,10 @@ interface CoverageTabProps {
  * without a value.
  */
 export function CoverageTab({ run }: CoverageTabProps) {
-  const rows = useMemo(() => {
-    const order = new Map(run.sources.map((source, index) => [source, index]));
-    return [...run.coverage].sort(
-      (left, right) =>
-        (order.get(left.field) ?? 0) - (order.get(right.field) ?? 0) ||
-        humanize(left.field).localeCompare(humanize(right.field)),
-    );
-  }, [run.coverage, run.sources]);
+  const rows = useMemo(
+    () => [...run.coverage].sort((left, right) => humanize(left.field).localeCompare(humanize(right.field))),
+    [run.coverage],
+  );
 
   function downloadGaps() {
     const csv = coverageGapsCsv(run.coverage, run.sources);

@@ -8,6 +8,7 @@ import { Input } from "../../../components/Input";
 import { Select } from "../../../components/Select";
 import type { Selection, FormValues } from "../../../lib/params";
 import { ParamField } from "./ParamField";
+import type { ClientPreset } from "../presets";
 
 /** Pseudo-resource value for the methods that live on the client itself. */
 export const CLIENT_METHODS = "__client__";
@@ -24,8 +25,11 @@ interface CallFormProps {
   values: FormValues;
   errors: Record<string, string>;
   cache: CacheControls;
+  /** One-click example calls for this client. */
+  presets: ClientPreset[];
   running: boolean;
   onSelectionChange: (next: { resource?: string | null; method?: string }) => void;
+  onApplyPreset: (preset: ClientPreset) => void;
   onValueChange: (name: string, value: string) => void;
   onCacheChange: (cache: CacheControls) => void;
   onRun: () => void;
@@ -38,8 +42,10 @@ export function CallForm({
   values,
   errors,
   cache,
+  presets,
   running,
   onSelectionChange,
+  onApplyPreset,
   onValueChange,
   onCacheChange,
   onRun,
@@ -50,6 +56,13 @@ export function CallForm({
       : (client.resources.find((resource) => resource.name === selection.resource)?.methods ?? []);
   const method = methods.find((entry) => entry.name === selection.method);
   const resource = client.resources.find((entry) => entry.name === selection.resource);
+  const shownPresets = presets.filter(
+    (preset) =>
+      preset.method !== null &&
+      !(preset.method === selection.method &&
+        (preset.resource ?? null) === selection.resource &&
+        JSON.stringify(preset.args) === JSON.stringify(selection.args)),
+  );
 
   return (
     <form
@@ -84,7 +97,27 @@ export function CallForm({
         {client.base_url !== null && client.base_url !== undefined && (
           <p className="font-mono text-micro text-muted">{client.base_url}</p>
         )}
+        {client.doc !== null && client.doc !== undefined && (
+          <p className="text-label text-muted">{client.doc.split(/\n\n+/)[0]}</p>
+        )}
       </div>
+
+      {shownPresets.length > 0 && (
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="text-label text-muted">Try:</span>
+          {shownPresets.map((preset, index) => (
+            <Button
+              key={`${preset.label}-${index}`}
+              variant="secondary"
+              size="sm"
+              type="button"
+              onClick={() => onApplyPreset(preset)}
+            >
+              {preset.label}
+            </Button>
+          ))}
+        </div>
+      )}
 
       <Field label="Resource" name="resource">
         <Select

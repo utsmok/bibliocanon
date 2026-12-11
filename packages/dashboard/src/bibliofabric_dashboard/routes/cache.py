@@ -16,9 +16,10 @@ async def get_cache(app: Request) -> CacheStats:
     stats = services(app).cache.stats()
     hooks = services(app).canon_cache
     if hooks is not None:
-        stats.buckets.extend(hooks.buckets())
+        canon_buckets = hooks.buckets()
+        stats.buckets.extend(canon_buckets)
         stats.buckets.sort(key=lambda bucket: (bucket.name, bucket.resource or ""))
-        stats.total_bytes += sum(bucket.bytes for bucket in hooks.buckets())
+        stats.total_bytes += sum(bucket.bytes for bucket in canon_buckets)
     return stats
 
 

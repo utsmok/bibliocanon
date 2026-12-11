@@ -7,6 +7,8 @@ import { SourceChip } from "../../../components/SourceMark";
 import { TableWrap, Table, Thead, Th, Tr, Td } from "../../../components/DataTable";
 import { sourceInfo } from "../../../lib/sources";
 import { formatNumber } from "../../../lib/format";
+import { safeHttpUrl } from "../links";
+import { ResolveLink } from "./ResolveLink";
 import {
   asArray,
   asString,
@@ -67,6 +69,17 @@ export function SourceTable({
 }) {
   const sources = metricSources(metrics, order);
   if (sources.length === 0) return null;
+  const rowsData = sources
+    .map((source) => {
+      const view = sourceMetrics(metrics, source);
+      if (view === null) return null;
+      const cells = columns.map((column) => column.get(view));
+      if (cells.every((cell) => cell === "" || cell === null || cell === undefined)) return null;
+      return { source, cells };
+    })
+    .filter((row): row is { source: string; cells: ReactNode[] } => row !== null);
+  // Metrics exist but none of this table's columns: no table at all.
+  if (rowsData.length === 0) return null;
   return (
     <TableWrap label="Values by source">
       <Table dense>
@@ -81,26 +94,20 @@ export function SourceTable({
           </Tr>
         </Thead>
         <tbody>
-          {sources.map((source) => {
-            const view = sourceMetrics(metrics, source);
-            if (view === null) return null;
-            const cells = columns.map((column) => column.get(view));
-            if (cells.every((cell) => cell === "" || cell === null || cell === undefined)) return null;
-            return (
-              <Tr key={source}>
-                <Td><SourceChip source={source} /></Td>
-                {cells.map((cell, index) => {
-                  const column = columns[index];
-                  if (column === undefined) return null;
-                  return (
-                    <Td key={column.label} className={column.align === "left" ? "" : "text-right tabular-nums"}>
-                      {cell}
-                    </Td>
-                  );
-                })}
-              </Tr>
-            );
-          })}
+          {rowsData.map(({ source, cells }) => (
+            <Tr key={source}>
+              <Td><SourceChip source={source} /></Td>
+              {cells.map((cell, index) => {
+                const column = columns[index];
+                if (column === undefined) return null;
+                return (
+                  <Td key={column.label} className={column.align === "left" ? "" : "text-right tabular-nums"}>
+                    {cell}
+                  </Td>
+                );
+              })}
+            </Tr>
+          ))}
         </tbody>
       </Table>
     </TableWrap>
@@ -133,23 +140,27 @@ export function CompareBySource({
   );
 }
 
-/** Name with ROR link and country; nothing renders when the reference is empty. */
+/** Name with ROR id (resolve in Canon; icon opens ror.org) and country. */
 export function OrgRefInline({ org }: { org: OrgRefView }) {
   return (
     <span className="inline-flex flex-wrap items-baseline gap-x-2">
       <span>{org.name ?? "Unknown organization"}</span>
-      {org.ror !== null && <IdentifierLink scheme="ror" value={org.ror} />}
+      {org.ror !== null && <ResolveLink scheme="ror" value={org.ror}><span className="font-mono text-label">{org.ror}</span></ResolveLink>}
       {org.country !== null && <span className="text-muted">{org.country}</span>}
     </span>
   );
 }
 
-/** Name with ORCID link; an unconfirmed ORCID is marked as such. */
+/** Name with ORCID id (resolve in Canon; icon opens orcid.org). An unconfirmed ORCID is marked as such. */
 export function PersonRefInline({ person }: { person: PersonRefView }) {
   return (
     <span className="inline-flex flex-wrap items-baseline gap-x-2">
       {person.name !== null && <span>{person.name}</span>}
-      {person.orcid !== null && <IdentifierLink scheme="orcid" value={person.orcid} />}
+      {person.orcid !== null && (
+        <ResolveLink scheme="orcid" value={person.orcid}>
+          <span className="font-mono text-label">{person.orcid}</span>
+        </ResolveLink>
+      )}
       {person.orcidPending && <span className="text-micro text-muted">ORCID not confirmed</span>}
     </span>
   );
@@ -187,9 +198,10 @@ export function TopicGroups({ groups }: { groups: TopicSchemeGroup[] }) {
 
 /** A topic term's id within its scheme, linked where an authority page exists. */
 function TopicId({ scheme, id }: { scheme: string | null; id: string }) {
-  if (id.startsWith("http")) {
+  const safe = safeHttpUrl(id);
+  if (safe !== null) {
     return (
-      <a href={id} target="_blank" rel="noreferrer" className="text-accent-text hover:underline">
+      <a href={safe} target="_blank" rel="noreferrer" className="text-accent-text hover:underline">
         {id}
       </a>
     );
@@ -207,6 +219,28 @@ function TopicId({ scheme, id }: { scheme: string | null; id: string }) {
     );
   }
   if (scheme !== null && scheme.startsWith("openalex")) {
+    // Bare ids get the scheme's own path: openalex.org/subfields/3309.
+    const paths: Record<string, string> = {
+      "openalex-topic": "topics",
+      "openalex-subfield": "subfields",
+      "openalex-field": "fields",
+      "openalex-domain": "domains",
+      "openalex-concept": "concepts",
+    };
+    const path = paths[scheme];
+    if (path !== undefined) {
+      const tail = id.split("/").pop() ?? id;
+      return (
+        <a
+          href={`https://openalex.org/${path}/${tail}`}
+          target="_blank"
+          rel="noreferrer"
+          className="font-mono text-micro text-accent-text hover:underline"
+        >
+          {tail}
+        </a>
+      );
+    }
     return <IdentifierLink scheme="openalex" value={id.startsWith("openalex.org/") ? id.split("/").pop()! : id} />;
   }
   return <span className="font-mono text-micro text-muted">{id}</span>;
@@ -258,7 +292,13 @@ export function WorkRefList({ refs, emptyText }: { refs: WorkRefView[]; emptyTex
           <li key={`${ref.doi ?? ref.title ?? ref.raw ?? ""}:${index}`} className="flex flex-col gap-0.5 text-label">
             <span className="flex flex-wrap items-baseline gap-x-2">
               {ref.year !== null && <span className="tabular-nums text-muted">{ref.year}</span>}
-              <span>{ref.title ?? ref.raw ?? "Untitled"}</span>
+              {ref.doi !== null ? (
+                <ResolveLink scheme="doi" value={ref.doi}>
+                  {ref.title ?? ref.doi}
+                </ResolveLink>
+              ) : (
+                <span>{ref.title ?? ref.raw ?? "Untitled"}</span>
+              )}
             </span>
             <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-micro text-muted">
               {ref.venue !== null && <span>{ref.venue}</span>}
@@ -285,13 +325,14 @@ export function WorkRefList({ refs, emptyText }: { refs: WorkRefView[]; emptyTex
 /** Citation counts per year as small bars; the year label sits under each bar. */
 export function CountsByYear({ counts }: { counts: { year: number; count: number }[] }) {
   if (counts.length === 0) return null;
-  const max = Math.max(...counts.map((entry) => entry.count));
+  // A year with zero citations everywhere must not divide by zero.
+  const max = Math.max(1, ...counts.map((entry) => entry.count));
   return (
     <div className="flex items-end gap-2 overflow-x-auto pb-1" role="img" aria-label="Citations per year, the highest reported count per year">
       {counts.map(({ year, count }) => (
-        <div key={year} className="flex w-9 flex-none flex-col items-center gap-0.5" title={`${year}: ${formatNumber(count)}`}>
+        <div key={year} className="flex w-9 flex-none flex-col items-center gap-0.5">
           <span className="text-micro tabular-nums text-muted">{formatNumber(count)}</span>
-          <div className="w-full rounded-t-[2px]" style={{ height: `${Math.max(2, (count / max) * 56)}px`, background: "var(--slate-text)" }} aria-hidden />
+          <div className="w-full rounded-t-[2px]" style={{ height: `${Math.max(2, (count / max) * 56)}px`, background: "var(--color-text-muted)" }} aria-hidden />
           <span className="text-micro tabular-nums text-muted">{year}</span>
         </div>
       ))}
@@ -307,8 +348,9 @@ export function fieldsByName(view: EntityView): Map<string, FieldView> {
 /** A license as text: a URL license links to itself, SPDX text stays monospace. */
 export function LicenseLine({ license }: { license: { raw: string; spdx: string | null; family?: string | null } }) {
   const text = license.spdx ?? license.family ?? license.raw;
-  const body = /^https?:\/\//.test(text) ? (
-    <a href={text} target="_blank" rel="noreferrer" className="break-all text-accent-text hover:underline">
+  const href = safeHttpUrl(text);
+  const body = href !== null ? (
+    <a href={href} target="_blank" rel="noreferrer" className="break-all text-accent-text hover:underline">
       {text}
     </a>
   ) : (
@@ -345,18 +387,23 @@ export function LinkList({ urls, field }: { urls: string[]; field: FieldView | u
   const carriers = (url: string): string[] => {
     if (field === undefined) return [];
     return Object.entries(field.values)
-      .filter(([, value]) => asArray(value).some((entry) => asString(entry) === url))
+      .filter(([, value]) => asString(value) === url || asArray(value).some((entry) => asString(entry) === url))
       .map(([source]) => source);
   };
   return (
     <ul className="flex flex-col gap-1 text-label">
       {unique.map((url) => {
+        const safe = safeHttpUrl(url);
         const sources = carriers(url);
         return (
           <li key={url} className="flex flex-wrap items-baseline gap-x-2">
-            <a href={url} target="_blank" rel="noreferrer" className="break-all text-accent-text hover:underline">
-              {url}
-            </a>
+            {safe !== null ? (
+              <a href={safe} target="_blank" rel="noreferrer" className="break-all text-accent-text hover:underline">
+                {url}
+              </a>
+            ) : (
+              <span className="break-all font-mono text-label">{url}</span>
+            )}
             {sources.length > 0 && <span className="text-micro text-muted">{sourceNames(sources)}</span>}
           </li>
         );

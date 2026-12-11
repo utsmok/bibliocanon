@@ -9,37 +9,37 @@ not at startup.
 
 from __future__ import annotations
 
+import asyncio
 import logging
 import threading
 from collections.abc import Callable
+from contextlib import asynccontextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from typing import Any, cast
-from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+from urllib.parse import urlsplit, urlunsplit
 
 import httpx
 
-from bibliofabric import BaseApiClient
+from bibliofabric.utils import sanitize_url
 
 from .registry import find_client_class
 
 logger = logging.getLogger(__name__)
 
-_REDACTED_FRAGMENTS = ("key", "token", "secret", "mailto", "email")
-
 
 def redact_url(url: str) -> str:
-    """Drop query parameters whose name looks like a credential."""
-    parts = urlsplit(url)
-    query = [
-        (name, value)
-        for name, value in parse_qsl(parts.query, keep_blank_values=True)
-        if not any(fragment in name.lower() for fragment in _REDACTED_FRAGMENTS)
-    ]
-    return urlunsplit(
-        (parts.scheme, parts.netloc, parts.path, urlencode(query), parts.fragment)
-    )
+    """Drop credentials from a URL: query parameters and userinfo.
+
+    Uses bibliofabric's own redaction, so legitimate names such as VIAF's
+    ``sortKey`` survive while ``api_key`` and friends are masked.
+    """
+    parts = urlsplit(sanitize_url(url))
+    netloc = parts.netloc
+    if "@" in netloc:
+        netloc = netloc.rsplit("@", 1)[1]
+    return urlunsplit((parts.scheme, netloc, parts.path, parts.query, parts.fragment))
 
 
 @dataclass
@@ -91,21 +91,63 @@ class ClientPool:
     """Builds each client once, wires the capture listener, closes on demand."""
 
     def __init__(self) -> None:
-        self._clients: dict[str, BaseApiClient] = {}
+        self._clients: dict[str, Any] = {}
+        self._locks: dict[str, asyncio.Lock] = {}
+        self._busy: dict[str, int] = {}
+        self._deferred: dict[str, Any] = {}
         self._lock = threading.Lock()
 
-    def get(self, module: str) -> BaseApiClient:
-        """Return the client of ``module``, building it on first use."""
+    async def get(self, module: str) -> Any:
+        """Return the client of ``module``, building it once on first use.
+
+        Concurrent first uses wait on a per-module lock instead of racing to
+        build two clients; a plain class without ``add_response_listener``
+        (such as ``openapc``, which rides the Zenodo client) is still usable,
+        only without HTTP capture.
+        """
+        async with self._lock_for(module):
+            with self._lock:
+                if client := self._clients.get(module):
+                    return client
+            _prefix, client_cls = find_client_class(module)
+            builder = cast(Callable[[], Any], client_cls)
+            client = builder()
+            add_listener = getattr(client, "add_response_listener", None)
+            if callable(add_listener):
+                add_listener(self._listener(module))
+            with self._lock:
+                self._clients[module] = client
+                self._busy.setdefault(module, 0)
+            return client
+
+    def _lock_for(self, module: str) -> asyncio.Lock:
         with self._lock:
-            existing = self._clients.get(module)
-        if existing is not None:
-            return existing
-        _prefix, client_cls = find_client_class(module)
-        builder = cast(Callable[[], BaseApiClient], client_cls)
-        client = builder()
-        client.add_response_listener(self._listener(module))
+            lock = self._locks.get(module)
+            if lock is None:
+                lock = asyncio.Lock()
+                self._locks[module] = lock
+            return lock
+
+    @asynccontextmanager
+    async def borrow(self, module: str):
+        """The client of ``module`` for one run; an aclose waits for borrows."""
+        client = await self.get(module)
         with self._lock:
-            return self._clients.setdefault(module, client)
+            self._busy[module] = self._busy.get(module, 0) + 1
+        try:
+            yield client
+        finally:
+            with self._lock:
+                self._busy[module] -= 1
+                pending = self._deferred.pop(module, None)
+            if pending is not None and self._busy[module] == 0:
+                await self._close(module, pending)
+
+    async def _close(self, module: str, client: Any) -> None:
+        try:
+            await client.aclose()
+        except Exception:  # noqa: BLE001 - closing must not break shutdown
+            logger.exception("Failed to close client %s", module)
 
     def _listener(self, module: str) -> Any:
         def record(response: httpx.Response) -> None:
@@ -144,7 +186,10 @@ class ClientPool:
         return record
 
     async def aclose(self, module: str | None = None) -> None:
-        """Close one client or all of them; the next use rebuilds."""
+        """Close one client or all of them; the next use rebuilds.
+
+        A client a run is still using closes when that run ends.
+        """
         with self._lock:
             if module is None:
                 targets = list(self._clients.items())
@@ -154,8 +199,8 @@ class ClientPool:
                 client = self._clients.pop(module, None)
                 if client is not None:
                     targets = [(module, client)]
-        for _name, client in targets:
-            try:
-                await client.aclose()
-            except Exception:  # noqa: BLE001 - closing must not break shutdown
-                logger.exception("Failed to close client %s", _name)
+        for name, client in targets:
+            if self._busy.get(name, 0) > 0:
+                self._deferred[name] = client
+                continue
+            await self._close(name, client)

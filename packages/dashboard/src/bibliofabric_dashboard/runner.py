@@ -12,9 +12,12 @@ from __future__ import annotations
 import json
 import logging
 import time
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime, timedelta
 from typing import Any, Literal
+
+from pydantic import BaseModel
 
 from bibliofabric import BibliofabricError
 
@@ -83,35 +86,62 @@ def find_method(client: str, resource: str | None, method: str) -> tuple[Any, An
     return client_spec, resource_spec, method_spec
 
 
-def _coerce_arg(kind: str, choices: list[str], value: Any) -> Any:
+def _coerce_arg(  # noqa: PLR0911 - one branch per argument kind
+    kind: str, choices: list[str], value: Any, original_choices: list[Any]
+) -> Any:
     if value is None:
         return None
     if kind == "integer":
-        return int(value)
+        try:
+            return int(value)
+        except (TypeError, ValueError) as error:
+            raise InvalidArgs(f"{value!r} is not an integer") from error
     if kind == "number":
-        return float(value)
+        try:
+            return float(value)
+        except (TypeError, ValueError) as error:
+            raise InvalidArgs(f"{value!r} is not a number") from error
     if kind == "boolean":
         if isinstance(value, bool):
             return value
         text = str(value).lower()
-        if text in ("true", "1", "yes"):
-            return True
-        if text in ("false", "0", "no"):
-            return False
-        msg = f"cannot read {value!r} as a boolean"
-        raise InvalidArgs(msg)
+        truthy = text in ("true", "1", "yes")
+        if not truthy and text not in ("false", "0", "no"):
+            msg = f"cannot read {value!r} as a boolean"
+            raise InvalidArgs(msg)
+        return truthy
     if kind == "date":
         text = str(value)
         try:
             return date.fromisoformat(text)
         except ValueError:
-            return datetime.fromisoformat(text)
+            try:
+                return datetime.fromisoformat(text)
+            except ValueError as error:
+                raise InvalidArgs(f"{value!r} is not a date") from error
     if kind == "string_list":
         raw_items = value if isinstance(value, list) else [value]
         return [str(item) for item in raw_items]
-    if kind == "enum" and choices and str(value) not in choices:
-        msg = f"{value!r} is not one of {', '.join(choices)}"
-        raise InvalidArgs(msg)
+    if kind == "enum" and choices:
+        # Hand the method the literal value or enum member behind the choice,
+        # not the string the form sent.
+        text = str(value)
+        if text not in choices:
+            msg = f"{value!r} is not one of {', '.join(choices)}"
+            raise InvalidArgs(msg)
+        position = choices.index(text)
+        if position >= len(original_choices):
+            return value
+        return original_choices[position]
+    return value
+
+
+def _json_safe(value: Any) -> Any:
+    """``value`` when JSON can carry it, else ``None``."""
+    try:
+        json.dumps(value)
+    except (TypeError, ValueError):
+        return None
     return value
 
 
@@ -124,7 +154,9 @@ def _coerce_args(method_spec: Any, args: dict[str, Any]) -> dict[str, Any]:
     coerced: dict[str, Any] = {}
     for name, value in args.items():
         param = known[name]
-        coerced[name] = _coerce_arg(param.type, param.choices, value)
+        coerced[name] = _coerce_arg(
+            param.type, param.choices, value, param._original_choices
+        )
     missing = [
         param.name
         for param in method_spec.params
@@ -134,6 +166,32 @@ def _coerce_args(method_spec: Any, args: dict[str, Any]) -> dict[str, Any]:
         msg = f"missing required arguments: {', '.join(missing)}"
         raise InvalidArgs(msg)
     return coerced
+
+
+def _resource_obj(target: Any, resource: str) -> Any:
+    """The resource object of ``resource``; names may be dotted (``v2.searches``)."""
+    obj: Any = target
+    for part in resource.split("."):
+        obj = getattr(obj, part)
+    return obj
+
+
+def _serialize_value(entity: Any) -> dict[str, Any]:
+    """One result value as JSON for a run item.
+
+    Models dump whole; plain values (``list[str]``, ``dict[str, int]``, ...)
+    keep their shape inside ``{"value": ...}`` so ``RunItem.data`` stays an
+    object.
+    """
+    if isinstance(entity, BaseModel):
+        return entity.model_dump(mode="json")
+    if isinstance(entity, Mapping):
+        return {
+            "value": {str(key): _serialize_value(item) for key, item in entity.items()}
+        }
+    if isinstance(entity, (list, tuple, frozenset)):
+        return {"value": [_serialize_value(item) for item in entity]}
+    return {"value": entity if _json_safe(entity) is not None else str(entity)}
 
 
 @dataclass
@@ -156,6 +214,7 @@ class _Outcome:
     aliases: list[tuple[str, str]] = field(default_factory=list)
     resource: str | None = None
     select_used: bool = False
+    next_cursor: str | None = None
 
 
 class _Clock:
@@ -226,8 +285,18 @@ class Runner:
         clock: _Clock,
     ) -> _Outcome:
         if method_spec.cacheable_per_entity and request.method == "get":
+            if set(args) - {"id"}:
+                # Extra arguments (select, language, ...) change the record;
+                # the per-entity cache only keys on the id, so skip it.
+                return await self._run_generic(
+                    request, resource_spec, method_spec, args, clock
+                )
             return await self._run_get(request, resource_spec, args, clock)
         if method_spec.cacheable_per_entity and request.method == "batch_get":
+            if set(args) - {"ids"}:
+                return await self._run_generic(
+                    request, resource_spec, method_spec, args, clock
+                )
             return await self._run_batch_get(request, resource_spec, args, clock)
         return await self._run_generic(request, resource_spec, method_spec, args, clock)
 
@@ -271,25 +340,26 @@ class Runner:
                     mode="cached",
                     referenced_http_ids=[item.http_id] if item.http_id else [],
                 )
-        target = self._pool.get(client)
-        resource_obj = getattr(target, resource)
-        with Capture() as recorder:
-            model = await resource_obj.get(**args)
+        async with self._pool.borrow(client) as target:
+            resource_obj = _resource_obj(target, resource)
+            with Capture() as recorder:
+                model = await resource_obj.get(**args)
         clock.stop()
         data = model.model_dump(mode="json")
         key = str(getattr(model, "id", None) or requested)
+        partial = bool(args.get("select"))
         return _Outcome(
             shape="one",
             model=resource_spec.model if resource_spec else None,
-            items=[_fresh_item(key, data, recorder)],
+            items=[_fresh_item(key, data, recorder, partial=partial)],
             hits=0,
             misses=1,
             mode="fresh",
             recorder=recorder,
-            entity_upserts=[(key, data, bool(args.get("select")))],
+            entity_upserts=[(key, data, partial)],
             aliases=[(requested, key)] if key != requested else [],
             resource=resource,
-            select_used=bool(args.get("select")),
+            select_used=partial,
         )
 
     async def _run_batch_get(
@@ -324,16 +394,18 @@ class Runner:
                     cache_meta[alias] = entity
         misses = [alias for alias in ids if alias not in cached]
         fetched: dict[str, dict[str, Any]] = {}
+        keys: dict[str, str] = {}
         recorder: Recorder | None = None
         if misses:
-            target = self._pool.get(client)
-            resource_obj = getattr(target, resource)
-            with Capture() as capture:
-                models = await resource_obj.batch_get(ids=misses, **others)
+            async with self._pool.borrow(client) as target:
+                resource_obj = _resource_obj(target, resource)
+                with Capture() as capture:
+                    models = await resource_obj.batch_get(ids=misses, **others)
             recorder = capture
-            fetched = {
-                str(key): value.model_dump(mode="json") for key, value in models.items()
-            }
+            for returned_key, value in models.items():
+                key = str(getattr(value, "id", None) or returned_key)
+                keys[str(returned_key)] = key
+                fetched[key] = value.model_dump(mode="json")
         clock.stop()
         select_used = bool(args.get("select"))
         outcome = _Outcome(
@@ -361,10 +433,20 @@ class Runner:
                 )
                 if entity["http_id"]:
                     outcome.referenced_http_ids.append(entity["http_id"])
-            elif alias in fetched:
-                outcome.items.append(_fresh_item(alias, fetched[alias], recorder))
-                outcome.entity_upserts.append((alias, fetched[alias], select_used))
-                outcome.aliases.append((alias, alias))
+            elif (canonical_key := keys.get(alias, alias)) in fetched:
+                outcome.items.append(
+                    _fresh_item(
+                        canonical_key,
+                        fetched[canonical_key],
+                        recorder,
+                        partial=select_used,
+                    )
+                )
+                outcome.entity_upserts.append(
+                    (canonical_key, fetched[canonical_key], select_used)
+                )
+                if canonical_key != alias:
+                    outcome.aliases.append((alias, canonical_key))
         return outcome
 
     async def _run_generic(
@@ -399,14 +481,15 @@ class Runner:
                     misses=0,
                     mode="cached",
                     total=previous["total"],
+                    next_cursor=previous["next_cursor"],
                     scalar=scalar,
                     referenced_http_ids=[int(i) for i in prior_ids],
                 )
-        target = self._pool.get(client)
-        target_obj = target if resource is None else getattr(target, resource)
-        func = getattr(target_obj, request.method)
-        with Capture() as recorder:
-            raw = await func(**args)
+        async with self._pool.borrow(client) as target:
+            target_obj = target if resource is None else _resource_obj(target, resource)
+            func = getattr(target_obj, request.method)
+            with Capture() as recorder:
+                raw = await func(**args)
         clock.stop()
         model_path = resource_spec.model if resource_spec is not None else None
         select_used = bool(args.get("select"))
@@ -419,21 +502,29 @@ class Runner:
             misses=1,
         )
         if outcome.shape == "one":
-            data = raw.model_dump(mode="json")
-            key = str(getattr(raw, "id", None) or "0")
-            outcome.items = [_fresh_item(key, data, recorder)]
-            outcome.entity_upserts = [(key, data, select_used)]
+            if raw is None:
+                # ``first()`` with no match is a valid empty answer.
+                pass
+            else:
+                data = _serialize_value(raw)
+                key = str(getattr(raw, "id", None) or "0")
+                outcome.items = [_fresh_item(key, data, recorder, partial=select_used)]
+                outcome.entity_upserts = [(key, data, select_used)]
         elif outcome.shape == "page":
             outcome.total = raw.total
+            outcome.next_cursor = raw.next_cursor
             outcome.items = _items_from_sequence(raw.results, recorder, outcome)
         elif outcome.shape == "many":
             outcome.items = _items_from_sequence(raw, recorder, outcome)
         elif outcome.shape == "map":
             for name, entity in raw.items():
-                data = entity.model_dump(mode="json")
+                data = _serialize_value(entity)
                 key = str(getattr(entity, "id", None) or name)
-                outcome.items.append(_fresh_item(key, data, recorder))
-                outcome.entity_upserts.append((key, data, select_used))
+                outcome.items.append(
+                    _fresh_item(key, data, recorder, partial=select_used)
+                )
+                if isinstance(entity, BaseModel):
+                    outcome.entity_upserts.append((key, data, select_used))
         else:
             outcome.scalar = (
                 raw
@@ -510,26 +601,37 @@ class Runner:
                 "http_ids": json.dumps(outcome.referenced_http_ids),
                 "started_at": started_at,
                 "duration_ms": clock.elapsed_ms,
+                "next_cursor": outcome.next_cursor,
             }
         )
         # Entities and aliases of this run, linked to the run and its exchanges.
         resource = outcome.resource or request.resource or ""
         if outcome.entity_upserts and resource:
+            entity_rows = []
             for key, data, partial in outcome.entity_upserts:
                 linked = item_by_key.get(key)
-                self._cache.upsert_entity(
-                    request.client,
-                    resource,
-                    key,
-                    outcome.model,
-                    json.dumps(data, default=str).encode("utf-8"),
-                    linked.fetched_at if linked else datetime.now(UTC),
-                    run_id,
-                    linked.http_id if linked else None,
-                    partial=partial or (bool(linked.partial) if linked else partial),
+                fetched_at = linked.fetched_at if linked else datetime.now(UTC)
+                partial_flag = partial or bool(linked.partial) if linked else partial
+                entity_rows.append(
+                    (
+                        request.client,
+                        resource,
+                        key,
+                        outcome.model,
+                        json.dumps(data, default=str).encode("utf-8"),
+                        fetched_at.isoformat(),
+                        run_id,
+                        linked.http_id if linked else None,
+                        int(partial_flag),
+                    )
                 )
-            for alias, key in outcome.aliases:
-                self._cache.upsert_alias(request.client, resource, alias, key)
+            self._cache.upsert_entities_batch(entity_rows)
+            self._cache.upsert_aliases_batch(
+                [
+                    (request.client, resource, alias, key)
+                    for alias, key in outcome.aliases
+                ]
+            )
         http = [
             _exchange_view(exchange, stored_id)
             for exchange, stored_id in zip(
@@ -539,8 +641,10 @@ class Runner:
             )
         ]
         for stored_id in outcome.referenced_http_ids:
-            row = self._cache.get_http(stored_id)
-            if row is not None and stored_id not in exchange_ids:
+            if stored_id in exchange_ids:
+                continue
+            row = self._cache.get_http_meta(stored_id)
+            if row is not None:
                 http.append(
                     HttpExchange(
                         id=stored_id,
@@ -572,6 +676,7 @@ class Runner:
             shape=outcome.shape,
             model=outcome.model,
             total=outcome.total,
+            next_cursor=outcome.next_cursor,
             scalar=outcome.scalar,
             items=outcome.items[:_INLINE_LIMIT],
             http=http,
@@ -599,10 +704,11 @@ def _items_from_sequence(
 ) -> list[RunItem]:
     items: list[RunItem] = []
     for position, entity in enumerate(entities):
-        data = entity.model_dump(mode="json")
+        data = _serialize_value(entity)
         key = str(getattr(entity, "id", None) or position)
-        items.append(_fresh_item(key, data, recorder))
-        outcome.entity_upserts.append((key, data, outcome.select_used))
+        items.append(_fresh_item(key, data, recorder, partial=outcome.select_used))
+        if isinstance(entity, BaseModel):
+            outcome.entity_upserts.append((key, data, outcome.select_used))
     return items
 
 
@@ -611,7 +717,9 @@ def _age_hours(iso_timestamp: str) -> float:
     return (datetime.now(UTC) - fetched).total_seconds() / 3600
 
 
-def _fresh_item(key: str, data: Any, recorder: Recorder | None) -> RunItem:
+def _fresh_item(
+    key: str, data: Any, recorder: Recorder | None, *, partial: bool = False
+) -> RunItem:
     """One freshly fetched item, linked to the exchange whose body holds its key."""
     http_id: int | None = None
     if recorder is not None:
@@ -628,7 +736,7 @@ def _fresh_item(key: str, data: Any, recorder: Recorder | None) -> RunItem:
         fetched_at=datetime.now(UTC),
         from_cache=False,
         http_id=http_id,
-        partial=False,
+        partial=partial,
     )
 
 

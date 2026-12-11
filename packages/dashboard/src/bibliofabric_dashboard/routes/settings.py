@@ -56,8 +56,9 @@ async def put_client_settings(
     env_names = {field.name: field.env for field in spec.settings}
     store = services(app).settings_store
     store.set_client_values(module, env_names, update.values)
-    # Settings changed: pooled clients rebuild on their next use.
-    await services(app).pool.aclose()
+    # Settings changed: this client rebuilds on its next use. Other clients,
+    # and runs already holding this one, keep working.
+    await services(app).pool.aclose(module)
     return _client_settings(spec, store)
 
 

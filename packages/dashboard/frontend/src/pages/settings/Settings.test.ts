@@ -1,0 +1,47 @@
+import { describe, expect, it } from "vitest";
+import { fieldChoices } from "./Settings";
+import { paramHint } from "../explore/components/ParamField";
+import type { SettingField } from "../../api/types";
+import type { ParamSpec } from "../../api/types";
+
+function field(overrides: Partial<SettingField> = {}): SettingField {
+  return { name: "mode", env: "EXAMPLE_MODE", type: "enum", secret: false, doc: null, default: null, ...overrides };
+}
+
+describe("fieldChoices", () => {
+  it("reads the choices contract", () => {
+    expect(fieldChoices(field({ choices: ["core", "lite"] }))).toEqual(["core", "lite"]);
+  });
+
+  it("treats null and missing choices as no options", () => {
+    expect(fieldChoices(field({ choices: null }))).toEqual([]);
+    expect(fieldChoices(field())).toEqual([]);
+  });
+});
+
+function param(overrides: Partial<ParamSpec>): ParamSpec {
+  return { name: "q", type: "string", required: false, choices: [], ...overrides };
+}
+
+describe("paramHint", () => {
+  it("always tells list parameters the one-per-line format", () => {
+    expect(paramHint(param({ type: "string_list", doc: "The ids to fetch." }), "3 values")).toBe(
+      "The ids to fetch. · One value per line. · 3 values",
+    );
+    expect(paramHint(param({ type: "string_list", doc: null }), "")).toBe("One value per line.");
+    expect(paramHint(param({ type: "string_list", doc: null }), "1 value")).toBe("One value per line. · 1 value");
+  });
+
+  it("describes a json parameter's type, even with a doc", () => {
+    expect(paramHint(param({ type: "json", doc: "Extra filters." }), "")).toBe(
+      "Extra filters. · Enter JSON.",
+    );
+    expect(
+      paramHint(param({ type: "json", json_schema: { type: "array", items: { type: "string" } } }), ""),
+    ).toBe("Type: array of string.");
+  });
+
+  it("falls back to the boolean default hint", () => {
+    expect(paramHint(param({ type: "boolean", default: true }), "")).toBe("Default on");
+  });
+});

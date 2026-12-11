@@ -11,6 +11,8 @@ import {
   type DiscrepancyRow,
 } from "../../../lib/canon";
 import { humanize } from "../../../lib/format";
+import { sourceInfo } from "../../../lib/sources";
+import { safeHttpUrl } from "../links";
 import { Disclosure } from "../../../components/Disclosure";
 import { ErrorState } from "../../../components/ErrorState";
 import { FieldValue } from "../../../components/FieldValue";
@@ -74,7 +76,7 @@ export function DiscrepanciesTab({ run }: DiscrepanciesTabProps) {
           <option value="">Any source</option>
           {sources.map((name) => (
             <option key={name} value={name}>
-              disagrees: {name}
+              disagrees: {sourceInfo(name).title}
             </option>
           ))}
         </Select>
@@ -123,39 +125,45 @@ export function DiscrepanciesTab({ run }: DiscrepanciesTabProps) {
 function DiscrepancyRowView({ run, row }: { run: CanonRunDetail; row: DiscrepancyRow }) {
   const chosen = row.chosen.length > 0 ? row.chosen : [];
   return (
-    <div className="grid grid-cols-[minmax(14rem,1fr)_minmax(12rem,20rem)_1fr] items-start gap-x-3 gap-y-1 border-b border-border py-2 text-label">
-      <Link
-        to={`/canon/runs/${run.id}/${row.index}?field=${encodeURIComponent(row.field)}`}
-        className="font-medium text-accent-text hover:underline"
-      >
-        {row.label}
-      </Link>
-      <span className="flex min-w-0 flex-wrap items-center gap-1.5">
-        <span className="inline-flex gap-0.5">
-          {chosen.map((source) => (
-            <SourceMark key={source} source={source} state="chosen" />
-          ))}
+    <div className="overflow-x-auto py-2">
+      <div className="grid min-w-[36rem] grid-cols-[minmax(14rem,1fr)_minmax(12rem,20rem)_1fr] items-start gap-x-3 gap-y-1 border-b border-border text-label">
+        <Link
+          to={`/canon/runs/${run.id}/${row.index}?tab=fields&field=${encodeURIComponent(row.field)}`}
+          className="font-medium text-accent-text hover:underline"
+        >
+          {row.label}
+        </Link>
+        <span className="flex min-w-0 flex-wrap items-center gap-1.5">
+          <span className="inline-flex gap-0.5">
+            {chosen.map((source) => (
+              <SourceMark key={source} source={source} state="chosen" />
+            ))}
+          </span>
+          <FieldValue value={row.chosen_value} name={row.field} />
         </span>
-        <FieldValue value={row.chosen_value} name={row.field} />
-      </span>
-      <span className="flex flex-col gap-1">
-        {row.dissent.map((dissentSource) => {
-          const fix = row.fix_at[dissentSource];
-          return (
-            <span key={dissentSource} className="flex flex-wrap items-center gap-1.5" data-source={dissentSource}>
-              <SourceMark source={dissentSource} state={row.level === "minor" ? "minor" : "conflict"} />
-              <span className={`min-w-0 ${row.level === "minor" ? "text-minor" : "text-conflict"}`}>
-                <FieldValue value={row.values[dissentSource]} name={row.field} />
+        <span className="flex flex-col gap-1">
+          {row.dissent.map((dissentSource) => {
+            const fix = row.fix_at[dissentSource];
+            const fixUrl = fix?.url !== undefined && fix.url !== null ? safeHttpUrl(fix.url) : null;
+            return (
+              <span key={dissentSource} className="flex flex-wrap items-center gap-1.5" data-source={dissentSource}>
+                <SourceMark source={dissentSource} state={row.level === "minor" ? "minor" : "conflict"} />
+                <span className={`min-w-0 ${row.level === "minor" ? "text-minor" : "text-conflict"}`}>
+                  <FieldValue value={row.values[dissentSource]} name={row.field} />
+                </span>
+                {fixUrl !== null && (
+                  <a href={fixUrl} target="_blank" rel="noreferrer" className="text-accent-text hover:underline">
+                    Report at {fix?.who}
+                  </a>
+                )}
+                {fix !== undefined && fixUrl === null && (
+                  <span className="text-micro text-muted">Report at {fix.who}</span>
+                )}
               </span>
-              {fix?.url !== undefined && fix.url !== null && (
-                <a href={fix.url} target="_blank" rel="noreferrer" className="text-accent-text hover:underline" title={fix.who}>
-                  Report at {fix.who}
-                </a>
-              )}
-            </span>
-          );
-        })}
-      </span>
+            );
+          })}
+        </span>
+      </div>
     </div>
   );
 }
@@ -181,7 +189,7 @@ function Segmented({
             key={option.id}
             className={`cursor-pointer px-2.5 py-1 text-label font-medium select-none ${
               selected ? "bg-accent text-on-accent" : "bg-surface text-text hover:bg-surface-muted"
-            }`}
+            } has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-accent`}
           >
             <input type="radio" name="discrepancy-level" className="sr-only" checked={selected} onChange={() => onChange(option.id)} />
             {option.label}

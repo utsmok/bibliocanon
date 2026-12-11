@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from datetime import datetime
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, HTTPException, Query, Request
 
 from ..schemas import CacheSummary, RunSummary
 from . import services
@@ -15,7 +15,10 @@ router = APIRouter(prefix="/api/runs", tags=["history"])
 
 @router.get("")
 def list_runs(
-    app: Request, limit: int = 50, offset: int = 0, client: str | None = None
+    app: Request,
+    limit: int = Query(default=50, ge=1, le=200),
+    offset: int = Query(default=0, ge=0),
+    client: str | None = None,
 ) -> list[RunSummary]:
     """Runs newest first."""
     rows = services(app).cache.list_runs(client=client, limit=limit, offset=offset)

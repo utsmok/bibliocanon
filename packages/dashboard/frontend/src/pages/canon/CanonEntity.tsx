@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router";
-import { ChevronLeft, ChevronRight, CircleAlert, Copy } from "lucide-react";
+import { ChevronLeft, ChevronRight, CircleAlert } from "lucide-react";
 import { useCanonEntity, useCanonRun } from "../../api/hooks";
 import { ErrorState } from "../../components/ErrorState";
 import { Skeleton } from "../../components/Skeleton";
@@ -31,16 +31,36 @@ export default function CanonEntity() {
   const entity = useCanonEntity(runId, entityIndex);
   const inspector = useRecordInspector();
   const searchParams = new URLSearchParams(location.search);
-  const [tab, setTab] = useState<string>(() => searchParams.get("tab") ?? "overview");
 
   const justFinished = (location.state as { justFinished?: boolean } | null)?.justFinished === true;
 
+  // The tab comes from the URL so it survives a reload, a share, and
+  // Back/Forward navigation; a `field` or `filter` deep link implies Fields.
+  const tabParam = searchParams.get("tab");
+  const tab = (TAB_IDS as readonly string[]).includes(tabParam ?? "")
+    ? tabParam!
+    : searchParams.has("field") || searchParams.has("filter")
+      ? "fields"
+      : "overview";
+
   // Tab and open field stay in the URL so they survive a reload or share.
+  // The field and filter parameters only make sense on the Fields tab, so
+  // they are dropped when the user leaves it.
   function switchTab(next: string) {
-    setTab(next);
     const params = new URLSearchParams(location.search);
     params.set("tab", next);
-    params.delete("field");
+    if (next !== "fields") {
+      params.delete("field");
+      params.delete("filter");
+    }
+    navigate({ search: params.toString() }, { replace: true });
+  }
+
+  // The overview's conflict banner opens the Fields tab with the conflicts filter.
+  function reviewConflicts() {
+    const params = new URLSearchParams(location.search);
+    params.set("tab", "fields");
+    params.set("filter", "conflicts");
     navigate({ search: params.toString() }, { replace: true });
   }
 
@@ -48,6 +68,7 @@ export default function CanonEntity() {
     function onKey(event: KeyboardEvent) {
       const target = event.target as HTMLElement | null;
       if (target !== null && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT")) return;
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
       const count = TAB_IDS.length;
       const number = Number(event.key);
       if (number >= 1 && number <= count) {
@@ -179,7 +200,7 @@ export default function CanonEntity() {
         sources={view.sources.map((entry) => ({
           source: entry.source,
           count: entry.record_ids.length,
-          countLabel: "records",
+          countLabel: entry.record_ids.length === 1 ? "record" : "records",
           fetchedAt: entry.fetched_at,
           cached: entry.cached,
         }))}
@@ -201,7 +222,7 @@ export default function CanonEntity() {
 
       <TabPanel id="overview" active={tab === "overview"}>
         {tab === "overview" && (
-          <OverviewTab view={view} onOpenRecord={(source, recordId, kind) => inspector.openRecord({ source, kind, recordId })} />
+          <OverviewTab view={view} onOpenRecord={(source, recordId, kind) => inspector.openRecord({ source, kind, recordId })} onReviewConflicts={reviewConflicts} />
         )}
       </TabPanel>
       <TabPanel id="fields" active={tab === "fields"}>
@@ -211,6 +232,7 @@ export default function CanonEntity() {
             order={order}
             animate={justFinished}
             openField={searchParams.get("field")}
+            initialFilter={searchParams.get("filter") ?? undefined}
             onOpenRecord={inspector.openRecord}
           />
         )}
@@ -219,21 +241,22 @@ export default function CanonEntity() {
         {tab === "sources" && <SourcesTab entity={view} order={order} />}
       </TabPanel>
       <TabPanel id="identity" active={tab === "identity"}>
-        {tab === "identity" && <IdentityTab entity={view} />}
+        {tab === "identity" && <IdentityTab entity={view} onOpenRecord={(source, recordId) => inspector.openRecord({ source, kind: view.kind, recordId })} />}
       </TabPanel>
       <TabPanel id="trace" active={tab === "trace"}>
         {tab === "trace" && (
-          <TraceWaterfall
-            asks={view.asks}
-            onOpenRecord={(source, recordId) => inspector.openRecord({ source, kind: view.kind, recordId })}
-          />
+          <div className="overflow-x-auto pb-1">
+            <TraceWaterfall
+              asks={view.asks}
+              onOpenRecord={(source, recordId) => inspector.openRecord({ source, kind: view.kind, recordId })}
+            />
+          </div>
         )}
       </TabPanel>
       <TabPanel id="json" active={tab === "json"}>
         {tab === "json" && (
           <div className="flex flex-col gap-2">
             <p className="flex items-center gap-2 text-label text-muted">
-              <Copy size={13} aria-hidden />
               <CopyButton value={JSON.stringify(view.entity, null, 2)} label="Copy JSON" />
               <Link to={`/canon/runs/${runId}?tab=discrepancies`} className="text-accent-text hover:underline">
                 This run's discrepancies

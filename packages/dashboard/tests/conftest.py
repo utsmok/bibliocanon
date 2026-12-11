@@ -4,29 +4,26 @@ from __future__ import annotations
 
 import os
 import time
-from collections.abc import AsyncGenerator, Generator
+from collections.abc import Generator
 from pathlib import Path
 from typing import Any
 
-import httpx
 import pytest
-from bibliofabric_dashboard.app import create_app
 from fastapi.testclient import TestClient
 
-#: Settings env prefixes the user's shell may carry; tests must not see them.
-_CLIENT_ENV_PREFIXES = (
-    "OPENALEX_",
-    "CROSSREF_",
-    "ORCID_",
-    "ROR_",
-    "ISSN_",
-    "DATACITE_",
-    "ZENODO_",
-    "DOAJ_",
-    "WIKIDATA_",
-    "PUBMED_",
-    "EUROPEPMC_",
-    "BIBLIOFABRIC_",
+from bibliofabric_dashboard import registry
+from bibliofabric_dashboard.app import create_app
+
+#: Settings env names the user's shell may carry; tests must not see them.
+#: Derived from the catalog's own settings env names, so new clients are
+#: covered without editing this list; plus the dashboard's own namespace.
+_CLIENT_ENV_NAMES = frozenset(
+    {
+        field.env
+        for client in registry.get_catalog().clients
+        for field in client.settings
+    }
+    | {"BIBLIOFABRIC_DATA_DIR", "BIBLIOFABRIC_DASHBOARD_DIR"}
 )
 
 
@@ -34,7 +31,7 @@ _CLIENT_ENV_PREFIXES = (
 def isolated_env(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     """Remove client credentials from the environment and leave the repo .env behind."""
     for key in list(os.environ):
-        if key.startswith(_CLIENT_ENV_PREFIXES):
+        if key in _CLIENT_ENV_NAMES or key.startswith("BIBLIOFABRIC_"):
             monkeypatch.delenv(key, raising=False)
     # Client settings classes read ``.env`` from the working directory;
     # tests run in tmp_path so the repository's own .env cannot leak in.
@@ -47,17 +44,6 @@ def client(tmp_path: Path) -> Generator[TestClient, None, None]:
     app = create_app(tmp_path / "data")
     with TestClient(app) as test_client:
         yield test_client
-
-
-@pytest.fixture
-async def api(tmp_path: Path) -> AsyncGenerator[httpx.AsyncClient, None]:
-    """An async API client for tests that await responses directly."""
-    app = create_app(tmp_path / "data")
-    transport = httpx.ASGITransport(app=app)
-    async with httpx.AsyncClient(
-        transport=transport, base_url="http://test", headers={"Accept": "text/html"}
-    ) as http_client:
-        yield http_client
 
 
 def openalex_work(work_id: str, title: str = "A test work") -> dict[str, object]:

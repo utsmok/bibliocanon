@@ -16,8 +16,10 @@ interface KeyStatus {
   tone: "ok" | "minor";
 }
 
+export type { KeyStatus };
+
 /** Does one client have its secret settings filled in, and are any required ones missing? */
-function keyStatus(client: ClientSpec, settings?: SettingsView): KeyStatus {
+export function keyStatus(client: ClientSpec, settings?: SettingsView): KeyStatus {
   const saved = settings?.clients.find((entry) => entry.module === client.module);
   const values = saved?.values ?? [];
   const secrets = client.settings.filter((field) => field.secret);
@@ -60,8 +62,15 @@ export function ClientList({ clients, settings, selectedModule, onSelect }: Clie
   }, [clients, settings]);
 
   return (
-    <>
-      {/* Below 1280px the client list collapses into a select at the top. */}
+    <div className="flex flex-col gap-2">
+      <Input
+        type="search"
+        value={filter}
+        placeholder="Filter clients"
+        aria-label="Filter clients"
+        onChange={(event) => setFilter(event.target.value)}
+      />
+      {/* Below 1280px the client list collapses into a select. */}
       <div className="xl:hidden">
         <Select
           aria-label="Client"
@@ -73,22 +82,17 @@ export function ClientList({ clients, settings, selectedModule, onSelect }: Clie
           <option value="" disabled>
             Pick a client
           </option>
-          {filtered.map((client) => (
-            <option key={client.module} value={client.module}>
-              {client.title}
-            </option>
-          ))}
+          {filtered.map((client) => {
+            const note = statuses.get(client.module)?.note;
+            return (
+              <option key={client.module} value={client.module}>
+                {note === null || note === undefined ? client.title : `${client.title} — ${note}`}
+              </option>
+            );
+          })}
         </Select>
       </div>
-      <div className="hidden xl:flex xl:flex-col xl:gap-2">
-        <Input
-          type="search"
-          value={filter}
-          placeholder="Filter clients"
-          aria-label="Filter clients"
-          onChange={(event) => setFilter(event.target.value)}
-        />
-        <ul className="flex min-h-0 flex-col gap-0.5 overflow-y-auto" aria-label="Clients">
+      <ul className="hidden min-h-0 flex-col gap-0.5 overflow-y-auto xl:flex" aria-label="Clients">
           {filtered.map((client) => {
             const selected = client.module === selectedModule;
             const status = statuses.get(client.module);
@@ -118,8 +122,7 @@ export function ClientList({ clients, settings, selectedModule, onSelect }: Clie
           {filtered.length === 0 && (
             <li className="px-2 py-1.5 text-label text-muted">No client matches the filter.</li>
           )}
-        </ul>
-      </div>
-    </>
+      </ul>
+    </div>
   );
 }

@@ -13,6 +13,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import threading
 from pathlib import Path
 from typing import Any
 
@@ -41,35 +42,49 @@ class SettingsStore:
         self._env_backup: dict[str, str | None] = {}
         self._dashboard_env: set[str] = set()
         self._data: dict[str, Any] = {}
+        self._lock = threading.Lock()
 
     # --- persistence ----------------------------------------------------
 
     def load(self) -> None:
         """Load ``settings.json`` when present and bridge saved values into the environment."""
-        if self.settings_file.exists():
-            try:
-                loaded = json.loads(self.settings_file.read_text(encoding="utf-8"))
-            except (OSError, json.JSONDecodeError) as error:
-                logger.warning(
-                    "Cannot read %s (%s); using defaults.", self.settings_file, error
-                )
-                loaded = {}
-            self._data = loaded if isinstance(loaded, dict) else {}
-        clients = self._client_data()
-        env_names = self._data.get("env_names")
-        if isinstance(env_names, dict):
-            for module, values in clients.items():
-                for field, value in values.items():
-                    name = env_names.get(module, {}).get(field)
-                    if isinstance(name, str) and value is not None:
-                        self._set_env(name, value)
+        with self._lock:
+            if self.settings_file.exists():
+                try:
+                    loaded = json.loads(self.settings_file.read_text(encoding="utf-8"))
+                except (OSError, json.JSONDecodeError) as error:
+                    logger.warning(
+                        "Cannot read %s (%s); using defaults.",
+                        self.settings_file,
+                        error,
+                    )
+                    loaded = {}
+                self._data = loaded if isinstance(loaded, dict) else {}
+            clients = self._client_data()
+            env_names = self._data.get("env_names")
+            if isinstance(env_names, dict):
+                for module, values in clients.items():
+                    for field, value in values.items():
+                        name = env_names.get(module, {}).get(field)
+                        if isinstance(name, str) and value is not None:
+                            self._set_env(name, value)
 
     def save(self) -> None:
-        """Write ``settings.json`` with mode 0600."""
-        self.settings_file.write_text(
-            json.dumps(self._data, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        """Write ``settings.json`` atomically, private from the moment it exists."""
+        text = json.dumps(self._data, indent=2, sort_keys=True) + "\n"
+        tmp_file = self.settings_file.with_suffix(".json.tmp")
+        descriptor = os.open(
+            tmp_file, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, _MODE_PRIVATE
         )
-        self.settings_file.chmod(_MODE_PRIVATE)
+        try:
+            with os.fdopen(descriptor, "w", encoding="utf-8") as handle:
+                handle.write(text)
+                handle.flush()
+                os.fsync(handle.fileno())
+            tmp_file.replace(self.settings_file)
+        except BaseException:
+            tmp_file.unlink(missing_ok=True)
+            raise
 
     # --- client values ---------------------------------------------------
 
@@ -82,7 +97,8 @@ class SettingsStore:
 
     def client_values(self, module: str) -> dict[str, Any]:
         """Saved values of one client (secrets in clear; masking happens on read)."""
-        return dict(self._client_data().get(module, {}))
+        with self._lock:
+            return dict(self._client_data().get(module, {}))
 
     def set_client_values(
         self, module: str, env_names: dict[str, str], values: dict[str, Any]
@@ -92,33 +108,36 @@ class SettingsStore:
         ``env_names`` maps field name to the settings environment variable of
         that field, as computed by the catalog.
         """
-        saved = self._client_data().setdefault(module, {})
-        names = self._data.setdefault("env_names", {})
-        if not isinstance(names, dict):
-            names = {}
-            self._data["env_names"] = names
-        module_names = names.setdefault(module, {})
-        for field, value in values.items():
-            env_name = env_names[field]
-            module_names[field] = env_name
-            if value is None:
-                saved.pop(field, None)
-                self._restore_env(env_name)
-            else:
-                saved[field] = value
-                self._set_env(env_name, value)
-        self.save()
+        with self._lock:
+            saved = self._client_data().setdefault(module, {})
+            names = self._data.setdefault("env_names", {})
+            if not isinstance(names, dict):
+                names = {}
+                self._data["env_names"] = names
+            module_names = names.setdefault(module, {})
+            for field, value in values.items():
+                env_name = env_names[field]
+                module_names[field] = env_name
+                if value is None:
+                    saved.pop(field, None)
+                    self._restore_env(env_name)
+                else:
+                    saved[field] = value
+                    self._set_env(env_name, value)
+            self.save()
 
     # --- dashboard settings ------------------------------------------------
 
     def dashboard_settings(self) -> DashboardSettings:
         """The dashboard section: OAI-PMH repositories, canon, cache."""
-        return DashboardSettings.model_validate(self._data.get("dashboard") or {})
+        with self._lock:
+            return DashboardSettings.model_validate(self._data.get("dashboard") or {})
 
     def set_dashboard_settings(self, settings: DashboardSettings) -> None:
         """Replace the dashboard section and save."""
-        self._data["dashboard"] = settings.model_dump(mode="json")
-        self.save()
+        with self._lock:
+            self._data["dashboard"] = settings.model_dump(mode="json")
+            self.save()
 
     # --- environment bridge ------------------------------------------------
 

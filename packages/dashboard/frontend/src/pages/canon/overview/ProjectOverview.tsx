@@ -1,8 +1,6 @@
 import type { EntityView, FieldView } from "../../../api/types";
-import { IdentifierLink } from "../../../components/IdentifierLink";
-import { formatDate } from "../../../lib/format";
+import { formatDate, formatNumber } from "../../../lib/format";
 import {
-  amountText,
   asArray,
   asString,
   dateText,
@@ -14,6 +12,7 @@ import {
   type OrgRefView,
   type PersonRefView,
 } from "../../../lib/canonview";
+import { formatAmount } from "../links";
 import {
   CompareBySource,
   FactList,
@@ -29,7 +28,7 @@ import {
 } from "./parts";
 
 const METRIC_COLUMNS: MetricColumn[] = [
-  { label: "Works", get: (m) => (m.worksCount === null ? "" : m.worksCount) },
+  { label: "Works", get: (m) => (m.worksCount === null ? "" : formatNumber(m.worksCount)) },
 ];
 
 /** Overview sections of a project: funding, people, organizations, topics, keywords, metrics. */
@@ -63,16 +62,22 @@ export function ProjectOverview({
   if (startLabel !== null && endLabel !== null) facts.push({ label: "Dates", value: `${startLabel} to ${endLabel}` });
   else if (startLabel !== null) facts.push({ label: "Start", value: startLabel });
   else if (endLabel !== null) facts.push({ label: "End", value: endLabel });
-  const amount = amountText(entity.amount);
+  const amount = formatAmount(entity.amount);
   if (amount !== null) facts.push({ label: "Amount", value: amount });
-  const amountUsd = amountText(entity.amount_usd);
+  const amountUsd = formatAmount(entity.amount_usd);
   if (amountUsd !== null && amountUsd !== amount) facts.push({ label: "Amount (USD)", value: amountUsd });
   const projectUrl = asString(entity.url);
   const abstract = asString(entity.abstract);
-  const identifiers = view.identifiers.filter((entry) => asString(entry.scheme) !== null);
+
+  const hasContent =
+    facts.length > 0 || projectUrl !== null || abstract !== null || investigators.length > 0 ||
+    participants.length > 0 || topicList.length > 0 || words.length > 0 || metricSources(view.metrics, order).length > 0;
 
   return (
     <div className="flex flex-col gap-8">
+      {!hasContent && (
+        <p className="text-label text-muted">This project has no overview facts stored. The Fields and Sources tabs show what was recorded.</p>
+      )}
       {projectUrl !== null && (
         <Section title="Links">
           <LinkList urls={[projectUrl]} field={fields.get("url")} />
@@ -82,26 +87,6 @@ export function ProjectOverview({
       {facts.length > 0 && (
         <Section title="Project">
           <FactList facts={facts} />
-          {identifiers.length > 0 && (
-            <FactList
-              facts={[
-                {
-                  label: "Identifiers",
-                  value: (
-                    <span className="flex flex-wrap gap-2">
-                      {identifiers.map((entry, index) => (
-                        <IdentifierLink
-                          key={`${entry.scheme}:${entry.value}:${index}`}
-                          scheme={entry.scheme ?? ""}
-                          value={entry.value ?? ""}
-                        />
-                      ))}
-                    </span>
-                  ),
-                },
-              ]}
-            />
-          )}
         </Section>
       )}
 

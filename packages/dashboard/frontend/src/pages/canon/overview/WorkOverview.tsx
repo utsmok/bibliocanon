@@ -3,7 +3,9 @@ import type { PersonRefView } from "../../../lib/canonview";
 import { IdentifierLink } from "../../../components/IdentifierLink";
 import { Disclosure } from "../../../components/Disclosure";
 import { TableWrap, Table, Thead, Th, Tr, Td } from "../../../components/DataTable";
-import { humanize } from "../../../lib/format";
+import { formatDate, formatNumber, humanize } from "../../../lib/format";
+import { safeHttpUrl } from "../links";
+import { ResolveLink } from "./ResolveLink";
 import {
   asArray,
   asBool,
@@ -21,6 +23,7 @@ import {
   topicGroups,
   topics,
   workRefs,
+  type PidView,
 } from "../../../lib/canonview";
 import {
   CompareBySource,
@@ -45,8 +48,8 @@ const OA_COLUMNS: MetricColumn[] = [
 ];
 
 const CITATION_COLUMNS: MetricColumn[] = [
-  { label: "Citations", get: (m) => (m.citedByCount === null ? "" : m.citedByCount) },
-  { label: "References", get: (m) => (m.referencesCount === null ? "" : m.referencesCount) },
+  { label: "Citations", get: (m) => (m.citedByCount === null ? "" : formatNumber(m.citedByCount)) },
+  { label: "References", get: (m) => (m.referencesCount === null ? "" : formatNumber(m.referencesCount)) },
   { label: "FWCI", get: (m) => (m.fwci === null ? "" : m.fwci.toFixed(2)) },
   { label: "Percentile", get: (m) => (m.citationPercentile === null ? "" : `${(m.citationPercentile * 100).toFixed(1)}%`) },
 ];
@@ -80,13 +83,19 @@ export function WorkOverview({
   const cites = workRefs(entity.cited_by);
   const grants = funding(entity.funding);
   const licenseList = licenses(entity.licenses);
-  const locationRows = places.map((place) => (
+  const locationRows = places.map((place) => {
+    const href = safeHttpUrl(place.url);
+    return (
     <Tr key={place.url}>
       <Td>
         <span className="flex flex-col">
-          <a href={place.url} target="_blank" rel="noreferrer" className="break-all text-accent-text hover:underline">
-            {place.url}
-          </a>
+          {href !== null ? (
+            <a href={href} target="_blank" rel="noreferrer" className="break-all text-accent-text hover:underline">
+              {place.url}
+            </a>
+          ) : (
+            <span className="break-all font-mono text-label">{place.url}</span>
+          )}
           <span className="text-micro text-muted">{place.pdf ? "Full text" : "Landing page"}</span>
         </span>
       </Td>
@@ -106,14 +115,35 @@ export function WorkOverview({
       <Td>
         <span className="flex flex-col text-micro">
           {place.primary === true && <span className="font-medium text-accent-text">Primary</span>}
-          {place.bestOa === true && <span className="font-medium text-agree">Best OA</span>}
+          {place.bestOa === true && <span className="whitespace-nowrap font-medium text-agree">Best OA</span>}
         </span>
       </Td>
       <Td className="text-micro text-muted">{sourceNames(place.sources)}</Td>
     </Tr>
-  ));
+    );
+  });
   const venue = asRecord(entity.venue);
   const order = view.sources.map((s) => s.source);
+
+  // Publication facts: what the work is and where it appeared.
+  const pubFacts: Fact[] = [];
+  const workType = asString(entity.type);
+  if (workType !== null) pubFacts.push({ label: "Type", value: humanize(workType) });
+  const pubDate = asString(entity.publication_date);
+  if (pubDate !== null) pubFacts.push({ label: "Published", value: formatDate(pubDate) });
+  const pubYear = entity.publication_year === undefined || entity.publication_year === null ? null : Number(entity.publication_year);
+  if (pubDate === null && pubYear !== null && Number.isFinite(pubYear)) pubFacts.push({ label: "Published", value: String(pubYear) });
+  const venueName = venue === null ? null : asString(venue.name);
+  if (venueName !== null) pubFacts.push({ label: "Venue", value: venueName });
+  const volume = asString(entity.volume);
+  if (volume !== null) pubFacts.push({ label: "Volume", value: volume });
+  const issue = asString(entity.issue);
+  if (issue !== null) pubFacts.push({ label: "Issue", value: issue });
+  const pages = asString(entity.pages);
+  if (pages !== null) pubFacts.push({ label: "Pages", value: pages });
+  const language = asString(entity.language);
+  if (language !== null) pubFacts.push({ label: "Language", value: language });
+  const abstract = asString(entity.abstract);
 
   const oaFacts: Fact[] = [];
   if (isOa !== null) oaFacts.push({ label: "Free to read", value: isOa ? "Yes" : "No" });
@@ -125,8 +155,29 @@ export function WorkOverview({
       value: <IdentifierLink scheme="doi" value={notice} />,
     });
 
+  const hasContent =
+    pubFacts.length > 0 || abstract !== null || oaFacts.length > 0 || citationMetrics || places.length > 0 ||
+    authors.length > 0 || orgs.length > 0 || topicList.length > 0 || words.length > 0 ||
+    refs.length > 0 || cites.length > 0 || grants.length > 0 || licenseList.length > 0 || venue !== null;
+
   return (
     <div className="flex flex-col gap-8">
+      {pubFacts.length > 0 && (
+        <Section title="Publication">
+          <FactList facts={pubFacts} />
+        </Section>
+      )}
+
+      {abstract !== null && (
+        <Section title="Abstract">
+          <p className="max-w-prose whitespace-pre-wrap text-body">{abstract}</p>
+        </Section>
+      )}
+
+      {!hasContent && (
+        <p className="text-label text-muted">This work has no overview facts stored. The Fields and Sources tabs show what was recorded.</p>
+      )}
+
       {(oaFacts.length > 0 || citationMetrics) && (
         <Section title="Open access">
           {oaFacts.length > 0 && <FactList facts={oaFacts} />}
@@ -177,6 +228,7 @@ export function WorkOverview({
               </TableWrap>
             </Disclosure>
           )}
+          <CompareBySource field={fields.get("locations")} view={view} order={order} onOpenRecord={onOpenRecord} />
         </Section>
       )}
 
@@ -186,7 +238,7 @@ export function WorkOverview({
         </Section>
       )}
 
-      {orgs.length > 0 && (
+      {orgs.length > 0 && (rorOrgs.length > 0 || plainOrgs.length <= 3) && (
         <Section title="Institutions">
           <TableWrap label="Affiliated institutions">
             <Table dense>
@@ -281,11 +333,21 @@ export function WorkOverview({
           <ul className="flex flex-col gap-1">
             {grants.map((grant, index) => (
               <li key={`${grant.funderName ?? ""}:${grant.award ?? ""}:${index}`} className="flex flex-wrap items-baseline gap-x-2 text-label">
-                {grant.funderName !== null && <span>{grant.funderName}</span>}
+                {grant.funderName !== null && grant.funderIds.length > 0 ? (
+                  <GrantFunderLink name={grant.funderName} ids={grant.funderIds} />
+                ) : (
+                  grant.funderName !== null && <span>{grant.funderName}</span>
+                )}
                 {grant.funderIds.map((entry) => (
                   <IdentifierLink key={`${entry.scheme}:${entry.value}`} scheme={entry.scheme} value={entry.value} />
                 ))}
-                {grant.award !== null && <span className="font-mono text-muted">{grant.award}</span>}
+                {grant.award !== null && grant.award.includes("/") ? (
+                  <ResolveLink scheme="award" value={grant.award.includes(":") ? grant.award : `award:${grant.award}`}>
+                    <span className="font-mono text-muted">{grant.award}</span>
+                  </ResolveLink>
+                ) : (
+                  grant.award !== null && <span className="font-mono text-muted">{grant.award}</span>
+                )}
                 {grant.sources.length > 0 && <span className="text-micro text-muted">{sourceNames(grant.sources)}</span>}
               </li>
             ))}
@@ -363,7 +425,15 @@ function venueFacts(venue: Record<string, unknown>): Fact[] {
   const name = asString(venue.name);
   if (name !== null) facts.push({ label: "Name", value: name });
   const issnL = asString(venue.issn_l);
-  if (issnL !== null) facts.push({ label: "ISSN-L", value: <IdentifierLink scheme="issn" value={issnL} /> });
+  if (issnL !== null)
+    facts.push({
+      label: "ISSN-L",
+      value: (
+        <ResolveLink scheme="issnl" value={issnL}>
+          <span className="font-mono text-label">{issnL}</span>
+        </ResolveLink>
+      ),
+    });
   const issns = asArray(venue.issns).filter((i): i is string => typeof i === "string");
   if (issns.length > 0)
     facts.push({
@@ -371,10 +441,28 @@ function venueFacts(venue: Record<string, unknown>): Fact[] {
       value: (
         <span className="flex flex-wrap gap-2">
           {issns.map((issn) => (
-            <IdentifierLink key={issn} scheme="issn" value={issn} />
+            <ResolveLink key={issn} scheme="issn" value={issn}>
+              <span className="font-mono text-label">{issn}</span>
+            </ResolveLink>
           ))}
         </span>
       ),
     });
   return facts;
+}
+
+/**
+ * A grant's funder name resolves in Canon through its first resolvable id
+ * (ROR preferred over a Crossref funder DOI); the id list stays external.
+ */
+function GrantFunderLink({ name, ids }: { name: string; ids: PidView[] }) {
+  const ror = ids.find((entry) => entry.scheme === "ror");
+  const funderDoi = ids.find((entry) => entry.scheme === "doi" && entry.value.startsWith("10.13039/"));
+  const target = ror ?? funderDoi;
+  if (target === undefined) return <span>{name}</span>;
+  return (
+    <ResolveLink scheme={target.scheme} value={target.value}>
+      {name}
+    </ResolveLink>
+  );
 }

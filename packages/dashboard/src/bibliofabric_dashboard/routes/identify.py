@@ -3,12 +3,11 @@
 from __future__ import annotations
 
 import re
-from typing import Any
 
 from fastapi import APIRouter
 
 from .. import registry
-from ..schemas import Identified, RunRequest, Suggestion
+from ..schemas import Identified, IdentifyRequest, RunRequest, Suggestion
 
 router = APIRouter(prefix="/api", tags=["identify"])
 
@@ -27,6 +26,11 @@ _ORCID = re.compile(r"^(\d{4}-\d{4}-\d{4}-\d{3}[\dX])$")
 _ROR = re.compile(r"^(0[a-z0-9]{8})$", re.IGNORECASE)
 _OPENALEX = re.compile(r"^(?:https?://openalex\.org/)?([WASIF]\d{4,})$", re.IGNORECASE)
 _WIKIDATA = re.compile(r"^(?:https?://www\.wikidata\.org/wiki/)?(Q\d+)$", re.IGNORECASE)
+_ARXIV = re.compile(
+    r"^(?:https?://arxiv\.org/abs/)?(\d{4}\.\d{4,5})(v\d+)?$", re.IGNORECASE
+)
+_PMID = re.compile(r"^(\d{1,9})$", re.IGNORECASE)
+_PMCID = re.compile(r"^(PMC\d{1,9})$", re.IGNORECASE)
 _FUNDER_PREFIX = "10.13039/"
 
 #: (module, resource) pairs whose ``get`` takes the identifier.
@@ -42,7 +46,13 @@ _RUN_TARGETS: dict[str, list[tuple[str, str]]] = {
     "openalex:I": [("openalex", "institutions")],
     "openalex:F": [("openalex", "funders")],
     "wikidata": [("wikidata", "entities")],
+    "arxiv": [("arxiv", "query")],
+    "pmid": [("pubmed", "ids"), ("europepmc", "articles")],
+    "pmcid": [("europepmc", "articles")],
 }
+
+#: Canon kinds a Wikidata QID may name; the canon suggestion offers each.
+_WIKIDATA_KINDS = ("work", "person", "organization", "venue")
 
 _CANON_KINDS: dict[str, str] = {
     "doi": "work",
@@ -83,6 +93,12 @@ def detect(text: str) -> tuple[str, str] | None:
             return f"openalex:{value[0]}", value
         if match := _WIKIDATA.match(cleaned):
             return "wikidata", match.group(1).upper()
+        if match := _ARXIV.match(cleaned):
+            return "arxiv", match.group(1)
+        if match := _PMCID.match(cleaned):
+            return "pmcid", match.group(1).upper()
+        if match := _PMID.match(cleaned):
+            return "pmid", match.group(1)
         return None
     scheme, value = found
     if scheme == "doi" and value.lower().startswith(_FUNDER_PREFIX):
@@ -110,41 +126,54 @@ def _detect_plain(cleaned: str) -> tuple[str, str] | None:
 
 
 @router.post("/identify")
-def identify(payload: dict[str, Any]) -> Identified:
+def identify(payload: IdentifyRequest) -> Identified:
     """Recognize one pasted identifier and propose canon and run actions."""
-    text = str(payload.get("text", ""))
+    text = payload.text
     detected = detect(text)
     if detected is None:
         return Identified(text=text, scheme=None, value=None, suggestions=[])
     scheme, value = detected
     suggestions: list[Suggestion] = []
-    canon = _canon_suggestion(scheme, value)
-    if canon is not None:
-        suggestions.append(canon)
+    suggestions.extend(_canon_suggestions(scheme, value))
     suggestions.extend(_run_suggestions(scheme, value))
     return Identified(text=text, scheme=scheme, value=value, suggestions=suggestions)
 
 
-def _canon_suggestion(scheme: str, value: str) -> Suggestion | None:
-    """One canon suggestion via bibliocanon's own identifier reader."""
-    kind = _CANON_KINDS.get(scheme)
-    if kind is None:
-        return None
+def _canon_suggestions(scheme: str, value: str) -> list[Suggestion]:
+    """Canon suggestions via bibliocanon's own identifier reader.
+
+    Most schemes name one entity kind; a Wikidata QID may name any of the
+    canon kinds, so it gets one suggestion per kind.
+    """
+    kinds = (
+        _WIKIDATA_KINDS
+        if scheme == "wikidata"
+        else ([_CANON_KINDS[scheme]] if scheme in _CANON_KINDS else [])
+    )
+    if not kinds:
+        return []
     try:
         # bibliocanon is the canon service's domain; identify only borrows
         # its identifier reader, and stays usable when the import fails.
         from bibliocanon.canon import pid_for  # noqa: PLC0415
         from bibliocanon.model import EntityKind  # noqa: PLC0415
-
-        pid = pid_for(EntityKind[kind.upper()], value)
-    except (ImportError, KeyError, ValueError):
-        return None
-    return Suggestion(
-        action="canon",
-        label=f"Resolve as {kind}",
-        kind=kind,
-        pid=f"{pid.scheme}:{pid.value}",
-    )
+    except ImportError:
+        return []
+    out: list[Suggestion] = []
+    for kind in kinds:
+        try:
+            pid = pid_for(EntityKind[kind.upper()], value)
+        except (KeyError, ValueError):
+            continue
+        out.append(
+            Suggestion(
+                action="canon",
+                label=f"Resolve as {kind}",
+                kind=kind,
+                pid=f"{pid.scheme}:{pid.value}",
+            )
+        )
+    return out
 
 
 def _run_suggestions(scheme: str, value: str) -> list[Suggestion]:

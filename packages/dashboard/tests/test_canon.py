@@ -206,7 +206,8 @@ def test_second_resolve_reuses_stored_answers(
     _resolve(client, httpx_mock, wrong_title=False)
     _restrict_sources(client)
     httpx_mock.reset()
-    httpx_mock.add_response(url=RA_URL, json=[], is_reusable=True)
+    # A fully cached resolve makes no request at all: the DOI agency lookup
+    # only runs when some source still has uncached identifiers to ask.
     started = client.post(
         "/api/canon/resolve", json={"kind": "work", "ids": [DOI]}
     ).json()
@@ -216,8 +217,7 @@ def test_second_resolve_reuses_stored_answers(
     assert all(ask["cached"] for ask in view["asks"])
     sources = {source["source"]: source for source in view["sources"]}
     assert all(source["cached"] for source in sources.values())
-    urls = [str(request.url) for request in httpx_mock.get_requests()]
-    assert not any("crossref" in url or "openalex" in url for url in urls)
+    assert httpx_mock.get_requests() == []
 
     # Deleting the run removes it from history and its detail returns 404.
     deleted = client.delete(f"/api/canon/runs/{started['canon_run_id']}")

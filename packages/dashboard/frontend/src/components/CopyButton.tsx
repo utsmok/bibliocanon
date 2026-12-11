@@ -3,8 +3,8 @@ import { Check, Copy } from "lucide-react";
 import { Button } from "./Button";
 
 interface CopyButtonProps {
-  /** The text to put on the clipboard. */
-  value: string;
+  /** The text to put on the clipboard; a function defers computing it (and any stringify) until the click. */
+  value: string | (() => string);
   /** Visible label when idle; default "Copy". */
   label?: string;
   /** Icon-only variant; the label becomes the accessible name. */
@@ -23,8 +23,9 @@ export function CopyButton({ value, label = "Copy", quiet = false, size = "sm", 
   const lastMessage = useRef("");
 
   async function copy() {
+    const text = typeof value === "function" ? value() : value;
     try {
-      await navigator.clipboard.writeText(value);
+      await navigator.clipboard.writeText(text);
       setState("copied");
     } catch {
       setState("failed");

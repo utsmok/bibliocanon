@@ -712,6 +712,8 @@ export interface components {
             coverage: components["schemas"]["FieldCoverage"][];
             /** Sources */
             sources: string[];
+            /** Active Job Id */
+            active_job_id?: string | null;
             /** Error */
             error?: string | null;
         };
@@ -830,6 +832,11 @@ export interface components {
              * @default []
              */
             client_methods: components["schemas"]["MethodSpec"][];
+            /**
+             * Examples
+             * @default []
+             */
+            examples: components["schemas"]["RunExample"][];
         };
         /**
          * Correction
@@ -1059,6 +1066,11 @@ export interface components {
              * @default true
              */
             enrich: boolean;
+            /**
+             * Refresh
+             * @default false
+             */
+            refresh: boolean;
         };
         /**
          * HttpExchange
@@ -1297,6 +1309,27 @@ export interface components {
             url?: string | null;
         };
         /**
+         * RunExample
+         * @description One curated example call of a client, shown as a preset in Explore.
+         */
+        RunExample: {
+            /** Label */
+            label: string;
+            /** Doc */
+            doc?: string | null;
+            /** Resource */
+            resource?: string | null;
+            /** Method */
+            method: string;
+            /**
+             * Args
+             * @default {}
+             */
+            args: {
+                [key: string]: unknown;
+            };
+        };
+        /**
          * RunItem
          * @description One entity of a run's result, with where and when it came from.
          */
@@ -1386,6 +1419,8 @@ export interface components {
             model: string | null;
             /** Total */
             total?: number | null;
+            /** Next Cursor */
+            next_cursor?: string | null;
             /** Scalar */
             scalar?: unknown;
             /** Items */
@@ -1438,6 +1473,8 @@ export interface components {
             type: components["schemas"]["ParamType"];
             /** Secret */
             secret: boolean;
+            /** Choices */
+            choices?: string[] | null;
             /** Doc */
             doc?: string | null;
             /** Default */

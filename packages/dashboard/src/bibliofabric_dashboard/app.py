@@ -9,7 +9,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import APIRouter, FastAPI, Request, Response
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 from starlette.middleware.base import RequestResponseEndpoint
 from starlette.middleware.gzip import GZipMiddleware
 
@@ -34,6 +34,9 @@ from .runner import Runner
 from .settings import SettingsStore
 
 logger = logging.getLogger(__name__)
+
+_MODE_PRIVATE_DIR = 0o700
+"""File mode of the data directory; it holds settings with plaintext keys."""
 
 #: The /api routers.
 API_ROUTERS: list[APIRouter] = [
@@ -77,14 +80,26 @@ def create_app(data_dir: Path | None = None) -> FastAPI:
     for router in API_ROUTERS:
         app.include_router(router)
     _add_cache_headers(app)
+    _mount_api_fallback(app)
     _mount_frontend(app)
     return app
+
+
+def _mount_api_fallback(app: FastAPI) -> None:
+    """Answer every unmatched /api path with a JSON 404, never the SPA."""
+
+    @app.get("/api/{path:path}", include_in_schema=False)
+    async def api_not_found(path: str) -> Response:
+        _ = path
+        return JSONResponse(status_code=404, content={"detail": "Not Found"})
 
 
 @asynccontextmanager
 async def _lifespan(app: FastAPI) -> AsyncGenerator[None]:
     data_dir = app.state.data_dir or resolve_data_dir()
     data_dir.mkdir(parents=True, exist_ok=True)
+    if data_dir.stat().st_mode & 0o777 != _MODE_PRIVATE_DIR:
+        data_dir.chmod(_MODE_PRIVATE_DIR)
     paths = storage_paths(data_dir)
     cache = Cache(Path(paths.cache_db))
     settings_store = SettingsStore(data_dir)

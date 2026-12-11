@@ -20,6 +20,16 @@ from .schemas import CacheBucket, CacheStats
 _ZLIB_LEVEL = 6
 
 
+def _restrict(path: Path) -> None:
+    """Keep a database file private to the user; it holds unredacted bodies."""
+    if path.exists():
+        path.chmod(_MODE_PRIVATE)
+
+
+_MODE_PRIVATE = 0o600
+"""File mode of the sqlite caches; they hold response bodies and run payloads."""
+
+
 def compress(data: bytes) -> bytes:
     return zlib.compress(data, _ZLIB_LEVEL)
 
@@ -47,9 +57,11 @@ class Cache:
         self._conn = sqlite3.connect(path, check_same_thread=False)
         self._conn.row_factory = sqlite3.Row
         self._lock = threading.Lock()
+        _restrict(path)
         with self._lock, self._conn:
             self._conn.execute("PRAGMA journal_mode=WAL")
             self._conn.execute("PRAGMA synchronous=NORMAL")
+            self._conn.execute("PRAGMA busy_timeout = 5000")
             self._conn.execute(
                 """CREATE TABLE IF NOT EXISTS http(
                        id INTEGER PRIMARY KEY,
@@ -64,7 +76,8 @@ class Cache:
                        args_hash TEXT, status TEXT, error TEXT, shape TEXT,
                        model TEXT, total INTEGER, scalar TEXT, item_keys TEXT,
                        inline_items BLOB, hits INTEGER, misses INTEGER,
-                       http_ids TEXT, started_at TEXT, duration_ms INTEGER)"""
+                       http_ids TEXT, started_at TEXT, duration_ms INTEGER,
+                       next_cursor TEXT)"""
             )
             self._conn.execute(
                 """CREATE TABLE IF NOT EXISTS entities(
@@ -78,6 +91,25 @@ class Cache:
                        client TEXT, resource TEXT, alias TEXT, key TEXT,
                        PRIMARY KEY (client, resource, alias))"""
             )
+            self._conn.execute(
+                "CREATE INDEX IF NOT EXISTS runs_hash ON runs(args_hash, status, id)"
+            )
+            self._conn.execute(
+                "CREATE INDEX IF NOT EXISTS runs_client ON runs(client, id)"
+            )
+            self._conn.execute(
+                "CREATE INDEX IF NOT EXISTS http_client ON http(client, fetched_at)"
+            )
+            self._conn.execute(
+                "CREATE INDEX IF NOT EXISTS entities_fetched ON entities(fetched_at)"
+            )
+            # Databases created before ``next_cursor`` existed.
+            columns = {
+                row["name"]
+                for row in self._conn.execute("PRAGMA table_info(runs)").fetchall()
+            }
+            if "next_cursor" not in columns:
+                self._conn.execute("ALTER TABLE runs ADD COLUMN next_cursor TEXT")
 
     def close(self) -> None:
         with self._lock:
@@ -122,6 +154,17 @@ class Cache:
         record["body"] = decompress(record["body"])
         return record
 
+    def get_http_meta(self, exchange_id: int) -> dict[str, Any] | None:
+        """One stored exchange without its body; no decompression."""
+        with self._lock:
+            row = self._conn.execute(
+                """SELECT id, client, method, url, status, content_type, size,
+                       duration_ms, fetched_at
+                   FROM http WHERE id = ?""",
+                (exchange_id,),
+            ).fetchone()
+        return dict(row) if row is not None else None
+
     # --- runs -------------------------------------------------------------
 
     def insert_run(self, fields: dict[str, Any]) -> int:
@@ -145,6 +188,7 @@ class Cache:
             "http_ids",
             "started_at",
             "duration_ms",
+            "next_cursor",
         )
         values = []
         for column in columns:
@@ -176,8 +220,11 @@ class Cache:
     def list_runs(
         self, client: str | None = None, limit: int = 50, offset: int = 0
     ) -> list[dict[str, Any]]:
-        """Runs newest first."""
-        query = "SELECT * FROM runs"
+        """Runs newest first, without the heavy ``inline_items`` blobs."""
+        query = (
+            "SELECT id, client, resource, method, args, status, hits, misses,"
+            " item_keys, started_at, duration_ms FROM runs"
+        )
         params: list[Any] = []
         if client is not None:
             query += " WHERE client = ?"
@@ -312,6 +359,54 @@ class Cache:
             ).fetchall()
         return {row["alias"]: row["key"] for row in rows}
 
+    def upsert_entities_batch(
+        self,
+        rows: list[tuple[str, str, str, str | None, bytes, str, int, int | None, int]],
+    ) -> None:
+        """Store many entities in one transaction; partials never win over fulls."""
+        if not rows:
+            return
+        compressed = [
+            (
+                client,
+                resource,
+                key,
+                model,
+                compress(data),
+                fetched_at,
+                run_id,
+                http_id,
+                partial,
+            )
+            for client, resource, key, model, data, fetched_at, run_id, http_id, partial in rows
+        ]
+        with self._lock, self._conn:
+            self._conn.executemany(
+                """INSERT INTO entities(client, resource, key, model, data,
+                       fetched_at, run_id, http_id, partial)
+                   VALUES(?,?,?,?,?,?,?,?,?)
+                   ON CONFLICT(client, resource, key) DO UPDATE SET
+                       model = excluded.model,
+                       data = excluded.data,
+                       fetched_at = excluded.fetched_at,
+                       run_id = excluded.run_id,
+                       http_id = excluded.http_id,
+                       partial = excluded.partial
+                    WHERE excluded.partial = 0 OR entities.partial = 1""",
+                compressed,
+            )
+
+    def upsert_aliases_batch(self, rows: list[tuple[str, str, str, str]]) -> None:
+        if not rows:
+            return
+        with self._lock, self._conn:
+            self._conn.executemany(
+                """INSERT INTO aliases(client, resource, alias, key)
+                   VALUES(?,?,?,?)
+                   ON CONFLICT(client, resource, alias) DO UPDATE SET key = excluded.key""",
+                rows,
+            )
+
     # --- stats and clear ----------------------------------------------------
 
     def stats(self) -> CacheStats:
@@ -359,8 +454,14 @@ class Cache:
             entry["bytes"] += row["bytes"] or 0
             # MIN/MAX above already compare ISO timestamps as strings.
             for bound in ("oldest", "newest"):
-                if row[bound] is not None:
+                if row[bound] is None:
+                    continue
+                if entry[bound] is None:
                     entry[bound] = row[bound]
+                elif bound == "oldest":
+                    entry[bound] = min(entry[bound], row[bound])
+                else:
+                    entry[bound] = max(entry[bound], row[bound])
 
         for row in entity_rows:
             extend(row["client"], row["resource"], row, "entities")
@@ -405,7 +506,6 @@ class Cache:
         with self._lock, self._conn:
             for table, column in (
                 ("entities", "fetched_at"),
-                ("aliases", "fetched_at"),
                 ("runs", "started_at"),
                 ("http", "fetched_at"),
             ):
@@ -423,6 +523,26 @@ class Cache:
                 where = f" WHERE {' AND '.join(conditions)}" if conditions else ""
                 cursor = self._conn.execute(f"DELETE FROM {table}{where}", params)
                 removed += cursor.rowcount
+            # Aliases carry no timestamp of their own; drop those whose entity
+            # is gone, so an ``older_than`` clear cannot crash on a column the
+            # table does not have. Entities kept by the cutoff keep theirs.
+            conditions = []
+            params = []
+            if name is not None:
+                conditions.append("aliases.client = ?")
+                params.append(name)
+            if resource is not None:
+                conditions.append("aliases.resource = ?")
+                params.append(resource)
+            conditions.append(
+                "NOT EXISTS (SELECT 1 FROM entities e WHERE e.client ="
+                " aliases.client AND e.resource = aliases.resource"
+                " AND e.key = aliases.key)"
+            )
+            cursor = self._conn.execute(
+                f"DELETE FROM aliases WHERE {' AND '.join(conditions)}", params
+            )
+            removed += cursor.rowcount
         return removed
 
 

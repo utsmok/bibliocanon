@@ -18,13 +18,13 @@ function markClasses(state: SourceState): string {
     case "chosen":
       return "bg-accent text-on-accent";
     case "agree":
-      return "bg-surface-muted text-text ring-1 ring-inset ring-[var(--ink)]";
+      return "bg-surface-muted text-text ring-1 ring-inset ring-[color:var(--color-text)]";
     case "minor":
       return "bg-surface text-minor ring-1 ring-inset ring-[color:var(--color-minor)]";
     case "conflict":
       return "bg-surface text-conflict ring-2 ring-inset ring-[color:var(--color-conflict)]";
     case "silent":
-      return "border border-dashed border-border text-muted opacity-60";
+      return "border border-dashed border-control text-muted";
     case "absent":
       return "invisible";
   }

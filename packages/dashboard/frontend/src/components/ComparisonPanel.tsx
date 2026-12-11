@@ -1,6 +1,7 @@
 import type { FieldView, SourceView } from "../api/types";
 import { markState } from "../lib/canon";
 import { humanize } from "../lib/format";
+import { safeUrl } from "../lib/safeUrl";
 import { sourceInfo } from "../lib/sources";
 import { FieldValue } from "./FieldValue";
 import { SourceMark, type SourceState } from "./SourceMark";
@@ -123,8 +124,9 @@ function SourceRow({
 }) {
   const state = markState(field, source);
   const info = sourceInfo(source);
-  const recordId = view?.record_ids[0];
+  const recordIds = view?.record_ids ?? [];
   const fix = field.fix_at[source];
+  const fixHref = fix !== undefined && fix.url !== undefined && fix.url !== null ? safeUrl(fix.url) : null;
   const fetched = view?.fetched_at;
   return (
     <div
@@ -138,12 +140,12 @@ function SourceRow({
       <span className="font-medium">{info.title}</span>
       <span className="flex min-w-0 flex-col gap-0.5">
         <FieldValue value={field.values[source]} name={field.name} />
-        {fix !== undefined && fix.url !== undefined && fix.url !== null && (
-          <a href={fix.url} target="_blank" rel="noreferrer" className="text-micro text-accent-text hover:underline">
-            Report at {fix.who}
+        {fixHref !== null && (
+          <a href={fixHref} target="_blank" rel="noreferrer" className="text-micro text-accent-text hover:underline">
+            Report at {fix?.who}
           </a>
         )}
-        {fix !== undefined && (fix.url === undefined || fix.url === null) && (
+        {fix !== undefined && fixHref === null && (
           <span className="text-micro text-muted">Report at {fix.who}</span>
         )}
       </span>
@@ -158,12 +160,17 @@ function SourceRow({
           </a>
         )}
       </span>
-      <span className="text-right">
-        {recordId !== undefined && (
-          <button type="button" className="text-accent-text hover:underline" onClick={() => onOpenRecord(source, recordId, kind)}>
-            Record
+      <span className="flex flex-col items-end">
+        {recordIds.map((recordId, index) => (
+          <button
+            key={recordId}
+            type="button"
+            className="cursor-pointer text-accent-text hover:underline"
+            onClick={() => onOpenRecord(source, recordId, kind)}
+          >
+            {recordIds.length > 1 ? `Record ${index + 1}` : "Record"}
           </button>
-        )}
+        ))}
       </span>
     </div>
   );

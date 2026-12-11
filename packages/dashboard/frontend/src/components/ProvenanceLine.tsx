@@ -1,5 +1,6 @@
 import type { HttpExchange } from "../api/types";
 import { formatBytes, formatDuration } from "../lib/format";
+import { safeUrl } from "../lib/safeUrl";
 import { Disclosure } from "./Disclosure";
 import { RelativeTime } from "./RelativeTime";
 import { SourceChip } from "./SourceMark";
@@ -24,11 +25,12 @@ interface ProvenanceLineProps {
  * fetched, whether it came from the cache, and the HTTP exchanges. */
 export function ProvenanceLine({ source, docsUrl, call, fetchedAt, fromCache = false, cacheNote, http }: ProvenanceLineProps) {
   const title = source.charAt(0).toUpperCase() + source.slice(1);
+  const docsHref = docsUrl === undefined ? null : safeUrl(docsUrl);
   return (
     <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-micro text-muted">
       <SourceChip source={source} />
-      {docsUrl !== undefined && (
-        <a href={docsUrl} target="_blank" rel="noreferrer" className="text-accent-text hover:underline">
+      {docsHref !== null && (
+        <a href={docsHref} target="_blank" rel="noreferrer" className="text-accent-text hover:underline">
           {title}
         </a>
       )}

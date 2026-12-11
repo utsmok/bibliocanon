@@ -43,11 +43,17 @@ export function Tooltip({ content, children }: TooltipProps) {
     setOpen(true);
   }, []);
 
+  // Clear the hover delay when the wrapper unmounts mid-hover.
+  useEffect(() => cancelTimer, []);
+
   useEffect(() => {
-    if (open && POPOVER_SUPPORTED) {
-      const tip = tipRef.current;
-      tip?.showPopover();
+    const tip = tipRef.current;
+    if (tip === null || !POPOVER_SUPPORTED) return;
+    if (open) {
+      tip.showPopover();
       position();
+    } else if (tip.matches(":popover-open")) {
+      tip.hidePopover();
     }
   }, [open, position]);
 
@@ -72,7 +78,8 @@ export function Tooltip({ content, children }: TooltipProps) {
   return (
     <span
       ref={wrapRef}
-      className="contents"
+      className="inline-flex"
+      tabIndex={0}
       onMouseEnter={() => {
         cancelTimer();
         timer.current = setTimeout(show, 300);

@@ -46,6 +46,11 @@
   --color-conflict: var(--conflict);
   --color-minor: var(--minor);
   --color-agree: var(--agree);
+  /* Strong grey for control borders, chart bars, and other non-text UI
+     that must stay visible against card and page backgrounds (3:1+). */
+  --color-control: #748089;
+  /* Focus ring color; orange darkened until it clears 3:1 on paper. */
+  --color-focus-ring: #d46200;
   --shadow-panel: 0 1px 2px rgb(0 0 0 / 0.06);
 
   color-scheme: light dark;
@@ -65,6 +70,8 @@
   --color-conflict: var(--conflict-dark);
   --color-minor: var(--minor-dark);
   --color-agree: var(--agree-dark);
+  --color-control: #6e7a88;
+  --color-focus-ring: #ff8a2a;
   --shadow-panel: 0 1px 2px rgb(0 0 0 / 0.4);
 
   color-scheme: dark;
@@ -84,6 +91,8 @@
   --color-conflict: var(--color-conflict);
   --color-minor: var(--color-minor);
   --color-agree: var(--color-agree);
+  --color-control: var(--color-control);
+  --color-focus-ring: var(--color-focus-ring);
   --color-navy: var(--contract-navy);
   --color-navy-ink: var(--paper);
 

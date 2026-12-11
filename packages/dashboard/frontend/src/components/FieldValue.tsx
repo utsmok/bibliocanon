@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { classifyValue, formatDate, formatNumber, humanize } from "../lib/format";
+import { safeUrl } from "../lib/safeUrl";
 import { IdentifierLink, PidLink } from "./IdentifierLink";
 
 /** True when a field has nothing to show; rendered as "None". */
@@ -76,11 +77,15 @@ function dateOf(obj: Record<string, unknown>): string | null {
 function ScalarValue({ value }: { value: string }) {
   const kind = classifyValue(value);
   if (kind === "url") {
-    return (
-      <a href={value} target="_blank" rel="noreferrer" className="break-all text-accent-text hover:underline">
-        {value}
-      </a>
-    );
+    const href = safeUrl(value);
+    if (href !== null) {
+      return (
+        <a href={href} target="_blank" rel="noreferrer" className="break-all text-accent-text hover:underline">
+          {value}
+        </a>
+      );
+    }
+    return <span className="break-all">{value}</span>;
   }
   if (kind === "doi" || kind === "orcid" || kind === "ror" || kind === "issn") {
     return <IdentifierLink scheme={kind} value={value} />;

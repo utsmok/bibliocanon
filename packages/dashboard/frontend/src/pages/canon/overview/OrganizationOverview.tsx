@@ -1,6 +1,6 @@
 import type { EntityView, FieldView } from "../../../api/types";
-import { PidLink } from "../../../components/IdentifierLink";
-import { humanize } from "../../../lib/format";
+import { formatNumber, humanize } from "../../../lib/format";
+import { ResolveLink } from "./ResolveLink";
 import {
   asArray,
   asNumber,
@@ -25,10 +25,10 @@ import {
 } from "./parts";
 
 const METRIC_COLUMNS: MetricColumn[] = [
-  { label: "Works", get: (m) => (m.worksCount === null ? "" : m.worksCount) },
-  { label: "Citations", get: (m) => (m.citedByCount === null ? "" : m.citedByCount) },
-  { label: "Grants", get: (m) => (m.grantsCount === null ? "" : m.grantsCount) },
-  { label: "h index", get: (m) => (m.hIndex === null ? "" : m.hIndex) },
+  { label: "Works", get: (m) => (m.worksCount === null ? "" : formatNumber(m.worksCount)) },
+  { label: "Citations", get: (m) => (m.citedByCount === null ? "" : formatNumber(m.citedByCount)) },
+  { label: "Grants", get: (m) => (m.grantsCount === null ? "" : formatNumber(m.grantsCount)) },
+  { label: "h index", get: (m) => (m.hIndex === null ? "" : formatNumber(m.hIndex)) },
 ];
 
 /** Overview sections of an organization: details, location, related identifiers, topics, keywords, metrics. */
@@ -115,7 +115,9 @@ export function OrganizationOverview({
                   {relations.length > 0 && (
                     <span className="text-muted">{relations.map((relation) => humanize(relation)).join(", ")}</span>
                   )}
-                  <PidLink pid={`${scheme}:${value}`} />
+                  <ResolveLink scheme={scheme} value={value}>
+                    <span className="font-mono text-label">{`${scheme}:${value}`}</span>
+                  </ResolveLink>
                   {sources.length > 0 && <span className="text-micro text-muted">{sources.map((s) => sourceInfo(s).title).join(", ")}</span>}
                 </li>
               );

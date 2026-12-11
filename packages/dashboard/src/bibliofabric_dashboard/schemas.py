@@ -11,7 +11,7 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, PrivateAttr
 
 # --- catalog: what the clients can do -------------------------------------
 
@@ -33,6 +33,9 @@ class ParamSpec(BaseModel):
     """The parameter's line from the method's ``Args:`` docstring section."""
     json_schema: dict[str, Any] | None = None
     """JSON schema of a ``json`` parameter backed by a pydantic model, such as a filters model."""
+
+    _original_choices: list[Any] = PrivateAttr(default_factory=list)
+    """Internal: the literal or enum member behind every string in ``choices``."""
 
 
 type ResultShape = Literal["one", "many", "page", "map", "count", "scalar"]
@@ -72,8 +75,22 @@ class SettingField(BaseModel):
     """Environment variable that sets it, such as ``OPENALEX_API_KEY``."""
     type: ParamType
     secret: bool
+    choices: list[str] | None = None
+    """Allowed values when the field is an enum or a literal; ``None`` otherwise."""
     doc: str | None = None
     default: Any = None
+
+
+class RunExample(BaseModel):
+    """One curated example call of a client, shown as a preset in Explore."""
+
+    label: str
+    """Short name of the preset, such as ``Works by DOI``."""
+    doc: str | None = None
+    resource: str | None = None
+    """``None`` for a method on the client itself."""
+    method: str
+    args: dict[str, Any] = {}
 
 
 class ClientSpec(BaseModel):
@@ -92,6 +109,8 @@ class ClientSpec(BaseModel):
     resources: list[ResourceSpec]
     client_methods: list[MethodSpec] = []
     """Methods on the client itself, such as ``OpenAlexClient.autocomplete``."""
+    examples: list[RunExample] = []
+    """Curated example calls, validated against this client's real methods."""
 
 
 class Catalog(BaseModel):
@@ -193,6 +212,8 @@ class RunResult(RunSummary):
     model: str | None
     total: int | None = None
     """The source's own count of matches, when it reports one."""
+    next_cursor: str | None = None
+    """The source's cursor for the next page of a paginated (``page``) result."""
     scalar: Any = None
     """The result of a ``count`` or ``scalar`` method."""
     items: list[RunItem]
@@ -371,6 +392,12 @@ class Identified(BaseModel):
     suggestions: list[Suggestion]
 
 
+class IdentifyRequest(BaseModel):
+    """The text pasted into the identifier box."""
+
+    text: str
+
+
 # --- canon ----------------------------------------------------------------
 
 
@@ -393,6 +420,8 @@ class HarvestRequest(BaseModel):
     until: str | None = None
     limit: int = Field(default=50, ge=1, le=2000)
     enrich: bool = True
+    refresh: bool = False
+    """Ask every source again even when a stored answer is still young enough."""
 
 
 class JobStarted(BaseModel):
@@ -494,6 +523,8 @@ class CanonRunDetail(CanonRunSummary):
     coverage: list[FieldCoverage]
     sources: list[str]
     """Every source that answered in the run, in display order."""
+    active_job_id: str | None = None
+    """The job still running for this run; ``None`` when the run has finished."""
     error: str | None = None
 
 

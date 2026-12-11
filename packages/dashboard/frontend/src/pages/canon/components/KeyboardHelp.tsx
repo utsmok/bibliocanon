@@ -4,7 +4,7 @@ import { Popover } from "../../../components/Popover";
 
 const SHORTCUTS = [
   { keys: "/", text: "Find an identifier (top bar)" },
-  { keys: "1 to 5", text: "Switch tabs" },
+  { keys: "1 to 6", text: "Switch tabs" },
   { keys: "[ and ]", text: "Previous and next entity" },
   { keys: "j and k", text: "Next and previous field row" },
   { keys: "o or Enter", text: "Open or close the field's comparison" },

@@ -32,7 +32,9 @@ def get_body(exchange_id: int, app: Request) -> Response:
 @router.get("/{exchange_id}/meta")
 def get_meta(exchange_id: int, app: Request) -> HttpExchange:
     """Method, URL, status, size, and fetch time of one stored exchange."""
-    row = _exchange(app, exchange_id)
+    row = services(app).cache.get_http_meta(exchange_id)
+    if row is None:
+        raise HTTPException(status_code=404, detail=f"no stored exchange {exchange_id}")
     return HttpExchange(
         id=exchange_id,
         body_url=f"/api/http/{exchange_id}",

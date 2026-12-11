@@ -18,6 +18,7 @@ import { KINDS, KIND_EXAMPLES, KIND_ID_HINTS, parseIdentifiers } from "../../lib
 export default function CanonHome() {
   return (
     <div className="flex flex-col gap-8 xl:flex-row xl:gap-12">
+      <h1 className="sr-only">Canon</h1>
       <div className="flex w-full flex-col gap-8 xl:max-w-[36rem]">
         <ResolveForm />
         <HarvestForm />
@@ -45,7 +46,7 @@ function ResolveForm() {
     event.preventDefault();
     resolve.mutate(
       { kind, ids: parsed.ids, refresh },
-      { onSuccess: (started) => void navigate(`/canon/runs/${started.canon_run_id}`) },
+      { onSuccess: (started) => void navigate(`/canon/runs/${started.canon_run_id}`, { state: { jobId: started.job_id } }) },
     );
   }
 
@@ -174,8 +175,9 @@ function HarvestForm() {
         until: until === "" ? null : until,
         limit: Number(limit) || 50,
         enrich,
+        refresh: false,
       },
-      { onSuccess: (started) => void navigate(`/canon/runs/${started.canon_run_id}`) },
+      { onSuccess: (started) => void navigate(`/canon/runs/${started.canon_run_id}`, { state: { jobId: started.job_id } }) },
     );
   }
 
@@ -260,11 +262,13 @@ function RecentRuns() {
               >
                 <span className="min-w-0 flex-1 truncate font-medium">{run.label}</span>
                 <span className="text-muted">{run.kind}</span>
-                <span className="tabular-nums text-muted">{run.entity_count} entities</span>
+                <span className="tabular-nums text-muted">
+                  {run.entity_count} entit{run.entity_count === 1 ? "y" : "ies"}
+                </span>
                 {run.conflict_count > 0 ? (
                   <span className="inline-flex items-center gap-1 text-conflict">
                     <TriangleAlert size={12} aria-hidden />
-                    {run.conflict_count} conflicts
+                    {run.conflict_count} conflict{run.conflict_count === 1 ? "" : "s"}
                   </span>
                 ) : (
                   <span className="sr-only">No conflicts</span>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useNavigate, NavLink } from "react-router";
+import { useNavigate, useLocation, Link } from "react-router";
 import { Moon, Search, Sun } from "lucide-react";
 import { useCanonResolve, useIdentify } from "../api/hooks";
 import { errorMessage } from "../api/client";
@@ -7,7 +7,7 @@ import type { CanonKind, Suggestion } from "../api/types";
 import { Button } from "./Button";
 import { Popover } from "./Popover";
 import { Tooltip } from "./Tooltip";
-import { currentChoice, resolvedTheme, toggleTheme, type ThemeChoice } from "../lib/theme";
+import { applyTheme, currentChoice, resolvedTheme, toggleTheme } from "../lib/theme";
 
 const NAV = [
   { to: "/", label: "Canon" },
@@ -16,24 +16,34 @@ const NAV = [
   { to: "/settings", label: "Settings" },
 ];
 
+/** The Canon entry covers "/" and every run/entity page below /canon. */
+function navActive(to: string, pathname: string): boolean {
+  if (to === "/") return pathname === "/" || pathname.startsWith("/canon");
+  return pathname === to || pathname.startsWith(`${to}/`);
+}
+
 /** Navy top bar: wordmark, navigation, identifier box, theme toggle. */
 export function TopBar() {
+  const { pathname } = useLocation();
   return (
     <header className="sticky top-0 z-40 flex h-12 items-center gap-4 bg-navy px-4 text-[color:var(--color-navy-ink)]">
-      <NavLink to="/" className="font-[family-name:var(--font-display)] text-label font-bold tracking-[-0.025em] whitespace-nowrap">
+      <Link to="/" className="font-[family-name:var(--font-display)] text-label font-bold tracking-[-0.025em] whitespace-nowrap">
         bibliofabric
-      </NavLink>
+      </Link>
       <nav aria-label="Main" className="flex items-center gap-1">
-        {NAV.map((item) => (
-          <NavLink
-            key={item.to}
-            to={item.to}
-            end={item.to === "/"}
-            className="rounded-[var(--radius-small)] px-2 py-1 text-label hover:bg-white/10 aria-[current=page]:font-semibold aria-[current=page]:text-[color:var(--signal-orange)]"
-          >
-            {item.label}
-          </NavLink>
-        ))}
+        {NAV.map((item) => {
+          const active = navActive(item.to, pathname);
+          return (
+            <Link
+              key={item.to}
+              to={item.to}
+              aria-current={active ? "page" : undefined}
+              className={`rounded-[var(--radius-small)] px-2 py-1 text-label hover:bg-white/10 focus-visible:outline-[color:var(--color-focus-ring)] ${active ? "font-semibold text-[color:var(--signal-orange)]" : ""}`}
+            >
+              {item.label}
+            </Link>
+          );
+        })}
       </nav>
       <div className="ml-auto flex min-w-0 flex-1 items-center justify-end gap-3">
         <IdentifierBox />
@@ -93,7 +103,8 @@ function IdentifierBox() {
         { kind: kind as CanonKind, ids: [pid] },
         {
           onSuccess: (job) => {
-            void navigate(`/canon/runs/${job.canon_run_id}`);
+            // The live SSE progress reads the job id from router state.
+            void navigate(`/canon/runs/${job.canon_run_id}`, { state: { jobId: job.job_id } });
           },
           onError: (cause) => setError(errorMessage(cause)),
         },
@@ -117,7 +128,7 @@ function IdentifierBox() {
     <div ref={boxRef} className="relative w-full max-w-md">
       <form onSubmit={submit} className="flex min-w-0 items-center gap-2" role="search">
         <div className="relative min-w-0 flex-1">
-          <Search size={14} aria-hidden className="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-muted" />
+          <Search size={14} aria-hidden className="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-[color:var(--night-fog)]" />
           <input
             ref={inputRef}
             value={text}
@@ -128,7 +139,8 @@ function IdentifierBox() {
             className="h-8 w-full rounded-[var(--radius-base)] border border-white/25 bg-white/10 pr-8 pl-8 text-label text-[color:var(--color-navy-ink)] placeholder:text-[color:var(--night-fog)] focus:border-accent focus:bg-surface focus:text-text focus:outline-2 focus:outline-offset-2 focus:outline-accent"
           />
           <span id="identifier-hint" className="pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 font-mono text-micro text-[color:var(--night-fog)]">
-            /
+            <span aria-hidden>/</span>
+            <span className="sr-only">Press / to focus this box from anywhere</span>
           </span>
         </div>
         <Button type="submit" variant="primary" size="sm" disabled={identify.isPending}>
@@ -136,7 +148,7 @@ function IdentifierBox() {
         </Button>
       </form>
       {error !== null && (
-        <p role="alert" className="absolute top-full right-0 z-50 mt-1 text-micro text-conflict">
+        <p role="alert" className="absolute top-full right-0 z-50 mt-1 rounded-[var(--radius-base)] border border-border bg-surface px-2 py-1 text-micro text-conflict shadow-[var(--shadow-panel)]">
           {error}
         </p>
       )}
@@ -170,15 +182,30 @@ function IdentifierBox() {
   );
 }
 
-/** Two-state toggle: the system default and the opposite of what renders now. */
+/**
+ * Two-state toggle: the system default and the opposite of what renders
+ * now. While the choice is "system", the component also follows the OS
+ * theme live: a matchMedia change re-applies the theme class and flips
+ * the icon without a user click.
+ */
 function ThemeToggle() {
-  const [choice, setChoice] = useState<ThemeChoice>(() => currentChoice());
+  const [dark, setDark] = useState(() => resolvedTheme() === "dark");
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const sync = () => {
+      if (currentChoice() === "system") applyTheme("system");
+      setDark(resolvedTheme() === "dark");
+    };
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
 
   function cycle() {
-    setChoice(toggleTheme());
+    toggleTheme();
+    setDark(resolvedTheme() === "dark");
   }
 
-  const dark = resolvedTheme(choice) === "dark";
   return (
     <Tooltip content={dark ? "Switch to the light theme" : "Switch to the dark theme"}>
       <button

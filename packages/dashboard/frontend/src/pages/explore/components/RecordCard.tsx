@@ -2,6 +2,7 @@ import { memo } from "react";
 import { useNavigate } from "react-router";
 import { Braces, Globe } from "lucide-react";
 import type { RunItem } from "../../../api/types";
+import { errorMessage } from "../../../api/client";
 import { Button } from "../../../components/Button";
 import { Disclosure } from "../../../components/Disclosure";
 import { FieldList, FieldValue, isEmptyValue } from "../../../components/FieldValue";
@@ -29,6 +30,28 @@ const RESOLVE_KINDS: Record<string, "work" | "person" | "organization" | "venue"
   issn: "venue",
 };
 
+const KIND_PRIORITY = ["work", "person", "organization", "venue"] as const;
+
+export interface ResolveTarget {
+  kind: (typeof KIND_PRIORITY)[number];
+  ids: string[];
+}
+
+/**
+ * The canon request one record resolves as: the identifiers of the first
+ * kind in priority order that the record carries. Identifiers of other
+ * kinds are left out, so a work request never receives an ISSN.
+ */
+export function resolveTarget(identifiers: Identifier[]): ResolveTarget | null {
+  for (const kind of KIND_PRIORITY) {
+    const ids = identifiers
+      .filter((id) => RESOLVE_KINDS[id.scheme] === kind)
+      .map((id) => id.value);
+    if (ids.length > 0) return { kind, ids };
+  }
+  return null;
+}
+
 /** URL prefixes a record value may carry, with the identifier they hold. */
 const HOST_PREFIXES: { prefix: string; scheme: string; part: "keep" | "last" }[] = [
   { prefix: "doi.org/", scheme: "doi", part: "keep" },
@@ -40,7 +63,7 @@ const HOST_PREFIXES: { prefix: string; scheme: string; part: "keep" | "last" }[]
   { prefix: "pubmed.ncbi.nlm.nih.gov/", scheme: "pmid", part: "last" },
 ];
 
-interface Identifier {
+export interface Identifier {
   scheme: string;
   value: string;
 }
@@ -120,23 +143,7 @@ export const RecordCard = memo(function RecordCard({ item, docs, onShowJson }: R
   const rest = entries.filter(([key]) => key !== title?.key && !IDENT_KEY.test(key));
   const filled = rest.filter(([, value]) => !isEmptyValue(value));
   const empty = rest.filter(([, value]) => isEmptyValue(value));
-  const resolvable = identifiers.filter((id) => RESOLVE_KINDS[id.scheme] !== undefined);
-
-  function resolveInCanon() {
-    const ids = resolvable.map((id) => id.value);
-    const kinds = resolvable.map((id) => RESOLVE_KINDS[id.scheme]!);
-    const kind = kinds.includes("work")
-      ? "work"
-      : kinds.includes("person")
-        ? "person"
-        : kinds.includes("organization")
-          ? "organization"
-          : "venue";
-    resolve.mutate(
-      { kind, ids },
-      { onSuccess: (job) => void navigate(`/canon/runs/${job.canon_run_id}`) },
-    );
-  }
+  const target = resolveTarget(identifiers);
 
   return (
     <Card>
@@ -187,13 +194,31 @@ export const RecordCard = memo(function RecordCard({ item, docs, onShowJson }: R
           <Braces size={13} aria-hidden />
           JSON
         </Button>
-        {resolvable.length > 0 && (
-          <Button variant="secondary" size="sm" onClick={resolveInCanon} disabled={resolve.isPending}>
+        {target !== null && (
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() =>
+              resolve.mutate(
+                { kind: target.kind, ids: target.ids },
+                {
+                  onSuccess: (job) =>
+                    void navigate(`/canon/runs/${job.canon_run_id}`, { state: { jobId: job.job_id } }),
+                },
+              )
+            }
+            disabled={resolve.isPending}
+          >
             <Globe size={13} aria-hidden />
             Resolve in Canon
           </Button>
         )}
       </div>
+      {resolve.isError && (
+        <p role="alert" className="text-label text-conflict">
+          The canon job could not be started: {errorMessage(resolve.error)}
+        </p>
+      )}
     </Card>
   );
 });

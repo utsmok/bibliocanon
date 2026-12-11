@@ -7,7 +7,8 @@ import {
   useCanonRun,
   useJobEvents,
 } from "../../api/hooks";
-import type { AskView, CanonRunDetail, JobEvent } from "../../api/types";
+import { errorMessage } from "../../api/client";
+import type { AskView, CanonKind, CanonRunDetail, JobEvent } from "../../api/types";
 import { ErrorState } from "../../components/ErrorState";
 import { Button } from "../../components/Button";
 import { SourceRail } from "../../components/SourceRail";
@@ -36,11 +37,13 @@ export default function CanonRun() {
   const run = useCanonRun(runId);
   const inspector = useRecordInspector();
 
-  // The job id travels in navigation state; it exists only right after the
-  // run was posted, and the SSE stream replays every event so far.
-  const [liveJobId] = useState<string | null>(
-    (location.state as { jobId?: string } | null)?.jobId ?? null,
-  );
+  // The job id travels in navigation state right after the run was posted;
+  // the run detail also carries `active_job_id` so a reload or a later
+  // visit reconnects to the same SSE stream. The stream replays every
+  // event so far, so both paths give the full live picture.
+  const stateJobId = (location.state as { jobId?: string } | null)?.jobId ?? null;
+  const activeJobId = (run.data as { active_job_id?: string | null } | undefined)?.active_job_id ?? null;
+  const liveJobId = stateJobId ?? (run.data?.status === "running" ? activeJobId : null);
   const events = useJobEvents(liveJobId);
   const [justFinished, setJustFinished] = useState(false);
   const previousStatus = useRef<string | null>(null);
@@ -65,12 +68,14 @@ export default function CanonRun() {
     }
   }, [run.data, runId, navigate]);
 
-  // Keys 1 to 5 switch the tabs; ignored while typing in a control.
+  // Keys 1 to 5 switch the tabs; ignored while typing in a control and
+  // whenever a modifier key is held, so Cmd/Ctrl+1..6 still switch browser tabs.
   useEffect(() => {
     const ids = ["entities", "discrepancies", "agreement", "coverage", "trace"];
     function onKey(event: KeyboardEvent) {
       const target = event.target as HTMLElement | null;
       if (target !== null && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT")) return;
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
       const number = Number(event.key);
       if (number >= 1 && number <= ids.length) {
         const params = new URLSearchParams(window.location.search);
@@ -98,6 +103,7 @@ export default function CanonRun() {
   const runData = run.data;
   const order = stripOrderOfRun(runData);
   const running = runData.status === "running";
+  const activeTab = tabFromUrl(location.search);
   const liveAsks = events.events.flatMap((event) => (event.type === "ask" ? [event.ask] : []));
   const progress = [...events.events].reverse().find((event) => event.type === "progress");
   const progressLine = buildProgressLine(liveAsks, progress, order, events.status);
@@ -165,36 +171,37 @@ export default function CanonRun() {
         <RunTraceTab
           runId={runId}
           entityCount={runData.entity_count}
+          mode={runData.mode}
           onOpenRecord={inspector.openRecord}
           liveAsks={liveAsks}
           progressLine={progressLine}
         />
       ) : (
         <>
-          <Tabs label="Run views" param="tab" value={tabFromUrl(location.search)} onChange={() => undefined} tabs={tabs} />
-          {tabFromUrl(location.search) === "entities" && (
+          <Tabs label="Run views" param="tab" value={activeTab} onChange={() => undefined} tabs={tabs} />
+          {activeTab === "entities" && (
             <TabPanel id="entities" active>
               <EntitiesTab runId={runId} entities={runData.entities} runSources={order} animate={justFinished} />
             </TabPanel>
           )}
-          {tabFromUrl(location.search) === "discrepancies" && (
+          {activeTab === "discrepancies" && (
             <TabPanel id="discrepancies" active>
               <DiscrepanciesTab run={runData} />
             </TabPanel>
           )}
-          {tabFromUrl(location.search) === "agreement" && (
+          {activeTab === "agreement" && (
             <TabPanel id="agreement" active>
               <AgreementTab run={runData} />
             </TabPanel>
           )}
-          {tabFromUrl(location.search) === "coverage" && (
+          {activeTab === "coverage" && (
             <TabPanel id="coverage" active>
               <CoverageTab run={runData} />
             </TabPanel>
           )}
-          {tabFromUrl(location.search) === "trace" && (
+          {activeTab === "trace" && (
             <TabPanel id="trace" active>
-              <RunTraceTab runId={runId} entityCount={runData.entity_count} onOpenRecord={inspector.openRecord} />
+              <RunTraceTab runId={runId} entityCount={runData.entity_count} mode={runData.mode} onOpenRecord={inspector.openRecord} />
             </TabPanel>
           )}
         </>
@@ -211,7 +218,8 @@ export default function CanonRun() {
 
 function tabFromUrl(search: string): string {
   const tab = new URLSearchParams(search).get("tab");
-  return tab ?? "entities";
+  const known = ["entities", "discrepancies", "agreement", "coverage", "trace"];
+  return tab !== null && known.includes(tab) ? tab : "entities";
 }
 
 /** Relative time with a stable render; the label keeps the page calm. */
@@ -258,22 +266,29 @@ function ResolveAgain({ run }: { run: CanonRunDetail }) {
   );
 
   return (
-    <Button
-      variant="secondary"
-      disabled={resolve.isPending || ids.length === 0}
-      onClick={() =>
-        resolve.mutate(
-          { kind: run.kind as "work", ids, refresh: true },
-          {
-            onSuccess: (started) => {
-              void navigate(`/canon/runs/${started.canon_run_id}`, { state: { jobId: started.job_id } });
+    <span className="inline-flex flex-wrap items-center gap-2">
+      {resolve.isError && (
+        <span role="alert" className="text-micro text-conflict">
+          {errorMessage(resolve.error)}
+        </span>
+      )}
+      <Button
+        variant="secondary"
+        disabled={resolve.isPending || ids.length === 0}
+        onClick={() =>
+          resolve.mutate(
+            { kind: run.kind as CanonKind, ids, refresh: true },
+            {
+              onSuccess: (started) => {
+                void navigate(`/canon/runs/${started.canon_run_id}`, { state: { jobId: started.job_id } });
+              },
             },
-          },
-        )
-      }
-    >
-      <RotateCw size={13} aria-hidden />
-      Resolve again
-    </Button>
+          )
+        }
+      >
+        <RotateCw size={13} aria-hidden />
+        Resolve again
+      </Button>
+    </span>
   );
 }

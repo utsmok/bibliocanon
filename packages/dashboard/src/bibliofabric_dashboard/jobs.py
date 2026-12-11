@@ -42,11 +42,12 @@ class Job:
     finished_at: float | None = None
     created_at: float = field(default_factory=time.monotonic)
     _loop: asyncio.AbstractEventLoop = field(default_factory=asyncio.get_running_loop)
+    _notify_tasks: set[asyncio.Task[None]] = field(default_factory=set)
 
     def emit(self, name: str, data: dict[str, Any]) -> None:
         """Append one event and wake every follower of the stream."""
         self.events.append((name, data))
-        self._loop.create_task(self._notify())
+        self._notify_tasks.add(self._loop.create_task(self._notify()))
 
     async def _notify(self) -> None:
         async with self.condition:
@@ -58,6 +59,9 @@ class JobRegistry:
 
     def __init__(self) -> None:
         self.jobs: dict[str, Job] = {}
+        # Strong references: a task no one awaits may be garbage-collected
+        # mid-run, so every submitted task is pinned here until it ends.
+        self._tasks: set[asyncio.Task[dict[str, Any] | None]] = set()
 
     def create(self, label: str) -> Job:
         """Start a new job entry; drop finished jobs older than five minutes."""
@@ -87,12 +91,13 @@ class JobRegistry:
             try:
                 payload = await work
             except asyncio.CancelledError:
+                job.emit("error", {"message": "cancelled"})
                 job.done = True
                 job.finished_at = time.monotonic()
                 await job._notify()
                 raise
             except Exception as error:  # noqa: BLE001
-                logger.warning("job %s (%s) failed: %s", job.id, job.label, error)
+                logger.warning("job %s (%s) failed", job.id, job.label, exc_info=error)
                 job.emit("error", {"message": str(error) or type(error).__name__})
                 job.done = True
                 job.finished_at = time.monotonic()
@@ -104,15 +109,29 @@ class JobRegistry:
             await job._notify()
             return payload
 
-        job.task = asyncio.get_running_loop().create_task(run(), name=job.id)
+        task = asyncio.get_running_loop().create_task(run(), name=job.id)
+        self._tasks.add(task)
+        task.add_done_callback(self._tasks.discard)
+        job.task = task
 
-    async def follow(self, job: Job) -> AsyncIterator[ServerSentEvent]:
-        """Yield every event of ``job``, from the first one, then end.
+    def cancel(self, job_id: str) -> bool:
+        """Cancel the task of ``job_id``; ``False`` when it is unknown or done."""
+        job = self.jobs.get(job_id)
+        if job is None or job.done or job.task is None:
+            return False
+        job.task.cancel()
+        return True
 
-        Late subscribers replay all events so far; the generator returns once
-        the final ``done`` or ``error`` event has been yielded.
+    async def follow(
+        self, job: Job, start_after: int = 0
+    ) -> AsyncIterator[ServerSentEvent]:
+        """Yield the events of ``job`` from ``start_after``, then end.
+
+        Late subscribers replay the events so far; ``Last-Event-ID`` resumes
+        past the events a client already received. The generator returns
+        once the final ``done`` or ``error`` event has been yielded.
         """
-        index = 0
+        index = max(0, start_after)
         while True:
             async with job.condition:
                 await job.condition.wait_for(

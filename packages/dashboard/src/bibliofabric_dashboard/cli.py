@@ -73,11 +73,10 @@ def _dashboard(args: argparse.Namespace) -> int:
             file=sys.stderr,
         )
     if not args.no_browser:
-        threading.Timer(
-            1.5,
-            webbrowser.open,
-            args=(f"http://{args.host}:{args.port}",),
-        ).start()
+        url = f"http://{_browser_host(args.host)}:{args.port}"
+        timer = threading.Timer(1.5, webbrowser.open, args=(url,))
+        timer.daemon = True
+        timer.start()
     import uvicorn  # noqa: PLC0415 - only the dashboard command needs it
 
     if args.reload:
@@ -100,6 +99,17 @@ def _dashboard(args: argparse.Namespace) -> int:
     return 0
 
 
+def _browser_host(host: str) -> str:
+    """The address a browser on this machine can open.
+
+    A wildcard or IPv6 bind address reaches the server, but only the
+    loopback address opens in a local browser.
+    """
+    if host in ("0.0.0.0", "::"):
+        return "127.0.0.1"
+    return host
+
+
 def _build_frontend() -> bool:
     """Build the SPA when it is missing or older than the frontend sources."""
     # static/ sits in src/bibliofabric_dashboard/; the frontend in packages/dashboard/.
@@ -109,13 +119,16 @@ def _build_frontend() -> bool:
         return False
     static = STATIC_DIR
     if static.is_dir() and (static / "index.html").is_file():
+        source_paths = [
+            path for path in (frontend / "src").rglob("*") if path.is_file()
+        ]
+        # Lockfile and Vite config change the build output too.
+        for name in ("package-lock.json", "vite.config.ts"):
+            path = frontend / name
+            if path.is_file():
+                source_paths.append(path)
         newest_source = max(
-            (
-                path.stat().st_mtime
-                for path in (frontend / "src").rglob("*")
-                if path.is_file()
-            ),
-            default=0.0,
+            (path.stat().st_mtime for path in source_paths), default=0.0
         )
         if newest_source <= (static / "index.html").stat().st_mtime:
             return True
@@ -128,7 +141,16 @@ def _build_frontend() -> bool:
         )
         return False
     commands = []
-    if not (frontend / "node_modules").is_dir():
+    lockfile = frontend / "package-lock.json"
+    installed = frontend / "node_modules" / ".package-lock.json"
+    needs_ci = not (frontend / "node_modules").is_dir() or (
+        lockfile.is_file()
+        and (
+            not installed.is_file()
+            or lockfile.stat().st_mtime > installed.stat().st_mtime
+        )
+    )
+    if needs_ci:
         commands.append(["npm", "ci"])
     commands.append(["npm", "run", "build"])
     for command in commands:

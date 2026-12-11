@@ -21,6 +21,8 @@ interface FieldsTabProps {
   animate?: boolean;
   /** Field opened from a deep link (`?field=name`). */
   openField?: string | null;
+  /** Filter preset from a deep link (`?filter=conflicts`). */
+  initialFilter?: string | undefined;
   /** Opens the record inspector for one source value. */
   onOpenRecord: (record: { source: string; kind: string; recordId: string }) => void;
 }
@@ -30,8 +32,10 @@ interface FieldsTabProps {
  * rail order, and its state. A row toggles its comparison panel; `j`/`k`
  * move focus between rows, `o` toggles the open row.
  */
-export function FieldsTab({ entity, order, animate = false, openField, onOpenRecord }: FieldsTabProps) {
-  const [filter, setFilter] = useState<FieldFilter>("all");
+export function FieldsTab({ entity, order, animate = false, openField, initialFilter, onOpenRecord }: FieldsTabProps) {
+  const [filter, setFilter] = useState<FieldFilter>(() =>
+    initialFilter === "differs" || initialFilter === "conflicts" || initialFilter === "empty" ? initialFilter : "all",
+  );
   const [search, setSearch] = useState("");
   const [hideEmpty, setHideEmpty] = useState(true);
   const [open, setOpen] = useState<Set<string>>(new Set());
@@ -39,6 +43,14 @@ export function FieldsTab({ entity, order, animate = false, openField, onOpenRec
 
   const counts = fieldCounts(entity.fields);
   const rows = filterFields(entity.fields, filter, search, hideEmpty);
+
+  // The filter keeps its controls even at zero matches: the toolbar stays
+  // mounted, and the empty state offers a reset out of the trap.
+  function resetFilters() {
+    setFilter("all");
+    setSearch("");
+    setHideEmpty(false);
+  }
 
   // Deep links open the field's comparison and scroll it into view.
   useEffect(() => {
@@ -75,10 +87,6 @@ export function FieldsTab({ entity, order, animate = false, openField, onOpenRec
     }
   }
 
-  if (rows.length === 0) {
-    return <EmptyState message="No field matches this filter." />;
-  }
-
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-2">
@@ -97,7 +105,10 @@ export function FieldsTab({ entity, order, animate = false, openField, onOpenRec
         </label>
       </div>
 
-      <div role="table" aria-label="Fields of this entity">
+      {rows.length === 0 ? (
+        <EmptyState message="No field matches this filter." action={{ label: "Reset filters", onClick: resetFilters }} />
+      ) : (
+        <div role="table" aria-label="Fields of this entity">
         {rows.map((field, position) => (
           <FieldRow
             key={field.name}
@@ -119,7 +130,8 @@ export function FieldsTab({ entity, order, animate = false, openField, onOpenRec
             onOpenRecord={(source, recordId, kind) => onOpenRecord({ source, kind, recordId })}
           />
         ))}
-      </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -151,7 +163,7 @@ function Segmented({
             key={segment.id}
             className={`cursor-pointer px-2.5 py-1 text-label font-medium select-none ${
               selected ? "bg-accent text-on-accent" : "bg-surface text-text hover:bg-surface-muted"
-            }`}
+            } has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-accent`}
           >
             <input type="radio" name="field-filter" className="sr-only" checked={selected} onChange={() => onChange(segment.id)} />
             {segment.label} {segment.countOf(counts)}
@@ -191,7 +203,9 @@ function FieldRow({
   const union = field.items.length > 0;
   const describedBy = open ? `field-desc-${field.name}` : undefined;
   return (
-    <div id={`field-row-${field.name}`} className="border-b border-border last:border-b-0">
+    <div id={`field-row-${field.name}`} className={`${ROW_GRID} border-b border-border px-1 py-2 text-label last:border-b-0`}>
+      {/* The row's toggle is the field name alone, so links and buttons in
+          the value cell are not nested inside a button. */}
       <button
         type="button"
         ref={rowRef}
@@ -199,55 +213,59 @@ function FieldRow({
         aria-describedby={describedBy}
         onClick={onToggle}
         onKeyDown={onKeyDown}
-        className={`${ROW_GRID} w-full cursor-pointer px-1 py-2 text-left text-label hover:bg-surface-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent`}
+        className="cursor-pointer text-left font-medium hover:text-accent-text focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
       >
-        <span className="flex flex-col">
-          <span title={field.name}>{field.label !== "" ? field.label : humanize(field.name)}</span>
-        </span>
-        <span className="min-w-0 text-body">
-          <FieldValue value={field.value} name={field.name} />
-        </span>
-        <span className="inline-flex flex-wrap items-center gap-0.5 pt-0.5">
-          <AgreementStrip
-            animate={animate}
-            entries={strip}
-            labels={Object.fromEntries(
-              strip
-                .map((entry) => [
-                  entry.source,
-                  union && entry.state === "agree"
-                    ? "listed the item"
-                    : entry.state === "agree"
-                      ? "agrees"
-                      : "",
-                ])
-                .filter(([, label]) => label !== ""),
-            )}
-          />
-        </span>
-        <span className="text-right">
-          {field.conflict === "conflict" ? (
-            <span className="font-medium text-conflict">Conflict</span>
-          ) : field.conflict === "minor" ? (
-            <span className="font-medium text-minor">Minor</span>
-          ) : union && new Set(field.items.flatMap((item) => item.sources)).size > 1 ? (
-            <span className="text-muted">Union of {new Set(field.items.flatMap((item) => item.sources)).size}</span>
-          ) : null}
-        </span>
+        {field.label !== "" ? field.label : humanize(field.name)}
       </button>
+      <span className="min-w-0 text-body">
+        <FieldValue value={field.value} name={field.name} />
+      </span>
+      <span className="inline-flex flex-wrap items-center gap-0.5 pt-0.5">
+        <AgreementStrip
+          animate={animate}
+          entries={strip}
+          labels={Object.fromEntries(
+            strip
+              .map((entry) => [
+                entry.source,
+                union && entry.state === "agree"
+                  ? "listed the item"
+                  : entry.state === "agree"
+                    ? "agrees"
+                    : "",
+              ])
+              .filter(([, label]) => label !== ""),
+          )}
+        />
+      </span>
+      <span className="text-right">
+        {field.conflict === "conflict" ? (
+          <span className="font-medium text-conflict">Conflict</span>
+        ) : field.conflict === "minor" ? (
+          <span className="font-medium text-minor">Minor</span>
+        ) : union && new Set(field.items.flatMap((item) => item.sources)).size > 1 ? (
+          <span className="text-muted">Union of {new Set(field.items.flatMap((item) => item.sources)).size}</span>
+        ) : null}
+      </span>
       {open && (
-        <div className="pr-1 pl-[calc(13rem+0.75rem)]">
-          <p id={`field-desc-${field.name}`} className="text-micro text-muted">
-            {field.description ?? ""}
-          </p>
-          <ComparisonPanel
-            field={field}
-            sources={entity.sources}
-            order={order}
-            kind={entity.kind}
-            onOpenRecord={onOpenRecord}
-            onOpenField={onOpenField}
-          />
+        <div className="col-span-full">
+          <div className="pr-1 pl-[calc(13rem+0.75rem)]">
+            <p id={`field-desc-${field.name}`} className="text-micro text-muted">
+              {field.description ?? ""}
+            </p>
+            {/* The comparison panel has a fixed minimum width; it scrolls
+                here instead of stretching the page. */}
+            <div className="overflow-x-auto pb-1">
+              <ComparisonPanel
+                field={field}
+                sources={entity.sources}
+                order={order}
+                kind={entity.kind}
+                onOpenRecord={onOpenRecord}
+                onOpenField={onOpenField}
+              />
+            </div>
+          </div>
         </div>
       )}
     </div>

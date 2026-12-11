@@ -6,8 +6,9 @@ import asyncio
 import time
 from collections.abc import AsyncIterator
 
-from bibliofabric_dashboard.jobs import KEEP_SECONDS, JobRegistry
 from fastapi.sse import ServerSentEvent
+
+from bibliofabric_dashboard.jobs import KEEP_SECONDS, JobRegistry
 
 
 async def _collect(follow: AsyncIterator[ServerSentEvent]) -> list[ServerSentEvent]:

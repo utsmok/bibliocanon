@@ -2,13 +2,13 @@ import type { EntityView, FieldView } from "../../../api/types";
 import { Disclosure } from "../../../components/Disclosure";
 import { IdentifierLink, PidLink } from "../../../components/IdentifierLink";
 import { TableWrap, Table, Thead, Th, Tr, Td } from "../../../components/DataTable";
-import { formatDate, humanize } from "../../../lib/format";
+import { formatDate, formatNumber, humanize } from "../../../lib/format";
+import { ResolveLink } from "./ResolveLink";
 import {
   affiliations,
   asArray,
   asString,
   metricSources,
-  sourceMetrics,
   topicGroups,
   topics,
   workRefs,
@@ -31,10 +31,10 @@ import {
 } from "./parts";
 
 const METRIC_COLUMNS: MetricColumn[] = [
-  { label: "Works", get: (m) => (m.worksCount === null ? "" : m.worksCount) },
-  { label: "Citations", get: (m) => (m.citedByCount === null ? "" : m.citedByCount) },
-  { label: "h index", get: (m) => (m.hIndex === null ? "" : m.hIndex) },
-  { label: "i10 index", get: (m) => (m.i10Index === null ? "" : m.i10Index) },
+  { label: "Works", get: (m) => (m.worksCount === null ? "" : formatNumber(m.worksCount)) },
+  { label: "Citations", get: (m) => (m.citedByCount === null ? "" : formatNumber(m.citedByCount)) },
+  { label: "h index", get: (m) => (m.hIndex === null ? "" : formatNumber(m.hIndex)) },
+  { label: "i10 index", get: (m) => (m.i10Index === null ? "" : formatNumber(m.i10Index)) },
 ];
 
 const TIE_LIMIT = 10;
@@ -64,12 +64,6 @@ export function PersonOverview({
     </Tr>
   ));
   const personUrls = asArray(entity.urls).filter((u): u is string => typeof u === "string");
-  const workCounts = metricSources(view.metrics, order)
-    .map((source) => {
-      const metrics = sourceMetrics(view.metrics, source);
-      return metrics === null || metrics.worksCount === null ? null : `${sourceInfo(source).title} ${metrics.worksCount}`;
-    })
-    .filter((entry): entry is string => entry !== null);
   const topicList = topics(entity.topics);
   const words = asArray(entity.keywords).filter((w): w is string => typeof w === "string");
   const works = workRefs(entity.works);
@@ -84,7 +78,6 @@ export function PersonOverview({
   if (others.length > 0) nameFacts.push({ label: "Name variants", value: <NameList names={others} /> });
   const country = asString(entity.country);
   if (country !== null) nameFacts.push({ label: "Country", value: country });
-  if (workCounts.length > 0) nameFacts.push({ label: "Works", value: workCounts.join(", ") });
 
   return (
     <div className="flex flex-col gap-8">
@@ -163,14 +156,9 @@ export function PersonOverview({
                 <span className="flex flex-wrap items-baseline gap-x-2">
                   {ref.year !== null && <span className="tabular-nums text-muted">{ref.year}</span>}
                   {ref.doi !== null ? (
-                    <a
-                      href={`https://doi.org/${ref.doi}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-accent-text hover:underline"
-                    >
+                    <ResolveLink scheme="doi" value={ref.doi}>
                       {ref.title ?? ref.doi}
-                    </a>
+                    </ResolveLink>
                   ) : (
                     <span>{ref.title ?? "Untitled"}</span>
                   )}

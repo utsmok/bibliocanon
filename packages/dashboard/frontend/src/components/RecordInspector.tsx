@@ -7,6 +7,7 @@ import { JsonView } from "./JsonView";
 import { ProvenanceLine } from "./ProvenanceLine";
 import { Skeleton } from "./Skeleton";
 import { TabPanel, Tabs } from "./Tabs";
+import { PidLink } from "./IdentifierLink";
 import { sourceInfo } from "../lib/sources";
 
 interface RecordInspectorProps {
@@ -61,7 +62,8 @@ export function RecordInspector({ onClose, source, kind, recordId, docsUrl }: Re
             <FieldList data={record.data.facts} hideEmpty />
           </TabPanel>
           <TabPanel id="record" active={tab === "record"}>
-            {record.data.payload === undefined ? (
+            {/* The API serializes an absent payload as JSON null. */}
+            {record.data.payload == null ? (
               <p className="text-label text-muted">
                 This record has no stored model JSON; the facts above are all the dashboard keeps.
               </p>
@@ -88,20 +90,32 @@ function LinkTable({ links }: { links: Record<string, unknown>[] }) {
         <tr className="border-b border-border text-left text-muted">
           <th className="px-1 py-1 font-medium">Relation</th>
           <th className="px-1 py-1 font-medium">Target</th>
-          <th className="px-1 py-1 font-medium">Sources</th>
         </tr>
       </thead>
       <tbody>
         {links.map((link, index) => {
           const pid =
             typeof link.pid === "object" && link.pid !== null
-              ? `${(link.pid as Record<string, unknown>).scheme}:${(link.pid as Record<string, unknown>).value}`
-              : String(link.pid ?? "");
+              ? (link.pid as Record<string, unknown>)
+              : null;
+          const pidText =
+            pid !== null && typeof pid.scheme === "string" && typeof pid.value === "string"
+              ? `${pid.scheme}:${pid.value}`
+              : "";
+          // The source's own name for the relation ("has-preprint"); the
+          // LinkKind is the fallback when the source does not name one.
+          const relation =
+            typeof link.relation === "string" && link.relation !== ""
+              ? link.relation
+              : typeof link.kind === "string"
+                ? link.kind
+                : "";
           return (
             <tr key={index} className="border-b border-border last:border-b-0">
-              <td className="px-1 py-1.5">{typeof link.kind === "string" ? link.kind : ""}</td>
-              <td className="px-1 py-1.5 font-mono">{pid}</td>
-              <td className="px-1 py-1.5 text-muted">{Array.isArray(link.sources) ? link.sources.join(", ") : ""}</td>
+              <td className="px-1 py-1.5">{relation}</td>
+              <td className="px-1 py-1.5 font-mono">
+                {pidText !== "" ? <PidLink pid={pidText} /> : ""}
+              </td>
             </tr>
           );
         })}

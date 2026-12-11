@@ -1,4 +1,4 @@
-import { memo, useEffect, useMemo, useState } from "react";
+import { memo, useDeferredValue, useEffect, useMemo, useState } from "react";
 import { ChevronRight } from "lucide-react";
 import { Button } from "./Button";
 import { CopyButton } from "./CopyButton";
@@ -14,11 +14,15 @@ interface JsonViewProps {
 /**
  * Collapsible JSON tree. Children render only when their parent is open,
  * and deep subtrees use `content-visibility: auto`, so a 10k-node object
- * opens without freezing. Search highlights matching keys and values.
+ * opens without freezing. Search highlights matching keys and values,
+ * case-insensitively.
  */
 export function JsonView({ value, initialDepth = 1, className = "" }: JsonViewProps) {
   const [search, setSearch] = useState("");
-  const json = useMemo(() => JSON.stringify(value, null, 2), [value]);
+  const needle = useDeferredValue(search.trim());
+  // One linear pass over the tree per keystroke; nodes then only look up
+  // their own path in the index instead of re-walking their whole subtree.
+  const index = useMemo(() => indexMatches(value, needle), [value, needle]);
   return (
     <div className={`flex flex-col gap-2 ${className}`}>
       <div className="flex items-center gap-2">
@@ -30,13 +34,55 @@ export function JsonView({ value, initialDepth = 1, className = "" }: JsonViewPr
           aria-label="Search the JSON"
           className="h-8 w-56 rounded-[var(--radius-base)] border border-border bg-surface px-2 text-label placeholder:text-muted focus:border-accent focus:outline-2 focus:outline-offset-2 focus:outline-accent"
         />
-        <CopyButton value={json} size="sm" />
+        <CopyButton value={() => JSON.stringify(value, null, 2)} size="sm" />
       </div>
       <div className="json-tree overflow-x-auto font-mono text-label leading-relaxed">
-        <Node name={null} value={value} path="$" depth={0} initialDepth={initialDepth} search={search.trim()} />
+        <Node
+          name={null}
+          value={value}
+          path="$"
+          depth={0}
+          initialDepth={initialDepth}
+          needle={needle}
+          index={index}
+        />
       </div>
     </div>
   );
+}
+
+/**
+ * Paths with the search text in their key or anywhere below them, from one
+ * linear pass over the tree. A node marks its key or value when the text
+ * matches locally, so only the subtree set is needed here.
+ */
+function indexMatches(value: unknown, needle: string): Set<string> {
+  const subtree = new Set<string>();
+  if (needle.length === 0) return subtree;
+  const lower = needle.toLowerCase();
+  const walk = (node: unknown, path: string): boolean => {
+    const hit =
+      (typeof node === "string"
+        ? node.toLowerCase().includes(lower)
+        : typeof node === "number" || typeof node === "boolean"
+          ? String(node).includes(needle)
+          : false);
+    let found = hit;
+    if (node !== null && typeof node === "object") {
+      const entries: [string, unknown][] = Array.isArray(node)
+        ? node.map((item, index) => [String(index), item])
+        : Object.entries(node);
+      for (const [key, child] of entries) {
+        const childPath = `${path}.${key}`;
+        if (key.toLowerCase().includes(lower)) subtree.add(childPath);
+        if (walk(child, childPath)) found = true;
+      }
+    }
+    if (found) subtree.add(path);
+    return found;
+  };
+  walk(value, "$");
+  return subtree;
 }
 
 interface NodeProps {
@@ -45,24 +91,29 @@ interface NodeProps {
   path: string;
   depth: number;
   initialDepth: number;
-  search: string;
+  /** The lowercased search text; empty when no search is active. */
+  needle: string;
+  /** Paths with a match in their key or subtree, precomputed in one pass. */
+  index: Set<string>;
 }
 
 /** One tree node; children exist in the DOM only while expanded. */
-const Node = memo(function Node({ name, value, path, depth, initialDepth, search }: NodeProps) {
+const Node = memo(function Node({ name, value, path, depth, initialDepth, needle, index }: NodeProps) {
   const isBranch = value !== null && typeof value === "object";
+  const searching = needle.length > 0;
+  const subtree = index.has(path);
   const [open, setOpen] = useState(() => depth < initialDepth);
 
-  // While searching, branches with a match open themselves.
+  // While searching, branches with a match below them open themselves.
   useEffect(() => {
-    if (search.length > 0 && isBranch && matches(value, search)) setOpen(true);
-  }, [search, isBranch, value]);
+    if (searching && isBranch && subtree) setOpen(true);
+  }, [searching, isBranch, subtree]);
 
   if (!isBranch) {
     return (
       <div className="whitespace-pre-wrap break-all">
-        {name !== null && <Key>{name}</Key>}
-        <Scalar value={value} search={search} />
+        {name !== null && <Key name={name} needle={needle} />}
+        <Scalar value={value} needle={needle} />
       </div>
     );
   }
@@ -85,27 +136,31 @@ const Node = memo(function Node({ name, value, path, depth, initialDepth, search
           aria-hidden
           className={`shrink-0 text-muted transition-transform duration-150 ${open ? "rotate-90" : ""}`}
         />
-        {name !== null && <Key>{name}</Key>}
+        {name !== null && <Key name={name} needle={needle} />}
         <span className="text-muted">
           {kind} ({entries.length})
         </span>
       </button>
       {open && (
         <div data-json-children className="ml-3 border-l border-border pl-2">
-          {entries.map(([key, child]) => (
-            <Node
-              key={key}
-              name={key}
-              value={child}
-              path={`${path}.${key}`}
-              depth={depth + 1}
-              initialDepth={initialDepth}
-              search={search}
-            />
-          ))}
+          {entries.map(([key, child]) => {
+            const childPath = `${path}.${key}`;
+            return (
+              <Node
+                key={key}
+                name={key}
+                value={child}
+                path={childPath}
+                depth={depth + 1}
+                initialDepth={initialDepth}
+                needle={needle}
+                index={index}
+              />
+            );
+          })}
         </div>
       )}
-      {!open && search.length > 0 && matches(value, search) && (
+      {!open && searching && subtree && (
         <Button variant="ghost" size="sm" onClick={() => setOpen(true)}>
           Show matches
         </Button>
@@ -114,15 +169,17 @@ const Node = memo(function Node({ name, value, path, depth, initialDepth, search
   );
 });
 
-function Key({ children }: { children: string }) {
+/** A key name, with its first case-insensitive match marked. */
+function Key({ name, needle }: { name: string; needle: string }) {
   return (
     <>
-      <span className="text-accent-text">{children}</span>:{" "}
+      <span className="text-accent-text">{marked(name, needle)}</span>
+      :{" "}
     </>
   );
 }
 
-function Scalar({ value, search }: { value: unknown; search: string }) {
+function Scalar({ value, needle }: { value: unknown; needle: string }) {
   const text =
     typeof value === "string" ? JSON.stringify(value) : String(value ?? "null");
   const tone =
@@ -131,36 +188,20 @@ function Scalar({ value, search }: { value: unknown; search: string }) {
       : typeof value === "number"
         ? "text-minor"
         : "text-muted";
-  if (search.length > 0 && text.includes(search)) {
-    const index = text.indexOf(search);
-    return (
-      <span className={tone}>
-        {text.slice(0, index)}
-        <mark className="rounded-[2px] bg-accent/25 text-inherit">{search}</mark>
-        {text.slice(index + search.length)}
-      </span>
-    );
-  }
-  return <span className={tone}>{text}</span>;
+  return <span className={tone}>{marked(text, needle)}</span>;
 }
 
-/** True when a subtree contains a key or value containing the search text. */
-function matches(value: unknown, search: string): boolean {
-  const needle = search.toLowerCase();
-  return contains(value, needle);
-}
-
-function contains(value: unknown, needle: string): boolean {
-  if (typeof value === "string") return value.toLowerCase().includes(needle);
-  if (typeof value === "number" || typeof value === "boolean") {
-    return String(value).includes(needle);
-  }
-  if (value === null || value === undefined) return false;
-  if (Array.isArray(value)) return value.some((item) => contains(item, needle));
-  if (typeof value === "object") {
-    return Object.entries(value).some(
-      ([key, child]) => key.toLowerCase().includes(needle) || contains(child, needle),
-    );
-  }
-  return false;
+/** The text with its first case-insensitive `needle` match in a <mark>. */
+function marked(text: string, needle: string) {
+  if (needle.length === 0) return text;
+  const start = text.toLowerCase().indexOf(needle.toLowerCase());
+  if (start === -1) return text;
+  const end = start + needle.length;
+  return (
+    <>
+      {text.slice(0, start)}
+      <mark className="rounded-[2px] bg-accent/25 text-inherit">{text.slice(start, end)}</mark>
+      {text.slice(end)}
+    </>
+  );
 }

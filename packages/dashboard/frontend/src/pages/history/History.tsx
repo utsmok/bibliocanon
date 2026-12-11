@@ -10,9 +10,12 @@ import {
 } from "../../api/hooks";
 import type { CanonRunSummary, RunSummary } from "../../api/types";
 import { formatArgsSummary, formatNumber } from "../../lib/format";
+import { sourceInfo } from "../../lib/sources";
 import { Button } from "../../components/Button";
 import { ConfirmDialog } from "../../components/ConfirmDialog";
+import { EmptyState } from "../../components/EmptyState";
 import { ErrorState } from "../../components/ErrorState";
+import { Input } from "../../components/Input";
 import { SkeletonRows } from "../../components/Skeleton";
 import { Table, TableWrap, Td, Th, Thead, Tr } from "../../components/DataTable";
 import { RelativeTime } from "../../components/RelativeTime";
@@ -42,13 +45,29 @@ export default function History() {
         ]}
       />
       <TabPanel id="client" active={tab === "client"}>
-        <ClientRuns />
+        {tab === "client" && <ClientRuns />}
       </TabPanel>
       <TabPanel id="canon" active={tab === "canon"}>
-        <CanonRunsTable />
+        {tab === "canon" && <CanonRunsTable />}
       </TabPanel>
     </section>
   );
+}
+
+/**
+ * Click handler for the row's primary link: plain clicks navigate in the
+ * router; Cmd/Ctrl/middle clicks let the browser open a new tab, and stop
+ * the event so the row's own click handler does not also navigate.
+ */
+function linkClick(navigate: (url: string) => void, url: string) {
+  return (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+      event.stopPropagation();
+      return;
+    }
+    event.preventDefault();
+    navigate(url);
+  };
 }
 
 function ClientRuns() {
@@ -56,73 +75,93 @@ function ClientRuns() {
   const runs = useRuns();
   const remove = useDeleteRun();
   const [pending, setPending] = useState<RunSummary | null>(null);
+  const [query, setQuery] = useState("");
 
   if (runs.isError) return <ErrorState problem="Runs could not be loaded" error={runs.error} onRetry={() => void runs.refetch()} />;
   if (runs.isPending) return <SkeletonRows rows={6} />;
 
-  const rows = runs.data.pages.flat();
-  if (rows.length === 0) {
+  const needle = query.trim().toLowerCase();
+  const rows = runs.data.pages.flat().filter((run) =>
+    matchesNeedle(needle, [callName(run), formatArgsSummary(run.args), run.status]),
+  );
+  if (runs.data.pages.flat().length === 0) {
     return (
-      <p className="text-label text-muted">
-        No runs yet. Call a client method on the Explore page and it will appear here.
-      </p>
+      <EmptyState
+        message="No runs yet. Call a client method on the Explore page and it will appear here."
+        action={{ label: "Open Explore", onClick: () => void navigate("/explore") }}
+      />
     );
   }
 
   return (
     <div className="flex flex-col gap-3">
-      <TableWrap label="Client runs">
-        <Table>
-          <Thead>
-            <tr>
-              <Th scope="col" className="w-28">When</Th>
-              <Th scope="col">Call</Th>
-              <Th scope="col">Arguments</Th>
-              <Th scope="col" className="text-right">Items</Th>
-              <Th scope="col">Cache</Th>
-              <Th scope="col">Status</Th>
-              <Th scope="col" className="w-10"><span className="sr-only">Delete</span></Th>
-            </tr>
-          </Thead>
-          <tbody>
-            {rows.map((run) => (
-              <Tr key={run.id} onClick={() => void navigate(`/explore/runs/${run.id}`)}>
-                <Td><RelativeTime date={run.started_at} /></Td>
-                <Td>
-                  <a
-                    href={`/explore/runs/${run.id}`}
-                    className="font-mono text-accent-text hover:underline"
-                    onClick={(event) => {
-                      event.preventDefault();
-                      void navigate(`/explore/runs/${run.id}`);
-                    }}
-                  >
-                    {callName(run)}
-                  </a>
-                </Td>
-                <Td className="max-w-72 truncate font-mono text-label text-muted" title={formatArgsSummary(run.args, 12)}>
-                  {formatArgsSummary(run.args)}
-                </Td>
-                <Td className="text-right tabular-nums">{formatNumber(run.item_count)}</Td>
-                <Td className="text-label text-muted">
-                  {run.cache.mode} · {run.cache.hits} hit{run.cache.hits === 1 ? "" : "s"}
-                </Td>
-                <Td className={run.status === "error" ? "text-conflict" : "text-agree"}>{run.status}</Td>
-                <Td onClick={(event) => event.stopPropagation()}>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    aria-label={`Delete run ${run.id}`}
-                    onClick={() => setPending(run)}
-                  >
-                    <Trash2 size={14} aria-hidden />
-                  </Button>
-                </Td>
-              </Tr>
-            ))}
-          </tbody>
-        </Table>
-      </TableWrap>
+      <Input
+        type="search"
+        value={query}
+        placeholder="Filter by call, arguments, or status"
+        aria-label="Filter client runs"
+        className="max-w-sm"
+        onChange={(event) => setQuery(event.target.value)}
+      />
+      {rows.length === 0 ? (
+        <EmptyState
+          message={`No run matches “${query}”.`}
+          action={{ label: "Reset filter", onClick: () => setQuery("") }}
+        />
+      ) : (
+        <TableWrap label="Client runs">
+          <Table>
+            <Thead>
+              <tr>
+                <Th scope="col" className="w-28">When</Th>
+                <Th scope="col">Call</Th>
+                <Th scope="col">Arguments</Th>
+                <Th scope="col" className="text-right">Items</Th>
+                <Th scope="col">Cache</Th>
+                <Th scope="col">Status</Th>
+                <Th scope="col" className="w-10"><span className="sr-only">Delete</span></Th>
+              </tr>
+            </Thead>
+            <tbody>
+              {rows.map((run) => (
+                <Tr key={run.id} onClick={() => void navigate(`/explore/runs/${run.id}`)}>
+                  <Td><RelativeTime date={run.started_at} /></Td>
+                  <Td>
+                    <a
+                      href={`/explore/runs/${run.id}`}
+                      className="hover:underline"
+                      onClick={linkClick((url) => void navigate(url), `/explore/runs/${run.id}`)}
+                    >
+                      <span className="block text-text">{sourceInfo(run.client).title}</span>
+                      <span className="block font-mono text-micro text-muted">
+                        {[run.resource, run.method].filter(Boolean).join(".")}
+                      </span>
+                    </a>
+                  </Td>
+                  <Td className="max-w-72 truncate font-mono text-label text-muted" title={formatArgsSummary(run.args, 12)}>
+                    {formatArgsSummary(run.args)}
+                  </Td>
+                  <Td className="text-right tabular-nums">{formatNumber(run.item_count)}</Td>
+                  <Td className="text-label text-muted">
+                    {run.cache.mode} · {run.cache.hits} hit{run.cache.hits === 1 ? "" : "s"}
+                  </Td>
+                  <Td className={run.status === "error" ? "text-conflict" : "text-agree"}>{run.status}</Td>
+                  <Td onClick={(event) => event.stopPropagation()}>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      aria-label={`Delete run ${run.id}`}
+                      onClick={() => setPending(run)}
+                    >
+                      <Trash2 size={14} aria-hidden />
+                    </Button>
+                  </Td>
+                </Tr>
+              ))}
+            </tbody>
+          </Table>
+        </TableWrap>
+      )}
       {runs.hasNextPage && (
         <Button onClick={() => void runs.fetchNextPage()} disabled={runs.isFetchingNextPage}>
           {runs.isFetchingNextPage ? "Loading…" : "Show more"}
@@ -149,74 +188,91 @@ function CanonRunsTable() {
   const runs = useCanonRuns();
   const remove = useDeleteCanonRun();
   const [pending, setPending] = useState<CanonRunSummary | null>(null);
+  const [query, setQuery] = useState("");
 
   if (runs.isError) return <ErrorState problem="Canon runs could not be loaded" error={runs.error} onRetry={() => void runs.refetch()} />;
   if (runs.isPending) return <SkeletonRows rows={6} />;
 
-  const rows = runs.data.pages.flat();
-  if (rows.length === 0) {
+  const needle = query.trim().toLowerCase();
+  const rows = runs.data.pages.flat().filter((run) =>
+    matchesNeedle(needle, [run.label, run.mode, run.status]),
+  );
+  if (runs.data.pages.flat().length === 0) {
     return (
-      <p className="text-label text-muted">
-        No canon runs yet. Resolve an identifier on the Canon page and it will appear here.
-      </p>
+      <EmptyState
+        message="No canon runs yet. Resolve an identifier on the Canon page and it will appear here."
+        action={{ label: "Open Canon", onClick: () => void navigate("/canon") }}
+      />
     );
   }
 
   return (
     <div className="flex flex-col gap-3">
-      <TableWrap label="Canon runs">
-        <Table>
-          <Thead>
-            <tr>
-              <Th scope="col" className="w-28">When</Th>
-              <Th scope="col">Mode</Th>
-              <Th scope="col">Label</Th>
-              <Th scope="col" className="text-right">Entities</Th>
-              <Th scope="col" className="text-right">Conflicts</Th>
-              <Th scope="col">Status</Th>
-              <Th scope="col" className="w-10"><span className="sr-only">Delete</span></Th>
-            </tr>
-          </Thead>
-          <tbody>
-            {rows.map((run) => (
-              <Tr key={run.id} onClick={() => void navigate(`/canon/runs/${run.id}`)}>
-                <Td><RelativeTime date={run.started_at} /></Td>
-                <Td>{run.mode}</Td>
-                <Td>
-                  <a
-                    href={`/canon/runs/${run.id}`}
-                    className="text-accent-text hover:underline"
-                    onClick={(event) => {
-                      event.preventDefault();
-                      void navigate(`/canon/runs/${run.id}`);
-                    }}
-                    title={run.label}
-                  >
-                    <span className="line-clamp-1 max-w-96">{run.label}</span>
-                  </a>
-                </Td>
-                <Td className="text-right tabular-nums">{formatNumber(run.entity_count)}</Td>
-                <Td className={`text-right tabular-nums ${run.conflict_count > 0 ? "text-conflict" : "text-muted"}`}>
-                  {formatNumber(run.conflict_count)}
-                </Td>
-                <Td className={run.status === "error" ? "text-conflict" : run.status === "running" ? "text-minor" : "text-agree"}>
-                  {run.status}
-                </Td>
-                <Td onClick={(event) => event.stopPropagation()}>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    aria-label={`Delete canon run ${run.id}`}
-                    onClick={() => setPending(run)}
-                  >
-                    <Trash2 size={14} aria-hidden />
-                  </Button>
-                </Td>
-              </Tr>
-            ))}
-          </tbody>
-        </Table>
-      </TableWrap>
+      <Input
+        type="search"
+        value={query}
+        placeholder="Filter by label, mode, or status"
+        aria-label="Filter canon runs"
+        className="max-w-sm"
+        onChange={(event) => setQuery(event.target.value)}
+      />
+      {rows.length === 0 ? (
+        <EmptyState
+          message={`No canon run matches “${query}”.`}
+          action={{ label: "Reset filter", onClick: () => setQuery("") }}
+        />
+      ) : (
+        <TableWrap label="Canon runs">
+          <Table>
+            <Thead>
+              <tr>
+                <Th scope="col" className="w-28">When</Th>
+                <Th scope="col">Mode</Th>
+                <Th scope="col">Label</Th>
+                <Th scope="col" className="text-right">Entities</Th>
+                <Th scope="col" className="text-right">Conflicts</Th>
+                <Th scope="col">Status</Th>
+                <Th scope="col" className="w-10"><span className="sr-only">Delete</span></Th>
+              </tr>
+            </Thead>
+            <tbody>
+              {rows.map((run) => (
+                <Tr key={run.id} onClick={() => void navigate(`/canon/runs/${run.id}`)}>
+                  <Td><RelativeTime date={run.started_at} /></Td>
+                  <Td>{run.mode}</Td>
+                  <Td>
+                    <a
+                      href={`/canon/runs/${run.id}`}
+                      className="text-accent-text hover:underline"
+                      onClick={linkClick((url) => void navigate(url), `/canon/runs/${run.id}`)}
+                      title={run.label}
+                    >
+                      <span className="line-clamp-1 max-w-96">{run.label}</span>
+                    </a>
+                  </Td>
+                  <Td className="text-right tabular-nums">{formatNumber(run.entity_count)}</Td>
+                  <Td className={`text-right tabular-nums ${run.conflict_count > 0 ? "text-conflict" : "text-muted"}`}>
+                    {formatNumber(run.conflict_count)}
+                  </Td>
+                  <Td className={run.status === "error" ? "text-conflict" : run.status === "running" ? "text-minor" : "text-agree"}>
+                    {run.status}
+                  </Td>
+                  <Td onClick={(event) => event.stopPropagation()}>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      aria-label={`Delete canon run ${run.id}`}
+                      onClick={() => setPending(run)}
+                    >
+                      <Trash2 size={14} aria-hidden />
+                    </Button>
+                  </Td>
+                </Tr>
+              ))}
+            </tbody>
+          </Table>
+        </TableWrap>
+      )}
       {runs.hasNextPage && (
         <Button onClick={() => void runs.fetchNextPage()} disabled={runs.isFetchingNextPage}>
           {runs.isFetchingNextPage ? "Loading…" : "Show more"}
@@ -236,6 +292,12 @@ function CanonRunsTable() {
       {remove.isError && <p role="alert" className="text-micro text-conflict">{errorMessage(remove.error)}</p>}
     </div>
   );
+}
+
+/** Case-insensitive needle match over the row's searchable texts. */
+function matchesNeedle(needle: string, texts: string[]): boolean {
+  if (needle === "") return true;
+  return texts.some((text) => text.toLowerCase().includes(needle));
 }
 
 function callName(run: RunSummary): string {

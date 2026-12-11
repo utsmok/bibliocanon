@@ -29,7 +29,7 @@ _EXPORT_FORMATS = ("json", "ndjson", "csv", "parquet", "pickle")
 def _run_result(app: Any, run_id: int) -> RunResult:
     """One run from the cache store, with its items and HTTP evidence."""
     cache = services(app).cache
-    row = cache.get_run(run_id)
+    row = services(app).cache.get_run(run_id)
     if row is None:
         raise HTTPException(status_code=404, detail=f"unknown run {run_id}")
     items = [
@@ -38,7 +38,7 @@ def _run_result(app: Any, run_id: int) -> RunResult:
     ]
     http: list[HttpExchange] = []
     for stored_id in json.loads(row["http_ids"] or "[]"):
-        exchange = cache.get_http(int(stored_id))
+        exchange = cache.get_http_meta(int(stored_id))
         if exchange is not None:
             http.append(
                 HttpExchange(
@@ -76,6 +76,7 @@ def _run_result(app: Any, run_id: int) -> RunResult:
             "shape": row["shape"],
             "model": row["model"],
             "total": row["total"],
+            "next_cursor": row["next_cursor"],
             "scalar": json.loads(row["scalar"]) if row["scalar"] else None,
             "items": items[:50],
             "http": http,
@@ -102,7 +103,10 @@ def get_run(run_id: int, app: Request) -> RunResult:
 
 @router.get("/{run_id}/items")
 def get_items(
-    run_id: int, app: Request, offset: int = 0, limit: int = Query(default=50, le=200)
+    run_id: int,
+    app: Request,
+    offset: int = Query(default=0, ge=0),
+    limit: int = Query(default=50, ge=1, le=200),
 ) -> ItemsPage:
     """A slice of the run's items."""
     row = services(app).cache.get_run(run_id)

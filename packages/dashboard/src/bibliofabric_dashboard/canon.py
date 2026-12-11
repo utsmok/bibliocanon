@@ -13,6 +13,7 @@ fields, the joins that connected the records, and where to report a fix.
 from __future__ import annotations
 
 import ast
+import asyncio
 import inspect
 import json
 import logging
@@ -23,7 +24,7 @@ from contextlib import suppress
 from datetime import UTC, datetime, timedelta
 from functools import cache
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal, cast
 
 from pydantic import TypeAdapter
 
@@ -51,6 +52,7 @@ from bibliocanon.rules import DEFAULT_ORDER, FusionPolicy
 from bibliocanon.store import ResponseMeta, Store
 
 from .jobs import Job, JobRegistry
+from .pool import redact_url
 from .schemas import (
     AskView,
     CacheBucket,
@@ -251,6 +253,12 @@ def _item_key_str(key: Any) -> str:
     return json.dumps(key, sort_keys=True, default=str)
 
 
+@cache
+def _type_adapter(annotation: Any) -> TypeAdapter:
+    """One cached adapter per annotation; building one is expensive."""
+    return TypeAdapter(annotation)
+
+
 def _validate_entity(data: dict[str, Any]) -> Canonical:
     """Rebuild one stored entity of its kind."""
     kind = EntityKind(data["kind"])
@@ -295,7 +303,7 @@ def _http_exchange(meta: ResponseMeta) -> HttpExchange:
         id=meta.id,
         body_url=f"/api/canon/responses/{meta.id}",
         method=meta.method,
-        url=meta.url,
+        url=redact_url(meta.url),
         status=meta.status,
         content_type=meta.content_type,
         size=meta.size,
@@ -321,7 +329,7 @@ def _union_items(
     annotation = KINDS[kind].facts.model_fields[name].annotation
     if annotation is None:
         raise TypeError(f"{kind}.{name} has no field annotation")
-    adapter = TypeAdapter(annotation)
+    adapter = _type_adapter(annotation)
 
     def item_keys(item: Any) -> set[str]:
         ids: set[str] = set()
@@ -367,10 +375,13 @@ def _field_view(
     kind: EntityKind,
     name: str,
     entity: Canonical,
+    dumped: dict[str, Any],
     info: RuleInfo,
 ) -> FieldView:
-    """One canonical field with rule, provenance, dissent, and silence."""
-    dumped = entity.model_dump(mode="json")
+    """One canonical field with rule, provenance, dissent, and silence.
+
+    ``dumped`` is the entity's ``model_dump`` computed once for the view.
+    """
     value = dumped.get(name)
     entry = entity.provenance.get(name)
     values: dict[str, Any] = dict(entry.values) if entry is not None else {}
@@ -447,13 +458,10 @@ def _agreement(entities: list[Canonical]) -> list[FieldAgreement]:
     return rows
 
 
-def _coverage(resolutions: list[dict[str, Any]]) -> list[FieldCoverage]:
+def _coverage(entities: list[Canonical]) -> list[FieldCoverage]:
     """Per-field value and record counts across the entities of a run."""
     fields: dict[str, tuple[int, dict[str, int], dict[str, int]]] = {}
-    for resolution in resolutions:
-        if resolution["entity"] is None:
-            continue
-        entity = _validate_entity(resolution["entity"])
+    for entity in entities:
         for name, entry in entity.provenance.items():
             counts, by_source, records_by_source = fields.setdefault(name, (0, {}, {}))
             counts += 1
@@ -474,31 +482,29 @@ def _coverage(resolutions: list[dict[str, Any]]) -> list[FieldCoverage]:
 
 
 def _discrepancy_rows(
-    resolutions: list[dict[str, Any]], items: list[Discrepancy]
+    resolutions: list[dict[str, Any]],
+    entities: list[Canonical],
+    items: list[Discrepancy],
 ) -> list[DiscrepancyRow]:
-    """Discrepancies with the entity's index and label from the run."""
-    labels: dict[str, str] = {}
+    """Discrepancies with the entity's index and label from the run.
+
+    ``entities`` holds the validated entity of each resolution with one, in
+    the same order; ``items`` is grouped by canonical id once, so no entity
+    scans every item.
+    """
+    by_id: dict[str, list[Discrepancy]] = {}
+    for item in items:
+        if item.level is not ConflictLevel.NONE:
+            by_id.setdefault(item.canonical_id, []).append(item)
+    rows: list[DiscrepancyRow] = []
+    entity_index = 0
     for index, resolution in enumerate(resolutions):
         if resolution["entity"] is None:
             continue
-        entity = _validate_entity(resolution["entity"])
-        labels.setdefault(entity.canonical_id, _entity_label(entity))
-        labels[f"#{index}"] = _entity_label(entity)
-    rows: list[DiscrepancyRow] = []
-    for index, resolution in enumerate(resolutions):
-        entity = (
-            _validate_entity(resolution["entity"])
-            if resolution["entity"] is not None
-            else None
-        )
-        if entity is None:
-            continue
-        for item in items:
-            if (
-                item.canonical_id != entity.canonical_id
-                or item.level is ConflictLevel.NONE
-            ):
-                continue
+        entity = entities[entity_index]
+        entity_index += 1
+        label = _entity_label(entity)
+        for item in by_id.get(entity.canonical_id, []):
             fix_at = {
                 source: Correction(who=known.who, url=known.url)
                 for source, known in item.fix_at.items()
@@ -506,11 +512,13 @@ def _discrepancy_rows(
             rows.append(
                 DiscrepancyRow(
                     index=index,
-                    label=labels.get(f"#{index}", entity.canonical_id),
+                    label=label,
                     kind=str(item.kind),
                     canonical_id=item.canonical_id,
                     field=item.field,
-                    level=item.level.value,
+                    # NONE items never enter the grouped map, so this is
+                    # always "minor" or "conflict".
+                    level=cast(Literal["minor", "conflict"], item.level.value),
                     chosen=list(item.chosen),
                     chosen_value=item.chosen_value,
                     values=dict(item.values),
@@ -530,11 +538,24 @@ class CanonService:
 
     def __init__(self, db_path: str | Path) -> None:
         self.store = Store(db_path)
-        self.db = sqlite3.connect(str(db_path))
+        # check_same_thread=False: routes call from worker threads; every
+        # access stays behind the store's lock and FastAPI's event loop.
+        self.db = sqlite3.connect(str(db_path), check_same_thread=False)
         self.db.execute("PRAGMA busy_timeout = 5000")
+        self.db.execute("PRAGMA journal_mode = WAL")
         self.db.execute(_CANON_RUNS)
         self.db.commit()
+        with suppress(OSError):
+            Path(db_path).chmod(0o600)
+        # Run rows left 'running' by a crash or restart can never finish.
+        self.db.execute(
+            "UPDATE canon_runs SET status = 'error', error = 'interrupted by restart',"
+            " finished_at = ? WHERE status = 'running'",
+            (datetime.now(UTC).isoformat(),),
+        )
+        self.db.commit()
         self.jobs = JobRegistry()
+        self._active_jobs: dict[int, str] = {}
 
     def close(self) -> None:
         """Close the store and the run database."""
@@ -662,6 +683,7 @@ class CanonService:
             else timedelta(hours=settings.max_age_hours)
         )
         job = self.jobs.create(label=f"resolve {', '.join(request.ids)}")
+        self._active_jobs[run_id] = job.id
         self._submit_resolve(
             job, run_id, kind, request.ids, queries, sources, settings, max_age
         )
@@ -713,9 +735,14 @@ class CanonService:
                 self._store_result(
                     run_id, [item.model_dump(mode="json") for item in resolutions]
                 )
+            except asyncio.CancelledError:
+                self._store_result(run_id, [], error="cancelled")
+                raise
             except Exception as error:
                 self._store_result(run_id, [], error=str(error) or type(error).__name__)
                 raise
+            finally:
+                self._active_jobs.pop(run_id, None)
             return {"canon_run_id": run_id}
 
         self.jobs.submit(job, work())
@@ -729,14 +756,27 @@ class CanonService:
             "harvest", "harvest", request.endpoint, request.model_dump_json()
         )
         job = self.jobs.create(label=f"harvest {request.endpoint}")
+        self._active_jobs[run_id] = job.id
+        max_age = (
+            None
+            if request.refresh or settings.max_age_hours <= 0
+            else timedelta(hours=settings.max_age_hours)
+        )
 
         async def work() -> dict[str, Any]:
             job.emit("progress", {"done": 0, "total": 1, "phase": "harvesting"})
+
+            def on_ask(ask: Ask) -> None:
+                job.emit("ask", _ask_view(ask).model_dump(mode="json"))
+                job.emit("progress", {"done": 0, "total": 1, "phase": "enriching"})
+
             canon = Canon(
                 store=self.store,
                 rounds=settings.rounds,
                 timeout=settings.timeout,
                 sources=sources or None,
+                on_ask=on_ask,
+                max_age=max_age,
             )
             try:
                 entities = await canon.harvest(
@@ -760,9 +800,14 @@ class CanonService:
                     for entity in entities
                 ]
                 self._store_result(run_id, resolutions)
+            except asyncio.CancelledError:
+                self._store_result(run_id, [], error="cancelled")
+                raise
             except Exception as error:
                 self._store_result(run_id, [], error=str(error) or type(error).__name__)
                 raise
+            finally:
+                self._active_jobs.pop(run_id, None)
             return {"canon_run_id": run_id}
 
         self.jobs.submit(job, work())
@@ -771,12 +816,27 @@ class CanonService:
     # -- runs ----------------------------------------------------------------
 
     def list_runs(self, limit: int, offset: int) -> list[CanonRunSummary]:
-        """The canon runs, newest first."""
+        """The canon runs, newest first; one query, no result blobs."""
         rows = self.db.execute(
-            "SELECT id FROM canon_runs ORDER BY id DESC LIMIT ? OFFSET ?",
+            "SELECT id, kind, mode, label, status, started_at, finished_at,"
+            " entity_count, conflict_count FROM canon_runs"
+            " ORDER BY id DESC LIMIT ? OFFSET ?",
             (limit, offset),
         ).fetchall()
-        return [self._summary(self._run_row(row[0])) for row in rows]
+        return [
+            CanonRunSummary(
+                id=row[0],
+                kind=row[1],
+                mode=row[2],
+                label=row[3],
+                status=row[4],
+                started_at=datetime.fromisoformat(row[5]),
+                finished_at=datetime.fromisoformat(row[6]) if row[6] else None,
+                entity_count=row[7],
+                conflict_count=row[8],
+            )
+            for row in rows
+        ]
 
     def run_detail(self, run_id: int) -> CanonRunDetail:
         """One run with its entity list, per-field agreement, and coverage."""
@@ -837,9 +897,10 @@ class CanonService:
             **self._summary(row).model_dump(),
             entities=entity_rows,
             agreement=_agreement(entities),
-            coverage=_coverage(resolutions),
+            coverage=_coverage(entities),
             sources=display,
             error=row["error"],
+            active_job_id=self._active_jobs.get(run_id),
         )
 
     def delete_run(self, run_id: int) -> None:
@@ -876,6 +937,7 @@ class CanonService:
         ]
         asks = [_ask_view_from_json(ask) for ask in resolution.get("asks", [])]
         query = resolution.get("query")
+        dumped = entity.model_dump(mode="json")
         return EntityView(
             index=index,
             kind=str(kind),
@@ -892,9 +954,10 @@ class CanonService:
             ],
             sources=self._source_views(entity, ordered, asks),
             fields=[
-                _field_view(kind, name, entity, info) for name, info in rules.items()
+                _field_view(kind, name, entity, dumped, info)
+                for name, info in rules.items()
             ],
-            links=entity.model_dump(mode="json")["links"],
+            links=dumped["links"],
             joins=[
                 JoinEdgeView(left=edge.left, right=edge.right, pid=str(edge.pid))
                 for edge in join_evidence(ordered)
@@ -907,10 +970,10 @@ class CanonService:
                 duplicate.model_dump(mode="json")
                 for duplicate in entity.possible_duplicates
             ],
-            metrics=entity.model_dump(mode="json").get("metrics", {}),
+            metrics=dumped.get("metrics", {}),
             asks=asks,
             failures=resolution.get("failures", []),
-            entity=entity.model_dump(mode="json"),
+            entity=dumped,
         )
 
     def _source_views(
@@ -934,7 +997,7 @@ class CanonService:
             response_url: str | None = None
             if response_id is not None:
                 try:
-                    response_url = self.store.response_meta(response_id).url
+                    response_url = redact_url(self.store.response_meta(response_id).url)
                 except ValueError:
                     response_url = None
             source_asks = by_source.get(source, [])
@@ -1019,7 +1082,7 @@ class CanonService:
             if resolution["entity"] is not None
         ]
         items = find_discrepancies(entities, include_minor=include_minor)
-        return _discrepancy_rows(resolutions, items)
+        return _discrepancy_rows(resolutions, entities, items)
 
     def discrepancy_exports(
         self, run_id: int, *, include_minor: bool

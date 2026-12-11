@@ -27,6 +27,25 @@ export function runCall(request: RunRequest): Promise<RunResult> {
   return post<RunResult>("/api/runs", request);
 }
 
+/**
+ * Query string of the run's URL, rebuilt from the request that was
+ * submitted, so the link reflects the call even if the form moved on.
+ */
+export function queryFromRequest(request: RunRequest): string {
+  const params = new URLSearchParams();
+  params.set("client", request.client);
+  if (request.resource !== null && request.resource !== undefined && request.resource !== "") {
+    params.set("resource", request.resource);
+  }
+  params.set("method", request.method);
+  if (Object.keys(request.args).length > 0) params.set("args", JSON.stringify(request.args));
+  if (request.refresh) params.set("refresh", "1");
+  if (request.max_age_hours !== null && request.max_age_hours !== undefined) {
+    params.set("max_age", String(request.max_age_hours));
+  }
+  return params.toString();
+}
+
 /** One page of a run's items beyond the first 50. */
 export function fetchItems(runId: number, offset: number): Promise<ItemsPage> {
   return api<ItemsPage>(`/api/runs/${runId}/items?offset=${offset}&limit=50`);

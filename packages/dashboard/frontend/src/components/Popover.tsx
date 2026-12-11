@@ -27,19 +27,40 @@ export function Popover({ open, onClose, anchor, align = "start", className = ""
     const el = ref.current;
     if (el === null || !POPOVER_SUPPORTED) return;
     if (open) {
-      el.showPopover();
+      // The parent may ask for "open" while already open (a second query
+      // submit); showPopover would throw on an open popover.
+      if (!el.matches(":popover-open")) el.showPopover();
       positionAt(el, anchor, align);
     } else if (el.matches(":popover-open")) {
       el.hidePopover();
     }
   }, [open, anchor, align]);
 
+  // Follow the anchor while open; native popovers do not track layout.
+  useEffect(() => {
+    if (!open) return;
+    const reposition = () => {
+      const el = ref.current;
+      if (el !== null && el.matches(":popover-open")) positionAt(el, anchor, align);
+    };
+    window.addEventListener("resize", reposition);
+    window.addEventListener("scroll", reposition, true);
+    return () => {
+      window.removeEventListener("resize", reposition);
+      window.removeEventListener("scroll", reposition, true);
+    };
+  }, [open, anchor, align]);
+
   useEffect(() => {
     const el = ref.current;
     if (el === null) return;
-    const onDismiss = () => onClose();
-    el.addEventListener("close", onDismiss);
-    return () => el.removeEventListener("close", onDismiss);
+    // Native popovers fire "toggle", not "close"; light dismiss (Escape or
+    // an outside click) must always reach the parent.
+    const onToggle = (event: Event) => {
+      if ((event as ToggleEvent).newState === "closed") onClose();
+    };
+    el.addEventListener("toggle", onToggle);
+    return () => el.removeEventListener("toggle", onToggle);
   }, [onClose]);
 
   return (
@@ -49,7 +70,6 @@ export function Popover({ open, onClose, anchor, align = "start", className = ""
       popover="auto"
       className={`overlay z-50 p-2 ${className}`}
       hidden={!POPOVER_SUPPORTED && !open ? true : undefined}
-      style={POPOVER_SUPPORTED && !open ? { display: "none" } : undefined}
     >
       {children}
     </div>

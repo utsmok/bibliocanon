@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import type { CanonRunDetail } from "../../../api/types";
 import { sortAgreement } from "../../../lib/canon";
 import { humanize } from "../../../lib/format";
+import { sourceInfo } from "../../../lib/sources";
 import { Disclosure } from "../../../components/Disclosure";
 import { Table, TableWrap, Td, Th, Thead, Tr } from "../../../components/DataTable";
 import { EmptyState } from "../../../components/EmptyState";
@@ -23,12 +24,7 @@ export function AgreementTab({ run }: AgreementTabProps) {
   }
 
   return (
-    <div role="table" aria-label="Agreement per field" className="flex flex-col">
-      <div role="row" className="grid grid-cols-[minmax(10rem,14rem)_1fr_auto] items-center gap-3 border-b border-border pb-1 text-label font-medium text-muted">
-        <span role="columnheader">Field</span>
-        <span role="columnheader">Compared values</span>
-        <span role="columnheader">Agree</span>
-      </div>
+    <div aria-label="Agreement per field" className="flex flex-col">
       {rows.map((row) => {
         const total = row.compared;
         const pct = (count: number) => (total === 0 ? 0 : (count / total) * 100);
@@ -85,8 +81,8 @@ function PairTable({ field, pairs }: { field: string; pairs: CanonRunDetail["agr
         <tbody>
           {pairs.map((pair) => (
             <Tr key={`${pair.left}:${pair.right}`}>
-              <Td>{pair.left}</Td>
-              <Td>{pair.right}</Td>
+              <Td>{sourceInfo(pair.left).title}</Td>
+              <Td>{sourceInfo(pair.right).title}</Td>
               <Td className="text-right tabular-nums">{pair.compared}</Td>
               <Td className="text-right tabular-nums">{pct(pair.agreed, pair.compared)}</Td>
               <Td className={`text-right tabular-nums ${pair.minor > 0 ? "text-minor" : "text-muted"}`}>{pct(pair.minor, pair.compared)}</Td>

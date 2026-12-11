@@ -17,8 +17,10 @@ import type {
   HarvestRequest,
   HttpExchange,
   Identified,
+  AskView,
   ItemsPage,
   JobEvent,
+  JobProgress,
   JobStarted,
   OaiTestResult,
   RunResult,
@@ -36,7 +38,7 @@ const PAGE = 50;
 export function useSettings() {
   return useQuery({
     queryKey: ["settings"],
-    queryFn: () => api<SettingsView>("/api/settings"),
+    queryFn: ({ signal }) => api<SettingsView>("/api/settings", { signal }),
   });
 }
 
@@ -72,7 +74,7 @@ export function useOaiTest() {
 export function useCatalog() {
   return useQuery({
     queryKey: ["catalog"],
-    queryFn: () => api<Catalog>("/api/catalog"),
+    queryFn: ({ signal }) => api<Catalog>("/api/catalog", { signal }),
     staleTime: Infinity,
   });
 }
@@ -85,7 +87,7 @@ export function useStoragePaths(): StoragePaths | undefined {
 export function useRun(runId: number | string) {
   return useQuery({
     queryKey: ["runs", String(runId)],
-    queryFn: () => api<RunResult>(`/api/runs/${runId}`),
+    queryFn: ({ signal }) => api<RunResult>(`/api/runs/${runId}`, { signal }),
   });
 }
 
@@ -96,9 +98,10 @@ interface RunsFilter {
 export function useRuns(filter: RunsFilter = {}) {
   return useInfiniteQuery({
     queryKey: ["runs", "list", filter.client ?? null],
-    queryFn: ({ pageParam }) =>
+    queryFn: ({ pageParam, signal }) =>
       api<RunSummary[]>(
         `/api/runs?limit=${PAGE}&offset=${pageParam}${filter.client ? `&client=${encodeURIComponent(filter.client)}` : ""}`,
+        { signal },
       ),
     initialPageParam: 0,
     getNextPageParam: (last, allPages) =>
@@ -109,8 +112,8 @@ export function useRuns(filter: RunsFilter = {}) {
 export function useRunItems(runId: number | string) {
   return useInfiniteQuery({
     queryKey: ["runs", String(runId), "items"],
-    queryFn: ({ pageParam }) =>
-      api<ItemsPage>(`/api/runs/${runId}/items?offset=${pageParam}&limit=${PAGE}`),
+    queryFn: ({ pageParam, signal }) =>
+      api<ItemsPage>(`/api/runs/${runId}/items?offset=${pageParam}&limit=${PAGE}`, { signal }),
     initialPageParam: 0,
     getNextPageParam: (last) =>
       last.offset + last.items.length < last.total ? last.offset + last.items.length : undefined,
@@ -130,7 +133,7 @@ export function useDeleteRun() {
 export function useHttpMeta(httpId: number | null) {
   return useQuery({
     queryKey: ["http", String(httpId)],
-    queryFn: () => api<HttpExchange>(`/api/http/${httpId}/meta`),
+    queryFn: ({ signal }) => api<HttpExchange>(`/api/http/${httpId}/meta`, { signal }),
     enabled: httpId !== null,
   });
 }
@@ -138,7 +141,7 @@ export function useHttpMeta(httpId: number | null) {
 export function useCacheStats() {
   return useQuery({
     queryKey: ["cache"],
-    queryFn: () => api<CacheStats>("/api/cache"),
+    queryFn: ({ signal }) => api<CacheStats>("/api/cache", { signal }),
   });
 }
 
@@ -175,9 +178,10 @@ export function useCanonHarvest() {
 export function useCanonDiscrepancies(runId: number | string, includeMinor: boolean) {
   return useQuery({
     queryKey: ["canon", "runs", String(runId), "discrepancies", includeMinor],
-    queryFn: () =>
+    queryFn: ({ signal }) =>
       api<DiscrepancyRow[]>(
         `/api/canon/runs/${runId}/discrepancies?format=json&include_minor=${includeMinor}`,
+        { signal },
       ),
   });
 }
@@ -185,8 +189,8 @@ export function useCanonDiscrepancies(runId: number | string, includeMinor: bool
 export function useCanonRuns() {
   return useInfiniteQuery({
     queryKey: ["canon", "runs", "list"],
-    queryFn: ({ pageParam }) =>
-      api<CanonRunSummary[]>(`/api/canon/runs?limit=${PAGE}&offset=${pageParam}`),
+    queryFn: ({ pageParam, signal }) =>
+      api<CanonRunSummary[]>(`/api/canon/runs?limit=${PAGE}&offset=${pageParam}`, { signal }),
     initialPageParam: 0,
     getNextPageParam: (last, allPages) =>
       last.length === PAGE ? allPages.length * PAGE : undefined,
@@ -196,35 +200,41 @@ export function useCanonRuns() {
 export function useCanonRun(runId: number | string) {
   return useQuery({
     queryKey: ["canon", "runs", String(runId)],
-    queryFn: () => api<CanonRunDetail>(`/api/canon/runs/${runId}`),
+    queryFn: ({ signal }) => api<CanonRunDetail>(`/api/canon/runs/${runId}`, { signal }),
   });
 }
 
 export function useCanonEntity(runId: number | string, index: number) {
   return useQuery({
     queryKey: ["canon", "runs", String(runId), "entity", index],
-    queryFn: () => api<EntityView>(`/api/canon/runs/${runId}/entities/${index}`),
+    queryFn: ({ signal }) => api<EntityView>(`/api/canon/runs/${runId}/entities/${index}`, { signal }),
   });
 }
 
 export function useCanonRules(kind: string) {
   return useQuery({
     queryKey: ["canon", "rules", kind],
-    queryFn: () => api<{ [field: string]: RuleView }>(`/api/canon/rules/${kind}`),
+    queryFn: ({ signal }) => api<{ [field: string]: RuleView }>(`/api/canon/rules/${kind}`, { signal }),
   });
 }
 
 export function useCanonRecord(source: string, kind: string, recordId: string) {
   return useQuery({
     queryKey: ["canon", "records", source, kind, recordId],
-    queryFn: () => api<SourceRecordView>(`/api/canon/records/${source}/${kind}/${recordId}`),
+    // Record ids can carry `?`, `#`, or `/` (DOIs, URLs); encoding keeps
+    // them inside the path segment the backend receives.
+    queryFn: ({ signal }) =>
+      api<SourceRecordView>(
+        `/api/canon/records/${encodeURIComponent(source)}/${encodeURIComponent(kind)}/${encodeURIComponent(recordId)}`,
+        { signal },
+      ),
   });
 }
 
 export function useCanonSources() {
   return useQuery({
     queryKey: ["canon", "sources"],
-    queryFn: () => api<CanonSources>("/api/canon/sources"),
+    queryFn: ({ signal }) => api<CanonSources>("/api/canon/sources", { signal }),
     staleTime: Infinity,
   });
 }
@@ -247,22 +257,30 @@ export interface JobState {
   canonRunId: number | null;
 }
 
+const IDLE_STATE: JobState = {
+  events: [],
+  status: "connecting",
+  error: null,
+  canonRunId: null,
+};
+
 /**
  * Follow one canon job's server-sent events: `ask` and `progress` events
- * accumulate; `done` or `error` resolves the stream.
+ * accumulate; `done` or `error` resolves the stream. State resets when the
+ * jobId changes, so a new job never inherits an old job's events.
  */
 export function useJobEvents(jobId: string | null): JobState {
-  const [state, setState] = useState<JobState>({
-    events: [],
-    status: "connecting",
-    error: null,
-    canonRunId: null,
-  });
+  const [state, setState] = useState<JobState>(IDLE_STATE);
   const eventsRef = useRef<JobEvent[]>([]);
 
   useEffect(() => {
-    if (jobId === null) return;
+    if (jobId === null) {
+      eventsRef.current = [];
+      setState(IDLE_STATE);
+      return;
+    }
     eventsRef.current = [];
+    setState(IDLE_STATE);
     const source = new EventSource(`/api/jobs/${jobId}/events`);
     const push = (event: JobEvent) => {
       eventsRef.current = [...eventsRef.current, event];
@@ -274,27 +292,27 @@ export function useJobEvents(jobId: string | null): JobState {
     };
 
     source.addEventListener("ask", (event) => {
-      const data = sseData(event);
-      if (data !== null) push({ type: "ask", ask: JSON.parse(data) });
+      const ask = parseSsePayload<AskView>(event);
+      if (ask !== null) push({ type: "ask", ask });
     });
     source.addEventListener("progress", (event) => {
-      const data = sseData(event);
-      if (data !== null) push({ type: "progress", progress: JSON.parse(data) });
+      const progress = parseSsePayload<JobProgress>(event);
+      if (progress !== null) push({ type: "progress", progress });
     });
     source.addEventListener("done", (event) => {
-      const data = sseData(event);
-      if (data === null) return;
-      const parsed = JSON.parse(data) as { canon_run_id: number };
-      setState((previous) => ({ ...previous, status: "done", canonRunId: parsed.canon_run_id }));
+      const parsed = parseSsePayload<{ canon_run_id: number }>(event);
+      setState((previous) => ({
+        ...previous,
+        status: "done",
+        canonRunId: parsed?.canon_run_id ?? null,
+      }));
       source.close();
     });
     source.addEventListener("error", (event) => {
       // A named `error` SSE event carries the job's message; a transport
       // failure arrives as a plain Event without data.
-      const data = sseData(event);
-      const message = data === null
-        ? "The canon job failed before it finished."
-        : (JSON.parse(data) as { message: string }).message;
+      const parsed = parseSsePayload<{ message: string }>(event);
+      const message = parsed?.message ?? "The canon job failed before it finished.";
       setState((previous) => ({ ...previous, status: "error", error: message }));
       source.close();
     });
@@ -305,8 +323,12 @@ export function useJobEvents(jobId: string | null): JobState {
   return state;
 }
 
-/** SSE payload of an event, or null for transport events without data. */
-function sseData(event: Event): string | null {
-  if (event instanceof MessageEvent && typeof event.data === "string") return event.data;
-  return null;
+/** SSE payload parsed as JSON, or null for transport events and malformed payloads. */
+function parseSsePayload<T>(event: Event): T | null {
+  if (!(event instanceof MessageEvent) || typeof event.data !== "string") return null;
+  try {
+    return JSON.parse(event.data) as T;
+  } catch {
+    return null;
+  }
 }

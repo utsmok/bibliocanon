@@ -5,9 +5,10 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+from fastapi.testclient import TestClient
+
 from bibliofabric_dashboard import app as app_module
 from bibliofabric_dashboard.app import create_app
-from fastapi.testclient import TestClient
 
 
 def _client(tmp_path: Path) -> TestClient:

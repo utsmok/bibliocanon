@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from "react";
 import { Columns3 } from "lucide-react";
 import type { RunItem } from "../../../api/types";
 import { Checkbox } from "../../../components/Checkbox";
+import { EmptyState } from "../../../components/EmptyState";
 import { Popover } from "../../../components/Popover";
 import { VirtualRows } from "../../../components/VirtualRows";
 import { formatNumber } from "../../../lib/format";
@@ -81,14 +82,16 @@ export function ResultTable({ items, storageKey }: ResultTableProps) {
     });
   }
 
+  function resetColumns() {
+    const defaults = columns.slice(0, DEFAULT_VISIBLE).map((column) => column.key);
+    setVisible(defaults);
+    saveColumns(storageKey, defaults);
+  }
+
   function changeSort(key: string) {
     setSort((previous) =>
       previous?.key === key ? { key, dir: previous.dir === "asc" ? "desc" : "asc" } : { key, dir: "asc" },
     );
-  }
-
-  if (shown.length === 0) {
-    return <p className="text-label text-muted">All columns are hidden. Turn columns back on in the picker.</p>;
   }
 
   return (
@@ -127,12 +130,18 @@ export function ResultTable({ items, storageKey }: ResultTableProps) {
         </Popover>
       </div>
 
-      <div
-        role="region"
-        aria-label="Result table"
-        tabIndex={0}
-        className="h-[calc(100dvh-18rem)] min-h-64 overflow-auto rounded-[var(--radius-base)] border border-border bg-surface"
-      >
+      {shown.length === 0 ? (
+        <EmptyState
+          message="All columns are hidden."
+          action={{ label: "Reset columns", onClick: resetColumns }}
+        />
+      ) : (
+        <div
+          role="region"
+          aria-label="Result table"
+          tabIndex={0}
+          className="h-[calc(100dvh-18rem)] min-h-64 overflow-auto rounded-[var(--radius-base)] border border-border bg-surface"
+        >
         <div role="row" className="sticky top-0 z-10 grid items-center border-b border-border bg-surface" style={{ gridTemplateColumns: template }}>
           {shown.map((column) => {
             const active = sort?.key === column.key;
@@ -177,7 +186,8 @@ export function ResultTable({ items, storageKey }: ResultTableProps) {
             </div>
           )}
         />
-      </div>
+        </div>
+      )}
     </div>
   );
 }

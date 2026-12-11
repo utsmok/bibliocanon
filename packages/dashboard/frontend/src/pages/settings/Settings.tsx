@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useLocation, useSearchParams } from "react-router";
 import { Pencil, Plus, Trash2 } from "lucide-react";
 import { errorMessage } from "../../api/client";
 import {
@@ -17,26 +18,71 @@ import type {
   OaiRepository,
   SettingField,
   SettingValue,
+  SettingsView,
 } from "../../api/types";
 import { formatBytes, formatDateTime, formatNumber, humanize } from "../../lib/format";
+import { sourceInfo } from "../../lib/sources";
 import { Button } from "../../components/Button";
 import { Checkbox } from "../../components/Checkbox";
 import { ConfirmDialog } from "../../components/ConfirmDialog";
-import { Disclosure } from "../../components/Disclosure";
 import { CopyButton } from "../../components/CopyButton";
+import { Disclosure } from "../../components/Disclosure";
 import { ErrorState } from "../../components/ErrorState";
 import { Field } from "../../components/Field";
 import { Input } from "../../components/Input";
 import { Select } from "../../components/Select";
 import { SkeletonRows } from "../../components/Skeleton";
 import { Table, TableWrap, Td, Th, Thead, Tr } from "../../components/DataTable";
+import { Tabs } from "../../components/Tabs";
 import { Textarea } from "../../components/Textarea";
+import { keyStatus } from "../explore/components/ClientList";
 
 const CANON_KINDS = ["work", "person", "organization", "venue", "project"] as const;
 
-/** Settings: clients, OAI-PMH repositories, canon options, cache, storage. */
+const SECTIONS = [
+  { id: "clients", label: "Clients" },
+  { id: "oai", label: "OAI-PMH" },
+  { id: "canon", label: "Canon" },
+  { id: "cache", label: "Cache" },
+] as const;
+
+type SectionId = (typeof SECTIONS)[number]["id"];
+
+function isSectionId(value: string | null): value is SectionId {
+  return SECTIONS.some((section) => section.id === value);
+}
+
+/** The section a `/settings#oai` style hash points at. */
+function sectionFromHash(hash: string): SectionId | null {
+  const id = hash.replace(/^#/, "");
+  return isSectionId(id) ? id : null;
+}
+
+/**
+ * Settings in four sections: clients, OAI-PMH repositories, canon options,
+ * and cache with storage paths. The active section is the `tab` search
+ * parameter, and a hash such as `#oai` opens that section directly.
+ */
 export default function Settings() {
   const settings = useSettings();
+  const [searchParams] = useSearchParams();
+  const location = useLocation();
+  const [hashSection, setHashSection] = useState<SectionId | null>(() => sectionFromHash(location.hash));
+
+  useEffect(() => {
+    setHashSection(sectionFromHash(location.hash));
+  }, [location.hash]);
+
+  const rawTab = searchParams.get("tab");
+  const tab: SectionId = isSectionId(rawTab) ? rawTab : (hashSection ?? "clients");
+
+  // A deep link lands before the section exists; scroll once it renders.
+  useEffect(() => {
+    if (hashSection !== null && settings.data !== undefined) {
+      document.getElementById(hashSection)?.scrollIntoView();
+    }
+  }, [hashSection, settings.data]);
+
   return (
     <section className="flex flex-col gap-8">
       <header>
@@ -51,11 +97,22 @@ export default function Settings() {
       {settings.isPending && <SkeletonRows rows={4} />}
       {settings.data !== undefined && (
         <>
-          <ClientsSection settings={settings.data} />
-          <OaiSection dashboard={settings.data.dashboard} />
-          <CanonSection dashboard={settings.data.dashboard} />
-          <CacheSection />
-          <StorageSection />
+          <Tabs
+            label="Settings sections"
+            param="tab"
+            value={tab}
+            onChange={() => {}}
+            tabs={SECTIONS.map((section) => ({ id: section.id, label: section.label }))}
+          />
+          {tab === "clients" && <ClientsSection settings={settings.data} />}
+          {tab === "oai" && <OaiSection dashboard={settings.data.dashboard} />}
+          {tab === "canon" && <CanonSection dashboard={settings.data.dashboard} />}
+          {tab === "cache" && (
+            <div id="cache" className="flex flex-col gap-8">
+              <CacheSection />
+              <StorageSection />
+            </div>
+          )}
         </>
       )}
     </section>
@@ -64,9 +121,10 @@ export default function Settings() {
 
 /* ---- Clients ----------------------------------------------------------- */
 
-function ClientsSection({ settings }: { settings: { clients: { module: string; values: SettingValue[] }[] } }) {
+function ClientsSection({ settings }: { settings: SettingsView }) {
   const catalog = useCatalog();
   const [query, setQuery] = useState("");
+  const [onlyConfigured, setOnlyConfigured] = useState(false);
   const valuesByModule = useMemo(() => {
     const map = new Map<string, SettingValue[]>();
     for (const client of settings.clients) map.set(client.module, client.values);
@@ -78,39 +136,75 @@ function ClientsSection({ settings }: { settings: { clients: { module: string; v
   }
   if (catalog.isPending) return <SkeletonRows rows={3} />;
 
-  const needle = query.trim().toLowerCase();
-  const clients = catalog.data.clients.filter(
-    (client) =>
-      needle.length === 0 ||
-      client.title.toLowerCase().includes(needle) ||
-      client.module.toLowerCase().includes(needle),
+  const configured = new Set(
+    settings.clients.filter((client) => client.values.some((value) => value.is_set)).map((client) => client.module),
   );
+  const needle = query.trim().toLowerCase();
+  const clients = catalog.data.clients
+    .filter(
+      (client) =>
+        needle.length === 0 ||
+        client.title.toLowerCase().includes(needle) ||
+        client.module.toLowerCase().includes(needle),
+    )
+    .filter((client) => !onlyConfigured || configured.has(client.module))
+    .sort(
+      (a, b) =>
+        Number(configured.has(b.module)) - Number(configured.has(a.module)) ||
+        a.title.localeCompare(b.title),
+    );
 
   return (
-    <section aria-labelledby="clients-heading" className="flex flex-col gap-3">
+    <section id="clients" aria-labelledby="clients-heading" className="flex flex-col gap-3">
       <h2 id="clients-heading" className="font-[family-name:var(--font-display)] text-title font-semibold tracking-[-0.025em]">
         Clients
       </h2>
-      <Input
-        type="search"
-        value={query}
-        onChange={(event) => setQuery(event.target.value)}
-        placeholder="Filter clients by name"
-        aria-label="Filter clients"
-        className="max-w-sm"
-      />
+      <div className="flex flex-wrap items-center gap-4">
+        <Input
+          type="search"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="Filter clients by name"
+          aria-label="Filter clients"
+          className="max-w-sm"
+        />
+        <Checkbox
+          label="Configured only"
+          checked={onlyConfigured}
+          onChange={(event) => setOnlyConfigured(event.target.checked)}
+        />
+      </div>
       <div className="flex flex-col gap-1">
         {clients.length === 0 && <p className="text-label text-muted">No client matches “{query}”.</p>}
-        {clients.map((client) => (
-          <Disclosure key={client.module} summary={<span>{client.title} <span className="font-mono text-micro text-muted">{client.module}</span></span>}>
-            <ClientForm
+        {clients.map((client) => {
+          const status = keyStatus(client, settings);
+          return (
+            <Disclosure
               key={client.module}
-              module={client.module}
-              fields={client.settings}
-              values={valuesByModule.get(client.module) ?? []}
-            />
-          </Disclosure>
-        ))}
+              summary={
+                <span className="flex flex-1 flex-wrap items-baseline justify-between gap-2">
+                  <span>
+                    {client.title} <span className="font-mono text-micro text-muted">{client.module}</span>
+                  </span>
+                  {status.note !== null ? (
+                    <span className={`text-micro ${status.tone === "minor" ? "text-minor" : "text-agree"}`}>
+                      {status.note}
+                    </span>
+                  ) : (
+                    configured.has(client.module) && <span className="text-micro text-muted">configured</span>
+                  )}
+                </span>
+              }
+            >
+              <ClientForm
+                key={client.module}
+                module={client.module}
+                fields={client.settings}
+                values={valuesByModule.get(client.module) ?? []}
+              />
+            </Disclosure>
+          );
+        })}
       </div>
     </section>
   );
@@ -119,6 +213,14 @@ function ClientsSection({ settings }: { settings: { clients: { module: string; v
 interface Draft {
   /** Undefined: unchanged. Null: remove the saved value. */
   [name: string]: unknown;
+}
+
+/** The enum options of a settings field, tolerant of schemas without choices. */
+export function fieldChoices(field: SettingField): string[] {
+  if (!("choices" in field)) return [];
+  const choices: unknown = field.choices;
+  if (!Array.isArray(choices)) return [];
+  return choices.filter((choice): choice is string => typeof choice === "string");
 }
 
 function ClientForm({
@@ -140,14 +242,19 @@ function ClientForm({
   const [saved, setSaved] = useState(false);
   const update = useUpdateClientSettings(module);
 
-  // Fresh values from the server reset the draft.
+  // Fresh values from the server reset the draft; the Saved note stays
+  // until the next edit.
   useEffect(() => {
     setDraft({});
-    setSaved(false);
   }, [values]);
 
   if (fields.length === 0) {
     return <p className="px-4 pb-2 text-label text-muted">This client has no settings.</p>;
+  }
+
+  function change(name: string, value: unknown) {
+    setDraft((previous) => ({ ...previous, [name]: value }));
+    setSaved(false);
   }
 
   function changedValues(): Record<string, unknown> {
@@ -175,6 +282,7 @@ function ClientForm({
       {fields.map((field) => {
         const current = valueByName.get(field.name);
         const draftValue = draft[field.name];
+        const isSet = current?.is_set === true;
         return (
           <Field
             key={field.name}
@@ -183,6 +291,10 @@ function ClientForm({
               [
                 current?.hint !== undefined && current.hint !== null ? `Stored value ends on ${current.hint}` : null,
                 field.doc,
+                `Environment variable: ${field.env}`,
+                field.default !== null && field.default !== undefined && field.default !== ""
+                  ? `Default: ${JSON.stringify(field.default)}`
+                  : null,
               ]
                 .filter((part) => part !== null)
                 .join(" · ") || undefined
@@ -191,9 +303,9 @@ function ClientForm({
           >
             <SettingInput
               field={field}
-              value={draftValue === undefined ? current?.value ?? null : draftValue}
-              secret={field.secret}
-              onChange={(next) => setDraft((previous) => ({ ...previous, [field.name]: next }))}
+              value={draftValue !== undefined ? draftValue : field.secret ? "" : (current?.value ?? null)}
+              isSet={isSet}
+              onChange={(next) => change(field.name, next)}
             />
           </Field>
         );
@@ -217,23 +329,33 @@ function OriginBadge({ origin }: { origin: "settings" | "environment" | "default
 function SettingInput({
   field,
   value,
-  secret,
+  isSet,
   onChange,
 }: {
   field: SettingField;
   value: unknown;
-  secret: boolean;
+  /** A saved value exists on the server (never shown for a secret). */
+  isSet: boolean;
   onChange: (value: unknown) => void;
 }) {
-  if (secret) {
-    // An empty field means "leave as is"; typing replaces the stored secret.
+  if (field.secret) {
+    // An empty field means "leave as is"; typing replaces, Clear removes.
     return (
-      <Input
-        type="password"
-        autoComplete="new-password"
-        placeholder={value === null || value === undefined ? "Not set" : "Replace stored value"}
-        onChange={(event) => onChange(event.target.value === "" ? undefined : event.target.value)}
-      />
+      <div className="flex items-center gap-2">
+        <Input
+          type="password"
+          autoComplete="new-password"
+          className="min-w-0 flex-1"
+          value={typeof value === "string" ? value : ""}
+          placeholder={isSet && value !== null ? "Replace stored value" : "Not set"}
+          onChange={(event) => onChange(event.target.value === "" ? undefined : event.target.value)}
+        />
+        {isSet && (
+          <Button variant="ghost" size="sm" onClick={() => onChange(null)}>
+            Clear saved value
+          </Button>
+        )}
+      </div>
     );
   }
   switch (field.type) {
@@ -256,12 +378,22 @@ function SettingInput({
           }
         />
       );
-    case "enum":
+    case "enum": {
+      const choices = fieldChoices(field);
+      const raw = value === null || value === undefined ? "" : String(value);
+      const known = choices.includes(raw);
       return (
-        <Select value={value === null || value === undefined ? "" : String(value)} onChange={(event) => onChange(event.target.value === "" ? null : event.target.value)}>
+        <Select value={raw} onChange={(event) => onChange(event.target.value === "" ? null : event.target.value)}>
           <option value="">Not set</option>
+          {!known && raw !== "" && <option value={raw}>{raw}</option>}
+          {choices.map((choice) => (
+            <option key={choice} value={choice}>
+              {choice}
+            </option>
+          ))}
         </Select>
       );
+    }
     case "string_list":
       return (
         <Textarea
@@ -352,7 +484,7 @@ function OaiSection({ dashboard }: { dashboard: DashboardSettings }) {
   const testResult = test.data;
 
   return (
-    <section aria-labelledby="oai-heading" className="flex flex-col gap-3">
+    <section id="oai" aria-labelledby="oai-heading" className="flex flex-col gap-3">
       <h2 id="oai-heading" className="font-[family-name:var(--font-display)] text-title font-semibold tracking-[-0.025em]">
         OAI-PMH repositories
       </h2>
@@ -441,7 +573,7 @@ function OaiSection({ dashboard }: { dashboard: DashboardSettings }) {
             </Button>
             <Button
               size="sm"
-              onClick={() => void test.mutateAsync({ endpoint: draft.endpoint, metadata_prefix: draft.metadata_prefix })}
+              onClick={() => test.mutate({ endpoint: draft.endpoint, metadata_prefix: draft.metadata_prefix })}
               disabled={test.isPending}
             >
               {test.isPending ? "Testing…" : "Test"}
@@ -467,14 +599,31 @@ function OaiSection({ dashboard }: { dashboard: DashboardSettings }) {
 
 /* ---- Canon -------------------------------------------------------------- */
 
+type NumberName = "max_age_hours" | "rounds" | "timeout";
+
+type NumberDrafts = Record<NumberName, string>;
+
+function numberDrafts(canon: CanonSettings): NumberDrafts {
+  return {
+    max_age_hours: String(canon.max_age_hours),
+    rounds: String(canon.rounds),
+    timeout: String(canon.timeout),
+  };
+}
+
 function CanonSection({ dashboard }: { dashboard: DashboardSettings }) {
   const sources = useCanonSources();
   const [canon, setCanon] = useState<CanonSettings>(dashboard.canon);
+  // Numbers are typed as text so a cleared field never turns into NaN.
+  const [drafts, setDrafts] = useState<NumberDrafts>(() => numberDrafts(dashboard.canon));
   const [dirty, setDirty] = useState(false);
   const save = useUpdateDashboardSettings();
 
   useEffect(() => {
-    if (!dirty) setCanon(dashboard.canon);
+    if (!dirty) {
+      setCanon(dashboard.canon);
+      setDrafts(numberDrafts(dashboard.canon));
+    }
   }, [dashboard.canon, dirty]);
 
   function persist(next: CanonSettings) {
@@ -486,10 +635,21 @@ function CanonSection({ dashboard }: { dashboard: DashboardSettings }) {
     );
   }
 
+  /** Persist a parsed number, or revert the field to the saved value. */
+  function commitNumber(name: NumberName, kind: "int" | "float") {
+    const text = drafts[name];
+    const parsed = kind === "int" ? Number.parseInt(text, 10) : Number.parseFloat(text);
+    if (Number.isFinite(parsed)) {
+      if (parsed !== canon[name]) persist({ ...canon, [name]: parsed });
+    } else {
+      setDrafts((previous) => ({ ...previous, [name]: String(canon[name]) }));
+    }
+  }
+
   const kinds = sources.data !== undefined ? Object.keys(sources.data) : CANON_KINDS;
 
   return (
-    <section aria-labelledby="canon-heading" className="flex flex-col gap-3">
+    <section id="canon" aria-labelledby="canon-heading" className="flex flex-col gap-3">
       <h2 id="canon-heading" className="font-[family-name:var(--font-display)] text-title font-semibold tracking-[-0.025em]">
         Canon
       </h2>
@@ -498,9 +658,9 @@ function CanonSection({ dashboard }: { dashboard: DashboardSettings }) {
           <Input
             type="number"
             step="any"
-            value={canon.max_age_hours}
-            onChange={(event) => setCanon({ ...canon, max_age_hours: Number.parseFloat(event.target.value) })}
-            onBlur={() => persist(canon)}
+            value={drafts.max_age_hours}
+            onChange={(event) => setDrafts({ ...drafts, max_age_hours: event.target.value })}
+            onBlur={() => commitNumber("max_age_hours", "float")}
           />
         </Field>
         <Field name="rounds" hint="1 to 5">
@@ -508,18 +668,18 @@ function CanonSection({ dashboard }: { dashboard: DashboardSettings }) {
             type="number"
             min={1}
             max={5}
-            value={canon.rounds}
-            onChange={(event) => setCanon({ ...canon, rounds: Number.parseInt(event.target.value, 10) })}
-            onBlur={() => persist(canon)}
+            value={drafts.rounds}
+            onChange={(event) => setDrafts({ ...drafts, rounds: event.target.value })}
+            onBlur={() => commitNumber("rounds", "int")}
           />
         </Field>
         <Field name="timeout" hint="Seconds per source">
           <Input
             type="number"
             step="any"
-            value={canon.timeout}
-            onChange={(event) => setCanon({ ...canon, timeout: Number.parseFloat(event.target.value) })}
-            onBlur={() => persist(canon)}
+            value={drafts.timeout}
+            onChange={(event) => setDrafts({ ...drafts, timeout: event.target.value })}
+            onBlur={() => commitNumber("timeout", "float")}
           />
         </Field>
       </div>
@@ -537,7 +697,7 @@ function CanonSection({ dashboard }: { dashboard: DashboardSettings }) {
                 {available.map((source) => (
                   <Checkbox
                     key={source}
-                    label={source}
+                    label={sourceInfo(source).title}
                     checked={chosen.includes(source)}
                     onChange={(event) => {
                       const next = event.target.checked
@@ -568,6 +728,7 @@ function CanonSection({ dashboard }: { dashboard: DashboardSettings }) {
 
 function CacheSection() {
   const stats = useCacheStats();
+  const catalog = useCatalog();
   const clear = useCacheClear();
   const [pending, setPending] = useState<
     { title: string; detail: string; request: { scope: "client" | "canon" | "all"; name?: string; resource?: string } } | null
@@ -579,6 +740,10 @@ function CacheSection() {
   if (stats.isPending) return <SkeletonRows rows={3} />;
 
   const data = stats.data;
+  const titles = new Map((catalog.data?.clients ?? []).map((client) => [client.module, client.title]));
+  /** The client's display name, or the source's, instead of a raw module id. */
+  const displayName = (name: string): string => titles.get(name) ?? sourceInfo(name).title;
+
   return (
     <section aria-labelledby="cache-heading" className="flex flex-col gap-3">
       <div className="flex items-baseline justify-between gap-3">
@@ -618,8 +783,8 @@ function CacheSection() {
             {data.buckets.map((bucket) => (
               <Tr key={`${bucket.scope}-${bucket.name}-${bucket.resource ?? ""}`}>
                 <Td>{bucket.scope}</Td>
-                <Td className="font-mono text-label">
-                  {bucket.name}
+                <Td className="font-mono text-label" title={bucket.name}>
+                  {displayName(bucket.name)}
                   {bucket.resource !== null && <span className="text-muted">.{bucket.resource}</span>}
                 </Td>
                 <Td className="text-right tabular-nums">{formatNumber(bucket.entities)}</Td>

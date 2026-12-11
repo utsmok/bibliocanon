@@ -44,10 +44,13 @@ export function ResultView({ run, clientTitle, docsUrl }: ResultViewProps) {
   const requestedView = searchParams.get("view");
   const view = viewAllowed(requestedView, listShape) ? requestedView! : defaultView;
 
-  const allItems = [...run.items, ...extraItems].filter(
-    (item, index, list) => index === 0 || item.key !== list[index - 1]!.key,
-  );
-  const hasMore = run.status === "ok" && allItems.length < run.item_count;
+  const seenKeys = new Set<string>();
+  const allItems = [...run.items, ...extraItems].filter((item) => {
+    if (seenKeys.has(item.key)) return false;
+    seenKeys.add(item.key);
+    return true;
+  });
+  const hasMore = run.status === "ok" && allItems.length < (run.total ?? run.item_count);
 
   const schema = useQuery({
     queryKey: ["schema", run.model],
@@ -102,10 +105,28 @@ export function ResultView({ run, clientTitle, docsUrl }: ResultViewProps) {
     run.shape === "count" || run.shape === "scalar"
       ? run.scalar
       : run.shape === "map"
-        ? Object.fromEntries(run.items.map((item) => [item.key, item.data]))
+        ? Object.fromEntries(allItems.map((item) => [item.key, item.data]))
         : run.shape === "one"
-          ? (run.items[0]?.data ?? null)
-          : run.items.map((item) => item.data);
+          ? (allItems[0]?.data ?? null)
+          : allItems.map((item) => item.data);
+
+  /** The paging bar lives under the tabs, so every view can load more. */
+  const pagingBar = hasMore ? (
+    <div className="flex items-center gap-2">
+      <span className="text-micro text-muted tabular-nums">
+        {formatNumber(allItems.length)} of {formatNumber(run.total ?? run.item_count)} loaded
+      </span>
+      <Button variant="secondary" size="sm" onClick={() => void loadMore()} disabled={loadingMore}>
+        Load more
+      </Button>
+      {loadingMore && <Skeleton className="h-6 w-24" />}
+      {loadError && (
+        <span role="alert" className="text-label text-conflict">
+          The next items could not be loaded.
+        </span>
+      )}
+    </div>
+  ) : null;
 
   const cacheNote = cacheSentence(run.cache.mode, run.cache.hits, run.cache.misses);
 
@@ -171,7 +192,7 @@ export function ResultView({ run, clientTitle, docsUrl }: ResultViewProps) {
             ]}
           />
           <TabPanel id="records" active={view === "records"}>
-            <div className="flex flex-col gap-2">
+            {view === "records" && (
               <VirtualRows
                 items={allItems}
                 estimateSize={230}
@@ -188,30 +209,20 @@ export function ResultView({ run, clientTitle, docsUrl }: ResultViewProps) {
                   </div>
                 )}
               />
-              {hasMore && (
-                <div className="flex items-center gap-2">
-                  <Button variant="secondary" size="sm" onClick={() => void loadMore()} disabled={loadingMore}>
-                    Load more
-                  </Button>
-                  {loadingMore && <Skeleton className="h-6 w-24" />}
-                  {loadError && (
-                    <span role="alert" className="text-label text-conflict">
-                      The next items could not be loaded.
-                    </span>
-                  )}
-                </div>
-              )}
-            </div>
+            )}
           </TabPanel>
           <TabPanel id="table" active={view === "table"}>
-            <ResultTable items={allItems} storageKey={run.model ?? `${run.client}.${run.resource}.${run.method}`} />
+            {view === "table" && (
+              <ResultTable items={allItems} storageKey={run.model ?? `${run.client}.${run.resource}.${run.method}`} />
+            )}
           </TabPanel>
           <TabPanel id="json" active={view === "json"}>
-            <JsonView value={jsonValue} initialDepth={2} />
+            {view === "json" && <JsonView value={jsonValue} initialDepth={2} />}
           </TabPanel>
           <TabPanel id="response" active={view === "response"}>
-            <ResponseView exchanges={run.http} />
+            {view === "response" && <ResponseView exchanges={run.http} />}
           </TabPanel>
+          {pagingBar}
         </>
       ) : (
         <div className="flex flex-col gap-3">
@@ -229,11 +240,12 @@ export function ResultView({ run, clientTitle, docsUrl }: ResultViewProps) {
             ]}
           />
           <TabPanel id="json" active={view === "json"}>
-            <JsonView value={run.scalar} initialDepth={2} />
+            {view === "json" && <JsonView value={run.scalar} initialDepth={2} />}
           </TabPanel>
           <TabPanel id="response" active={view === "response"}>
-            <ResponseView exchanges={run.http} />
+            {view === "response" && <ResponseView exchanges={run.http} />}
           </TabPanel>
+          {pagingBar}
         </div>
       )}
 
@@ -243,7 +255,15 @@ export function ResultView({ run, clientTitle, docsUrl }: ResultViewProps) {
         title={inspector?.kind === "fields" ? "Fields" : (inspector?.kind === "json" ? `Record ${inspector.title}` : "")}
       >
         {inspector?.kind === "fields" && run.model !== null && (
-          <ModelFields model={run.model} schema={schema.data ?? {}} />
+          schema.isPending ? (
+            <Skeleton className="h-32 w-full" />
+          ) : schema.isError ? (
+            <p role="alert" className="text-label text-muted">
+              The schema for {run.model} could not be loaded.
+            </p>
+          ) : (
+            <ModelFields model={run.model} schema={schema.data ?? {}} />
+          )
         )}
         {inspector?.kind === "json" && <JsonView value={inspector.value} initialDepth={2} />}
       </InspectorPanel>

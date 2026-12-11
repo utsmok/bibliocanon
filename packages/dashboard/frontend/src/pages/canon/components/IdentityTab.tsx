@@ -1,12 +1,15 @@
 import { useMemo } from "react";
 import type { EntityView } from "../../../api/types";
 import { sourceInfo } from "../../../lib/sources";
+import { humanize } from "../../../lib/format";
 import { IdentifierLink } from "../../../components/IdentifierLink";
 import { Table, TableWrap, Td, Th, Thead, Tr } from "../../../components/DataTable";
 import { EmptyState } from "../../../components/EmptyState";
 
 interface IdentityTabProps {
   entity: EntityView;
+  /** Opens the record inspector for one source record (from the graph nodes). */
+  onOpenRecord?: (source: string, recordId: string) => void;
 }
 
 /**
@@ -15,7 +18,7 @@ interface IdentityTabProps {
  * the identity conflicts and possible duplicates, and the entity's links.
  * Past 30 nodes the graph is replaced by the edge table alone.
  */
-export function IdentityTab({ entity }: IdentityTabProps) {
+export function IdentityTab({ entity, onOpenRecord }: IdentityTabProps) {
   const nodes = useMemo(
     () =>
       entity.sources.flatMap((view) =>
@@ -28,7 +31,7 @@ export function IdentityTab({ entity }: IdentityTabProps) {
   return (
     <div className="flex flex-col gap-6">
       {showGraph ? (
-        <JoinGraph entity={entity} nodes={nodes} />
+        <JoinGraph entity={entity} nodes={nodes} onOpenRecord={onOpenRecord} />
       ) : (
         <p className="text-label text-muted">
           {nodes.length} records are part of this entity; the graph is too large to draw, so the edges are listed below.
@@ -109,13 +112,24 @@ export function IdentityTab({ entity }: IdentityTabProps) {
                 </tr>
               </Thead>
               <tbody>
-                {entity.links.map((link, index) => (
-                  <Tr key={index}>
-                    <Td>{typeof link.kind === "string" ? link.kind : ""}</Td>
-                    <Td className="font-mono text-label">{typeof link.pid === "object" && link.pid !== null ? `${String((link.pid as Record<string, unknown>).scheme)}:${String((link.pid as Record<string, unknown>).value)}` : ""}</Td>
-                    <Td className="text-muted">{Array.isArray(link.sources) ? link.sources.join(", ") : ""}</Td>
-                  </Tr>
-                ))}
+                {entity.links.map((link, index) => {
+                  const relations = Array.isArray(link.relations) ? link.relations.filter((r): r is string => typeof r === "string") : [];
+                  const relationText = [typeof link.kind === "string" ? link.kind : "", ...relations]
+                    .filter((part) => part !== "")
+                    .map((part) => humanize(part))
+                    .join(", ");
+                  const pidRecord = typeof link.pid === "object" && link.pid !== null ? (link.pid as Record<string, unknown>) : null;
+                  const pidText = pidRecord !== null ? `${String(pidRecord.scheme ?? "")}:${String(pidRecord.value ?? "")}` : "";
+                  return (
+                    <Tr key={index}>
+                      <Td>{relationText}</Td>
+                      <Td>{<Pid pid={pidText} />}</Td>
+                      <Td className="text-muted">
+                        {Array.isArray(link.sources) ? link.sources.map((s) => sourceInfo(String(s)).title).join(", ") : ""}
+                      </Td>
+                    </Tr>
+                  );
+                })}
               </tbody>
             </Table>
           </TableWrap>
@@ -132,7 +146,7 @@ interface GraphNode {
 
 const GRAPH_SIZE = 440;
 
-function JoinGraph({ entity, nodes }: { entity: EntityView; nodes: GraphNode[] }) {
+function JoinGraph({ entity, nodes, onOpenRecord }: { entity: EntityView; nodes: GraphNode[]; onOpenRecord?: (source: string, recordId: string) => void }) {
   if (nodes.length === 0) {
     return <EmptyState message="No source record is stored for this entity." />;
   }
@@ -178,24 +192,44 @@ function JoinGraph({ entity, nodes }: { entity: EntityView; nodes: GraphNode[] }
         {positions.map((node) => {
           const info = sourceInfo(node.source);
           const label = `${info.code} ${node.recordId}`;
+          // Size each box to its label so long record ids never overflow it.
+          const width = Math.min(200, Math.max(64, label.length * 5.6 + 14));
+          const open = () => onOpenRecord?.(node.source, node.recordId);
           return (
-            <g key={keyOf(`${node.source}:${node.recordId}`)} data-source={node.source}>
+            <g
+              key={keyOf(`${node.source}:${node.recordId}`)}
+              data-source={node.source}
+              role="button"
+              tabIndex={0}
+              aria-label={`${info.title} record ${node.recordId}`}
+              onClick={open}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  open();
+                }
+              }}
+              className={onOpenRecord !== undefined ? "cursor-pointer" : undefined}
+            >
               <rect
-                x={node.x - 44}
+                x={node.x - width / 2}
                 y={node.y - 11}
-                width={88}
+                width={width}
                 height={22}
                 rx={4}
                 fill="var(--color-surface)"
                 stroke="var(--color-border)"
               />
               <text x={node.x} y={node.y + 3.5} textAnchor="middle" fontSize="9" fill="var(--color-text)" fontFamily="ui-monospace, monospace">
-                {label.length > 18 ? `${label.slice(0, 17)}…` : label}
+                {label.length > 34 ? `${label.slice(0, 33)}…` : label}
               </text>
             </g>
           );
         })}
       </svg>
+      {onOpenRecord !== undefined && (
+        <p className="text-micro text-muted">Select a record to inspect it.</p>
+      )}
     </section>
   );
 }

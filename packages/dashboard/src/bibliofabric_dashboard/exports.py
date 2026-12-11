@@ -126,15 +126,22 @@ def _build_parquet(items: list[dict[str, Any]]) -> bytes:
             "\n".join(json.dumps(item, default=str) for item in items) + "\n",
             encoding="utf-8",
         )
-        connection = duckdb.connect(str(Path(tmp) / "db.duckdb"))
+        # In memory, with single quotes escaped: the paths land inside the
+        # SQL of COPY, and the temp dir comes from the environment.
+        connection = duckdb.connect(":memory:")
         try:
             connection.execute(
-                f"COPY (SELECT * FROM read_json_auto('{source}')) "
-                f"TO '{target}' (FORMAT parquet)"
+                f"COPY (SELECT * FROM read_json_auto('{_sql_escape(source)}')) "
+                f"TO '{_sql_escape(target)}' (FORMAT parquet)"
             )
         finally:
             connection.close()
         return target.read_bytes()
+
+
+def _sql_escape(path: Path) -> str:
+    """Escape a path for single-quoted SQL."""
+    return str(path).replace("'", "''")
 
 
 def _import_model(model_path: str) -> type[BaseModel]:

@@ -9,11 +9,13 @@ import { ErrorState } from "../../components/ErrorState";
 import { Skeleton } from "../../components/Skeleton";
 import { argsFromFormValues, decodeSelection, formValuesFromArgs, runRequest, selectionToParams } from "../../lib/params";
 import type { FormValues, Selection } from "../../lib/params";
-import { runCall } from "./api";
+import { queryFromRequest, runCall } from "./api";
 import { CallForm } from "./components/CallForm";
 import type { CacheControls } from "./components/CallForm";
 import { ClientList } from "./components/ClientList";
 import { ResultView } from "./components/ResultView";
+import { presetsFor } from "./presets";
+import type { ClientPreset } from "./presets";
 
 interface WorkbenchProps {
   /** The run shown on /explore/runs/:id; absent on /explore. */
@@ -45,7 +47,9 @@ export function Workbench({ runId }: WorkbenchProps) {
   const [draft, setDraft] = useState<FormValues>({});
   const [draftFor, setDraftFor] = useState<string | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const methodKey = selection === null ? null : `${selection.client}\n${selection.resource}\n${selection.method}`;
+  // The key covers the full selection including args, so a deep link to the
+  // same client and method with different ids still refreshes the form.
+  const methodKey = selection === null ? null : `${selection.client}\n${selection.resource ?? ""}\n${selection.method}\n${JSON.stringify(selection.args)}`;
   if (method !== undefined && selection !== null && draftFor !== methodKey) {
     setDraftFor(methodKey);
     setDraft(formValuesFromArgs(method, selection.args));
@@ -54,9 +58,9 @@ export function Workbench({ runId }: WorkbenchProps) {
 
   const runMutation = useMutation({
     mutationFn: runCall,
-    onSuccess: (result) => {
+    onSuccess: (result, request) => {
       void queryClient.invalidateQueries({ queryKey: ["runs"] });
-      navigate(`/explore/runs/${result.id}?${searchParams}`);
+      navigate(`/explore/runs/${result.id}?${queryFromRequest(request)}`);
     },
   });
 
@@ -68,10 +72,11 @@ export function Workbench({ runId }: WorkbenchProps) {
   }
 
   // Opened directly on /explore/runs/:id: prefill the form from the run.
-  const [prefilled, setPrefilled] = useState(false);
+  // Tracked per run id, so moving between two run pages refills both times.
+  const [prefilledRun, setPrefilledRun] = useState<number | null>(null);
   useEffect(() => {
-    if (runId === undefined || selection !== null || prefilled) return;
-    setPrefilled(true);
+    if (runId === undefined || selection !== null || prefilledRun === runId) return;
+    setPrefilledRun(runId);
     queryClient
       .fetchQuery({
         queryKey: ["runs", String(runId)],
@@ -88,7 +93,7 @@ export function Workbench({ runId }: WorkbenchProps) {
       });
     // selection is null on exactly the passes this effect should act.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [runId, selection === null, prefilled]);
+  }, [runId, selection === null, prefilledRun]);
 
   function changeSelection(next: { client?: string; resource?: string | null; method?: string }) {
     if (clients.length === 0) return;
@@ -131,6 +136,16 @@ export function Workbench({ runId }: WorkbenchProps) {
     });
   }
 
+  function applyPreset(preset: ClientPreset) {
+    if (preset.method === null) return;
+    writeSelection({
+      client: client?.module ?? selection?.client ?? "",
+      resource: preset.resource,
+      method: preset.method,
+      args: preset.args,
+    });
+  }
+
   function changeValue(name: string, value: string) {
     setDraft((previous) => ({ ...previous, [name]: value }));
     setErrors((current) => {
@@ -152,17 +167,18 @@ export function Workbench({ runId }: WorkbenchProps) {
       return;
     }
     const maxAgeHours = Number(cache.maxAge);
-    writeSelection({ ...selection, args });
-    runMutation.mutate(
-      runRequest(
-        { ...selection, args },
-        {
-          refresh: cache.refresh,
-          maxAgeHours: cache.maxAge !== "" && Number.isFinite(maxAgeHours) ? maxAgeHours : null,
-        },
-      ),
+    const request = runRequest(
+      { ...selection, args },
+      {
+        refresh: cache.refresh,
+        maxAgeHours: cache.maxAge !== "" && Number.isFinite(maxAgeHours) ? maxAgeHours : null,
+      },
     );
+    writeSelection({ ...selection, args });
+    runMutation.mutate(request);
   }
+
+  const presets = client === undefined ? [] : presetsFor(client);
 
   return (
     <section className="flex min-h-0 flex-col gap-4">
@@ -171,12 +187,26 @@ export function Workbench({ runId }: WorkbenchProps) {
       </h1>
       <div className="grid min-h-0 items-start gap-4 xl:grid-cols-[16rem_24rem_minmax(0,1fr)]">
         <div className="min-h-0 xl:max-h-[calc(100dvh-10rem)] xl:overflow-y-auto xl:pr-1">
-          <ClientList
-            clients={clients}
-            settings={settings.data}
-            selectedModule={selection?.client ?? null}
-            onSelect={(module) => changeSelection({ client: module })}
-          />
+          {catalog.isPending ? (
+            <div className="flex flex-col gap-1" role="status" aria-label="Loading clients">
+              {Array.from({ length: 8 }, (_, index) => (
+                <Skeleton key={index} className="h-10 w-full" />
+              ))}
+            </div>
+          ) : catalog.isError ? (
+            <ErrorState
+              problem="The client catalog could not be loaded"
+              error={catalog.error}
+              onRetry={() => void catalog.refetch()}
+            />
+          ) : (
+            <ClientList
+              clients={clients}
+              settings={settings.data}
+              selectedModule={selection?.client ?? null}
+              onSelect={(module) => changeSelection({ client: module })}
+            />
+          )}
         </div>
         <div className="min-w-0">
           {client !== undefined && selection !== null && method !== undefined ? (
@@ -186,8 +216,10 @@ export function Workbench({ runId }: WorkbenchProps) {
               values={draft}
               errors={errors}
               cache={cache}
+              presets={presets}
               running={runMutation.isPending}
               onSelectionChange={changeSelection}
+              onApplyPreset={applyPreset}
               onValueChange={changeValue}
               onCacheChange={(next) => {
                 const params = new URLSearchParams(searchParams);
@@ -203,7 +235,15 @@ export function Workbench({ runId }: WorkbenchProps) {
             <EmptyState message="Pick a client, then a resource and method, and fill the parameters." />
           )}
         </div>
-        <div className="min-w-0">
+        <div className="min-w-0 flex flex-col gap-3">
+          {runMutation.isError && (
+            <ErrorState
+              problem="The run failed"
+              error={runMutation.error}
+              retryLabel="Run again"
+              onRetry={run}
+            />
+          )}
           {runId === undefined ? (
             <EmptyState message="Pick a method and run it. Results stay stored so that you can reopen them from History." />
           ) : (
@@ -213,24 +253,24 @@ export function Workbench({ runId }: WorkbenchProps) {
       </div>
     </section>
   );
+}
 
-  /** Result pane with its own run query, mounted only for a real run id. */
-  function RunPane({ runId, client }: { runId: number; client: ClientSpec | undefined }) {
-    const run = useRun(runId);
-    if (run.isPending) {
-      return (
-        <div className="flex flex-col gap-2" role="status" aria-label="Loading result">
-          <Skeleton className="h-4 w-80" />
-          <Skeleton className="h-8 w-48" />
-          <Skeleton className="h-64 w-full" />
-        </div>
-      );
-    }
-    if (run.isError) {
-      return <ErrorState error={run.error} problem="The run could not be loaded" />;
-    }
-    return <ResultView run={run.data} clientTitle={client?.title ?? run.data.client} docsUrl={client?.docs_url} />;
+/** Result pane with its own run query, mounted only for a real run id. */
+function RunPane({ runId, client }: { runId: number; client: ClientSpec | undefined }) {
+  const run = useRun(runId);
+  if (run.isPending) {
+    return (
+      <div className="flex flex-col gap-2" role="status" aria-label="Loading result">
+        <Skeleton className="h-4 w-80" />
+        <Skeleton className="h-8 w-48" />
+        <Skeleton className="h-64 w-full" />
+      </div>
+    );
   }
+  if (run.isError) {
+    return <ErrorState error={run.error} problem="The run could not be loaded" />;
+  }
+  return <ResultView run={run.data} clientTitle={client?.title ?? run.data.client} docsUrl={client?.docs_url} />;
 }
 
 /** The method the selection names: from the resource, or from the client. */

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ChevronRight } from "lucide-react";
 import type { AskView } from "../api/types";
 import { formatDuration } from "../lib/format";
 import { askOutcome, groupAsksByRound, traceTimeline } from "../lib/canon";
@@ -78,10 +79,28 @@ function TraceRow({
   const row = (
     <div
       role="row"
-      className={`grid grid-cols-[10rem_minmax(12rem,1fr)_11rem_minmax(10rem,1fr)_4.5rem] items-center gap-2 border-b border-border py-1 text-label ${expandable ? "cursor-pointer" : ""}`}
+      className="grid grid-cols-[10rem_minmax(12rem,1fr)_11rem_minmax(10rem,1fr)_4.5rem] items-center gap-2 border-b border-border py-1 text-label"
       onClick={expandable ? () => setOpen((previous) => !previous) : undefined}
     >
       <span className="flex items-center gap-1.5" data-source={ask.source}>
+        {expandable && (
+          <button
+            type="button"
+            onClick={(event) => {
+              event.stopPropagation();
+              setOpen((previous) => !previous);
+            }}
+            aria-expanded={open}
+            aria-label={`Details for ${info.title} ask`}
+            className="cursor-pointer rounded-[2px] p-0.5 hover:bg-surface-muted"
+          >
+            <ChevronRight
+              size={12}
+              aria-hidden
+              className={`shrink-0 text-muted transition-transform duration-150 ${open ? "rotate-90" : ""}`}
+            />
+          </button>
+        )}
         <span aria-hidden className="size-1.5 rounded-[2px]" style={{ background: info.hue }} />
         {info.title}
       </span>
@@ -98,7 +117,7 @@ function TraceRow({
         <span
           aria-hidden
           className={`absolute top-1/2 h-2 -translate-y-1/2 rounded-[2px] ${
-            ask.cached ? "border border-slate-400 bg-transparent" : "bg-surface-muted ring-1 ring-inset ring-border"
+            ask.cached ? "border border-control bg-transparent" : "bg-control"
           }`}
           style={{ left: `${left}%`, width: `${width}%` }}
         />

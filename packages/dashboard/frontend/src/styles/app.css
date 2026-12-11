@@ -5,13 +5,17 @@
 
 html {
   font-family: var(--font-sans);
-  font-size: 14px;
   scrollbar-color: var(--slate-text) transparent;
 }
 
+/* The base size sits on body, not html: rem keeps tracking the user's
+   browser font size (WCAG 1.4.4), and --text-body renders at its DESIGN.md
+   size of 0.875rem. */
 body {
   background: var(--color-bg);
   color: var(--color-text);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
   margin: 0;
   min-height: 100dvh;
 }
@@ -21,9 +25,22 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--signal-orange);
+  outline: 2px solid var(--color-focus-ring);
   outline-offset: 2px;
   border-radius: 2px;
+}
+
+/* Tailwind's preflight resets buttons and selects to cursor: default;
+   interactive controls point, and disabled ones say so. */
+button:not(:disabled),
+select:not(:disabled),
+[role="button"]:not([aria-disabled="true"]) {
+  cursor: pointer;
+}
+
+button:disabled,
+select:disabled {
+  cursor: not-allowed;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -63,28 +80,11 @@ table {
 }
 
 /* ---- Source spotlight -------------------------------------------------- */
-/* SpotlightProvider sets data-spotlight=<code> on <html>; no re-render. */
-html[data-spotlight] [data-source] {
+/* SpotlightProvider sets data-spotlight=<source> on <html> and marks every
+   matching [data-source] node with data-spotlit; no re-render, and any
+   source name (including new clients) works without extra CSS. */
+html[data-spotlight] [data-source]:not([data-spotlit]) {
   opacity: 0.3;
-}
-
-html[data-spotlight="openalex"] [data-source="openalex"],
-html[data-spotlight="crossref"] [data-source="crossref"],
-html[data-spotlight="datacite"] [data-source="datacite"],
-html[data-spotlight="openaire"] [data-source="openaire"],
-html[data-spotlight="europepmc"] [data-source="europepmc"],
-html[data-spotlight="opencitations"] [data-source="opencitations"],
-html[data-spotlight="orcid"] [data-source="orcid"],
-html[data-spotlight="ror"] [data-source="ror"],
-html[data-spotlight="wikidata"] [data-source="wikidata"],
-html[data-spotlight="issn"] [data-source="issn"],
-html[data-spotlight="doaj"] [data-source="doaj"],
-html[data-spotlight="crossref_funder"] [data-source="crossref_funder"],
-html[data-spotlight="nihreporter"] [data-source="nihreporter"],
-html[data-spotlight="nsfawards"] [data-source="nsfawards"],
-html[data-spotlight="ukrigtr"] [data-source="ukrigtr"],
-html[data-spotlight="oai"] [data-source="oai"] {
-  opacity: 1;
 }
 
 /* ---- Inspector panel: right panel from 1280px, sheet below ------------- */
@@ -105,7 +105,7 @@ dialog.inspector:not([open]) {
 dialog.inspector[open] {
   position: fixed;
   inset: auto 0 0 0;
-  width: 100vw;
+  width: 100%;
   max-height: 85dvh;
   border-radius: var(--radius-base) var(--radius-base) 0 0;
   overflow-y: auto;
