@@ -194,6 +194,15 @@ toggle that stores the choice.
   state in words ("Chosen", "Agrees", "Differs, minor", "Differs", "No
   value"), fetched date, links to the record and the raw response, and for
   differing sources where to report a fix.
+- Overview tab: first tab on an entity page and the default. Sections are
+  specific to the kind (work: open access, locations table, authors with
+  affiliations, institutions, topics, keywords, citations, funding,
+  licenses, venue, retraction; person/org/venue/project have their own
+  sets). Sections that would be empty do not render. Every identifier
+  (DOI, ORCID, ROR, ISSN, OpenAlex id, QID, PMID, arXiv id, URL) renders
+  as a link through IdentifierLink. List fields that sources fill
+  differently (topics, keywords, licenses, locations) offer a
+  "Compare by source" disclosure reusing the comparison panel.
 - Union matrix: rows are merged items, columns are sources in strip order,
   cells hold a check icon when that source listed the item.
 - Trace waterfall: one row per ask, grouped by round; a bar whose length is

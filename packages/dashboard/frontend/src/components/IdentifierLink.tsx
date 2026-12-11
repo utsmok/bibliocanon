@@ -3,22 +3,34 @@ import { Tooltip } from "./Tooltip";
 
 /**
  * Resolver URL per scheme, from the SPEC's canon section. A value that is
- * already a URL (raid) links to itself; unknown schemes do not link.
+ * already a URL (raid, url) links to itself; unknown schemes do not link.
  */
 const RESOLVERS: Record<string, (value: string) => string> = {
   doi: (v) => `https://doi.org/${v}`,
   orcid: (v) => `https://orcid.org/${v}`,
   ror: (v) => `https://ror.org/${v}`,
   issn: (v) => `https://portal.issn.org/resource/ISSN/${v}`,
+  issnl: (v) => `https://portal.issn.org/resource/ISSN/${v}`,
   wikidata: (v) => `https://www.wikidata.org/wiki/${v}`,
   openalex: (v) => `https://openalex.org/${v}`,
   pmid: (v) => `https://pubmed.ncbi.nlm.nih.gov/${v}`,
   pmcid: (v) => `https://www.ncbi.nlm.nih.gov/pmc/articles/${v}`,
   arxiv: (v) => `https://arxiv.org/abs/${v}`,
+  isbn: (v) => `https://worldcat.org/isbn/${v}`,
+  omid: (v) => `https://opencitations.net/meta/${v}`,
+  s2: (v) => `https://www.semanticscholar.org/paper/${v}`,
+  scopus: (v) => `https://www.scopus.com/authid/detail.uri?authorId=${v}`,
+  dblp: (v) => `https://dblp.org/pid/${v}`,
+  grid: (v) => `https://www.grid.ac/institutes/${v}`,
+  doaj: (v) => `https://doaj.org/toc/${v}`,
+  re3data: (v) => `https://www.re3data.org/repository/${v}`,
+  gtr: (v) => `https://gtr.ukri.org/projects?ref=${v}`,
+  handle: (v) => `https://hdl.handle.net/${v}`,
   isni: (v) => `https://isni.org/isni/${v}`,
   viaf: (v) => `https://viaf.org/viaf/${v}`,
   gnd: (v) => `https://d-nb.info/gnd/${v}`,
   raid: (v) => v,
+  url: (v) => v,
 };
 
 interface IdentifierLinkProps {
@@ -32,21 +44,21 @@ interface IdentifierLinkProps {
 export function IdentifierLink({ scheme, value }: IdentifierLinkProps) {
   const resolve = RESOLVERS[scheme];
   return (
-    <span className="inline-flex items-center gap-1 whitespace-nowrap font-mono text-label">
+    <span className="inline-flex min-w-0 max-w-full items-center gap-1 font-mono text-label">
       <span className="text-muted">{scheme}:</span>
       {resolve !== undefined ? (
         <a
           href={resolve(value)}
           target="_blank"
           rel="noreferrer"
-          className="text-accent-text hover:underline"
+          className="break-all text-accent-text hover:underline"
         >
           {value}
           <ExternalLink size={11} className="ml-0.5 inline align-[-1px]" aria-hidden />
           <span className="sr-only">{` (opens the ${scheme} record)`}</span>
         </a>
       ) : (
-        value
+        <span className="break-all">{value}</span>
       )}
     </span>
   );

@@ -18,6 +18,8 @@ const SUMMARY_KEYS: Record<string, true> = {
   ror: true,
   issn: true,
   issn_l: true,
+  doi: true,
+  spdx: true,
   award: true,
   url: true,
   version: true,
@@ -52,6 +54,13 @@ export function itemSummary(item: unknown): string[] {
 /** An object that only carries an identifier: `{scheme, value}`. */
 function pidOf(obj: Record<string, unknown>): string | null {
   if (typeof obj.scheme === "string" && typeof obj.value === "string") return `${obj.scheme}:${obj.value}`;
+  return null;
+}
+
+/** An OrgRef (`ror`) or PersonRef (`orcid`) with its identifier. */
+function refPid(obj: Record<string, unknown>): { scheme: string; value: string } | null {
+  if (typeof obj.ror === "string" && obj.ror !== "") return { scheme: "ror", value: obj.ror };
+  if (typeof obj.orcid === "string" && obj.orcid !== "") return { scheme: "orcid", value: obj.orcid };
   return null;
 }
 
@@ -101,6 +110,16 @@ function Scalar({ value, name, compact, showAllLabel }: { value: unknown; name?:
   if (typeof value !== "object" || value === null) return <span>{String(value)}</span>;
   const pid = pidOf(value as Record<string, unknown>);
   if (pid !== null) return <PidLink pid={pid} />;
+  const ref = refPid(value as Record<string, unknown>);
+  if (ref !== null) {
+    const name = typeof (value as Record<string, unknown>).name === "string" ? (value as Record<string, unknown>).name as string : "";
+    return (
+      <span className="inline-flex flex-wrap items-baseline gap-x-2">
+        {name !== "" && <span>{name}</span>}
+        <IdentifierLink scheme={ref.scheme} value={ref.value} />
+      </span>
+    );
+  }
   const date = dateOf(value as Record<string, unknown>);
   if (date !== null) return <span>{formatDate(date)}</span>;
   // Crossref-style partial dates: {date_parts: [[2019, 2, 13]]}.
@@ -203,12 +222,15 @@ function ListValue({ value, compact }: { value: unknown[]; compact: boolean }) {
     <span className="flex flex-col gap-0.5">
       {value.slice(0, limit).map((item, index) => {
         const summary = itemSummary(item);
+        const itemPid = typeof item === "object" && item !== null ? pidOf(item as Record<string, unknown>) : null;
         const body =
-          typeof item === "object" && item !== null ? (
+          itemPid !== null ? (
+            <PidLink pid={itemPid} />
+          ) : typeof item === "object" && item !== null ? (
             <span className="flex flex-wrap items-baseline gap-x-2">
               {summary.map((part, partIndex) => (
                 <span key={partIndex} className={partIndex === 0 ? "" : "text-muted"}>
-                  {/^[a-z]+:/i.test(part) && !part.includes("://") ? <PidLink pid={part} /> : part}
+                  <ScalarValue value={part} />
                 </span>
               ))}
             </span>

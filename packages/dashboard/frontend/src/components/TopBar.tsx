@@ -115,8 +115,8 @@ function IdentifierBox() {
 
   return (
     <div ref={boxRef} className="relative w-full max-w-md">
-      <form onSubmit={submit} className="flex items-center gap-2" role="search">
-        <div className="relative flex-1">
+      <form onSubmit={submit} className="flex min-w-0 items-center gap-2" role="search">
+        <div className="relative min-w-0 flex-1">
           <Search size={14} aria-hidden className="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-muted" />
           <input
             ref={inputRef}

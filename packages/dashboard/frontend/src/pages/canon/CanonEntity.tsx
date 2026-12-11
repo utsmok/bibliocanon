@@ -12,14 +12,15 @@ import { TraceWaterfall } from "../../components/TraceWaterfall";
 import { JsonView } from "../../components/JsonView";
 import { entityWarnings, stripOrderOfEntity } from "../../lib/canon";
 import { FieldsTab } from "./components/FieldsTab";
+import { OverviewTab } from "./overview/OverviewTab";
 import { IdentityTab } from "./components/IdentityTab";
 import { SourcesTab } from "./components/SourcesTab";
 import { KeyboardHelp } from "./components/KeyboardHelp";
 import { useRecordInspector } from "./components/useRecordInspector";
 
-const TAB_IDS = ["fields", "sources", "identity", "trace", "json"] as const;
+const TAB_IDS = ["overview", "fields", "sources", "identity", "trace", "json"] as const;
 
-/** One canonical entity: fields, sources, identity, trace, and JSON. */
+/** One canonical entity: overview, fields, sources, identity, trace, and JSON. */
 export default function CanonEntity() {
   const { id, index } = useParams();
   const runId = id ?? "";
@@ -30,7 +31,7 @@ export default function CanonEntity() {
   const entity = useCanonEntity(runId, entityIndex);
   const inspector = useRecordInspector();
   const searchParams = new URLSearchParams(location.search);
-  const [tab, setTab] = useState<string>(() => searchParams.get("tab") ?? "fields");
+  const [tab, setTab] = useState<string>(() => searchParams.get("tab") ?? "overview");
 
   const justFinished = (location.state as { justFinished?: boolean } | null)?.justFinished === true;
 
@@ -95,7 +96,7 @@ export default function CanonEntity() {
 
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="font-[family-name:var(--font-display)] text-page font-bold tracking-[-0.025em]">{view.label}</h1>
+          <h1 className="break-words font-[family-name:var(--font-display)] text-page font-bold tracking-[-0.025em]">{view.label}</h1>
           <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-label text-muted">
             <span>{view.kind}</span>
             <span aria-hidden>·</span>
@@ -189,6 +190,7 @@ export default function CanonEntity() {
         value={tab}
         onChange={switchTab}
         tabs={[
+          { id: "overview", label: "Overview" },
           { id: "fields", label: "Fields", count: view.fields.length },
           { id: "sources", label: "Sources" },
           { id: "identity", label: "Identity" },
@@ -197,6 +199,11 @@ export default function CanonEntity() {
         ]}
       />
 
+      <TabPanel id="overview" active={tab === "overview"}>
+        {tab === "overview" && (
+          <OverviewTab view={view} onOpenRecord={(source, recordId, kind) => inspector.openRecord({ source, kind, recordId })} />
+        )}
+      </TabPanel>
       <TabPanel id="fields" active={tab === "fields"}>
         {tab === "fields" && (
           <FieldsTab

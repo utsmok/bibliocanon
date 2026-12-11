@@ -57,7 +57,7 @@ export function Tabs({ tabs, value, onChange, label, param }: TabsProps) {
   }
 
   return (
-    <div role="tablist" aria-label={label} onKeyDown={onKeyDown} className="flex gap-4 border-b border-border">
+    <div role="tablist" aria-label={label} onKeyDown={onKeyDown} className="flex gap-4 overflow-x-auto border-b border-border">
       {tabs.map((tab) => (
         <button
           key={tab.id}
@@ -68,7 +68,7 @@ export function Tabs({ tabs, value, onChange, label, param }: TabsProps) {
           aria-controls={`${tab.id}-panel`}
           tabIndex={tab.id === value ? 0 : -1}
           onClick={() => select(tab.id)}
-          className="tab-underline -mb-px flex cursor-pointer items-center gap-1.5 border-b-2 border-transparent px-1 py-2 text-label font-medium text-muted hover:text-text aria-selected:border-accent aria-selected:text-text"
+          className="tab-underline -mb-px flex cursor-pointer flex-none items-center gap-1.5 whitespace-nowrap border-b-2 border-transparent px-1 py-2 text-label font-medium text-muted hover:text-text aria-selected:border-accent aria-selected:text-text"
         >
           {tab.label}
           {tab.count !== undefined && <span className="text-micro text-muted">{formatCount(tab.count)}</span>}

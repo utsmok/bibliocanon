@@ -95,7 +95,7 @@ def test_resolve_entity_view_and_cache_reuse(
         "title",
         "issued",
         "authors",
-        "subjects",
+        "topics",
         "retracted",
         "source_type",
     }
@@ -108,11 +108,11 @@ def test_resolve_entity_view_and_cache_reuse(
     assert title["fix_at"]["openalex"]["url"]
     assert title["rule"]["order"][0] == "crossref"
 
-    subjects = fields["subjects"]
-    assert list(subjects["values"]) == ["openalex"]
-    assert subjects["silent"] == ["crossref"]
-    assert subjects["description"]  # from the field's attribute docstring
-    assert subjects["items"] and subjects["items"][0]["sources"] == ["openalex"]
+    topics_field = fields["topics"]
+    assert list(topics_field["values"]) == ["openalex"]
+    assert topics_field["silent"] == ["crossref"]
+    assert topics_field["description"]  # from the field's attribute docstring
+    assert topics_field["items"] and topics_field["items"][0]["sources"] == ["openalex"]
 
     authors = fields["authors"]
     assert authors["items"]
@@ -166,7 +166,7 @@ def test_resolve_entity_view_and_cache_reuse(
         "subtitle",
         "issued",
         "authors",
-        "subjects",
+        "topics",
         "locations",
         "retracted",
     }
