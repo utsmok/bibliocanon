@@ -1,0 +1,191 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* ---- Base ------------------------------------------------------------- */
+
+html {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  scrollbar-color: var(--slate-text) transparent;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  margin: 0;
+  min-height: 100dvh;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--signal-orange) 22%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal-orange);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Tabular numerals everywhere data is tabular */
+table {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Native overlays: popovers, tooltips, dialogs --------------------- */
+
+/* Tooltips and popovers are positioned by script from the trigger's rect. */
+[popover].overlay {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-panel);
+  padding: 0;
+  max-width: 24rem;
+  overflow: visible;
+}
+
+[popover].overlay:popover-open {
+  display: block;
+}
+
+/* ---- Source spotlight -------------------------------------------------- */
+/* SpotlightProvider sets data-spotlight=<code> on <html>; no re-render. */
+html[data-spotlight] [data-source] {
+  opacity: 0.3;
+}
+
+html[data-spotlight="openalex"] [data-source="openalex"],
+html[data-spotlight="crossref"] [data-source="crossref"],
+html[data-spotlight="datacite"] [data-source="datacite"],
+html[data-spotlight="openaire"] [data-source="openaire"],
+html[data-spotlight="europepmc"] [data-source="europepmc"],
+html[data-spotlight="opencitations"] [data-source="opencitations"],
+html[data-spotlight="orcid"] [data-source="orcid"],
+html[data-spotlight="ror"] [data-source="ror"],
+html[data-spotlight="wikidata"] [data-source="wikidata"],
+html[data-spotlight="issn"] [data-source="issn"],
+html[data-spotlight="doaj"] [data-source="doaj"],
+html[data-spotlight="crossref_funder"] [data-source="crossref_funder"],
+html[data-spotlight="nihreporter"] [data-source="nihreporter"],
+html[data-spotlight="nsfawards"] [data-source="nsfawards"],
+html[data-spotlight="ukrigtr"] [data-source="ukrigtr"],
+html[data-spotlight="oai"] [data-source="oai"] {
+  opacity: 1;
+}
+
+/* ---- Inspector panel: right panel from 1280px, sheet below ------------- */
+
+dialog.inspector {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  padding: 0;
+  max-height: 100dvh;
+}
+
+dialog.inspector:not([open]) {
+  display: none;
+}
+
+/* Below 1280px: modal bottom sheet. */
+dialog.inspector[open] {
+  position: fixed;
+  inset: auto 0 0 0;
+  width: 100vw;
+  max-height: 85dvh;
+  border-radius: var(--radius-base) var(--radius-base) 0 0;
+  overflow-y: auto;
+}
+
+dialog.inspector[open]::backdrop {
+  background: rgb(0 0 0 / 0.35);
+}
+
+/* From 1280px: non-modal right panel next to the content. */
+@media (min-width: 1280px) {
+  dialog.inspector[open] {
+    inset: 48px 0 0 auto;
+    width: 28rem;
+    max-height: calc(100dvh - 48px);
+    border-radius: 0;
+    border-left: 1px solid var(--color-border);
+    margin: 0;
+  }
+
+  dialog.inspector[open]::backdrop {
+    background: transparent;
+  }
+}
+
+/* ---- JsonView ----------------------------------------------------------- */
+
+.json-tree [data-json-children] {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 400px;
+}
+
+/* ---- Tabs --------------------------------------------------------------- */
+
+.tab-underline {
+  position: relative;
+}
+
+.tab-underline[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--signal-orange);
+}
+
+/* ---- Skeleton ----------------------------------------------------------- */
+
+@keyframes skeleton-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.skeleton {
+  background: var(--color-surface-muted);
+  border-radius: var(--radius-small);
+  animation: skeleton-pulse 1.6s ease-in-out infinite;
+}
+
+/* ---- Canon motion moment ------------------------------------------------ */
+/* When a canon job finishes, the source rail and the agreement strips of
+   the first screen fill in source order: 30 ms stagger per mark, passed as
+   an animation-delay from an inline --i index. Reduced motion is handled by
+   the global block above. */
+
+@keyframes mark-enter {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mark-enter,
+.rail-enter {
+  animation: mark-enter 200ms ease-out both;
+}

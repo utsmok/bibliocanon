@@ -1,0 +1,646 @@
+"""Execute one ``RunRequest``: cache logic, HTTP capture, error capture.
+
+``get`` and ``batch_get`` cache per entity, so a repeat ``get`` makes no
+HTTP request and a ``batch_get`` asks the source only for the missing ids.
+Every other method reuses the newest ok run with the same arguments while
+it is younger than the cache age. A run's wall time excludes the catalog
+lookup and the cache persistence.
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+import time
+from dataclasses import dataclass, field
+from datetime import UTC, date, datetime, timedelta
+from typing import Any, Literal
+
+from bibliofabric import BibliofabricError
+
+from . import registry
+from .cache import Cache, args_hash
+from .pool import Capture, ClientPool, PendingExchange, Recorder, redact_url
+from .schemas import (
+    CacheSummary,
+    HttpExchange,
+    ResultShape,
+    RunError,
+    RunItem,
+    RunRequest,
+    RunResult,
+)
+from .settings import SettingsStore
+
+logger = logging.getLogger(__name__)
+
+_INLINE_LIMIT = 50
+_COLLECT_DEFAULT_LIMIT = 25
+_COLLECT_MAX_LIMIT = 1000
+
+CacheMode = Literal["fresh", "cached", "partial"]
+
+_UNKNOWN_METHOD = "__unknown__"
+
+
+class UnknownTarget(LookupError):
+    """The run names a client, resource, or method the catalog does not have."""
+
+
+class InvalidArgs(ValueError):
+    """The run's arguments do not fit the method."""
+
+
+def find_method(client: str, resource: str | None, method: str) -> tuple[Any, Any, Any]:
+    """Return (client spec, resource spec or None, method spec) from the catalog."""
+    catalog = registry.get_catalog()
+    client_spec = next(
+        (item for item in catalog.clients if item.module == client), None
+    )
+    if client_spec is None:
+        msg = f"unknown client {client!r}"
+        raise UnknownTarget(msg)
+    if resource is None:
+        method_spec = next(
+            (item for item in client_spec.client_methods if item.name == method), None
+        )
+        if method_spec is None:
+            msg = f"client {client!r} has no method {method!r}"
+            raise UnknownTarget(msg)
+        return client_spec, None, method_spec
+    resource_spec = next(
+        (item for item in client_spec.resources if item.name == resource), None
+    )
+    if resource_spec is None:
+        msg = f"client {client!r} has no resource {resource!r}"
+        raise UnknownTarget(msg)
+    method_spec = next(
+        (item for item in resource_spec.methods if item.name == method), None
+    )
+    if method_spec is None:
+        msg = f"resource {client!r}.{resource!r} has no method {method!r}"
+        raise UnknownTarget(msg)
+    return client_spec, resource_spec, method_spec
+
+
+def _coerce_arg(kind: str, choices: list[str], value: Any) -> Any:
+    if value is None:
+        return None
+    if kind == "integer":
+        return int(value)
+    if kind == "number":
+        return float(value)
+    if kind == "boolean":
+        if isinstance(value, bool):
+            return value
+        text = str(value).lower()
+        if text in ("true", "1", "yes"):
+            return True
+        if text in ("false", "0", "no"):
+            return False
+        msg = f"cannot read {value!r} as a boolean"
+        raise InvalidArgs(msg)
+    if kind == "date":
+        text = str(value)
+        try:
+            return date.fromisoformat(text)
+        except ValueError:
+            return datetime.fromisoformat(text)
+    if kind == "string_list":
+        raw_items = value if isinstance(value, list) else [value]
+        return [str(item) for item in raw_items]
+    if kind == "enum" and choices and str(value) not in choices:
+        msg = f"{value!r} is not one of {', '.join(choices)}"
+        raise InvalidArgs(msg)
+    return value
+
+
+def _coerce_args(method_spec: Any, args: dict[str, Any]) -> dict[str, Any]:
+    known = {param.name: param for param in method_spec.params}
+    unknown = sorted(set(args) - set(known))
+    if unknown:
+        msg = f"unknown arguments: {', '.join(unknown)}"
+        raise InvalidArgs(msg)
+    coerced: dict[str, Any] = {}
+    for name, value in args.items():
+        param = known[name]
+        coerced[name] = _coerce_arg(param.type, param.choices, value)
+    missing = [
+        param.name
+        for param in method_spec.params
+        if param.required and coerced.get(param.name) is None
+    ]
+    if missing:
+        msg = f"missing required arguments: {', '.join(missing)}"
+        raise InvalidArgs(msg)
+    return coerced
+
+
+@dataclass
+class _Outcome:
+    """What a run produced, before persistence."""
+
+    status: Literal["ok", "error"] = "ok"
+    shape: ResultShape = "scalar"
+    model: str | None = None
+    items: list[RunItem] = field(default_factory=list)
+    hits: int = 0
+    misses: int = 0
+    mode: CacheMode = "fresh"
+    total: int | None = None
+    scalar: Any = None
+    error: RunError | None = None
+    recorder: Recorder | None = None
+    referenced_http_ids: list[int] = field(default_factory=list)
+    entity_upserts: list[tuple[str, dict[str, Any], bool]] = field(default_factory=list)
+    aliases: list[tuple[str, str]] = field(default_factory=list)
+    resource: str | None = None
+    select_used: bool = False
+
+
+class _Clock:
+    """Wall time of the cache lookups plus the client call, nothing else."""
+
+    def __init__(self) -> None:
+        self._start = time.perf_counter()
+        self.elapsed_ms = 0
+
+    def stop(self) -> None:
+        self.elapsed_ms = int((time.perf_counter() - self._start) * 1000)
+
+
+class Runner:
+    """Runs one client call with the cache in between."""
+
+    def __init__(
+        self, pool: ClientPool, cache: Cache, settings_store: SettingsStore
+    ) -> None:
+        self._pool = pool
+        self._cache = cache
+        self._settings = settings_store
+
+    def _max_age(self, request: RunRequest) -> float:
+        if request.max_age_hours is not None:
+            return request.max_age_hours
+        return self._settings.dashboard_settings().cache.max_age_hours
+
+    def _cutoff(self, max_age: float) -> datetime | None:
+        if max_age <= 0:
+            return None
+        return datetime.now(UTC) - timedelta(hours=max_age)
+
+    async def run(self, request: RunRequest) -> RunResult:
+        """Execute the call and record it; a raised error becomes an error run."""
+        _client_spec, resource_spec, method_spec = find_method(
+            request.client, request.resource, request.method
+        )
+        args = _coerce_args(method_spec, request.args)
+        if request.method == "collect" and resource_spec is not None:
+            limit = args.get("limit")
+            if limit is None:
+                args["limit"] = _COLLECT_DEFAULT_LIMIT
+            elif limit > _COLLECT_MAX_LIMIT:
+                msg = f"collect limit must be at most {_COLLECT_MAX_LIMIT}"
+                raise InvalidArgs(msg)
+        hash_value = args_hash(request.client, request.resource, request.method, args)
+        started_at = datetime.now(UTC)
+        clock = _Clock()
+        outcome: _Outcome
+        try:
+            outcome = await self._execute(
+                request, resource_spec, method_spec, args, clock
+            )
+        except Exception as error:
+            clock.stop()
+            outcome = _Outcome(status="error", error=self._run_error(error))
+        return self._persist(request, args, hash_value, started_at, clock, outcome)
+
+    # --- execution --------------------------------------------------------
+
+    async def _execute(
+        self,
+        request: RunRequest,
+        resource_spec: Any,
+        method_spec: Any,
+        args: dict[str, Any],
+        clock: _Clock,
+    ) -> _Outcome:
+        if method_spec.cacheable_per_entity and request.method == "get":
+            return await self._run_get(request, resource_spec, args, clock)
+        if method_spec.cacheable_per_entity and request.method == "batch_get":
+            return await self._run_batch_get(request, resource_spec, args, clock)
+        return await self._run_generic(request, resource_spec, method_spec, args, clock)
+
+    async def _run_get(
+        self,
+        request: RunRequest,
+        resource_spec: Any,
+        args: dict[str, Any],
+        clock: _Clock,
+    ) -> _Outcome:
+        client = request.client
+        resource = request.resource or ""
+        max_age = self._max_age(request)
+        cutoff = self._cutoff(max_age)
+        requested = str(args["id"])
+        if not request.refresh and cutoff is not None:
+            key = self._cache.find_aliases(client, resource, [requested]).get(
+                requested, requested
+            )
+            entity = self._cache.find_entity(client, resource, key)
+            if (
+                entity is not None
+                and not entity["partial"]
+                and (_age_hours(entity["fetched_at"]) < max_age)
+            ):
+                clock.stop()
+                item = RunItem(
+                    key=entity["key"],
+                    data=json.loads(entity["data"]),
+                    fetched_at=datetime.fromisoformat(entity["fetched_at"]),
+                    from_cache=True,
+                    http_id=entity["http_id"],
+                    partial=bool(entity["partial"]),
+                )
+                return _Outcome(
+                    shape="one",
+                    model=resource_spec.model if resource_spec else None,
+                    items=[item],
+                    hits=1,
+                    misses=0,
+                    mode="cached",
+                    referenced_http_ids=[item.http_id] if item.http_id else [],
+                )
+        target = self._pool.get(client)
+        resource_obj = getattr(target, resource)
+        with Capture() as recorder:
+            model = await resource_obj.get(**args)
+        clock.stop()
+        data = model.model_dump(mode="json")
+        key = str(getattr(model, "id", None) or requested)
+        return _Outcome(
+            shape="one",
+            model=resource_spec.model if resource_spec else None,
+            items=[_fresh_item(key, data, recorder)],
+            hits=0,
+            misses=1,
+            mode="fresh",
+            recorder=recorder,
+            entity_upserts=[(key, data, bool(args.get("select")))],
+            aliases=[(requested, key)] if key != requested else [],
+            resource=resource,
+            select_used=bool(args.get("select")),
+        )
+
+    async def _run_batch_get(
+        self,
+        request: RunRequest,
+        resource_spec: Any,
+        args: dict[str, Any],
+        clock: _Clock,
+    ) -> _Outcome:
+        client = request.client
+        resource = request.resource or ""
+        max_age = self._max_age(request)
+        cutoff = self._cutoff(max_age)
+        ids = [str(item) for item in args.get("ids", [])]
+        others = {name: value for name, value in args.items() if name != "ids"}
+        cached: dict[str, dict[str, Any]] = {}
+        cache_meta: dict[str, dict[str, Any]] = {}
+        if not request.refresh and cutoff is not None:
+            aliases = self._cache.find_aliases(client, resource, ids)
+            keys = {alias: aliases.get(alias, alias) for alias in ids}
+            entities = self._cache.find_entities(
+                client, resource, list(dict.fromkeys(keys.values()))
+            )
+            for alias in ids:
+                entity = entities.get(keys[alias])
+                if (
+                    entity is not None
+                    and not entity["partial"]
+                    and (_age_hours(entity["fetched_at"]) < max_age)
+                ):
+                    cached[alias] = json.loads(entity["data"])
+                    cache_meta[alias] = entity
+        misses = [alias for alias in ids if alias not in cached]
+        fetched: dict[str, dict[str, Any]] = {}
+        recorder: Recorder | None = None
+        if misses:
+            target = self._pool.get(client)
+            resource_obj = getattr(target, resource)
+            with Capture() as capture:
+                models = await resource_obj.batch_get(ids=misses, **others)
+            recorder = capture
+            fetched = {
+                str(key): value.model_dump(mode="json") for key, value in models.items()
+            }
+        clock.stop()
+        select_used = bool(args.get("select"))
+        outcome = _Outcome(
+            shape="map",
+            model=resource_spec.model if resource_spec else None,
+            hits=len(cached),
+            misses=len(misses),
+            mode="cached" if not misses else ("partial" if cached else "fresh"),
+            recorder=recorder,
+            resource=resource,
+            select_used=select_used,
+        )
+        for alias in ids:
+            if alias in cached:
+                entity = cache_meta[alias]
+                outcome.items.append(
+                    RunItem(
+                        key=entity["key"],
+                        data=cached[alias],
+                        fetched_at=datetime.fromisoformat(entity["fetched_at"]),
+                        from_cache=True,
+                        http_id=entity["http_id"],
+                        partial=bool(entity["partial"]),
+                    )
+                )
+                if entity["http_id"]:
+                    outcome.referenced_http_ids.append(entity["http_id"])
+            elif alias in fetched:
+                outcome.items.append(_fresh_item(alias, fetched[alias], recorder))
+                outcome.entity_upserts.append((alias, fetched[alias], select_used))
+                outcome.aliases.append((alias, alias))
+        return outcome
+
+    async def _run_generic(
+        self,
+        request: RunRequest,
+        resource_spec: Any,
+        method_spec: Any,
+        args: dict[str, Any],
+        clock: _Clock,
+    ) -> _Outcome:
+        client = request.client
+        resource = request.resource
+        max_age = self._max_age(request)
+        cutoff = self._cutoff(max_age)
+        if not request.refresh and cutoff is not None:
+            previous = self._cache.latest_cached_run(
+                args_hash(client, resource, request.method, args), cutoff
+            )
+            if previous is not None:
+                clock.stop()
+                items = [
+                    RunItem.model_validate(item)
+                    for item in json.loads(previous["inline_items"] or b"[]")
+                ]
+                prior_ids = json.loads(previous["http_ids"] or "[]")
+                scalar = json.loads(previous["scalar"]) if previous["scalar"] else None
+                return _Outcome(
+                    shape=previous["shape"],
+                    model=previous["model"],
+                    items=items,
+                    hits=len(items),
+                    misses=0,
+                    mode="cached",
+                    total=previous["total"],
+                    scalar=scalar,
+                    referenced_http_ids=[int(i) for i in prior_ids],
+                )
+        target = self._pool.get(client)
+        target_obj = target if resource is None else getattr(target, resource)
+        func = getattr(target_obj, request.method)
+        with Capture() as recorder:
+            raw = await func(**args)
+        clock.stop()
+        model_path = resource_spec.model if resource_spec is not None else None
+        select_used = bool(args.get("select"))
+        outcome = _Outcome(
+            shape=method_spec.shape,
+            model=model_path,
+            recorder=recorder,
+            resource=resource,
+            select_used=select_used,
+            misses=1,
+        )
+        if outcome.shape == "one":
+            data = raw.model_dump(mode="json")
+            key = str(getattr(raw, "id", None) or "0")
+            outcome.items = [_fresh_item(key, data, recorder)]
+            outcome.entity_upserts = [(key, data, select_used)]
+        elif outcome.shape == "page":
+            outcome.total = raw.total
+            outcome.items = _items_from_sequence(raw.results, recorder, outcome)
+        elif outcome.shape == "many":
+            outcome.items = _items_from_sequence(raw, recorder, outcome)
+        elif outcome.shape == "map":
+            for name, entity in raw.items():
+                data = entity.model_dump(mode="json")
+                key = str(getattr(entity, "id", None) or name)
+                outcome.items.append(_fresh_item(key, data, recorder))
+                outcome.entity_upserts.append((key, data, select_used))
+        else:
+            outcome.scalar = (
+                raw
+                if isinstance(raw, (str, int, float, bool, type(None)))
+                else str(raw)
+            )
+        return outcome
+
+    # --- persistence --------------------------------------------------------
+
+    def _persist(
+        self,
+        request: RunRequest,
+        args: dict[str, Any],
+        hash_value: str,
+        started_at: datetime,
+        clock: _Clock,
+        outcome: _Outcome,
+    ) -> RunResult:
+        # Store this run's fresh exchanges; remap item links from pending
+        # positions to stored ids.
+        exchange_ids: list[int] = []
+        if outcome.recorder is not None and outcome.recorder.pending:
+            exchange_ids = self._cache.insert_http(
+                [
+                    {
+                        "client": exchange.client,
+                        "method": exchange.method,
+                        "url": exchange.url,
+                        "status": exchange.status,
+                        "content_type": exchange.content_type,
+                        "body": exchange.body,
+                        "size": exchange.size,
+                        "duration_ms": exchange.duration_ms,
+                        "fetched_at": exchange.fetched_at,
+                    }
+                    for exchange in outcome.recorder.pending
+                ]
+            )
+            for item in outcome.items:
+                if (
+                    not item.from_cache
+                    and item.http_id is not None
+                    and (0 <= item.http_id < len(exchange_ids))
+                ):
+                    item.http_id = exchange_ids[item.http_id]
+            outcome.referenced_http_ids.extend(exchange_ids)
+        # The run row first, so entities can reference it.
+        item_by_key = {item.key: item for item in outcome.items}
+        run_id = self._cache.insert_run(
+            {
+                "client": request.client,
+                "resource": request.resource,
+                "method": request.method,
+                "args": json.dumps(args, default=str),
+                "args_hash": hash_value,
+                "status": outcome.status,
+                "error": json.dumps(outcome.error.model_dump(mode="json"))
+                if outcome.error
+                else None,
+                "shape": outcome.shape,
+                "model": outcome.model,
+                "total": outcome.total,
+                "scalar": json.dumps(outcome.scalar, default=str)
+                if outcome.scalar is not None
+                else None,
+                "item_keys": json.dumps([item.key for item in outcome.items]),
+                "inline_items": json.dumps(
+                    [item.model_dump(mode="json") for item in outcome.items],
+                    default=str,
+                ).encode("utf-8"),
+                "hits": outcome.hits,
+                "misses": outcome.misses,
+                "http_ids": json.dumps(outcome.referenced_http_ids),
+                "started_at": started_at,
+                "duration_ms": clock.elapsed_ms,
+            }
+        )
+        # Entities and aliases of this run, linked to the run and its exchanges.
+        resource = outcome.resource or request.resource or ""
+        if outcome.entity_upserts and resource:
+            for key, data, partial in outcome.entity_upserts:
+                linked = item_by_key.get(key)
+                self._cache.upsert_entity(
+                    request.client,
+                    resource,
+                    key,
+                    outcome.model,
+                    json.dumps(data, default=str).encode("utf-8"),
+                    linked.fetched_at if linked else datetime.now(UTC),
+                    run_id,
+                    linked.http_id if linked else None,
+                    partial=partial or (bool(linked.partial) if linked else partial),
+                )
+            for alias, key in outcome.aliases:
+                self._cache.upsert_alias(request.client, resource, alias, key)
+        http = [
+            _exchange_view(exchange, stored_id)
+            for exchange, stored_id in zip(
+                outcome.recorder.pending if outcome.recorder else [],
+                exchange_ids,
+                strict=False,
+            )
+        ]
+        for stored_id in outcome.referenced_http_ids:
+            row = self._cache.get_http(stored_id)
+            if row is not None and stored_id not in exchange_ids:
+                http.append(
+                    HttpExchange(
+                        id=stored_id,
+                        body_url=f"/api/http/{stored_id}",
+                        method=row["method"],
+                        url=row["url"],
+                        status=row["status"],
+                        content_type=row["content_type"],
+                        size=row["size"],
+                        duration_ms=row["duration_ms"],
+                        fetched_at=datetime.fromisoformat(row["fetched_at"]),
+                        reused=True,
+                    )
+                )
+        return RunResult(
+            id=run_id,
+            client=request.client,
+            resource=request.resource,
+            method=request.method,
+            args=args,
+            status=outcome.status,
+            started_at=started_at,
+            duration_ms=clock.elapsed_ms,
+            item_count=len(outcome.items),
+            cache=CacheSummary(
+                mode=outcome.mode, hits=outcome.hits, misses=outcome.misses
+            ),
+            error=outcome.error,
+            shape=outcome.shape,
+            model=outcome.model,
+            total=outcome.total,
+            scalar=outcome.scalar,
+            items=outcome.items[:_INLINE_LIMIT],
+            http=http,
+        )
+
+    def _run_error(self, error: Exception) -> RunError:
+        url: str | None = None
+        if isinstance(error, BibliofabricError):
+            request_obj = getattr(error, "request", None)
+            if request_obj is not None:
+                try:
+                    url = redact_url(str(request_obj.url))
+                except RuntimeError:
+                    url = None
+        return RunError(
+            type=type(error).__name__,
+            message=str(error) or error.__class__.__name__,
+            status_code=getattr(error, "status_code", None),
+            url=url,
+        )
+
+
+def _items_from_sequence(
+    entities: Any, recorder: Recorder | None, outcome: _Outcome
+) -> list[RunItem]:
+    items: list[RunItem] = []
+    for position, entity in enumerate(entities):
+        data = entity.model_dump(mode="json")
+        key = str(getattr(entity, "id", None) or position)
+        items.append(_fresh_item(key, data, recorder))
+        outcome.entity_upserts.append((key, data, outcome.select_used))
+    return items
+
+
+def _age_hours(iso_timestamp: str) -> float:
+    fetched = datetime.fromisoformat(iso_timestamp)
+    return (datetime.now(UTC) - fetched).total_seconds() / 3600
+
+
+def _fresh_item(key: str, data: Any, recorder: Recorder | None) -> RunItem:
+    """One freshly fetched item, linked to the exchange whose body holds its key."""
+    http_id: int | None = None
+    if recorder is not None:
+        for position, exchange in enumerate(recorder.pending):
+            body = exchange.body
+            if body is not None and key.encode("utf-8") in body:
+                http_id = position
+                break
+        if http_id is None and recorder.pending:
+            http_id = len(recorder.pending) - 1
+    return RunItem(
+        key=key,
+        data=data,
+        fetched_at=datetime.now(UTC),
+        from_cache=False,
+        http_id=http_id,
+        partial=False,
+    )
+
+
+def _exchange_view(exchange: PendingExchange, stored_id: int) -> HttpExchange:
+    return HttpExchange(
+        id=stored_id,
+        body_url=f"/api/http/{stored_id}",
+        method=exchange.method,
+        url=exchange.url,
+        status=exchange.status,
+        content_type=exchange.content_type,
+        size=exchange.size,
+        duration_ms=exchange.duration_ms,
+        fetched_at=exchange.fetched_at,
+    )

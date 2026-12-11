@@ -1,0 +1,136 @@
+"""In-memory registry of background canon jobs and their SSE event streams.
+
+A job is one resolve or harvest that runs in an ``asyncio`` task. The job
+keeps every event it has emitted in order, so a subscriber that connects
+late first receives all events so far and then follows the live ones. The
+stream ends after the ``done`` or ``error`` event. While the producer waits
+for the next event, FastAPI's SSE routing sends a keepalive comment every
+15 seconds. Finished jobs stay listed for five minutes, so a reconnect
+within that window still replays the run.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import logging
+import time
+import uuid
+from collections.abc import AsyncIterator, Coroutine
+from dataclasses import dataclass, field
+from typing import Any
+
+from fastapi.sse import ServerSentEvent
+
+logger = logging.getLogger(__name__)
+
+KEEP_SECONDS = 300.0
+"""How long a finished job stays listed for late subscribers."""
+
+type Event = tuple[str, dict[str, Any]]
+
+
+@dataclass
+class Job:
+    """One background job: its task and the events it has emitted so far."""
+
+    id: str
+    label: str
+    condition: asyncio.Condition = field(default_factory=asyncio.Condition)
+    events: list[Event] = field(default_factory=list)
+    task: asyncio.Task[dict[str, Any] | None] | None = None
+    done: bool = False
+    finished_at: float | None = None
+    created_at: float = field(default_factory=time.monotonic)
+    _loop: asyncio.AbstractEventLoop = field(default_factory=asyncio.get_running_loop)
+
+    def emit(self, name: str, data: dict[str, Any]) -> None:
+        """Append one event and wake every follower of the stream."""
+        self.events.append((name, data))
+        self._loop.create_task(self._notify())
+
+    async def _notify(self) -> None:
+        async with self.condition:
+            self.condition.notify_all()
+
+
+class JobRegistry:
+    """The jobs of this process, by id."""
+
+    def __init__(self) -> None:
+        self.jobs: dict[str, Job] = {}
+
+    def create(self, label: str) -> Job:
+        """Start a new job entry; drop finished jobs older than five minutes."""
+        now = time.monotonic()
+        for job_id, job in list(self.jobs.items()):
+            if (
+                job.done
+                and job.finished_at is not None
+                and now - job.finished_at > KEEP_SECONDS
+            ):
+                del self.jobs[job_id]
+        job = Job(id=uuid.uuid4().hex, label=label)
+        self.jobs[job.id] = job
+        return job
+
+    def submit(
+        self, job: Job, work: Coroutine[Any, Any, dict[str, Any] | None]
+    ) -> None:
+        """Run ``work`` in a task; its return value becomes the ``done`` event.
+
+        An exception in ``work`` becomes the ``error`` event with the
+        exception message, so a failing resolve or harvest degrades the job
+        instead of crashing the service.
+        """
+
+        async def run() -> dict[str, Any] | None:
+            try:
+                payload = await work
+            except asyncio.CancelledError:
+                job.done = True
+                job.finished_at = time.monotonic()
+                await job._notify()
+                raise
+            except Exception as error:  # noqa: BLE001
+                logger.warning("job %s (%s) failed: %s", job.id, job.label, error)
+                job.emit("error", {"message": str(error) or type(error).__name__})
+                job.done = True
+                job.finished_at = time.monotonic()
+                await job._notify()
+                return None
+            job.emit("done", payload if payload is not None else {})
+            job.done = True
+            job.finished_at = time.monotonic()
+            await job._notify()
+            return payload
+
+        job.task = asyncio.get_running_loop().create_task(run(), name=job.id)
+
+    async def follow(self, job: Job) -> AsyncIterator[ServerSentEvent]:
+        """Yield every event of ``job``, from the first one, then end.
+
+        Late subscribers replay all events so far; the generator returns once
+        the final ``done`` or ``error`` event has been yielded.
+        """
+        index = 0
+        while True:
+            async with job.condition:
+                await job.condition.wait_for(
+                    lambda index=index: index < len(job.events) or job.done
+                )
+            while index < len(job.events):
+                name, data = job.events[index]
+                yield ServerSentEvent(event=name, data=data, id=str(index))
+                index += 1
+            if job.done:
+                return
+
+    async def aclose(self) -> None:
+        """Cancel every running job task; the app calls this on shutdown."""
+        running = [job.task for job in self.jobs.values() if job.task is not None]
+        for task in running:
+            task.cancel()
+        await asyncio.gather(*running, return_exceptions=True)
+
+
+__all__ = ["Job", "JobRegistry", "KEEP_SECONDS"]

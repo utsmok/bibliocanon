@@ -1,0 +1,31 @@
+[project]
+name = "bibliofabric-dashboard"
+version = "0.1.0"
+description = "Local web dashboard for bibliofabric: drive every client, inspect each run and its raw HTTP responses, and keep settings and cache in one folder"
+readme = "README.md"
+authors = [
+    {name = "Samuel Mok", email = "s.mok@utwente.nl"}
+]
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "bibliofabric",
+    "bibliocanon",
+    "fastapi>=0.167.0",
+    "uvicorn>=0.56.0",
+    "duckdb>=2.0.0",
+]
+
+[project.scripts]
+bibliofabric = "bibliofabric_dashboard.cli:main"
+
+[tool.uv.sources]
+bibliofabric = { workspace = true }
+bibliocanon = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.9.22,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+source-exclude = ["**/AGENTS.md"]
