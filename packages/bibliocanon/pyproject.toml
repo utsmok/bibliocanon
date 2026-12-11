@@ -7,6 +7,8 @@ authors = [
     {name = "Samuel Mok", email = "s.mok@utwente.nl"}
 ]
 license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["bibliometrics", "metadata", "fusion", "openalex", "crossref", "orcid", "ror"]
 classifiers = [
     "Development Status :: 2 - Pre-Alpha",
     "Programming Language :: Python :: 3",
@@ -22,6 +24,10 @@ dependencies = [
     "httpx>=0.27.0",
     "pydantic>=2.9.0",
 ]
+
+[project.urls]
+Repository = "https://github.com/utsmok/bibliocanon"
+Changelog = "https://github.com/utsmok/bibliocanon/blob/main/packages/bibliocanon/CHANGELOG.md"
 
 [tool.uv.sources]
 

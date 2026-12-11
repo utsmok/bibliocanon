@@ -3,6 +3,7 @@ name: CI
 on:
   push:
     branches: ["main"]
+    tags: ["v*"]
   pull_request:
     branches: ["main"]
 
@@ -103,3 +104,109 @@ jobs:
 
       - name: Test with pytest
         run: uv run pytest
+
+  publish:
+    runs-on: ubuntu-latest
+    needs: [frontend, test]
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    environment:
+      name: pypi
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Read version from tag
+        id: version
+        run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install & setup uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Validate tag version
+        env:
+          TAG_VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          uv run --no-project python -c '
+          import os, sys, tomllib
+          from pathlib import Path
+          tag_version = os.environ["TAG_VERSION"]
+          pyproject = Path("packages/bibliocanon/pyproject.toml")
+          data = tomllib.loads(pyproject.read_text(encoding="utf-8"))
+          pkg_version = data["project"]["version"]
+          if pkg_version != tag_version:
+              sys.exit(f"Version mismatch: tag={tag_version!r}, pyproject={pkg_version!r}")
+          print(f"Validated bibliocanon=={pkg_version}")
+          '
+
+      - name: Build wheel and sdist
+        run: uv build --package bibliocanon
+
+      - name: Publish package to PyPI
+        # Signs a PEP 740 attestation (provenance) for each file; `uv publish` only uploads existing ones.
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist
+
+  release:
+    runs-on: ubuntu-latest
+    needs: publish
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Extract release notes from CHANGELOG
+        id: notes
+        env:
+          VERSION: ${{ needs.publish.outputs.version }}
+        run: |
+          python3 -c '
+          import os, re
+          from pathlib import Path
+
+          version = os.environ["VERSION"]
+          changelog = Path("packages/bibliocanon/CHANGELOG.md")
+          notes = ""
+          if changelog.is_file():
+              text = changelog.read_text(encoding="utf-8")
+              pattern = re.compile(
+                  rf"^## \[{re.escape(version)}\][^\n]*\n(.*?)(?=^## \[|\Z)",
+                  re.MULTILINE | re.DOTALL,
+              )
+              match = pattern.search(text)
+              if match:
+                  notes = match.group(1).strip()
+          Path("release-notes.md").write_text(notes, encoding="utf-8")
+          '
+          if [ -s release-notes.md ]; then
+            echo "has_notes=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_notes=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HAS_NOTES: ${{ steps.notes.outputs.has_notes }}
+        run: |
+          if [ "$HAS_NOTES" = "true" ]; then
+            gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file release-notes.md
+          else
+            gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --generate-notes
+          fi

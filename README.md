@@ -6,7 +6,8 @@ record: a `Work`, `Person`, `Organization`, `Venue`, or `Project`. Each field
 records which source supplied it and which sources disagreed, and
 `Canon.discrepancies` lists every disagreement with where to report a fix.
 
-The repository holds two packages, neither published:
+The repository holds two packages. The fusion library is published on PyPI
+as `bibliocanon`; the dashboard is not published.
 
 - [`packages/bibliocanon`](packages/bibliocanon) is the fusion library.
   [The usage page](docs/bibliocanon/index.md) has examples, and
