@@ -1,4 +1,4 @@
-"""Venue sources: each looks venues up by ISSN or ISSN-L."""
+"""Venue sources: each looks venues up by ISSN, ISSN-L, an OpenAlex source id, or a Wikidata QID."""
 
 from __future__ import annotations
 
@@ -18,6 +18,8 @@ from .base import Fetched, SourceSpec, batch, per_pid, scheme_of
 
 KIND = EntityKind.VENUE
 _ISSN = frozenset({"issn", "issnl"})
+_OPENALEX_ID = frozenset({"openalex"})
+_QID = frozenset({"wikidata"})
 
 
 def _issn(raw: str) -> Pid | None:
@@ -82,13 +84,16 @@ async def _fetch_crossref(client: CrossrefClient, pids: list[Pid]) -> Fetched:
 
 
 async def _fetch_openalex(client: OpenAlexClient, pids: list[Pid]) -> Fetched:
-    """Fetch sources by ISSN and ISSN-L in batches, plus host org batches.
+    """Fetch sources by ISSN and ISSN-L in batches, by source id, plus host
+    org batches.
 
     The ISSN and ISSN-L filters key answers back through different fields
-    of the source, so the two schemes batch separately.
+    of the source, so the two schemes batch separately; an OpenAlex id
+    filters through the ``openalex`` filter and keys back through the
+    source's own id.
     """
     result = Fetched()
-    for scheme, field in (("issn", "issn"), ("issnl", "issn_l")):
+    for scheme, field in (("issn", "issn"), ("issnl", "issn_l"), ("openalex", "id")):
         group = [pid for pid in pids if scheme_of(pid) == scheme]
         if not group:
             continue
@@ -188,14 +193,30 @@ _WIKIDATA_QUERY = """SELECT ?issn ?item ?itemLabel ?issnl ?publisherLabel ?cc ?h
   SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
 } GROUP BY ?issn ?item ?itemLabel ?issnl ?publisherLabel ?cc ?homepage LIMIT 1000"""
 
+_WIKIDATA_QID_QUERY = """SELECT ?item ?itemLabel (GROUP_CONCAT(DISTINCT ?issnValue; separator=" ") AS ?issns) ?issnl ?publisherLabel ?cc ?homepage (SAMPLE(?openalex) AS ?openalexId) (GROUP_CONCAT(DISTINCT ?langCode; separator=" ") AS ?langCodes) WHERE {
+  VALUES ?item { %(values)s }
+  OPTIONAL { ?item wdt:P236 ?issnValue }
+  OPTIONAL { ?item wdt:P7363 ?issnl }
+  OPTIONAL { ?item wdt:P123 ?publisher }
+  OPTIONAL { ?item wdt:P495 ?country . ?country wdt:P297 ?cc }
+  OPTIONAL { ?item wdt:P856 ?homepage }
+  OPTIONAL { ?item wdt:P407 ?language . ?language wdt:P424 ?langCode }
+  OPTIONAL { ?item wdt:P10283 ?openalex }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+} GROUP BY ?item ?itemLabel ?issnl ?publisherLabel ?cc ?homepage LIMIT 1000"""
+
 
 async def _fetch_wikidata(client: WikidataClient, pids: list[Pid]) -> Fetched:
-    """Answer every ISSN and ISSN-L with one SPARQL query over a ``VALUES`` clause.
+    """Answer every ISSN and ISSN-L with one SPARQL query over a ``VALUES``
+    clause, and every QID with one query per batch of items.
 
     The union matches items by ISSN (P236) and by ISSN-L (P7363); a row
     that matched through its ISSN-L keeps the queried value in ``?issnl``,
     so the answer keys back to the ``issnl`` pid, and carries the item's
-    member ISSNs through the optional ``?issn`` binding.
+    member ISSNs through the optional ``?issn`` binding. A QID lookup
+    answers one row per item, carrying every P236, the ISSN-L, and the
+    item's OpenAlex id (P10283), so the resolver expands through the other
+    venue sources in the next round.
     """
     result = Fetched()
     groups = (("issn", "issn"), ("issnl", "issnl"))
@@ -223,6 +244,25 @@ async def _fetch_wikidata(client: WikidataClient, pids: list[Pid]) -> Fetched:
         fetched = await batch(call, group, key)
         result.found.update(fetched.found)
         result.errors.update(fetched.errors)
+
+    qids = [pid for pid in pids if scheme_of(pid) == "wikidata"]
+    if qids:
+
+        async def call(values: list[str]) -> dict[str, Any]:
+            sparql = await client.sparql.query(
+                _WIKIDATA_QID_QUERY % {"values": " ".join(f"wd:{v}" for v in values)}
+            )
+            rows: dict[str, Any] = {}
+            for row in sparql.results.bindings if sparql.results else []:
+                item = row.get("item")
+                if item is None:
+                    continue
+                rows[item.value.rsplit("/", 1)[-1]] = row
+            return rows
+
+        fetched = await batch(call, qids, lambda raw: Pid.of("wikidata", raw))
+        result.found.update(fetched.found)
+        result.errors.update(fetched.errors)
     return result
 
 
@@ -240,7 +280,7 @@ SPECS: tuple[SourceSpec, ...] = (
     SourceSpec(
         "openalex",
         KIND,
-        _ISSN,
+        _ISSN | _OPENALEX_ID,
         OpenAlexClient,
         _fetch_openalex,
         adapters.openalex_venue,
@@ -248,7 +288,7 @@ SPECS: tuple[SourceSpec, ...] = (
     SourceSpec(
         "wikidata",
         KIND,
-        _ISSN,
+        _ISSN | _QID,
         WikidataClient,
         _fetch_wikidata,
         adapters.wikidata_venue,

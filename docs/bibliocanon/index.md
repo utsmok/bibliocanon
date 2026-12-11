@@ -45,7 +45,7 @@ Each method returns `None` when no source knows the identifier.
 
 | Kind | Method | Identifiers | Key of the canonical record |
 |---|---|---|---|
-| Work | `work`, `works` | DOI, PMID, PMCID, arXiv id, OpenAlex W-id | DOI when there is one |
+| Work | `work`, `works` | DOI, PMID, PMCID, arXiv id, OpenAlex W-id, Wikidata item | DOI when there is one |
 | Person | `person`, `persons` | ORCID iD, OpenAlex A-id, Wikidata item | ORCID iD |
 | Organization | `organization`, `organizations` | ROR id, Funder Registry DOI, Wikidata item | ROR id |
 | Venue | `venue`, `venues` | ISSN, ISSN-L, OpenAlex S-id, Wikidata item | ISSN-L |

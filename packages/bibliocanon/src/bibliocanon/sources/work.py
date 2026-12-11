@@ -18,6 +18,7 @@ from bibliofabric.ids import normalize_doi
 from bibliofabric.openaire import OpenAireClient
 from bibliofabric.openalex import OpenAlexClient
 from bibliofabric.opencitations import OpenCitationsClient
+from bibliofabric.wikidata import WikidataClient
 
 from ..adapters.work import (
     arxiv,
@@ -27,6 +28,7 @@ from ..adapters.work import (
     openaire,
     openalex,
     opencitations,
+    wikidata,
 )
 from ..model import EntityKind, Pid
 from .base import Fetched, SourceSpec, batch, per_pid, scheme_of
@@ -58,6 +60,16 @@ _OPENALEX_QUERIES = {
     "pmcid": _pmcid_url,
     "openalex": lambda value: value,
 }
+
+_WIKIDATA_QID_QUERY = """SELECT ?item ?itemLabel (GROUP_CONCAT(DISTINCT ?doi; separator=" ") AS ?dois) (GROUP_CONCAT(DISTINCT ?pmid; separator=" ") AS ?pmids) (GROUP_CONCAT(DISTINCT ?pmcid; separator=" ") AS ?pmcids) (GROUP_CONCAT(DISTINCT ?arxiv; separator=" ") AS ?arxivs) (GROUP_CONCAT(DISTINCT ?openalex; separator=" ") AS ?openalexs) WHERE {
+  VALUES ?item { %(values)s }
+  OPTIONAL { ?item wdt:P356 ?doi }
+  OPTIONAL { ?item wdt:P698 ?pmid }
+  OPTIONAL { ?item wdt:P932 ?pmcid }
+  OPTIONAL { ?item wdt:P818 ?arxiv }
+  OPTIONAL { ?item wdt:P10283 ?openalex }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+} GROUP BY ?item ?itemLabel LIMIT 1000"""
 
 
 async def _fetch_openalex(client: OpenAlexClient, pids: list[Pid]) -> Fetched:
@@ -154,6 +166,32 @@ async def _fetch_europepmc(client: EuropePmcClient, pids: list[Pid]) -> Fetched:
     return await per_pid(one, pids)
 
 
+async def _fetch_wikidata(client: WikidataClient, pids: list[Pid]) -> Fetched:
+    """Answer every QID with one SPARQL query over a ``VALUES`` clause.
+
+    The query aggregates the work ids Wikidata holds per item, so the
+    answer keys back to the queried QID: the DOI (P356), the PMID (P698),
+    the PMCID (P932), the arXiv id (P818), and the OpenAlex id (P10283),
+    each space-separated when an item holds several. The record only links
+    them, so the resolver asks the work sources for every linked id in the
+    next round.
+    """
+
+    async def call(values: list[str]) -> dict[str, Any]:
+        sparql = await client.sparql.query(
+            _WIKIDATA_QID_QUERY % {"values": " ".join(f"wd:{v}" for v in values)}
+        )
+        rows: dict[str, Any] = {}
+        for row in sparql.results.bindings if sparql.results else []:
+            item = row.get("item")
+            if item is None:
+                continue
+            rows[item.value.rsplit("/", 1)[-1]] = row
+        return rows
+
+    return await batch(call, pids, lambda raw: Pid.of("wikidata", raw))
+
+
 SPECS: tuple[SourceSpec, ...] = (
     SourceSpec(
         "openalex", KIND, _OPENALEX, OpenAlexClient, _fetch_openalex, openalex.to_record
@@ -198,6 +236,14 @@ SPECS: tuple[SourceSpec, ...] = (
     ),
     SourceSpec(
         "arxiv", KIND, frozenset({"arxiv"}), ArxivClient, _fetch_arxiv, arxiv.to_record
+    ),
+    SourceSpec(
+        "wikidata",
+        KIND,
+        frozenset({"wikidata"}),
+        WikidataClient,
+        _fetch_wikidata,
+        wikidata.to_record,
     ),
 )
 
