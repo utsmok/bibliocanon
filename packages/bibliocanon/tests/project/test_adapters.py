@@ -12,6 +12,7 @@ from bibliocanon.adapters.project import (
     openalex,
     ukrigtr,
 )
+from bibliocanon.adapters.project._shared import dates
 from bibliocanon.model import LinkKind, PartialDate, Pid
 from bibliocanon.project import ProjectFacts
 from bibliocanon.record import SourceRecord
@@ -223,7 +224,8 @@ def test_nsfaward() -> None:
     assert facts.funder is not None
     assert facts.funder.name == "National Science Foundation"
     assert facts.programme == "CONDENSED MATTER & MAT THEORY"
-    assert facts.start == date(2021, 11, 1)
+    # The award's own start date (2021-12-01), not the amendment date.
+    assert facts.start == date(2021, 12, 1)
     assert facts.end == date(2024, 11, 30)
     assert facts.amount is not None
     assert facts.amount.value == 375000.0
@@ -339,3 +341,12 @@ def test_nsf_program_element_is_a_keyword() -> None:
     assert facts_of(record).keywords == [
         "QUANTUM INFORMATION SCIENCE, Optics and Photonics"
     ]
+
+
+def test_a_partial_end_in_the_start_year_is_kept() -> None:
+    start = PartialDate(year=2024, month=3, day=1)
+    assert dates(start, PartialDate(year=2024, month=9)) == (
+        start,
+        PartialDate(year=2024, month=9),
+    )
+    assert dates(start, PartialDate(year=2023, month=12)) == (start, None)

@@ -160,6 +160,16 @@ def _cluster_kind(kind: EntityKind, records: list[SourceRecord]) -> list[Cluster
     owner: dict[Pid, int] = {}
     own_pids: list[list[Pid]] = [[] for _ in records]
     for index, record in enumerate(records):
+        # Every record pre-claims its unique-scheme values on its own group
+        # before any union runs: a shared scheme that ranks earlier could
+        # otherwise merge two records whose unique values conflict, and the
+        # conflict would surface only as a dropped value after the merge.
+        for pid in sorted(
+            (pid for pid in record.same_pids() if pid.scheme in groups.unique),
+            key=lambda pid: _rank(kind, pid),
+        ):
+            groups.claim(index, pid, record.key)
+    for index, record in enumerate(records):
         pids = sorted(set(record.same_pids()), key=lambda pid: _rank(kind, pid))
         for pid in pids:
             if pid in owner:

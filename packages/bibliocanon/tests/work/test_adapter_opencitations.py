@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 
+from bibliocanon import cluster
 from bibliocanon.adapters.work.opencitations import (
     SOURCE,
     TYPES,
@@ -164,3 +165,64 @@ def test_bare_meta_row_has_no_citation_metrics() -> None:
     assert facts.references is None
     assert facts.cited_by is None
     assert facts.metrics is None
+
+
+def test_multi_doi_row_marks_only_its_own_doi_same() -> None:
+    # The PeerJ Meta row folds the work, its preprint, and a republication
+    # under one OMID; only the row's first (or asked-for) DOI names the
+    # record, and Work clustering never merges two values of the unique
+    # doi scheme.
+    record_ = record("peerj.4375.json")
+    by_pid = {str(link.pid): link.kind for link in record_.links}
+    assert by_pid["doi:10.7717/peerj.4375"] is LinkKind.SAME
+    assert by_pid["pmid:29456894"] is LinkKind.SAME
+    assert by_pid["omid:br/060302051706"] is LinkKind.SAME
+    assert by_pid["openalex:W2741809807"] is LinkKind.SAME
+    # The preprint suffix names a preprint, so it is another version.
+    assert by_pid["doi:10.7287/peerj.preprints.3160v1"] is LinkKind.VERSION
+    # The republication lives under another journal's registration prefix.
+    assert by_pid["doi:10.24108/010708"] is LinkKind.RELATED
+
+
+def test_requested_doi_beats_the_first_listed() -> None:
+    row = MetadataRecord(id="doi:10.7287/peerj.preprints.3160v1 doi:10.7717/peerj.4375")
+    work = OpenCitationsWork(meta=row, requested="10.7717/peerj.4375")
+    by_pid = {
+        str(link.pid): link.kind
+        for link in to_record(work, fetched_at=FETCHED_AT).links
+    }
+    assert by_pid["doi:10.7717/peerj.4375"] is LinkKind.SAME
+    assert by_pid["doi:10.7287/peerj.preprints.3160v1"] is LinkKind.VERSION
+
+    row = MetadataRecord(id="doi:10.24108/010708 doi:10.7717/peerj.4375")
+    work = OpenCitationsWork(meta=row, requested="10.7717/peerj.4375")
+    by_pid = {
+        str(link.pid): link.kind
+        for link in to_record(work, fetched_at=FETCHED_AT).links
+    }
+    assert by_pid["doi:10.7717/peerj.4375"] is LinkKind.SAME
+    assert by_pid["doi:10.24108/010708"] is LinkKind.RELATED
+
+
+def test_peerj_preprint_and_republication_link_without_merging(make_record) -> None:
+    record_ = record("peerj.4375.json")
+    groups = cluster(
+        [
+            make_record(
+                "crossref", "10.7717/peerj.4375", same=["doi:10.7717/peerj.4375"]
+            ),
+            make_record(
+                "datacite", "3160v1", same=["doi:10.7287/peerj.preprints.3160v1"]
+            ),
+            record_,
+        ]
+    )
+    assert len(groups) == 2
+    work, preprint = groups
+    assert work.canonical_id == "urn:biblio:work:doi:10.7717/peerj.4375"
+    assert preprint.canonical_id == "urn:biblio:work:doi:10.7287/peerj.preprints.3160v1"
+    assert [(link.kind, str(link.pid), link.sources) for link in work.links] == [
+        (LinkKind.RELATED, "doi:10.24108/010708", ["opencitations"]),
+        (LinkKind.VERSION, "doi:10.7287/peerj.preprints.3160v1", ["opencitations"]),
+    ]
+    assert work.identity_conflicts == []

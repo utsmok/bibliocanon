@@ -83,7 +83,7 @@ def to_csl_json(work: Work) -> dict[str, Any]:
     optional: dict[str, Any] = {
         "title": _full_title(work),
         "container-title": work.venue.name if work.venue else None,
-        "ISSN": work.venue.issns or None if work.venue else None,
+        "ISSN": work.venue.issns[0] if work.venue and work.venue.issns else None,
         "volume": work.volume,
         "issue": work.issue,
         "page": work.pages,
@@ -102,7 +102,10 @@ def to_csl_json(work: Work) -> dict[str, Any]:
         item["issued"] = _date_parts(issued)
     if work.authors:
         item["author"] = [
-            {"family": person.family, "given": person.given}
+            {
+                "family": person.family,
+                **({"given": person.given} if person.given else {}),
+            }
             if person.family
             else {"literal": person.name}
             for person in work.authors
@@ -112,6 +115,16 @@ def to_csl_json(work: Work) -> dict[str, Any]:
 
 def _bibtex_escape(value: str) -> str:
     return re.sub(r"([&%$#_{}])", r"\\\1", value)
+
+
+#: Fields BibTeX and biblatex read verbatim; escaping their contents breaks
+#: the identifier or the link.
+_VERBATIM_FIELDS = frozenset({"doi", "url"})
+
+
+def _bibtex_pages(pages: str) -> str:
+    """A page range with one doubled dash, keeping ranges already written so."""
+    return re.sub(r"-+", "-", pages).replace("-", "--")
 
 
 def _cite_key(work: Work) -> str:
@@ -149,7 +162,7 @@ def to_bibtex(work: Work) -> str:
         "year": str(work.year) if work.year else None,
         "volume": work.volume,
         "number": work.issue,
-        "pages": work.pages.replace("-", "--") if work.pages else None,
+        "pages": _bibtex_pages(work.pages) if work.pages else None,
         "publisher": work.publisher,
         "doi": work.pid("doi"),
         "issn": work.venue.issn_l if work.venue else None,
@@ -157,7 +170,7 @@ def to_bibtex(work: Work) -> str:
         "keywords": ", ".join(work.keywords) if work.keywords else None,
     }
     body = ",\n".join(
-        f"  {name} = {{{_bibtex_escape(value)}}}"
+        f"  {name} = {{{value if name in _VERBATIM_FIELDS else _bibtex_escape(value)}}}"
         for name, value in fields.items()
         if value
     )

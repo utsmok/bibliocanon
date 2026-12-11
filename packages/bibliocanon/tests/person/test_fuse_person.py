@@ -17,6 +17,7 @@ from bibliocanon.model import (
 )
 from bibliocanon.person import Person, PersonFacts
 from bibliocanon.record import SourceRecord
+from bibliofabric.orcid.models import OrcidRecord
 
 from .conftest import (
     FETCHED_AT,
@@ -24,6 +25,7 @@ from .conftest import (
     SCHUBERTH,
     WANG,
     ZAIDAN,
+    load,
     openaire_person,
     openalex_authors,
     orcid_record,
@@ -101,15 +103,23 @@ def test_name_discrepancy_across_sources() -> None:
 
 def test_affiliations_of_one_org_and_relation_merge() -> None:
     orcid = orcid_to_record(orcid_record(SCHUBERTH), fetched_at=FETCHED_AT)
-    # Schuberth holds two ORCID employment rows for Twente; the shared key
-    # already folds them into one, with the role of the later row filled in.
+    # Schuberth lists three distinct ORCID employments at Twente: a bare
+    # current row, an associate professorship, and an assistant
+    # professorship. Distinct same-source tenures stay separate entries.
     [orcid_only] = fuse([orcid])
     assert isinstance(orcid_only, Person)
-    twente = next(
+    twente = [
         affiliation
         for affiliation in orcid_only.affiliations or []
-        if affiliation.org.ror == "006hf6230" and affiliation.relation == "employment"
-    )
+        if affiliation.org.name == "University of Twente"
+        and affiliation.relation == "employment"
+    ]
+    assert len(twente) == 3
+    assert {affiliation.role for affiliation in twente} == {
+        None,
+        "Associate Professor",
+        "Assistant Professor",
+    }
     other = SourceRecord(
         source="openalex",
         record_id="A5100779393",
@@ -119,7 +129,7 @@ def test_affiliations_of_one_org_and_relation_merge() -> None:
             affiliations=[
                 Affiliation(
                     org=OrgRef(name="University of Twente", ror="006hf6230"),
-                    relation="employment",
+                    relation="affiliation",
                     start=PartialDate(year=2010),
                 )
             ]
@@ -127,18 +137,17 @@ def test_affiliations_of_one_org_and_relation_merge() -> None:
     )
     [fused] = fuse([orcid, other])
     assert isinstance(fused, Person)
+    # OpenAlex's generic "affiliation" for the same organization joins the
+    # first employment entry: its dates fill in, the relation stays.
     merged = [
         affiliation
         for affiliation in fused.affiliations or []
         if affiliation.org.ror == "006hf6230" and affiliation.relation == "employment"
     ]
-    assert len(merged) == 1
-    # ORCID ranks first: its role and dates stay, the other source only
-    # contributes its name to sources
-    assert merged[0].role == twente.role
-    assert merged[0].start == twente.start
-    assert merged[0].end == twente.end
+    assert len(merged) == 2
     assert merged[0].sources == ["orcid", "openalex"]
+    assert merged[0].role is None
+    assert merged[0].start == PartialDate(year=2010)
 
 
 def test_name_only_tie_joins_the_same_org_with_a_ror_id() -> None:
@@ -162,10 +171,34 @@ def test_name_only_tie_joins_the_same_org_with_a_ror_id() -> None:
     employment = [
         affiliation
         for affiliation in fused.affiliations or []
-        if affiliation.org.ror == "006hf6230" and affiliation.relation == "employment"
+        if affiliation.org.name == "University of Twente"
+        and affiliation.relation == "employment"
     ]
-    assert len(employment) == 1
+    # Three ORCID tenures stay separate; the Wikidata tie joins the first
+    # and its ROR id fills the name-only assistant professorship row.
+    assert len(employment) == 3
     assert employment[0].sources == ["orcid", "wikidata"]
+    assert employment[0].org.ror == "006hf6230"
+    assert employment[2].org.ror is None
+
+
+def test_orcid_credit_name_is_the_display_name() -> None:
+    payload = load(f"orcid/{WANG}.json")
+    payload["person"]["name"]["credit-name"]["value"] = "C.-X. Wang"
+    record = orcid_to_record(OrcidRecord.model_validate(payload), fetched_at=FETCHED_AT)
+    facts = record.facts
+    assert isinstance(facts, PersonFacts)
+    assert facts.name == "C.-X. Wang"
+    assert facts.given == "Cheng-Xiang"
+
+
+def test_part_of_external_ids_are_not_same_links() -> None:
+    payload = load(f"orcid/{WANG}.json")
+    externals = payload["person"]["external-identifiers"]["external-identifier"]
+    externals[0]["external-id-relationship"] = "part-of"
+    record = orcid_to_record(OrcidRecord.model_validate(payload), fetched_at=FETCHED_AT)
+    schemes = {link.pid.scheme for link in record.links}
+    assert "researcherid" not in schemes
 
 
 def test_affiliation_views_differ_per_source() -> None:

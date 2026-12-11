@@ -172,9 +172,10 @@ def clean_text(raw: str | None) -> str | None:
     """
     if raw is None:
         return None
-    text = _ABSTRACT_HEADING.sub("", raw)
+    text = html.unescape(raw)
+    text = _ABSTRACT_HEADING.sub("", text)
     text = _BLOCK_TAG.sub(" ", text)
-    text = html.unescape(_MARKUP.sub("", text))
+    text = _MARKUP.sub("", text)
     text = re.sub(r"\s+", " ", text).strip()
     return text or None
 
@@ -211,6 +212,8 @@ _PARTICLES = frozenset(
         "al",
         "bin",
         "abu",
+        "ten",
+        "ben",
     ]
 )
 
@@ -242,11 +245,16 @@ def split_name(full: str) -> tuple[str | None, str | None]:
         family, _, given = name.partition(",")
         return given.strip() or None, family.strip() or None
     given, _, family = name.rpartition(" ")
-    if given and family:
+    if not given or not family:
+        return given or None, family or None
+    # Every trailing particle belongs with the family name, so "Jan van der
+    # Berg" splits into ("Jan", "van der Berg") and not ("Jan van", ...).
+    while True:
         head, _, particle = given.rpartition(" ")
-        if particle.casefold() in _PARTICLES:
-            return head or None, f"{particle} {family}"
-    return given or None, family or None
+        if not head or particle.casefold() not in _PARTICLES:
+            break
+        given, family = head, f"{particle} {family}"
+    return given, family
 
 
 __all__ = [

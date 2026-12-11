@@ -56,6 +56,41 @@ from bibliocanon import Canon, EntityKind, Pid, pid_for
             "award:nih/5R01CA258298-05",
             Pid(scheme="award", value="NIH/R01CA258298"),
         ),
+        (
+            EntityKind.PROJECT,
+            "award:ROR:05f450277/proj-1",
+            Pid(scheme="award", value="ror:05f450277/PROJ-1"),
+        ),
+        (
+            EntityKind.PROJECT,
+            "award:fundref:501100003246/R01CA258298",
+            Pid(scheme="award", value="fundref:501100003246/R01CA258298"),
+        ),
+        (
+            EntityKind.VENUE,
+            "https://portal.issn.org/resource/ISSN/0028-0836",
+            Pid(scheme="issn", value="0028-0836"),
+        ),
+        (
+            EntityKind.ORGANIZATION,
+            "https://isni.org/isni/0000000121032683",
+            Pid(scheme="isni", value="0000000121032683"),
+        ),
+        (
+            EntityKind.ORGANIZATION,
+            "https://viaf.org/viaf/123456",
+            Pid(scheme="viaf", value="123456"),
+        ),
+        (
+            EntityKind.ORGANIZATION,
+            "https://d-nb.info/gnd/118540238",
+            Pid(scheme="gnd", value="118540238"),
+        ),
+        (
+            EntityKind.WORK,
+            "https://arxiv.org/abs/1902.06646",
+            Pid(scheme="arxiv", value="1902.06646"),
+        ),
     ],
 )
 def test_pid_for_reads_identifiers_as_people_paste_them(kind, raw, expected):

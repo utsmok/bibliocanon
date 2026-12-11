@@ -22,6 +22,7 @@ from bibliofabric.openaire import OpenAireClient
 from bibliofabric.openaire.filters import ProjectsFilters
 from bibliofabric.openalex import OpenAlexClient
 from bibliofabric.openalex.filters import AwardsFilters
+from bibliofabric.raid import RaidClient, RaidFilters
 from bibliofabric.ukrigtr import UkriGtrClient
 
 from ..adapters.project import (
@@ -30,6 +31,7 @@ from ..adapters.project import (
     nsfawards,
     openaire,
     openalex,
+    raid,
     ukrigtr,
 )
 from ..model import EntityKind, Pid
@@ -207,6 +209,16 @@ async def _fetch_nsfawards(client: NsfAwardsClient, pids: list[Pid]) -> Fetched:
     return await per_pid(one, pids)
 
 
+async def _fetch_raid(client: RaidClient, pids: list[Pid]) -> Fetched:
+    """One filter request per handle; a malformed handle answers empty."""
+
+    async def one(pid: Pid) -> list[Any]:
+        page = await client.raids.search(filters=RaidFilters(raid=pid.value))
+        return list(page.results)
+
+    return await per_pid(one, pids)
+
+
 SPECS: tuple[SourceSpec, ...] = (
     SourceSpec(
         "nihreporter",
@@ -245,6 +257,9 @@ SPECS: tuple[SourceSpec, ...] = (
         OpenAlexClient,
         _fetch_openalex,
         openalex.to_record,
+    ),
+    SourceSpec(
+        "raid", KIND, frozenset({"raid"}), RaidClient, _fetch_raid, raid.to_record
     ),
 )
 

@@ -152,3 +152,29 @@ def test_pid_rejects_an_issn_with_a_wrong_check_digit(raw, expected):
     issn_l = Pid.of("issnl", raw)
     assert (pid.value if pid else None) == expected
     assert (issn_l.value if issn_l else None) == expected
+
+
+def test_conflicting_dois_or_pmids_never_merge_behind_a_shared_scheme(make_record):
+    # Two records share a DOI (a scheme any number of records may carry) but
+    # name different PMIDs, and DOI ranks before PMID, so the PMID values
+    # must be known before any union runs: the records stay two clusters.
+    first = make_record("crossref", "a", same=["doi:10.1000/a", "pmid:111"])
+    second = make_record("openalex", "W1", same=["doi:10.1000/a", "pmid:222"])
+
+    groups = cluster([first, second])
+
+    assert len(groups) == 2
+    assert {group.canonical_id for group in groups} == {
+        "urn:biblio:work:doi:10.1000/a",
+        "urn:biblio:work:pmid:222",
+    }
+    assert all(group.identity_conflicts for group in groups)
+
+    # The same DOI with the same PMID still merges.
+    (work,) = cluster(
+        [
+            first,
+            make_record("openalex", "W1", same=["doi:10.1000/a", "pmid:111"]),
+        ]
+    )
+    assert work.canonical_id == "urn:biblio:work:doi:10.1000/a"

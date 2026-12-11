@@ -58,6 +58,8 @@ class WikidataPerson:
     viafs: list[str] = field(default_factory=list)
     gnds: list[str] = field(default_factory=list)
     scopus_ids: list[str] = field(default_factory=list)
+    s2_ids: list[str] = field(default_factory=list)
+    """Semantic Scholar author ids (P4012), not Scopus."""
     website: str | None = None
     """The homepage (P856), when the item carries one."""
     employers: list[OrgRef] = field(default_factory=list)
@@ -92,6 +94,7 @@ def person_from_rows(rows: Sequence[SparqlBinding]) -> WikidataPerson | None:
             ("viaf", merged.viafs),
             ("gnd", merged.gnds),
             ("scopus", merged.scopus_ids),
+            ("s2", merged.s2_ids),
         ):
             value = _text(row, name)
             if value and value not in target:
@@ -127,6 +130,7 @@ def to_record(
     links.extend(_same("viaf", model.viafs))
     links.extend(_same("gnd", model.gnds))
     links.extend(_same("scopus", model.scopus_ids))
+    links.extend(_same("s2", model.s2_ids))
     return SourceRecord(
         source=SOURCE,
         record_id=model.qid,

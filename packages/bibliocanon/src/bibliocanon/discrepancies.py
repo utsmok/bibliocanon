@@ -21,7 +21,7 @@ from typing import Any
 from pydantic import BaseModel, TypeAdapter
 
 from .fusion import rules_of
-from .model import Canonical, ConflictLevel, EntityKind, Strategy
+from .model import Canonical, ConflictLevel, EntityKind, Strategy, dump
 from .record import KINDS
 
 
@@ -85,7 +85,12 @@ def _entity_discrepancies(
     for name, entry in entity.conflicts(include_minor=include_minor).items():
         if fields is not None and name not in fields:
             continue
+        # A union field's canonical value is the merged list, not one
+        # source's contribution; the fused field carries it.
         chosen_value = entry.values.get(entry.chosen[0]) if entry.chosen else None
+        fused_value = getattr(entity, name, None)
+        if fused_value is not None:
+            chosen_value = dump(fused_value)
         found.append(
             Discrepancy(
                 kind=kind,
@@ -246,6 +251,26 @@ def _cell(value: Any) -> str:
     return json.dumps(value, ensure_ascii=False, sort_keys=True)
 
 
+def _rows(item: Discrepancy) -> list[tuple[str, str]]:
+    """The report rows of one discrepancy: one per source value, or the payload.
+
+    Refused merges and possible duplicates carry metadata, not per-source
+    values, so they become one plain row instead of bogus ``values`` or
+    ``rule`` sources.
+    """
+    if item.field == "possible_duplicate":
+        rule = item.values.get("rule", "")
+        text = f"possible duplicate of {item.chosen_value}"
+        if rule:
+            text += f" (rule {rule})"
+        return [("", text)]
+    if item.field.startswith("identity."):
+        values = ", ".join(str(value) for value in item.values.get("values", []))
+        records = ", ".join(str(record) for record in item.values.get("records", []))
+        return [("", f"values {values}; records {records}")]
+    return [(source, _cell(value)) for source, value in item.values.items()]
+
+
 def to_csv(items: Iterable[Discrepancy]) -> str:
     """Return discrepancies as CSV, one row per source value."""
     buffer = io.StringIO()
@@ -263,7 +288,7 @@ def to_csv(items: Iterable[Discrepancy]) -> str:
         ]
     )
     for item in items:
-        for source, value in item.values.items():
+        for source, value in _rows(item):
             correction = item.fix_at.get(source)
             writer.writerow(
                 [
@@ -272,7 +297,7 @@ def to_csv(items: Iterable[Discrepancy]) -> str:
                     item.field,
                     item.level,
                     source,
-                    _cell(value),
+                    value,
                     "yes" if source in item.chosen else "",
                     correction.url or correction.who if correction else "",
                 ]
@@ -289,17 +314,20 @@ def to_markdown(items: Iterable[Discrepancy]) -> str:
     for canonical_id, found in by_entity.items():
         lines += [f"## {canonical_id}", ""]
         for item in found:
-            lines += [
-                f"### {item.field} ({item.level})",
-                "",
-                "|Source|Value|",
-                "|---|---|",
-            ]
-            for source, value in item.values.items():
-                marker = " (chosen)" if source in item.chosen else ""
-                text = _cell(value).replace("|", "\\|").replace("\n", " ")
-                lines.append(f"|{source}{marker}|{text}|")
-            lines.append("")
+            lines += [f"### {item.field} ({item.level})", ""]
+            rows = _rows(item)
+            plain = [text for source, text in rows if not source]
+            for text in plain:
+                lines += [text, ""]
+            if len(rows) > len(plain):
+                lines += ["|Source|Value|", "|---|---|"]
+                for source, value in rows:
+                    if not source:
+                        continue
+                    marker = " (chosen)" if source in item.chosen else ""
+                    text = value.replace("|", "\\|").replace("\n", " ")
+                    lines.append(f"|{source}{marker}|{text}|")
+                lines.append("")
             for source, correction in item.fix_at.items():
                 where = f" at {correction.url}" if correction.url else ""
                 lines.append(f"- To fix {source}: ask {correction.who}{where}.")

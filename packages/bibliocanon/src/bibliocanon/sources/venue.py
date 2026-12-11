@@ -1,4 +1,4 @@
-"""Venue sources: each looks venues up by ISSN."""
+"""Venue sources: each looks venues up by ISSN or ISSN-L."""
 
 from __future__ import annotations
 
@@ -9,17 +9,15 @@ from bibliofabric.doaj import DoajClient
 from bibliofabric.issn import IssnClient
 from bibliofabric.openalex import OpenAlexClient
 from bibliofabric.openalex.models import Institution, Publisher, Source
-from bibliofabric.openalex.models.ids import PublisherIds
-from bibliofabric.ror import RorClient, RorSettings
 from bibliofabric.wikidata import WikidataClient
 
 from ..adapters import venue as adapters
 from ..adapters.venue import HostOrg, OpenAlexSource, PortalRecord
 from ..model import EntityKind, Pid
-from .base import Fetched, SourceSpec, batch, per_pid
+from .base import Fetched, SourceSpec, batch, per_pid, scheme_of
 
 KIND = EntityKind.VENUE
-_ISSN = frozenset({"issn"})
+_ISSN = frozenset({"issn", "issnl"})
 
 
 def _issn(raw: str) -> Pid | None:
@@ -37,9 +35,26 @@ async def _fetch_issn(client: IssnClient, pids: list[Pid]) -> Fetched:
     The record route often hides the ISSN-L node (V2), so the cluster comes
     from the ISSN-L route; the client resolves a member ISSN through the
     record route when the Portal serves it only under the ISSN-L value.
+    An ISSN-L pid resolves through the ISSN-L route first, then the record
+    route for the cluster's first member.
     """
 
     async def one(pid: Pid) -> list[Any]:
+        if scheme_of(pid) == "issnl":
+            cluster = await client.issn_l.get(pid.value)
+            parts = cluster.has_part or []
+            member = next(
+                (
+                    part.identifier or (part.id or "").rsplit("/", 1)[-1]
+                    for part in parts
+                ),
+                None,
+            )
+            try:
+                record = await client.records.get(member or pid.value)
+            except Exception:  # noqa: BLE001 - no record node is no answer
+                return []
+            return [PortalRecord(record=record, cluster=cluster)]
         record = await client.records.get(pid.value)
         try:
             cluster = await client.issn_l.get(record.issn_l or pid.value)
@@ -67,26 +82,40 @@ async def _fetch_crossref(client: CrossrefClient, pids: list[Pid]) -> Fetched:
 
 
 async def _fetch_openalex(client: OpenAlexClient, pids: list[Pid]) -> Fetched:
-    """Fetch sources by ISSN in batches, plus one batch for the host orgs."""
+    """Fetch sources by ISSN and ISSN-L in batches, plus host org batches.
 
-    async def call(values: list[str]) -> dict[str, Any]:
-        sources: dict[str, Source] = await client.sources.batch_get(
-            values, field="issn"
-        )
-        hosts = await _host_orgs(client, list(sources.values()))
-        return {
-            key: OpenAlexSource(
-                source=source,
-                host=hosts.get(
-                    _openalex_id(source.host_organization)
-                    if source.host_organization
-                    else ""
-                ),
+    The ISSN and ISSN-L filters key answers back through different fields
+    of the source, so the two schemes batch separately.
+    """
+    result = Fetched()
+    for scheme, field in (("issn", "issn"), ("issnl", "issn_l")):
+        group = [pid for pid in pids if scheme_of(pid) == scheme]
+        if not group:
+            continue
+
+        async def call(values: list[str], field: str = field) -> dict[str, Any]:
+            sources: dict[str, Source] = await client.sources.batch_get(
+                values, field=field
             )
-            for key, source in sources.items()
-        }
+            hosts = await _host_orgs(client, list(sources.values()))
+            return {
+                key: OpenAlexSource(
+                    source=source,
+                    host=hosts.get(
+                        _openalex_id(source.host_organization)
+                        if source.host_organization
+                        else ""
+                    ),
+                )
+                for key, source in sources.items()
+            }
 
-    return await batch(call, pids, _issn)
+        fetched = await batch(
+            call, group, lambda raw, scheme=scheme: Pid.of(scheme, raw)
+        )
+        result.found.update(fetched.found)
+        result.errors.update(fetched.errors)
+    return result
 
 
 async def _host_orgs(
@@ -133,53 +162,11 @@ async def _host_orgs(
         ).items():
             hosts[key] = _host_org(model)
             entities[key] = model
-    await _fill_missing_rors(hosts, entities)
     resolved = dict(hosts)
     for key, root in roots.items():
         if root in hosts:
             resolved[key] = hosts[root]
     return resolved
-
-
-async def _fill_missing_rors(
-    hosts: dict[str, HostOrg], entities: dict[str, Publisher | Institution]
-) -> None:
-    """Resolve a publisher's ROR id through its external ids when OpenAlex
-    names none: its Wikidata id, then its GRID id, each accepted only when
-    exactly one ROR record matches; a failed lookup keeps ``None``."""
-    missing: list[tuple[str, PublisherIds]] = []
-    for key, host in hosts.items():
-        entity = entities.get(key)
-        if (
-            host.ror is None
-            and isinstance(entity, Publisher)
-            and entity.ids is not None
-        ):
-            missing.append((key, entity.ids))
-    if not missing:
-        return
-    async with RorClient(settings=RorSettings(_env_file=None)) as ror:
-        for key, ids in missing:
-            ror_id = await _external_ror_id(ror, ids)
-            if ror_id is not None:
-                hosts[key] = HostOrg(name=hosts[key].name, ror=ror_id)
-
-
-async def _external_ror_id(ror: RorClient, ids: PublisherIds) -> str | None:
-    """The ROR id of one external id that matches exactly one ROR record."""
-    candidates: list[tuple[str, str]] = []
-    if ids.wikidata and (wikidata := Pid.of("wikidata", ids.wikidata)) is not None:
-        candidates.append((wikidata.value, "wikidata"))
-    if ids.grid and (grid := Pid.of("grid", ids.grid)) is not None:
-        candidates.append((grid.value, "grid"))
-    for value, id_type in candidates:
-        try:
-            matches = await ror.organizations.by_external_id(value, id_type=id_type)
-        except Exception:  # noqa: BLE001 - a failed lookup is no answer
-            continue
-        if len(matches) == 1 and (pid := Pid.of("ror", matches[0].id)) is not None:
-            return pid.value
-    return None
 
 
 def _host_org(model: Publisher | Institution) -> HostOrg:
@@ -188,11 +175,11 @@ def _host_org(model: Publisher | Institution) -> HostOrg:
     return HostOrg(name=model.display_name, ror=ror_pid.value if ror_pid else None)
 
 
-async def _fetch_wikidata(client: WikidataClient, pids: list[Pid]) -> Fetched:
-    """Answer every ISSN with one SPARQL query over a ``VALUES`` clause."""
-    query = """SELECT ?issn ?item ?itemLabel ?issnl ?publisherLabel ?cc ?homepage (GROUP_CONCAT(DISTINCT ?langCode; separator=" ") AS ?langCodes) WHERE {
-  VALUES ?issn { %(values)s }
-  ?item wdt:P236 ?issn .
+_WIKIDATA_QUERY = """SELECT ?issn ?item ?itemLabel ?issnl ?publisherLabel ?cc ?homepage (GROUP_CONCAT(DISTINCT ?langCode; separator=" ") AS ?langCodes) WHERE {
+  VALUES ?id { %(values)s }
+  { ?item wdt:P236 ?id . BIND(?id AS ?issn) }
+  UNION
+  { ?item wdt:P7363 ?id . OPTIONAL { ?item wdt:P236 ?issn } }
   OPTIONAL { ?item wdt:P7363 ?issnl }
   OPTIONAL { ?item wdt:P123 ?publisher }
   OPTIONAL { ?item wdt:P495 ?country . ?country wdt:P297 ?cc }
@@ -201,23 +188,42 @@ async def _fetch_wikidata(client: WikidataClient, pids: list[Pid]) -> Fetched:
   SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
 } GROUP BY ?issn ?item ?itemLabel ?issnl ?publisherLabel ?cc ?homepage LIMIT 1000"""
 
-    async def call(values: list[str]) -> dict[str, Any]:
-        result = await client.sparql.query(
-            query % {"values": " ".join(f'"{v}"' for v in values)}
-        )
-        rows: dict[str, Any] = {}
-        for row in result.results.bindings if result.results else []:
-            issn, item = row.get("issn"), row.get("item")
-            if issn is None or item is None:
-                continue
-            qid = item.value.rsplit("/", 1)[-1]
-            rows[f"{issn.value}:{qid}"] = row
-        return rows
 
-    def key(raw: str) -> Pid | None:
-        return Pid.of("issn", raw.rsplit(":", 1)[0])
+async def _fetch_wikidata(client: WikidataClient, pids: list[Pid]) -> Fetched:
+    """Answer every ISSN and ISSN-L with one SPARQL query over a ``VALUES`` clause.
 
-    return await batch(call, pids, key)
+    The union matches items by ISSN (P236) and by ISSN-L (P7363); a row
+    that matched through its ISSN-L keeps the queried value in ``?issnl``,
+    so the answer keys back to the ``issnl`` pid, and carries the item's
+    member ISSNs through the optional ``?issn`` binding.
+    """
+    result = Fetched()
+    groups = (("issn", "issn"), ("issnl", "issnl"))
+    for scheme, binding in groups:
+        group = [pid for pid in pids if scheme_of(pid) == scheme]
+        if not group:
+            continue
+
+        async def call(values: list[str], binding: str = binding) -> dict[str, Any]:
+            sparql = await client.sparql.query(
+                _WIKIDATA_QUERY % {"values": " ".join(f'"{v}"' for v in values)}
+            )
+            rows: dict[str, Any] = {}
+            for row in sparql.results.bindings if sparql.results else []:
+                matched, item = row.get(binding), row.get("item")
+                if matched is None or item is None:
+                    continue
+                qid = item.value.rsplit("/", 1)[-1]
+                rows[f"{matched.value}:{qid}"] = row
+            return rows
+
+        def key(raw: str, scheme: str = scheme) -> Pid | None:
+            return Pid.of(scheme, raw.rsplit(":", 1)[0])
+
+        fetched = await batch(call, group, key)
+        result.found.update(fetched.found)
+        result.errors.update(fetched.errors)
+    return result
 
 
 SPECS: tuple[SourceSpec, ...] = (

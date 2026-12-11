@@ -25,6 +25,7 @@ from bibliocanon import (
 )
 from bibliocanon.model import Link, LinkKind
 from bibliocanon.record import SourceRecord
+from bibliocanon.resolver import Resolver, SourceFailure
 from bibliocanon.work import WorkFacts
 
 FIXTURES = Path(__file__).parent / "fixtures" / "work"
@@ -73,9 +74,6 @@ async def test_cache_reuse_skips_http_and_emits_cached_asks(
 
         second: list[Ask] = []
         httpx_mock.reset()
-        httpx_mock.add_response(
-            url=re.compile(r"https://doi\.org/ra/.*"), json=[], is_reusable=True
-        )
         canon2 = Canon(
             store=store,
             sources=SOURCES,
@@ -100,7 +98,7 @@ async def test_failed_ask_is_not_reused(httpx_mock: HTTPXMock) -> None:
     )
     with Store() as store:
         httpx_mock.add_response(url=CROSSREF, status_code=500, text="boom")
-        canon = Canon(store=store, sources=SOURCES)
+        canon = Canon(store=store, sources=SOURCES, rounds=1)
         [result] = await canon.works([f"doi:{DOI}"])
         assert result.entity is None
         assert result.failures
@@ -182,6 +180,94 @@ async def test_harvest_stores_responses_and_response_ids(httpx_mock: HTTPXMock) 
         assert store.stats()["responses"] == 2
 
 
+async def test_adapter_failure_is_never_cached_as_not_found(
+    httpx_mock: HTTPXMock, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    httpx_mock.add_response(
+        url=re.compile(r"https://doi\.org/ra/.*"), json=[], is_reusable=True
+    )
+    httpx_mock.add_response(
+        url=CROSSREF,
+        json=_fixture("crossref/adma-funders-jats-abstract.json"),
+        is_reusable=True,
+    )
+
+    def broken(spec, model, fetched_at, response_id):
+        return SourceFailure.of(spec.name, RuntimeError("boom"))
+
+    monkeypatch.setattr(Resolver, "_adapt", staticmethod(broken))
+    with Store() as store:
+        canon = Canon(store=store, sources=SOURCES, rounds=1)
+        [result] = await canon.works([f"doi:{DOI}"])
+        assert result.entity is None
+        assert result.failures
+        stored = store.latest_ask("crossref", "doi", DOI, entity="work")
+        assert stored is not None and stored.outcome == "failed"
+
+        # A failed ask is never reused, so the cached call asks again.
+        cached = Canon(
+            store=store, sources=SOURCES, rounds=1, max_age=timedelta(hours=1)
+        )
+        [retried] = await cached.works([f"doi:{DOI}"])
+        crossref_calls = [
+            request
+            for request in httpx_mock.get_requests()
+            if "api.crossref.org" in str(request.url)
+        ]
+        assert len(crossref_calls) == 2
+        assert retried.entity is None
+
+
+async def test_two_pids_of_one_record_stay_found(httpx_mock: HTTPXMock) -> None:
+    work = {
+        "id": "https://openalex.org/W2100837269",
+        "doi": "https://doi.org/10.1002/adma.201806590",
+        "title": "A title",
+        "publication_year": 2019,
+        "type": "article",
+        "ids": {
+            "openalex": "https://openalex.org/W2100837269",
+            "doi": "https://doi.org/10.1002/adma.201806590",
+            "pmid": "https://pubmed.ncbi.nlm.nih.gov/12345678/",
+        },
+    }
+    httpx_mock.add_response(
+        url=re.compile(r"https://api\.openalex\.org/works\?.*"),
+        json={"results": [work]},
+        is_reusable=True,
+    )
+    with Store() as store:
+        canon = Canon(store=store, sources={EntityKind.WORK: ["openalex"]}, rounds=1)
+        results = await canon.works(["doi:10.1002/adma.201806590", "pmid:12345678"])
+        assert all(result.entity is not None for result in results)
+        stored = store.latest_ask("openalex", "pmid", "12345678", entity="work")
+        assert stored is not None and stored.outcome == "found"
+
+
+async def test_harvest_deleted_records_do_not_count_against_limit(
+    httpx_mock: HTTPXMock,
+) -> None:
+    identify = (OAI_FIXTURES / "hal-identify.xml").read_text()
+    page = (OAI_FIXTURES / "hal-record.xml").read_text()
+    deleted = (
+        "<OAI-PMH xmlns='http://www.openarchives.org/OAI/2.0/'>"
+        "<responseDate>2026-12-11T00:00:00Z</responseDate>"
+        '<request verb="ListRecords">x</request>'
+        "<ListRecords><record>"
+        '<header status="deleted"><identifier>oai:hal:gone</identifier>'
+        "<datestamp>2020-01-01</datestamp></header>"
+        "</record><resumptionToken/>"
+        "<record>" + page.split("<record>", 1)[1]
+    )
+    httpx_mock.add_response(url=re.compile(rf"{ENDPOINT}.*"), text=identify)
+    httpx_mock.add_response(url=re.compile(rf"{ENDPOINT}.*"), text=deleted)
+    with Store() as store:
+        canon = Canon(store=store)
+        entities = await canon.harvest(ENDPOINT, limit=1, enrich=False)
+        works = [entity for entity in entities if entity.KIND is EntityKind.WORK]
+        assert len(works) == 1
+
+
 def test_explain_sentences() -> None:
     title = explain(EntityKind.WORK, "title")
     assert isinstance(title, RuleInfo)
@@ -196,9 +282,9 @@ def test_explain_sentences() -> None:
 
     follows = explain(EntityKind.WORK, "source_type")
     assert follows.follows == "type"
-    assert (
-        follows.description
-        == "Takes the value of the type field of the record that won it."
+    assert follows.description == (
+        "Takes the value of the source_type field of the record that won "
+        "the type field."
     )
 
     keywords = explain(EntityKind.WORK, "keywords")

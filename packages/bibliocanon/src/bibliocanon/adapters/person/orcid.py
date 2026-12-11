@@ -43,14 +43,31 @@ def _text(wrapped: dict | None) -> str | None:
     return wrapped.get("value") or None
 
 
+_SELF_RELATIONSHIPS = frozenset({None, "", "self"})
+"""ORCID external ids that name the person itself; ``part-of`` ids name something else."""
+
+
 def _own_links(record: OrcidRecord) -> list[Link]:
-    """The record's own identifiers: the iD and every external id it carries."""
+    """The record's own identifiers: the iD and every external id it carries.
+
+    An external id only names the person when its relationship is ``self``
+    (the XSD default); a ``part-of`` id names something the person belongs
+    to and is not a ``same`` link.
+    """
     links: dict[tuple[str, str], Link] = {}
     orcid = record.orcid_identifier.path if record.orcid_identifier else None
     if (pid := Pid.of("orcid", orcid)) is not None:
         links[("orcid", pid.value)] = Link(kind=LinkKind.SAME, pid=pid)
     identifiers = record.person.external_identifiers if record.person else None
     for external in (identifiers.external_identifier if identifiers else None) or []:
+        relationship = (external.relationship or "").strip().lower() or None
+        if relationship not in _SELF_RELATIONSHIPS:
+            logger.debug(
+                "ORCID external id %s names a %s, not the person; skipped",
+                external.type,
+                relationship,
+            )
+            continue
         scheme = _EXT_SCHEMES.get((external.type or "").strip().lower())
         if scheme is None:
             if external.type:
@@ -237,6 +254,8 @@ def _facts(record: OrcidRecord) -> PersonFacts:
     name = person.name if person is not None else None
     given = name.given_names.text if name is not None and name.given_names else None
     family = name.family_name.text if name is not None and name.family_name else None
+    credit = name.credit_name.text if name is not None and name.credit_name else None
+    display = credit or " ".join(part for part in (given, family) if part) or None
     keywords = _keywords(
         person.keywords.keyword if person is not None and person.keywords else None
     )
@@ -249,7 +268,7 @@ def _facts(record: OrcidRecord) -> PersonFacts:
     works = record.activities_summary.works if record.activities_summary else None
     biography = person.biography if person is not None else None
     return PersonFacts(
-        name=" ".join(part for part in (given, family) if part) or None,
+        name=display,
         given=given,
         family=family,
         other_names=(

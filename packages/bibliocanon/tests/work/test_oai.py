@@ -339,10 +339,13 @@ async def test_arxiv_record_derives_the_doi(httpx_mock) -> None:
     assert facts.metrics.oa_status is None
 
 
-async def test_repository_name_stands_in_as_venue(httpx_mock) -> None:
+async def test_repository_name_is_not_a_venue(httpx_mock) -> None:
+    # arXiv is where the copy sits; it is not where the work was published,
+    # so the repository name never stands in as the venue.
     record = await record_of("arxiv-record", httpx_mock, repository="arXiv")
     facts = facts_of(record)
-    assert facts.venue == VenueRef(name="arXiv")
+    assert facts.venue is None
+    assert all(location.host == "arXiv" for location in facts.locations or [])
 
 
 async def test_venue_record_from_identify(httpx_mock) -> None:

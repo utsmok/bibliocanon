@@ -7,6 +7,15 @@ true when any source says so, and a field may name its own ``fuser``. Every
 fused field gets a :class:`~bibliocanon.model.FieldProvenance` entry with
 each source's own value, a conflict level, and the dissenting sources. A
 ``metrics`` field is kept per source and never fused.
+
+One source may contribute several records to a cluster (split OpenAlex
+profiles, a funder and an institution record). Up to three of them merge,
+their non-empty metrics and values combining; beyond that, only the first
+record of the source donates values and a
+:class:`~bibliocanon.model.CardinalityWarning` reports the split. Sources the
+policy bars from canonical values (:attr:`FusionPolicy.comparison_only`,
+:attr:`FusionPolicy.allowed_licenses`) never donate values but keep their
+place in provenance and comparisons.
 """
 
 from __future__ import annotations
@@ -15,11 +24,12 @@ from collections.abc import Iterable, Sequence
 from functools import cache
 from typing import Any
 
-from pydantic import BaseModel
+from pydantic import BaseModel, TypeAdapter
 
 from .identity import Cluster, cluster
 from .model import (
     Canonical,
+    CardinalityWarning,
     ConflictLevel,
     EntityKind,
     Facts,
@@ -31,7 +41,7 @@ from .organization import Organization
 from .person import Person
 from .project import Project
 from .record import KINDS, AnyEntity, SourceRecord
-from .rules import FusionPolicy, Rule
+from .rules import FusionPolicy, Rule, display_name
 from .venue import Venue
 from .work import Work
 
@@ -83,18 +93,23 @@ def _describe(field: str, rule: Rule, order: list[str]) -> str:
     if rule.fuser is not None:
         return f"Fuses the {field} field with its own fusion function."
     if rule.follows is not None:
-        return f"Takes the value of the {rule.follows} field of the record that won it."
+        return (
+            f"Takes the value of the {field} field of the record that won "
+            f"the {rule.follows} field."
+        )
     if rule.strategy is Strategy.AUTHORITY:
         if order:
             return (
                 "Takes the value of the first source in the order "
-                f"{', '.join(order)} that has one."
+                f"{', '.join(display_name(source) for source in order)} "
+                "that has one."
             )
         return "Takes the value of the first source that has one."
     if rule.strategy is Strategy.UNION:
         if order:
             return (
-                f"Merges the items of every source in the order {', '.join(order)}, "
+                "Merges the items of every source in the order "
+                f"{', '.join(display_name(source) for source in order)}, "
                 "keeping the first occurrence of each."
             )
         return "Merges the items of every source, keeping the first occurrence of each."
@@ -229,12 +244,26 @@ def _union(
     key = rule.key or (lambda item: item)
     merged: dict[Any, Any] = {}
     values: dict[str, Any] = {}
+    seen_keys: dict[str, set[Any]] = {}
     contributors: list[str] = []
     for record in _sorted(records, policy, kind, name):
         items = getattr(record.facts, name)
         if not items:
             continue
-        values.setdefault(record.source, dump(items))
+        dumped = [dump(item) for item in items]
+        if record.source in values:
+            # Several records of one source merge their values too; a
+            # setdefault here would silently drop the later records' items.
+            seen = seen_keys[record.source]
+            for item, item_dump in zip(items, dumped, strict=True):
+                item_key = key(item)
+                if item_key in seen:
+                    continue
+                seen.add(item_key)
+                values[record.source].append(item_dump)
+        else:
+            values[record.source] = dumped
+            seen_keys[record.source] = {key(item) for item in items}
         added = False
         for item in items:
             item_key = key(item)
@@ -273,11 +302,133 @@ def _any_true(
     )
 
 
+MAX_SAME_SOURCE_RECORDS = 3
+"""Same-source records in one cluster that still merge; beyond that, only the
+first record of the source donates values."""
+
+
+@cache
+def _validator(kind: EntityKind, name: str) -> TypeAdapter[Any]:
+    annotation = KINDS[kind].facts.model_fields[name].annotation
+    return TypeAdapter(Any if annotation is None else annotation)
+
+
+def _trimmed(records: Sequence[SourceRecord]) -> list[SourceRecord]:
+    """The records that donate values, with a large same-source split cut.
+
+    Up to three records of one source merge; beyond that, only the first
+    record of the source donates values, and the split is reported as a
+    cardinality warning on the fused entity.
+    """
+    totals: dict[str, int] = {}
+    for record in records:
+        totals[record.source] = totals.get(record.source, 0) + 1
+    seen: set[str] = set()
+    kept: list[SourceRecord] = []
+    for record in records:
+        if totals[record.source] > MAX_SAME_SOURCE_RECORDS:
+            if record.source in seen:
+                continue
+            seen.add(record.source)
+        kept.append(record)
+    return kept
+
+
+def _combine_metrics(kept: Any, extra: Any) -> Any:
+    """Two metric models of one source: the later fills fields the first left empty."""
+    if not isinstance(kept, BaseModel) or not isinstance(extra, BaseModel):
+        return kept
+    update = {
+        name: value
+        for name, value in extra.__dict__.items()
+        if value is not None and getattr(kept, name, None) is None
+    }
+    return kept.model_copy(update=update) if update else kept
+
+
+def _with_barred(
+    entry: FieldProvenance,
+    rule: Rule,
+    kind: EntityKind,
+    name: str,
+    barred: Sequence[SourceRecord],
+) -> FieldProvenance:
+    """Fold sources barred from canonical values back into the provenance.
+
+    A barred source (``comparison_only``, or without an allowed data license)
+    never donates a canonical value, but its value still shows in
+    ``values``, still drives the conflict level, and still counts as dissent
+    when it differs from the chosen one.
+    """
+    if not barred:
+        return entry
+    values = dict(entry.values)
+    for record in barred:
+        value = getattr(record.facts, name)
+        if value is None:
+            continue
+        dumped = dump(value)
+        previous = values.get(record.source)
+        if isinstance(previous, list) and isinstance(dumped, list):
+            values[record.source] = previous + [
+                item for item in dumped if item not in previous
+            ]
+        else:
+            values.setdefault(record.source, dumped)
+    changed = entry.model_copy(update={"values": values})
+    if rule.strategy is Strategy.ANY_TRUE:
+        result = any(
+            value
+            for source, value in values.items()
+            if source not in {record.source for record in barred}
+        )
+        flags = {source: bool(value) for source, value in values.items()}
+        differs = len(set(flags.values())) > 1
+        return changed.model_copy(
+            update={
+                "conflict": ConflictLevel.CONFLICT if differs else ConflictLevel.NONE,
+                "dissent": [s for s, v in flags.items() if v != result],
+                "chosen": [
+                    s
+                    for s, v in flags.items()
+                    if v == result and s not in {r.source for r in barred}
+                ],
+            }
+        )
+    if rule.strategy is not Strategy.AUTHORITY or rule.compare is None:
+        return changed
+    winner = next(iter(entry.chosen), None)
+    if winner is None or winner not in values:
+        return changed
+    typed = {
+        source: _validator(kind, name).validate_python(value)
+        for source, value in values.items()
+    }
+    conflict = rule.compare(list(typed.values()))
+    return changed.model_copy(
+        update={
+            "conflict": conflict,
+            "dissent": [
+                source
+                for source, value in typed.items()
+                if source != winner
+                and rule.compare([typed[winner], value]) is not ConflictLevel.NONE
+            ],
+        }
+    )
+
+
 def fuse_cluster(group: Cluster, policy: FusionPolicy | None = None) -> AnyEntity:
     """Fuse the records of one cluster into the canonical model of its kind."""
     policy = policy or FusionPolicy()
     spec = KINDS[group.kind]
     records = group.records
+    kept = _trimmed(records)
+    barred = [
+        record for record in kept if not policy.is_canonical_source(record.source)
+    ]
+    barred_sources = {record.source for record in barred}
+    field_records = [record for record in kept if record.source not in barred_sources]
     fused: dict[str, Any] = {}
     provenance: dict[str, FieldProvenance] = {}
     winners: dict[str, SourceRecord] = {}
@@ -286,16 +437,19 @@ def fuse_cluster(group: Cluster, policy: FusionPolicy | None = None) -> AnyEntit
         if rule.follows is not None:
             continue
         if rule.fuser is not None:
-            value, entry = rule.fuser(records, policy, name)
+            value, entry = rule.fuser(field_records, policy, name)
         elif rule.strategy is Strategy.AUTHORITY:
-            value, winner, entry = _authority(rule, group.kind, name, records, policy)
+            value, winner, entry = _authority(
+                rule, group.kind, name, field_records, policy
+            )
             if winner is not None:
                 winners[name] = winner
         elif rule.strategy is Strategy.UNION:
-            value, entry = _union(rule, group.kind, name, records, policy)
+            value, entry = _union(rule, group.kind, name, field_records, policy)
         else:
-            value, entry = _any_true(name, records)
+            value, entry = _any_true(name, field_records)
         if entry is not None:
+            entry = _with_barred(entry, rule, group.kind, name, barred)
             fused[name] = value
             provenance[name] = entry
     for name, rule in rules.items():
@@ -305,16 +459,33 @@ def fuse_cluster(group: Cluster, policy: FusionPolicy | None = None) -> AnyEntit
     metrics: dict[str, Any] = {}
     for record in records:
         record_ids.setdefault(record.source, []).append(record.record_id)
+    for record in kept:
         record_metrics = getattr(record.facts, "metrics", None)
         if record_metrics is not None:
-            metrics.setdefault(record.source, record_metrics)
+            previous = metrics.get(record.source)
+            metrics[record.source] = (
+                record_metrics
+                if previous is None
+                else _combine_metrics(previous, record_metrics)
+            )
     if "metrics" in spec.canonical.model_fields:
         fused["metrics"] = metrics
+    warnings = [
+        CardinalityWarning(
+            source=source,
+            count=len(ids),
+            record_ids=ids,
+            merged=len(ids) <= MAX_SAME_SOURCE_RECORDS,
+        )
+        for source, ids in record_ids.items()
+        if len(ids) > 1
+    ]
     entity = spec.canonical(
         canonical_id=group.canonical_id,
         identifiers=group.identifiers,
         links=group.links,
         records=record_ids,
+        warnings=warnings,
         provenance=provenance,
         identity_conflicts=group.identity_conflicts,
         possible_duplicates=group.possible_duplicates,
@@ -337,4 +508,12 @@ def fuse(
     return [fuse_cluster(group, policy) for group in cluster(records)]
 
 
-__all__ = ["RuleInfo", "explain", "explain_all", "fuse", "fuse_cluster", "rules_of"]
+__all__ = [
+    "MAX_SAME_SOURCE_RECORDS",
+    "RuleInfo",
+    "explain",
+    "explain_all",
+    "fuse",
+    "fuse_cluster",
+    "rules_of",
+]

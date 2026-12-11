@@ -436,8 +436,9 @@ def oai_work(
     dc:identifier names the work only in the schemes of
     :data:`IDENTITY_SCHEMES`; every other form (HAL ids, Web of Science
     numbers, landing and PDF URLs) stays unlinked. ``repository`` is the
-    harvest source's name (``HAL``) and stands in as the venue when
-    dc:source names no journal.
+    harvest source's name (``HAL``); it labels the locations' host, never
+    the venue: a repository is where a copy sits, not where the work was
+    published.
     """
     header = record.header
     identifier = header.identifier if header is not None else None
@@ -447,8 +448,6 @@ def oai_work(
     if dc is None:
         raise ValueError(f"OAI record {identifier} carries no typed oai_dc payload")
     name, issns = _journal_venue(dc.source)
-    if name is None and not issns and repository is not None:
-        name = repository
     work_type, source_type = _types(dc.type)
     version = _version(dc.type)
     has_venue = name is not None or bool(issns)

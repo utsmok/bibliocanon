@@ -88,10 +88,7 @@ def pid_for(kind: EntityKind, raw: str | Pid) -> Pid:
     text = raw.strip()
     if url := _URL.match(text):
         scheme = _HOSTS.get(url.group(1).lower())
-        value = url.group(2)
-        if scheme == "wikidata":
-            value = value.rsplit("/", 1)[-1]
-        if scheme is not None and (pid := Pid.of(scheme, value)) is not None:
+        if scheme is not None and (pid := Pid.of(scheme, text)) is not None:
             return pid
         msg = f"cannot read {raw!r}: unknown host or malformed value"
         raise ValueError(msg)
@@ -99,7 +96,12 @@ def pid_for(kind: EntityKind, raw: str | Pid) -> Pid:
         scheme, value = prefixed.group(1).lower(), prefixed.group(2)
         if scheme == "award" and kind is EntityKind.PROJECT:
             funder, _, code = value.partition("/")
-            pid = award_pid(funder.upper() if funder else None, code or None)
+            # ror:/fundref: keys must keep the case funder_code writes.
+            if funder.lower().startswith(("ror:", "fundref:")):
+                funder = funder.lower()
+            elif funder:
+                funder = funder.upper()
+            pid = award_pid(funder or None, code or None)
         else:
             pid = Pid.of(scheme, value)
         if pid is not None:

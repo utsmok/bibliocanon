@@ -61,34 +61,96 @@ def _same_org(left: OrgRef, right: OrgRef) -> bool:
     return False
 
 
+def _fill_org(target: OrgRef, source: OrgRef) -> OrgRef:
+    """``target`` with the ROR id, country, or name ``source`` adds."""
+    update: dict[str, str | None] = {}
+    for field in ("ror", "country", "name"):
+        if getattr(target, field) is None and getattr(source, field) is not None:
+            update[field] = getattr(source, field)
+    return target.model_copy(update=update) if update else target
+
+
+def _same_tie(left: Affiliation, right: Affiliation) -> bool:
+    """The same role over the same years: one statement said twice."""
+    return (
+        left.role == right.role and left.start == right.start and left.end == right.end
+    )
+
+
+def _one_tie(known: Affiliation, item: Affiliation, source: str) -> bool:
+    """Whether ``item`` describes the tie ``known`` already carries.
+
+    Ties from different sources merge when they name one organization and
+    their relations do not disagree: a generic ``affiliation`` joins the
+    ``employment`` or ``education`` it qualifies. Two statements of one
+    source merge only when they are the same statement (same role and
+    dates): ORCID tenures and roles at one organization stay separate
+    entries, because they are career steps, not duplicates.
+    """
+    if known.relation != item.relation and "affiliation" not in (
+        known.relation,
+        item.relation,
+    ):
+        return False
+    if not _same_org(known.org, item.org):
+        return False
+    if source in known.sources:
+        return _same_tie(known, item)
+    return True
+
+
 def fuse_affiliations(
     records: Sequence[SourceRecord], policy: FusionPolicy, name: str
 ) -> tuple[list[Affiliation] | None, FieldProvenance | None]:
-    """One tie per organization and relation, with every source on the entry.
+    """One tie per organization, relation, and tenure, with every source on it.
 
-    Two entries are one when their relations match and their organizations
-    are one: the same ROR id, or (when one entry carries no ROR id, as ORCID
-    ties with only a Ringgold key often do) the same name. The first entry's
-    role and dates stay; a later entry fills what the first left out, and a
-    ROR id replaces a name-only organization reference.
+    Two entries are one when their organizations are one (the same ROR id,
+    or the same normalized name when one entry carries no ROR id) and their
+    relations are compatible. The specific relation (``employment``,
+    ``education``) stays; a later source fills the role, dates, or ROR id
+    the first left out, and never replaces a filled one. Entries of one
+    source at one organization merge only when role and dates match, so
+    distinct ORCID tenures and roles at one employer stay separate.
     """
     merged: list[Affiliation] = []
     values: dict[str, Any] = {}
+    seen_values: dict[str, set[Any]] = {}
     contributors: list[str] = []
     for record in _sorted(records, policy, name):
         items = _facts(record).affiliations or []
         if not items:
             continue
-        values.setdefault(record.source, [dump(item) for item in items])
+        dumped = [dump(item) for item in items]
+        if record.source in values:
+            seen = seen_values[record.source]
+            for item, item_dump in zip(items, dumped, strict=True):
+                marker = (
+                    item.org.ror or item.org.name,
+                    item.relation,
+                    item.role,
+                    item.start,
+                    item.end,
+                )
+                if marker in seen:
+                    continue
+                seen.add(marker)
+                values[record.source].append(item_dump)
+        else:
+            values[record.source] = dumped
+            seen_values[record.source] = {
+                (
+                    item.org.ror or item.org.name,
+                    item.relation,
+                    item.role,
+                    item.start,
+                    item.end,
+                )
+                for item in items
+            }
         contributors.append(record.source)
         for item in items:
             match = next(
-                (
-                    known
-                    for known in merged
-                    if known.relation == item.relation
-                    and _same_org(known.org, item.org)
-                ),
+                (known for known in merged if _one_tie(known, item, record.source)),
                 None,
             )
             if match is None:
@@ -96,14 +158,15 @@ def fuse_affiliations(
                     item.model_copy(update={"sources": [record.source]}, deep=True)
                 )
                 continue
+            match.org = _fill_org(match.org, item.org)
             if match.role is None:
                 match.role = item.role
             if match.start is None:
                 match.start = item.start
             if match.end is None:
                 match.end = item.end
-            if item.org.ror is not None and match.org.ror is None:
-                match.org = item.org
+            if match.relation == "affiliation" and item.relation != "affiliation":
+                match.relation = item.relation
             if record.source not in match.sources:
                 match.sources.append(record.source)
     if not merged:

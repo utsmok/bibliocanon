@@ -31,7 +31,8 @@ class OpenCitationsWork(BaseModel):
 
     The fetcher asks Meta for the record and the Index API for its
     references and citations; this wrapper keeps them together so the
-    adapter still sees one object per record.
+    adapter still sees one object per record. ``requested`` is the DOI the
+    fetcher asked for, when it asked by DOI.
     """
 
     meta: MetadataRecord
@@ -39,6 +40,8 @@ class OpenCitationsWork(BaseModel):
     """Incoming citations: each row's ``citing`` entity cites the record."""
     references: list[Citation] = []
     """Outgoing references: each row's ``cited`` entity is a reference of the record."""
+    requested: str | None = None
+    """The DOI the lookup asked for, if any; it stays the record's ``same`` DOI."""
 
 
 TYPES: dict[str, WorkType] = {
@@ -75,7 +78,45 @@ def _record_id(identifiers: list[ParsedIdentifier]) -> str:
     raise ValueError(f"OpenCitations row without an omid or doi: {identifiers}")
 
 
-def _links(identifiers: list[ParsedIdentifier]) -> list[Link]:
+def _primary_doi(
+    identifiers: list[ParsedIdentifier], requested: str | None
+) -> Pid | None:
+    """The DOI that names this record: the one the lookup asked for, else the
+    first the row lists.
+
+    A Meta row folds several works (a preprint, a republication) under one
+    OMID; only one DOI can be the record's own.
+    """
+    if requested is not None:
+        asked = Pid.of("doi", requested)
+        if asked is not None and any(
+            identifier.scheme == "doi" and Pid.of("doi", identifier.value) == asked
+            for identifier in identifiers
+        ):
+            return asked
+    for identifier in identifiers:
+        if identifier.scheme == "doi":
+            return Pid.of("doi", identifier.value)
+    return None
+
+
+def _extra_doi_kind(primary: Pid, extra: Pid) -> LinkKind:
+    """How a second DOI of one Meta row relates to the primary one.
+
+    A DOI under the same registration prefix, or one whose suffix names a
+    preprint, is another version of the same work; anything else (a
+    republication under another journal's prefix) is only related.
+    """
+    prefix, _, suffix = extra.value.partition("/")
+    if prefix == primary.value.partition("/")[0] or "preprint" in suffix.casefold():
+        return LinkKind.VERSION
+    return LinkKind.RELATED
+
+
+def _links(
+    identifiers: list[ParsedIdentifier], requested: str | None = None
+) -> list[Link]:
+    primary = _primary_doi(identifiers, requested)
     links: dict[tuple[str, str], Link] = {}
     for identifier in identifiers:
         if identifier.scheme not in SAME_SCHEMES:
@@ -83,7 +124,10 @@ def _links(identifiers: list[ParsedIdentifier]) -> list[Link]:
         pid = Pid.of(identifier.scheme, identifier.value)
         if pid is None:
             continue
-        links.setdefault((pid.scheme, pid.value), Link(kind=LinkKind.SAME, pid=pid))
+        kind = LinkKind.SAME
+        if pid.scheme == "doi" and primary is not None and pid != primary:
+            kind = _extra_doi_kind(primary, pid)
+        links.setdefault((pid.scheme, pid.value), Link(kind=kind, pid=pid))
     return list(links.values())
 
 
@@ -202,6 +246,7 @@ def to_record(
     )
     row = record.meta
     identifiers = row.identifiers
+    requested = record.requested
     source_type = row.type or None
     authors = [
         person for entry in row.authors if (person := _person(entry)) is not None
@@ -233,7 +278,7 @@ def to_record(
         source=SOURCE,
         record_id=_record_id(identifiers),
         fetched_at=fetched_at,
-        links=_links(identifiers),
+        links=_links(identifiers, requested),
         facts=facts,
         response_id=response_id,
     )

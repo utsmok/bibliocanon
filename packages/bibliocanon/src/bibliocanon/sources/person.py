@@ -20,10 +20,12 @@ logger = logging.getLogger(__name__)
 
 KIND = EntityKind.PERSON
 _ORCID = frozenset({"orcid"})
-_WIKIDATA = frozenset({"orcid", "isni", "viaf", "gnd", "scopus"})
+_OPENALEX_IDS = frozenset({"orcid", "openalex"})
+_WIKIDATA = frozenset({"orcid", "isni", "viaf", "gnd", "scopus", "wikidata"})
 
-# Wikidata property per lookup scheme; Scopus sits on P1153 or P4012, so the
-# query unions both for the lookup key.
+# Wikidata property per lookup scheme. ORCID sits on P496; P1153 is Scopus.
+# P4012 is Semantic Scholar, not Scopus, so it binds to ``s2`` and never
+# answers a Scopus lookup.
 _WIKIDATA_PROPERTY = {
     "orcid": "P496",
     "isni": "P213",
@@ -33,17 +35,16 @@ _WIKIDATA_PROPERTY = {
 }
 
 _WIKIDATA_QUERY = """
-SELECT ?key ?item ?itemLabel ?givenLabel ?familyLabel ?isni ?viaf ?gnd
-       ?scopus ?website ?employer ?employerLabel ?ror ?educated ?educatedLabel ?educatedRor
+SELECT ?key ?item ?itemLabel ?givenLabel ?familyLabel ?orcid ?isni ?viaf ?gnd
+       ?scopus ?s2 ?website ?employer ?employerLabel ?ror ?educated ?educatedLabel ?educatedRor
 WHERE {{
-  VALUES ?key {{ {values} }}
-  {{ ?item wdt:{property} ?key }}
-  UNION {{ ?item wdt:P4012 ?key }}
+  {keys}
+  OPTIONAL {{ ?item wdt:P496 ?orcid }}
   OPTIONAL {{ ?item wdt:P213 ?isni }}
   OPTIONAL {{ ?item wdt:P214 ?viaf }}
   OPTIONAL {{ ?item wdt:P227 ?gnd }}
   OPTIONAL {{ ?item wdt:P1153 ?scopus }}
-  OPTIONAL {{ ?item wdt:P4012 ?scopus }}
+  OPTIONAL {{ ?item wdt:P4012 ?s2 }}
   OPTIONAL {{ ?item wdt:P856 ?website }}
   OPTIONAL {{ ?item wdt:P735 ?given . ?given rdfs:label ?givenLabel . FILTER(LANG(?givenLabel) = "en") }}
   OPTIONAL {{ ?item wdt:P734 ?family . ?family rdfs:label ?familyLabel . FILTER(LANG(?familyLabel) = "en") }}
@@ -61,8 +62,13 @@ WHERE {{
 }}
 """
 
+_PROPERTY_KEYS = "VALUES ?key {{ {values} }}\n  ?item wdt:{property} ?key"
+_QID_KEYS = "VALUES ?item {{ {values} }}\n  BIND(?item AS ?key)"
+
 # The OpenAlex OR filter holds at most 100 values; stay well below it.
 _OPENALEX_CHUNK = 50
+_OPENALEX_MAX_PAGES = 25
+"""Safety cap on ORCID search pages: 50 ORCIDs never have 2,500 profiles."""
 
 
 def _orcid(raw: str) -> Pid | None:
@@ -77,34 +83,71 @@ async def _fetch_orcid(client: OrcidClient, pids: list[Pid]) -> Fetched:
 
 
 async def _fetch_openalex(client: OpenAlexClient, pids: list[Pid]) -> Fetched:
-    """Ask authors by ORCID in OR batches; one profile is one record.
+    """Ask by ORCID (paginated, one profile is one record) or by A-id.
 
     An ORCID often maps to more than one OpenAlex author (an upstream split);
     every profile comes back as its own record, and they cluster on the
-    ORCID they share.
+    ORCID they share. The search pages through every profile, so nothing
+    past the first page is dropped.
     """
     result = Fetched()
     for start in range(0, len(pids), _OPENALEX_CHUNK):
-        chunk = pids[start : start + _OPENALEX_CHUNK]
+        chunk = list(pids[start : start + _OPENALEX_CHUNK])
+        if chunk[0].scheme == "openalex":
+            await _collect_ids(client, chunk, result)
+            continue
         query = "|".join(pid.value for pid in chunk)
+        own = {pid.value: pid for pid in chunk}
+        cursor: str | None = "*"
+        pages = 0
         try:
-            page = await client.authors.search(filters=AuthorsFilters(orcid=query))
+            while cursor:
+                page = await client.authors.search(
+                    filters=AuthorsFilters(orcid=query),
+                    page_size=100,
+                    cursor=cursor,
+                )
+                for author in page.results:
+                    raw = author.orcid
+                    if raw is None and author.ids is not None:
+                        raw = author.ids.orcid
+                    pid = Pid.of("orcid", raw)
+                    if pid is None or pid.value not in own:
+                        logger.warning(
+                            "OpenAlex author %s carries no usable ORCID; skipped",
+                            author.id,
+                        )
+                        continue
+                    result.found.setdefault(own[pid.value], []).append(author)
+                cursor = page.next_cursor or None
+                pages += 1
+                if pages >= _OPENALEX_MAX_PAGES:
+                    logger.warning(
+                        "OpenAlex ORCID search still paging after %d pages; "
+                        "stopping with %d profiles",
+                        pages,
+                        sum(len(v) for v in result.found.values()),
+                    )
+                    break
         except Exception as error:  # noqa: BLE001
             result.errors.update(dict.fromkeys(chunk, error))
-            continue
-        own = {pid.value: pid for pid in chunk}
-        for author in page.results:
-            raw = author.orcid
-            if raw is None and author.ids is not None:
-                raw = author.ids.orcid
-            pid = Pid.of("orcid", raw)
-            if pid is None or pid.value not in own:
-                logger.warning(
-                    "OpenAlex author %s carries no usable ORCID; skipped", author.id
-                )
-                continue
-            result.found.setdefault(own[pid.value], []).append(author)
     return result
+
+
+async def _collect_ids(
+    client: OpenAlexClient, pids: list[Pid], result: Fetched
+) -> None:
+    """Fetch author profiles by their OpenAlex A-ids."""
+    try:
+        found = await client.authors.batch_get([pid.value for pid in pids])
+    except Exception as error:  # noqa: BLE001
+        result.errors.update(dict.fromkeys(pids, error))
+        return
+    wanted = {pid.value: pid for pid in pids}
+    for raw, author in found.items():
+        pid = wanted.get(raw)
+        if pid is not None:
+            result.found.setdefault(pid, []).append(author)
 
 
 async def _fetch_openaire(client: OpenAireClient, pids: list[Pid]) -> Fetched:
@@ -123,13 +166,17 @@ async def _fetch_wikidata(client: WikidataClient, pids: list[Pid]) -> Fetched:
     result = Fetched()
 
     async def run(scheme: str, group: list[Pid]) -> None:
-        if scheme not in _WIKIDATA_PROPERTY:
+        if scheme == "wikidata":
+            keys = _QID_KEYS.format(values=" ".join(f"wd:{pid.value}" for pid in group))
+        elif (property := _WIKIDATA_PROPERTY.get(scheme)) is not None:
+            keys = _PROPERTY_KEYS.format(
+                values=" ".join(f'"{pid.value}"' for pid in group),
+                property=property,
+            )
+        else:
             logger.debug("no Wikidata property to look %s values up by", scheme)
             return
-        query = _WIKIDATA_QUERY.format(
-            values=" ".join(f'"{pid.value}"' for pid in group),
-            property=_WIKIDATA_PROPERTY[scheme],
-        )
+        query = _WIKIDATA_QUERY.format(keys=keys)
         answer = await client.sparql.query(query)
         rows = answer.results.bindings if answer.results is not None else []
         wanted = {pid.value: pid for pid in group}
@@ -139,7 +186,10 @@ async def _fetch_wikidata(client: WikidataClient, pids: list[Pid]) -> Fetched:
             item = row.get("item")
             if key is None or item is None:
                 continue
-            pid = wanted.get(key.value)
+            value = key.value
+            if scheme == "wikidata":
+                value = value.rsplit("/", 1)[-1]
+            pid = wanted.get(value)
             if pid is None:
                 continue
             by_item.setdefault((pid.value, item.value), []).append(row)
@@ -158,7 +208,12 @@ SPECS: tuple[SourceSpec, ...] = (
         "openaire", KIND, _ORCID, OpenAireClient, _fetch_openaire, openaire.to_record
     ),
     SourceSpec(
-        "openalex", KIND, _ORCID, OpenAlexClient, _fetch_openalex, openalex.to_record
+        "openalex",
+        KIND,
+        _OPENALEX_IDS,
+        OpenAlexClient,
+        _fetch_openalex,
+        openalex.to_record,
     ),
     SourceSpec(
         "wikidata",

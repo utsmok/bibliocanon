@@ -25,6 +25,7 @@ from .model import (
     VenueRef,
     dump,
 )
+from .project import funder_code
 from .rules import (
     ANY_TRUE,
     FusionPolicy,
@@ -36,7 +37,6 @@ from .rules import (
     compare_text,
     custom,
     follows,
-    org_key,
     topic_key,
     union,
     url_key,
@@ -166,8 +166,107 @@ def _family_key(person: PersonRef) -> str:
     return words[-1] if words else ""
 
 
-def _initial(person: PersonRef) -> str:
-    return text_key(person.given or "")[:1]
+#: Common CJK surnames (ut-metadata's ``normalize.CJK_SURNAMES`` plus the
+#: other top-25 Pinyin surnames). Millions of people share one, so surname
+#: plus initial does not identify an author.
+_CJK_SURNAMES = frozenset(
+    {
+        "bao",
+        "bu",
+        "cao",
+        "chan",
+        "chang",
+        "chen",
+        "cheng",
+        "chu",
+        "deng",
+        "dong",
+        "feng",
+        "fu",
+        "gao",
+        "gu",
+        "guo",
+        "han",
+        "hao",
+        "he",
+        "hou",
+        "hu",
+        "hua",
+        "huang",
+        "jia",
+        "jiang",
+        "jie",
+        "jin",
+        "jing",
+        "lei",
+        "li",
+        "liang",
+        "lin",
+        "liu",
+        "lu",
+        "luo",
+        "ma",
+        "mao",
+        "ni",
+        "pan",
+        "peng",
+        "qi",
+        "qian",
+        "qin",
+        "qiu",
+        "ren",
+        "shen",
+        "shi",
+        "song",
+        "su",
+        "sun",
+        "tang",
+        "tian",
+        "wan",
+        "wang",
+        "wei",
+        "wen",
+        "wu",
+        "xiang",
+        "xiao",
+        "xie",
+        "xin",
+        "xu",
+        "yan",
+        "yang",
+        "yao",
+        "ye",
+        "yi",
+        "yin",
+        "ying",
+        "yu",
+        "yuan",
+        "zeng",
+        "zha",
+        "zhan",
+        "zhang",
+        "zhao",
+        "zheng",
+        "zhi",
+        "zhong",
+        "zhou",
+        "zhu",
+        "zhuang",
+        "zou",
+    }
+)
+
+
+def _given_agrees(person: PersonRef, other: PersonRef, *, common_family: bool) -> bool:
+    """Whether the given names support a match.
+
+    Under a common CJK surname the given names decide: they must be present
+    on both sides and equal, because surname and initial match strangers.
+    """
+    mine, theirs = text_key(person.given or ""), text_key(other.given or "")
+    if common_family:
+        return bool(mine and theirs) and mine == theirs
+    return not mine or not theirs or mine[:1] == theirs[:1]
 
 
 def _match_author(
@@ -176,32 +275,45 @@ def _match_author(
     family = _family_key(person)
     if not family:
         return None
-    initial = _initial(person)
+    common_family = family in _CJK_SURNAMES
     candidates = [
         index
         for index, other in enumerate(base)
         if index not in used
         and _family_key(other) == family
-        and (not initial or not _initial(other) or _initial(other) == initial)
+        and _given_agrees(person, other, common_family=common_family)
     ]
     if not candidates:
         return None
     return min(candidates, key=lambda index: abs(index - position))
 
 
+def _same_org_ref(left: OrgRef, right: OrgRef) -> bool:
+    """Whether two references plausibly name one organization."""
+    return (left.ror is not None and left.ror == right.ror) or (
+        left.name is not None
+        and right.name is not None
+        and text_key(left.name) == text_key(right.name)
+    )
+
+
+def _org_merge(known: OrgRef, org: OrgRef) -> OrgRef:
+    """``known`` with the fields ``org`` adds (a later source's ROR id, country)."""
+    return OrgRef(
+        name=known.name or org.name,
+        ror=known.ror or org.ror,
+        country=known.country or org.country,
+    )
+
+
 def _merge_affiliations(target: list[OrgRef], extra: Iterable[OrgRef]) -> list[OrgRef]:
     merged = list(target)
     for org in extra:
-        duplicate = any(
-            (org.ror is not None and org.ror == known.ror)
-            or (
-                org.name is not None
-                and known.name is not None
-                and text_key(org.name) == text_key(known.name)
-            )
-            for known in merged
-        )
-        if not duplicate:
+        for index, known in enumerate(merged):
+            if _same_org_ref(org, known):
+                merged[index] = _org_merge(known, org)
+                break
+        else:
             merged.append(org)
     return merged
 
@@ -255,6 +367,7 @@ def fuse_authors(
         for person in base
     ]
     conflict = ConflictLevel.NONE
+    dissent: list[str] = []
     values: dict[str, Any] = {}
     contributors = [base_record.source]
     for record in ordered:
@@ -264,8 +377,11 @@ def fuse_authors(
         )
         if record is base_record:
             continue
-        if len(authors) != len(base) and conflict is ConflictLevel.NONE:
-            conflict = ConflictLevel.MINOR
+        if len(authors) != len(base):
+            if conflict is ConflictLevel.NONE:
+                conflict = ConflictLevel.MINOR
+            if record.source not in dissent:
+                dissent.append(record.source)
         used: set[int] = set()
         for position, person in enumerate(authors):
             index = _match_author(base, person, position, used)
@@ -284,8 +400,16 @@ def fuse_authors(
     for target, author_claims in zip(base, claims, strict=True):
         if _resolve_orcid(target, author_claims, policy):
             conflict = ConflictLevel.CONFLICT
+            chosen = target.orcid
+            dissent.extend(
+                source for source, orcid, _ in author_claims if orcid != chosen
+            )
     return base, FieldProvenance(
-        strategy=Strategy.UNION, chosen=contributors, values=values, conflict=conflict
+        strategy=Strategy.UNION,
+        chosen=contributors,
+        values=values,
+        conflict=conflict,
+        dissent=list(dict.fromkeys(dissent)),
     )
 
 
@@ -320,9 +444,32 @@ def _funder_keys(funding: Funding) -> set[str]:
     return keys
 
 
+def _funder_codes(funding: Funding) -> set[str]:
+    """The Funder Registry codes of the funder ids, bridging id schemes.
+
+    Crossref names a funder by its FundRef DOI and OpenAlex by its ROR id;
+    :func:`~bibliocanon.project.funder_code` maps both to one code.
+    """
+    codes: set[str] = set()
+    for pid in funding.funder_ids:
+        if pid.scheme == "ror":
+            code = funder_code(ror=pid.value)
+        elif pid.scheme == "doi" and pid.is_fundref:
+            code = funder_code(fundref=pid.value)
+        else:
+            continue
+        if code is not None:
+            codes.add(code)
+    return codes
+
+
 def _same_funder(left: Funding, right: Funding) -> bool:
     left_keys, right_keys = _funder_keys(left), _funder_keys(right)
-    return not left_keys or not right_keys or bool(left_keys & right_keys)
+    if not left_keys or not right_keys:
+        return True
+    return bool(left_keys & right_keys) or bool(
+        _funder_codes(left) & _funder_codes(right)
+    )
 
 
 def fuse_funding(
@@ -454,6 +601,136 @@ class InstitutionSummary(BaseModel):
     """Positions, from zero, of the authors affiliated with :attr:`org`."""
 
 
+def fuse_oa_status(
+    records: Sequence[SourceRecord], policy: FusionPolicy, name: str
+) -> tuple[OaStatus | None, FieldProvenance | None]:
+    """The open access status of the best-ranked source, with one promotion.
+
+    A work whose sources say ``closed`` while a repository serves a free
+    copy is green: the status describes where the work is readable, and the
+    repository copy makes it readable.
+    """
+    ordered = [
+        (record, status)
+        for record in _sorted(records, policy, name)
+        if (status := _facts(record).oa_status) is not None
+    ]
+    if not ordered:
+        return None, None
+    chosen_record, chosen = ordered[0]
+    per_source: dict[str, OaStatus] = {}
+    for record, status in ordered:
+        per_source.setdefault(record.source, status)
+    if chosen is OaStatus.CLOSED and any(
+        location.kind is LocationKind.REPOSITORY
+        and (location.is_oa is True or location.pdf)
+        for record in records
+        for location in _facts(record).locations or []
+    ):
+        chosen = OaStatus.GREEN
+    compared = list(per_source.values())
+    conflict = compare_equal(compared)
+    dissent: list[str] = []
+    if conflict is not ConflictLevel.NONE:
+        dissent = [
+            source
+            for source, status in per_source.items()
+            if source != chosen_record.source
+            and compare_equal([chosen, status]) is not ConflictLevel.NONE
+        ]
+    return chosen, FieldProvenance(
+        strategy=Strategy.AUTHORITY,
+        chosen=[chosen_record.source],
+        values={source: dump(status) for source, status in per_source.items()},
+        conflict=conflict,
+        dissent=dissent,
+    )
+
+
+def fuse_locations(
+    records: Sequence[SourceRecord], policy: FusionPolicy, name: str
+) -> tuple[list[Location] | None, FieldProvenance | None]:
+    """Locations are one URL each: the best-ranked source's values stay, and
+    each later source fills the fields the first left empty. A ``pdf`` flag
+    the first source does not claim is upgraded when a later source serves
+    the full text on the same URL."""
+    merged: dict[str, Location] = {}
+    values: dict[str, Any] = {}
+    contributors: list[str] = []
+    for record in _sorted(records, policy, name):
+        items = _facts(record).locations or []
+        if not items:
+            continue
+        values.setdefault(record.source, [dump(item) for item in items])
+        added = False
+        for item in items:
+            key = location_key(item)
+            known = merged.get(key)
+            if known is None:
+                merged[key] = item.model_copy(update={"sources": [record.source]})
+                added = True
+                continue
+            update: dict[str, Any] = {}
+            for field in Location.model_fields:
+                if field == "sources":
+                    continue
+                current, other = getattr(known, field), getattr(item, field)
+                if field == "pdf":
+                    if not current and other:
+                        update[field] = True
+                elif (current is None or current == []) and other not in (None, []):
+                    update[field] = other
+            sources = known.sources
+            if record.source not in sources:
+                sources = [*sources, record.source]
+                update["sources"] = sources
+            merged[key] = known.model_copy(update=update) if update else known
+        if added or record.source not in contributors:
+            contributors.append(record.source)
+    if not merged:
+        return None, None
+    return list(merged.values()), FieldProvenance(
+        strategy=Strategy.UNION, chosen=list(dict.fromkeys(contributors)), values=values
+    )
+
+
+def fuse_references(
+    records: Sequence[SourceRecord], policy: FusionPolicy, name: str
+) -> tuple[list[WorkRef] | None, FieldProvenance | None]:
+    """References are one DOI (else first identifier, else text) each, with
+    one exception: a source that gives only OpenAlex work ids, as OpenAlex's
+    own ``referenced_works`` does, is dropped when a DOI-bearing source lists
+    references too. The W ids name the same cited works and can never be
+    matched to their DOIs, so keeping them would double every reference."""
+    merged: dict[Hashable, WorkRef] = {}
+    values: dict[str, Any] = {}
+    contributors: list[str] = []
+    for record in _sorted(records, policy, name):
+        items = _facts(record).references or []
+        if not items:
+            continue
+        values.setdefault(record.source, [dump(item) for item in items])
+        added = False
+        for item in items:
+            key = work_ref_key(item)
+            if key not in merged:
+                merged[key] = item.model_copy(update={"sources": [record.source]})
+                added = True
+        if added or record.source not in contributors:
+            contributors.append(record.source)
+    if not merged:
+        return None, None
+    if any(ref.doi for ref in merged.values()):
+        merged = {
+            key: ref
+            for key, ref in merged.items()
+            if ref.doi or not any(pid.scheme == "openalex" for pid in ref.ids)
+        }
+    return list(merged.values()), FieldProvenance(
+        strategy=Strategy.UNION, chosen=list(dict.fromkeys(contributors)), values=values
+    )
+
+
 class WorkCore(BaseModel):
     """Fields that fusion chooses or merges across sources; every field is optional."""
 
@@ -486,11 +763,17 @@ class WorkCore(BaseModel):
     """Free keywords, as each source writes them."""
     topics: Annotated[list[Topic] | None, union(topic_key)] = None
     """Terms from controlled schemes: OpenAlex topics, MeSH headings, SDGs, fields of science."""
-    locations: Annotated[list[Location] | None, union(location_key)] = None
+    locations: Annotated[
+        list[Location] | None, custom(Strategy.UNION, fuse_locations)
+    ] = None
     is_oa: Annotated[bool | None, ANY_TRUE] = None
     """Whether any source finds the work free to read."""
-    oa_status: Annotated[OaStatus | None, authority(compare_equal)] = None
-    references: Annotated[list[WorkRef] | None, union(work_ref_key)] = None
+    oa_status: Annotated[
+        OaStatus | None, custom(Strategy.AUTHORITY, fuse_oa_status)
+    ] = None
+    references: Annotated[
+        list[WorkRef] | None, custom(Strategy.UNION, fuse_references)
+    ] = None
     """The works this work cites."""
     cited_by: Annotated[list[WorkRef] | None, union(work_ref_key)] = None
     """The works that cite this work, from sources that list citations."""
@@ -531,7 +814,10 @@ class Work(WorkCore, Canonical):
         "mag",
         "oai",
     )
-    UNIQUE: ClassVar[frozenset[str]] = frozenset({"pmid"})
+    UNIQUE: ClassVar[frozenset[str]] = frozenset({"doi", "pmid"})
+    """A DOI or PMID names one work, so records carrying different values of
+    either stay in separate clusters (OpenCitations Meta rows fold a preprint
+    and a republication into one row; those DOIs come over as links)."""
     kind: Literal[EntityKind.WORK] = EntityKind.WORK
     metrics: dict[str, SourceMetrics] = {}
     """Per-source counts and statuses, keyed by source."""
@@ -539,18 +825,25 @@ class Work(WorkCore, Canonical):
     @computed_field
     @property
     def institutions(self) -> list[InstitutionSummary]:
-        """Every organization in the authors' affiliations, with the authors it holds."""
-        found: dict[Hashable, InstitutionSummary] = {}
+        """Every organization in the authors' affiliations, with the authors it holds.
+
+        A ROR id decides, and a name-only twin of a ROR-bearing organization
+        joins it, with its own fields filling the gaps."""
+        summaries: list[InstitutionSummary] = []
         for position, author in enumerate(self.authors or []):
             for org in author.affiliations:
-                summary = found.setdefault(
-                    org_key(org), InstitutionSummary(org=org, authors=[])
-                )
-                if summary.org.ror is None and org.ror is not None:
-                    summary.org = org
-                if position not in summary.authors:
-                    summary.authors.append(position)
-        return list(found.values())
+                found = None
+                for summary in summaries:
+                    if _same_org_ref(org, summary.org):
+                        found = summary
+                        break
+                if found is None:
+                    summaries.append(InstitutionSummary(org=org, authors=[position]))
+                    continue
+                found.org = _org_merge(found.org, org)
+                if position not in found.authors:
+                    found.authors.append(position)
+        return summaries
 
 
 __all__ = [
@@ -572,4 +865,7 @@ __all__ = [
     "WorkRef",
     "fuse_funding",
     "fuse_licenses",
+    "fuse_locations",
+    "fuse_oa_status",
+    "fuse_references",
 ]

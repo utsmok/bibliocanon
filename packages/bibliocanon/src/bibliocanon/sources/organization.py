@@ -29,9 +29,9 @@ KIND = EntityKind.ORGANIZATION
 
 _ROR = frozenset({"ror", "fundref", "isni", "grid"})
 _FUNDREF = frozenset({"fundref"})
-_OPENALEX = frozenset({"ror", "fundref"})
+_OPENALEX = frozenset({"ror", "fundref", "openalex"})
 _OPENAIRE = frozenset({"ror"})
-_WIKIDATA = frozenset({"ror"})
+_WIKIDATA = frozenset({"ror", "wikidata"})
 
 _WIKIDATA_CHUNK = 100
 """ROR ids per SPARQL ``VALUES`` clause; Wikidata handles far more, but a
@@ -51,6 +51,24 @@ SELECT ?ror ?item ?itemLabel ?official ?short ?country ?isni ?grid ?fundref ?lei
   OPTIONAL {{ ?item wdt:P856 ?website }}
   OPTIONAL {{ ?item wdt:P625 ?coord . BIND(geof:latitude(?coord) AS ?lat) BIND(geof:longitude(?coord) AS ?lng) }}
   OPTIONAL {{ ?item wdt:P17 ?c . ?c wdt:P297 ?country }}
+  SERVICE wikibase:label {{ bd:serviceParam wikibase:language "en". }}
+}}
+"""
+
+_QID_SPARQL = """
+SELECT ?ror ?item ?itemLabel ?official ?short ?country ?isni ?grid ?fundref ?lei ?inception ?website ?lat ?lng WHERE {{
+  VALUES ?item {{ {values} }}
+  OPTIONAL {{ ?item wdt:P6782 ?ror }}
+  OPTIONAL {{ ?item wdt:P1448 ?official }}
+  OPTIONAL {{ ?item wdt:P1813 ?short }}
+  OPTIONAL {{ ?item wdt:P17 ?c . ?c wdt:P297 ?country }}
+  OPTIONAL {{ ?item wdt:P213 ?isni }}
+  OPTIONAL {{ ?item wdt:P2427 ?grid }}
+  OPTIONAL {{ ?item wdt:P3153 ?fundref }}
+  OPTIONAL {{ ?item wdt:P1278 ?lei }}
+  OPTIONAL {{ ?item wdt:P571 ?inception }}
+  OPTIONAL {{ ?item wdt:P856 ?website }}
+  OPTIONAL {{ ?item wdt:P625 ?coord . BIND(geof:latitude(?coord) AS ?lat) BIND(geof:longitude(?coord) AS ?lng) }}
   SERVICE wikibase:label {{ bd:serviceParam wikibase:language "en". }}
 }}
 """
@@ -89,7 +107,8 @@ async def _fetch_crossref(client: CrossrefClient, pids: list[Pid]) -> Fetched:
 
 
 async def _fetch_openalex(client: OpenAlexClient, pids: list[Pid]) -> Fetched:
-    """Institutions in batched requests by ROR; funders one Funder DOI each.
+    """Institutions in batched requests by ROR and OpenAlex id; funders one
+    Funder DOI each.
 
     OpenAlex has no ``doi`` filter on the funders route, so funder lookups
     cannot share the batch helper; the single-entity path is free of charge.
@@ -97,11 +116,20 @@ async def _fetch_openalex(client: OpenAlexClient, pids: list[Pid]) -> Fetched:
     result = Fetched()
     ror_pids = [pid for pid in pids if scheme_of(pid) == "ror"]
     fundref_pids = [pid for pid in pids if scheme_of(pid) == "fundref"]
+    openalex_pids = [pid for pid in pids if pid.scheme == "openalex"]
     if ror_pids:
         fetched = await batch(
             lambda values: client.institutions.batch_get(values, field="ror"),
             ror_pids,
             _ror_pid,
+        )
+        result.found.update(fetched.found)
+        result.errors.update(fetched.errors)
+    if openalex_pids:
+        fetched = await batch(
+            lambda values: client.institutions.batch_get(values, field="id"),
+            openalex_pids,
+            lambda raw: Pid.of("openalex", raw),
         )
         result.found.update(fetched.found)
         result.errors.update(fetched.errors)
@@ -141,44 +169,79 @@ def _row_key(raw: dict[str, Any]) -> str | None:
     return value or None
 
 
-async def _fetch_wikidata(client: WikidataClient, pids: list[Pid]) -> Fetched:
-    """Chunk the ROR ids into SPARQL ``VALUES`` queries and key rows by ROR id."""
+async def _sparql_rows(
+    client: WikidataClient, query: str
+) -> tuple[dict[str, dict[str, Any]], dict[str, str]]:
+    """Run one chunk query and return the rows keyed by their answer key
+    (the ROR id for the ROR query, the QID for the QID query) plus, for each
+    row, the QID the row's item carries."""
+    result = await client.sparql.query(query)
+    merged: dict[str, dict[str, Any]] = {}
+    qids: dict[str, str] = {}
+    # One item per SPARQL row per fundref binding (?fundref is not
+    # aggregated), so rows for the same organization are merged; the plain
+    # ``fundref`` value is widened to a list first.
+    for plain in result.rows():
+        raw: dict[str, Any] = dict(plain)
+        item = raw.get("item") or ""
+        qid = item.rpartition("/")[2]
+        if qid:
+            raw["item"] = qid
+        fundref = raw.get("fundref")
+        if fundref is not None:
+            raw["fundref"] = fundref if isinstance(fundref, list) else [fundref]
+        key = _row_key(raw) or (qid or None)
+        if key is None or not qid:
+            continue
+        qids[key] = qid
+        first = merged.setdefault(key, raw)
+        if first is not raw:
+            for row_key, value in raw.items():
+                if row_key == "fundref":
+                    first[row_key] = sorted(
+                        {*first.get(row_key, []), *value},
+                        key=str,
+                    )
+                elif not first.get(row_key):
+                    first[row_key] = value
+    return merged, qids
 
-    async def call(values: list[str]) -> dict[str, Any]:
-        query = _SPARQL.format(values=" ".join(f'"{value}"' for value in values))
-        result = await client.sparql.query(query)
-        # One item per SPARQL row per fundref binding (?fundref is not
-        # aggregated), so rows for the same organization are merged; the
-        # plain ``fundref`` value is widened to a list first.
-        merged: dict[str, dict[str, Any]] = {}
-        for plain in result.rows():
-            raw: dict[str, Any] = dict(plain)
-            item = raw.get("item") or ""
-            qid = item.rpartition("/")[2]
-            if qid:
-                raw["item"] = qid
-            fundref = raw.get("fundref")
-            if fundref is not None:
-                raw["fundref"] = fundref if isinstance(fundref, list) else [fundref]
-            ror_id = _row_key(raw)
-            if ror_id is None:
-                continue
-            first = merged.setdefault(ror_id, raw)
-            if first is not raw:
-                for key, value in raw.items():
-                    if key == "fundref":
-                        first[key] = sorted(
-                            {*first.get(key, []), *value},
-                            key=str,
-                        )
-                    elif not first.get(key):
-                        first[key] = value
+
+async def _fetch_wikidata(client: WikidataClient, pids: list[Pid]) -> Fetched:
+    """Chunk the ROR ids and QIDs into SPARQL ``VALUES`` queries.
+
+    ROR-id rows key on the ROR id, QID rows on the QID; an item that binds
+    no ROR id answers only the QID query, and the adapter needs the ROR
+    id, so rows without one are no answer.
+    """
+
+    async def call(query: str, *, by_qid: bool = False) -> dict[str, Any]:
+        merged, qids = await _sparql_rows(client, query)
+        if by_qid:
+            # The QID query's rows still key on the ROR id; answers map back
+            # to the asked QID instead.
+            return {
+                qids.get(key, key): row for key, row in merged.items() if key in qids
+            }
         return merged
 
     fetched = Fetched()
-    for start in range(0, len(pids), _WIKIDATA_CHUNK):
-        chunk = pids[start : start + _WIKIDATA_CHUNK]
-        answers = await batch(call, chunk, _ror_pid)
+    ror_pids = [pid for pid in pids if scheme_of(pid) == "ror"]
+    qid_pids = [pid for pid in pids if pid.scheme == "wikidata"]
+    for start in range(0, len(ror_pids), _WIKIDATA_CHUNK):
+        chunk = ror_pids[start : start + _WIKIDATA_CHUNK]
+        query = _SPARQL.format(values=" ".join(f'"{pid.value}"' for pid in chunk))
+        answers = await batch(lambda values, query=query: call(query), chunk, _ror_pid)
+        fetched.found.update(answers.found)
+        fetched.errors.update(answers.errors)
+    for start in range(0, len(qid_pids), _WIKIDATA_CHUNK):
+        chunk = qid_pids[start : start + _WIKIDATA_CHUNK]
+        query = _QID_SPARQL.format(values=" ".join(f"wd:{pid.value}" for pid in chunk))
+        answers = await batch(
+            lambda values, query=query: call(query, by_qid=True),
+            chunk,
+            lambda raw: Pid.of("wikidata", raw),
+        )
         fetched.found.update(answers.found)
         fetched.errors.update(answers.errors)
     return fetched

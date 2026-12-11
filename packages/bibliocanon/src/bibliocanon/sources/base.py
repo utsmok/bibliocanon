@@ -80,20 +80,27 @@ async def batch(
     return result
 
 
+PER_PID_CONCURRENCY = 8
+"""Requests one ``per_pid`` fetch may run at the same time."""
+
+
 async def per_pid(
     call: Callable[[Pid], Awaitable[list[Any]]], pids: list[Pid]
 ) -> Fetched:
-    """Fetch ``pids`` one request each, concurrently; "not found" is no answer, not an error."""
+    """Fetch ``pids`` one request each, up to :data:`PER_PID_CONCURRENCY` at
+    a time; "not found" is no answer, not an error."""
     result = Fetched()
+    gate = asyncio.Semaphore(PER_PID_CONCURRENCY)
 
     async def one(pid: Pid) -> None:
-        try:
-            models = await call(pid)
-        except NotFoundError:
-            return
-        except Exception as error:  # noqa: BLE001
-            result.errors[pid] = error
-            return
+        async with gate:
+            try:
+                models = await call(pid)
+            except NotFoundError:
+                return
+            except Exception as error:  # noqa: BLE001
+                result.errors[pid] = error
+                return
         if models:
             result.found[pid] = models
 
@@ -105,6 +112,7 @@ __all__ = [
     "Adapter",
     "Fetched",
     "Fetcher",
+    "PER_PID_CONCURRENCY",
     "SourceSpec",
     "batch",
     "per_pid",

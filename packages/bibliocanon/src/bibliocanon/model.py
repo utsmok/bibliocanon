@@ -404,6 +404,25 @@ class DuplicateCandidate(BaseModel):
     """The match rule that fired, such as ``title+year+first_author``."""
 
 
+class CardinalityWarning(BaseModel):
+    """One source gave several records for one entity.
+
+    Two or three records merge: their values and metrics combine. More than
+    three do not, because a split that large usually means the source lists
+    several entities under one identifier; only the first record of the
+    source donates values. Every record id is listed either way, so a
+    comparison panel can expand them.
+    """
+
+    source: str
+    count: int
+    """How many records ``source`` contributed to the cluster."""
+    record_ids: list[str]
+    """Every record id of ``source``, in cluster order."""
+    merged: bool
+    """``False`` when ``count`` exceeds three and only the first record donates values."""
+
+
 class Facts(BaseModel):
     """What one source record says about one entity.
 
@@ -442,6 +461,8 @@ class Canonical(BaseModel):
     records: dict[str, list[str]] = {}
     """The record ids each source contributed, keyed by source."""
     provenance: dict[str, FieldProvenance] = {}
+    warnings: list[CardinalityWarning] = []
+    """One entry per source that gave several records for this entity."""
     identity_conflicts: list[IdentityConflict] = []
     possible_duplicates: list[DuplicateCandidate] = []
 
@@ -479,6 +500,7 @@ def dump(value: Any) -> Any:
 __all__ = [
     "Affiliation",
     "Amount",
+    "CardinalityWarning",
     "Canonical",
     "Claim",
     "ClusterLink",

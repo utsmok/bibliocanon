@@ -31,21 +31,22 @@ class OaiSettings(BaseApiSettings):
 
 
 class _StoreCapture:
-    """Stores every harvest response and matches records to the response that carried them."""
+    """Stores every harvest response and hands out the id of the latest one."""
 
     def __init__(self, store: Store) -> None:
         self.store = store
-        self.bodies: list[tuple[int, str]] = []
+        self.ids: list[int] = []
 
     def __call__(self, response: httpx.Response) -> None:
-        response_id = self.store.add_response(SOURCE, response)
-        if response.is_success:
-            self.bodies.append((response_id, response.text.lower()))
+        self.ids.append(self.store.add_response(SOURCE, response))
 
-    def response_for(self, record_id: str) -> int | None:
-        """The id of the first successful response whose body has ``record_id``."""
-        needle = record_id.lower()
-        return next((rid for rid, body in self.bodies if needle in body), None)
+    def latest(self) -> int | None:
+        """The id of the response that produced the page being walked."""
+        return self.ids[-1] if self.ids else None
+
+    def first(self) -> int | None:
+        """The id of the ``Identify`` response."""
+        return self.ids[0] if self.ids else None
 
 
 def _client(endpoint: str) -> BaseApiClient:
@@ -95,13 +96,6 @@ async def harvest(
     """
     capture = _StoreCapture(store) if store is not None else None
 
-    def finish(built: list[SourceRecord]) -> list[SourceRecord]:
-        if capture is None:
-            return built
-        for record in built:
-            record.response_id = capture.response_for(record.record_id)
-        return built
-
     records: list[SourceRecord] = []
     async with _client(endpoint) as client:
         if capture is not None:
@@ -109,27 +103,32 @@ async def harvest(
         resource = OaiPmhResource(client, endpoint=endpoint)
         fetched_at = datetime.now(UTC)
         identify = await resource.identify()
-        records.append(oai_venue(identify, endpoint=endpoint, fetched_at=fetched_at))
+        venue = oai_venue(identify, endpoint=endpoint, fetched_at=fetched_at)
+        venue.response_id = capture.first() if capture is not None else None
+        records.append(venue)
         repository = (
             identify.identify.repository_name if identify.identify is not None else None
         )
         taken = 0
+        # ``limit`` is enforced here, not in the walker: deleted records cost
+        # a page upstream but must not count toward the live-record limit.
         async for page in resource.iterate_pages(
             "ListRecords",
             metadata_prefix=metadata_prefix,
             from_=from_date,
             until=until,
             oai_set=set_spec,
-            limit=limit,
         ):
+            response_id = capture.latest() if capture is not None else None
             for item in page.records:
-                if limit is not None and taken >= limit:
-                    return finish(records)
                 work = _work_record(item, fetched_at, repository)
                 if work is not None:
+                    work.response_id = response_id
                     records.append(work)
                     taken += 1
-    return finish(records)
+                if limit is not None and taken >= limit:
+                    return records
+    return records
 
 
 async def get_records(endpoint: str, identifiers: list[str]) -> list[SourceRecord]:

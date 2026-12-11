@@ -12,6 +12,7 @@ from .model import Canonical, EntityKind, Facts, Topic
 from .rules import (
     ANY_TRUE,
     authority,
+    compare_coords,
     compare_equal,
     compare_labels,
     compare_urls,
@@ -99,8 +100,8 @@ class OrganizationCore(BaseModel):
     city: Annotated[str | None, authority(compare_labels)] = None
     region: Annotated[str | None, authority(compare_labels)] = None
     """The state or province, as the source spells it (``Overijssel``)."""
-    latitude: Annotated[float | None, authority(compare_equal)] = None
-    longitude: Annotated[float | None, authority(compare_equal)] = None
+    latitude: Annotated[float | None, authority(compare_coords)] = None
+    longitude: Annotated[float | None, authority(compare_coords)] = None
     domains: Annotated[list[str] | None, union(text_key)] = None
     """The internet domains of the organization's own web addresses (``utwente.nl``)."""
     topics: Annotated[list[Topic] | None, union(topic_key)] = None

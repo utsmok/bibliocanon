@@ -93,7 +93,7 @@ def to_record(
 ) -> SourceRecord:
     """Map one NSF award to a :class:`SourceRecord`."""
     start, end = dates(
-        _date(model.amendment_date or model.start_date), _date(model.exp_date)
+        _date(model.start_date or model.amendment_date), _date(model.exp_date)
     )
     facts = ProjectFacts(
         title=clean_text(model.title),

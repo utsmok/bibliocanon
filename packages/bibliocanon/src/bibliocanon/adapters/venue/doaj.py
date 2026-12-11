@@ -85,12 +85,19 @@ def _topics(journal: Journal) -> list[Topic] | None:
 
 
 def _licenses(journal: Journal) -> list[License] | None:
-    """The journal licenses, deduplicated by family."""
+    """The journal licenses, deduplicated by family, version kept when stated.
+
+    A license entry names the family (``CC BY``) and links the versioned
+    text; the URL maps to the SPDX id, so the version survives.
+    """
     licenses: dict[str, License] = {}
     for entry in journal.bibjson.license:
-        license = license_of(entry.type or entry.url)
-        if license is not None:
-            licenses.setdefault(license.key, license)
+        mapped = license_of(entry.url)
+        if mapped is None or mapped.spdx is None:
+            typed = license_of(entry.type)
+            mapped = typed if mapped is None else (typed or mapped)
+        if mapped is not None:
+            licenses.setdefault(mapped.key, mapped)
     return list(licenses.values()) or None
 
 
@@ -123,6 +130,7 @@ def doaj_venue(
         ),
         seal=model.admin.sealed if model.admin is not None else None,
         apc=_apc(model),
+        has_apc=model.bibjson.apc.has_apc if model.bibjson.apc else None,
         apc_prices=_apc_prices(model),
         licenses=_licenses(model),
         topics=_topics(model),

@@ -127,7 +127,7 @@ def test_article_folds_the_arxiv_preprint_into_versions() -> None:
     assert facts.funding[0].funder_ids == []
 
     assert metrics.cited_by_count == 724
-    assert metrics.oa_status == "open"
+    assert metrics.oa_status == "gold"
 
 
 def test_zenodo_concept_product_picks_the_first_instance_doi() -> None:
@@ -174,7 +174,8 @@ def test_zenodo_concept_product_picks_the_first_instance_doi() -> None:
 
     assert facts.funding is None
     assert metrics.cited_by_count == 0
-    assert metrics.oa_status == "open"
+    # Zenodo gives no open access color, so metrics keep no oa_status label.
+    assert metrics.oa_status is None
 
 
 def test_subjects_become_keywords_and_scheme_topics() -> None:
@@ -331,3 +332,24 @@ def test_semicolon_joined_keywords_split() -> None:
         "Scholarly communication",
         "plain keyword",
     ]
+
+
+def test_unknown_access_right_is_not_closed() -> None:
+    # UNKNOWN, UNDETERMINED, and NOT AVAILABLE carry no verdict; mapping
+    # them to CLOSED would hide works that might be open.
+    unknown = _product(bestAccessRight={"label": "UNKNOWN", "code": "c_abf2"})
+    facts = facts_of(unknown)
+    assert facts.oa_status is None
+    assert facts.is_oa is None
+    assert facts.metrics is not None
+    assert facts.metrics.access_right == "unknown"
+    assert facts.metrics.oa_status is None
+
+
+def test_metrics_keep_the_open_access_color() -> None:
+    record = _product(
+        bestAccessRight={"label": "OPEN", "code": "c_abf2"}, openAccessColor="green"
+    )
+    metrics = metrics_of(record)
+    assert metrics.access_right == "open"
+    assert metrics.oa_status == "green"

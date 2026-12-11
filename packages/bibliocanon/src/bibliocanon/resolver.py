@@ -122,6 +122,12 @@ class _Capture:
         needle = pid.value.lower()
         return next((rid for rid, body in self.bodies if needle in body), None)
 
+    def response_ids_for(self, pid: Pid) -> list[int]:
+        """The response ids to attach to one pid's ask row: the response that
+        answered it, or every response of the source when no body names it."""
+        found = self.response_for(pid)
+        return [found] if found is not None else list(self.ids)
+
 
 class Resolver:
     """Ask several sources for identifiers of one entity kind, cluster, and fuse.
@@ -215,7 +221,9 @@ class Resolver:
         now = datetime.now(UTC)
         cached: dict[Pid, StoredAsk] = {}
         for pid in pids:
-            stored = self._store.latest_ask(spec.name, pid.scheme, pid.value)
+            stored = self._store.latest_ask(
+                spec.name, pid.scheme, pid.value, entity=str(self.kind)
+            )
             if (
                 stored is not None
                 and stored.outcome != "failed"
@@ -264,22 +272,26 @@ class Resolver:
         answered: dict[Pid, list[str]],
         round_no: int,
     ) -> None:
-        agencies = await self._agencies(pids)
         plan = {
             spec.name: [
-                pid
-                for pid in self._wanted(spec, pids, agencies)
-                if pid not in asked[spec.name]
+                pid for pid in pids if spec.wants(pid) and pid not in asked[spec.name]
             ]
             for spec in self._specs
         }
         cached_plans = {
             spec.name: self._cached(spec, plan[spec.name]) for spec in self._specs
         }
-        fresh_plans = {
+        candidates = {
             spec.name: [
                 pid for pid in plan[spec.name] if pid not in cached_plans[spec.name]
             ]
+            for spec in self._specs
+        }
+        agencies = await self._agencies(
+            [pid for pids_ in candidates.values() for pid in pids_]
+        )
+        fresh_plans = {
+            spec.name: self._wanted(spec, candidates[spec.name], agencies)
             for spec in self._specs
         }
         outcomes = await asyncio.gather(
@@ -301,10 +313,18 @@ class Resolver:
                     failure = SourceFailure.of(spec.name, error)
                     failures.setdefault(pid, []).append(failure)
                     ask_failures.append(failure)
-                    self._persist(spec, pid, "failed", [], capture.ids, started_at)
+                    self._persist(
+                        spec,
+                        pid,
+                        "failed",
+                        [],
+                        capture.ids,
+                        started_at,
+                    )
                     continue
                 answered.setdefault(pid, []).append(spec.name)
                 triples: list[tuple[str, str, str]] = []
+                adapted_failed = False
                 for model in fetched.found.get(pid, []):
                     record = self._adapt(
                         spec, model, fetched_at, capture.response_for(pid)
@@ -312,20 +332,40 @@ class Resolver:
                     if isinstance(record, SourceFailure):
                         failures.setdefault(pid, []).append(record)
                         ask_failures.append(record)
-                    elif record.kind is self.kind and record.key not in seen:
-                        seen.add(record.key)
-                        records.append(record)
+                        adapted_failed = True
+                    elif record.kind is self.kind:
                         triples.append(
                             (record.source, str(record.kind), record.record_id)
                         )
+                        if record.key not in seen:
+                            seen.add(record.key)
+                            records.append(record)
                 if triples:
                     found[f"{pid.scheme}:{pid.value}"] = [
                         f"{source}:{record_id}" for source, _, record_id in triples
                     ]
-                    self._persist(spec, pid, "found", triples, capture.ids, started_at)
+                    self._persist(
+                        spec,
+                        pid,
+                        "found",
+                        triples,
+                        capture.response_ids_for(pid),
+                        started_at,
+                    )
+                elif adapted_failed:
+                    # The source answered, but its adapter broke; a retry may
+                    # succeed, so this is a failure, never a cached absence.
+                    self._persist(spec, pid, "failed", [], capture.ids, started_at)
                 else:
                     ask_not_found.append(pid)
-                    self._persist(spec, pid, "not_found", [], capture.ids, started_at)
+                    self._persist(
+                        spec,
+                        pid,
+                        "not_found",
+                        [],
+                        capture.response_ids_for(pid),
+                        started_at,
+                    )
             if fresh or capture.ids:
                 self._record_ask(
                     Ask(
@@ -368,7 +408,12 @@ class Resolver:
         response_ids: list[int],
         asked_at: datetime,
     ) -> None:
-        """Store the outcome of one fresh ask of ``spec`` for ``pid``."""
+        """Store the outcome of one fresh ask of ``spec`` for ``pid``.
+
+        The row is written without committing: the store commits once the
+        records it names are added, so a cache can never name missing
+        records (see :meth:`_collect`).
+        """
         if self._store is None:
             return
         self._store.add_ask(
@@ -380,6 +425,7 @@ class Resolver:
             record_keys=record_keys,
             response_ids=list(response_ids),
             asked_at=asked_at,
+            commit=False,
         )
 
     def _apply_cached(
@@ -425,7 +471,10 @@ class Resolver:
             await self._round(pending, asked, records, failures, answered, round_no)
             pending = self._expansion(records, requested, asked)
         if self._store is not None:
+            # One commit for every response, ask row, and record of this run:
+            # the asks land together with the records they name.
             self._store.add_records(records)
+            self._store.commit()
         return failures, answered
 
     async def enrich(self, records: Iterable[SourceRecord]) -> list[AnyEntity]:
@@ -506,4 +555,4 @@ class Resolver:
             return SourceFailure.of(spec.name, error)
 
 
-__all__ = ["Resolution", "Resolver", "SourceFailure"]
+__all__ = ["Ask", "Resolution", "Resolver", "SourceFailure"]

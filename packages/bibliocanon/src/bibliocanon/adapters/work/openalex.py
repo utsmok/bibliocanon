@@ -136,10 +136,13 @@ def _dates(work: Work) -> tuple[PartialDate | None, PartialDate | None]:
 
 
 def _venue(location: OpenAlexLocation | None) -> VenueRef | None:
+    """The venue a location names: a repository host keeps its ISSNs but not
+    its name, because "Zenodo" or "arXiv" is where the copy sits, not where
+    the work was published."""
     if location is None or location.source is None:
         return None
     source = location.source
-    name = clean_text(source.display_name)
+    name = None if source.type == "repository" else clean_text(source.display_name)
     issns = [
         pid.value for raw in source.issn if (pid := Pid.of("issn", raw)) is not None
     ]
@@ -254,20 +257,27 @@ def _licenses(work: Work) -> list[License] | None:
 
 
 def _funding(work: Work) -> list[Funding] | None:
-    if not work.awards:
-        return None
+    """One funding per funder award; funders without an award still count.
+
+    A dataset can list its funders but no award ids; dropping the funders
+    because ``awards`` is empty would lose them.
+    """
     rors: dict[str, str | None] = {
         funder.id or "": funder.ror for funder in work.funders
     }
     funding: list[Funding] = []
     seen: set[tuple[str | None, str]] = set()
+    attached: set[str] = set()
     for award in work.awards:
         key = award_key(award.funder_award_id)
         funder = (key, award.funder_id or "")
         if funder in seen:
             continue
         seen.add(funder)
-        ror = Pid.of("ror", rors.get(award.funder_id or ""))
+        ror_value = rors.get(award.funder_id or "")
+        ror = Pid.of("ror", ror_value) if ror_value else None
+        if ror is not None:
+            attached.add(str(ror))
         funding.append(
             Funding(
                 funder_name=clean_text(award.funder_display_name),
@@ -275,6 +285,12 @@ def _funding(work: Work) -> list[Funding] | None:
                 award=award.funder_award_id if key is not None else None,
             )
         )
+    for funder in work.funders:
+        pid = Pid.of("ror", funder.ror)
+        if pid is None or str(pid) in attached:
+            continue
+        attached.add(str(pid))
+        funding.append(Funding(funder_ids=[pid]))
     return funding or None
 
 

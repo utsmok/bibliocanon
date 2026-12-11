@@ -71,6 +71,9 @@ class VenueCore(BaseModel):
     """A quality seal a source grants, such as the DOAJ Seal."""
     apc: Annotated[Amount | None, authority(compare_amounts)] = None
     """The article processing charge; zero for a journal without charges."""
+    has_apc: Annotated[bool | None, authority(compare_equal)] = None
+    """Whether the venue charges an APC: ``False`` is a diamond journal, and
+    ``None`` leaves the model unknown (DOAJ states it, other sources do not)."""
     apc_prices: Annotated[list[Amount] | None, union()] = None
     """Every listed APC price in its own currency."""
     licenses: Annotated[list[License] | None, union(_license_key)] = None
@@ -128,12 +131,15 @@ class Venue(VenueCore, Canonical):
     @computed_field
     @property
     def oa_model(self) -> str | None:
-        """The open access model: ``diamond`` without charges, ``gold`` with them."""
+        """The open access model: ``diamond`` without charges, ``gold`` with
+        them, ``open`` when a source says OA but no source states charges."""
         if self.open_access is not True:
             return None
-        if self.apc is not None and self.apc.value == 0:
+        if self.has_apc is False or (self.apc is not None and self.apc.value == 0):
             return "diamond"
-        return "gold"
+        if self.has_apc is True or self.apc is not None:
+            return "gold"
+        return "open"
 
 
 __all__ = ["Venue", "VenueCore", "VenueFacts", "VenueMetrics", "VenueType"]

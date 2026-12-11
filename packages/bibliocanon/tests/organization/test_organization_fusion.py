@@ -7,8 +7,8 @@ from pathlib import Path
 
 from bibliocanon.adapters.organization import crossref, openalex, ror
 from bibliocanon.fusion import fuse
-from bibliocanon.model import LinkKind
-from bibliocanon.organization import Organization
+from bibliocanon.model import Link, LinkKind, Pid
+from bibliocanon.organization import Organization, OrganizationFacts
 from bibliocanon.record import SourceRecord
 from bibliofabric.crossref.models import Funder
 from bibliofabric.openalex.models import Funder as OpenAlexFunder
@@ -89,3 +89,30 @@ def test_withdrawn_ror_never_merges_into_its_successor() -> None:
         for link in withdrawn.links
         if link.pid.value == "03artm726"
     ] == [(LinkKind.VERSION, ["successor"], "ror:03artm726")]
+
+
+def test_rounded_coordinates_merge_into_one_place() -> None:
+    links = [Link(kind=LinkKind.SAME, pid=Pid(scheme="ror", value="04jsz6e67"))]
+    records = [
+        SourceRecord(
+            source="ror",
+            record_id="04jsz6e67",
+            fetched_at=FETCHED_AT,
+            links=links,
+            facts=OrganizationFacts(
+                latitude=52.239278, longitude=6.854492, country="NL"
+            ),
+        ),
+        SourceRecord(
+            source="wikidata",
+            record_id="Q11739",
+            fetched_at=FETCHED_AT,
+            links=links,
+            facts=OrganizationFacts(latitude=52.24, longitude=6.87, country="NL"),
+        ),
+    ]
+    entities = [entity for entity in fuse(records) if isinstance(entity, Organization)]
+    assert len(entities) == 1
+    assert entities[0].latitude == 52.239278
+    assert entities[0].longitude == 6.854492
+    assert entities[0].warnings == []

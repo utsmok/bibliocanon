@@ -173,15 +173,6 @@ def _org(affiliation: Affiliation) -> OrgRef | None:
     return OrgRef(name=name, ror=ror.value if ror is not None else None)
 
 
-def _licenses(work: Work) -> list[License] | None:
-    licenses: dict[str, License] = {}
-    for entry in work.license:
-        license = license_of(entry.url)
-        if license is not None:
-            licenses.setdefault(license.key, license)
-    return list(licenses.values()) or None
-
-
 def _funding(work: Work) -> list[Funding] | None:
     funding: dict[tuple[str | None, str | None], Funding] = {}
     for funder in work.funder:

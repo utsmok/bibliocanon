@@ -304,3 +304,27 @@ def test_publisher_is_the_lineage_root() -> None:
 )
 def test_record_ids(name: str, record_id: str) -> None:
     assert record(name).record_id == record_id
+
+
+def test_funders_survive_empty_awards() -> None:
+    payload = json.loads((FIXTURES / "adma.201806590.json").read_text())
+    payload["awards"] = []
+    facts = to_record(Work.model_validate(payload), fetched_at=FETCHED_AT).facts
+    assert isinstance(facts, WorkFacts)
+    funding = facts.funding
+    assert funding is not None
+    assert [entry.award for entry in funding] == [None, None]
+    assert {str(entry.funder_ids[0]) for entry in funding} == {
+        "ror:0368jnd28",
+        "ror:057tq3593",
+    }
+
+
+def test_repository_venue_keeps_issns_but_not_the_name() -> None:
+    # arXiv is a repository with an ISSN; it is where the copy sits, not
+    # where the work was published, so the venue keeps no repository name.
+    facts = _with_source({"type": "repository", "issn": ["2331-8422"]})
+    venue = facts.venue
+    assert venue is not None
+    assert venue.name is None
+    assert venue.issns == ["2331-8422"]

@@ -7,8 +7,10 @@ harvests (:mod:`bibliocanon.harvest`), not from lookups.
 
 from __future__ import annotations
 
+import logging
 from typing import Any
 
+from bibliofabric.arxiv import ArxivClient
 from bibliofabric.crossref import CrossrefClient
 from bibliofabric.datacite import DataCiteClient
 from bibliofabric.europepmc import EuropePmcClient
@@ -18,6 +20,7 @@ from bibliofabric.openalex import OpenAlexClient
 from bibliofabric.opencitations import OpenCitationsClient
 
 from ..adapters.work import (
+    arxiv,
     crossref,
     datacite,
     europepmc,
@@ -26,18 +29,58 @@ from ..adapters.work import (
     opencitations,
 )
 from ..model import EntityKind, Pid
-from .base import Fetched, SourceSpec, batch, per_pid
+from .base import Fetched, SourceSpec, batch, per_pid, scheme_of
 
 KIND = EntityKind.WORK
 _DOI = frozenset({"doi"})
+_OPENALEX = frozenset({"doi", "pmid", "pmcid", "openalex"})
+
+logger = logging.getLogger(__name__)
+
+#: ``batch_get`` fields by pid scheme; OpenAlex has no ``id`` filter, so the
+#: client maps ``id`` to the ``openalex`` filter.
+_OPENALEX_FIELDS = {"doi": "doi", "pmid": "pmid", "pmcid": "pmcid", "openalex": "id"}
 
 
 def _doi(raw: str) -> Pid | None:
     return Pid.of("doi", raw)
 
 
+def _pmcid_url(value: str) -> str:
+    """OpenAlex matches a PMCID against the full URL in the work's ids block."""
+    value = value if value.upper().startswith("PMC") else f"PMC{value}"
+    return f"https://www.ncbi.nlm.nih.gov/pmc/{value}/"
+
+
+_OPENALEX_QUERIES = {
+    "doi": lambda value: value,
+    "pmid": lambda value: value,
+    "pmcid": _pmcid_url,
+    "openalex": lambda value: value,
+}
+
+
 async def _fetch_openalex(client: OpenAlexClient, pids: list[Pid]) -> Fetched:
-    return await batch(client.works.batch_get_by_doi, pids, _doi)
+    """DOIs and OpenAlex ids in batched requests; PMIDs and PMCIDs filter by
+    their external id, whose answers key back through the works' ids block."""
+    result = Fetched()
+    by_scheme: dict[str, list[Pid]] = {}
+    for pid in pids:
+        by_scheme.setdefault(scheme_of(pid), []).append(pid)
+    for scheme, group in by_scheme.items():
+        query = _OPENALEX_QUERIES[scheme]
+        fetched = await batch(
+            lambda values, scheme=scheme, query=query: client.works.batch_get(
+                [query(value) for value in values], field=_OPENALEX_FIELDS[scheme]
+            ),
+            group,
+            lambda raw, scheme=scheme: Pid.of(
+                scheme, raw.rsplit("PMC", 1)[-1].lower() if scheme == "pmcid" else raw
+            ),
+        )
+        result.found.update(fetched.found)
+        result.errors.update(fetched.errors)
+    return result
 
 
 async def _fetch_crossref(client: CrossrefClient, pids: list[Pid]) -> Fetched:
@@ -56,18 +99,43 @@ async def _fetch_datacite(client: DataCiteClient, pids: list[Pid]) -> Fetched:
 
 
 async def _fetch_opencitations(client: OpenCitationsClient, pids: list[Pid]) -> Fetched:
-    """The Meta row of each DOI, wrapped with its Index references and citations."""
+    """The Meta row of each DOI, wrapped with its Index references and citations.
+
+    Index serves citations and references on separate routes; one route
+    failing keeps the Meta row with the other side's answer empty, because
+    a broken Index must not erase the metadata OpenCitations did return.
+    """
 
     async def one(pid: Pid) -> list[Any]:
         rows = await client.meta.metadata(f"doi:{pid.value}")
-        citations = await client.index.citations(f"doi:{pid.value}")
-        references = await client.index.references(f"doi:{pid.value}")
+        if not rows:
+            return []
+        try:
+            citations = await client.index.citations(f"doi:{pid.value}")
+        except Exception:  # noqa: BLE001 - a failed side stays empty
+            logger.warning("OpenCitations citations lookup failed for %s", pid.value)
+            citations = []
+        try:
+            references = await client.index.references(f"doi:{pid.value}")
+        except Exception:  # noqa: BLE001 - a failed side stays empty
+            logger.warning("OpenCitations references lookup failed for %s", pid.value)
+            references = []
         return [
             opencitations.OpenCitationsWork(
-                meta=row, citations=citations, references=references
+                meta=row,
+                citations=citations,
+                references=references,
+                requested=pid.value,
             )
             for row in rows
         ]
+
+    return await per_pid(one, pids)
+
+
+async def _fetch_arxiv(client: ArxivClient, pids: list[Pid]) -> Fetched:
+    async def one(pid: Pid) -> list[Any]:
+        return [await client.query.get(pid.value)]
 
     return await per_pid(one, pids)
 
@@ -88,7 +156,7 @@ async def _fetch_europepmc(client: EuropePmcClient, pids: list[Pid]) -> Fetched:
 
 SPECS: tuple[SourceSpec, ...] = (
     SourceSpec(
-        "openalex", KIND, _DOI, OpenAlexClient, _fetch_openalex, openalex.to_record
+        "openalex", KIND, _OPENALEX, OpenAlexClient, _fetch_openalex, openalex.to_record
     ),
     SourceSpec(
         "crossref",
@@ -127,6 +195,9 @@ SPECS: tuple[SourceSpec, ...] = (
         _fetch_europepmc,
         europepmc.to_record,
         default=False,
+    ),
+    SourceSpec(
+        "arxiv", KIND, frozenset({"arxiv"}), ArxivClient, _fetch_arxiv, arxiv.to_record
     ),
 )
 

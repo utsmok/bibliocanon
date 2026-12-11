@@ -1,11 +1,13 @@
 """Fetch-layer tests: request shapes, batching, and the 404-is-no-answer rule."""
 
 import json
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
 import pytest
 
+from bibliocanon.adapters.venue.doaj import doaj_venue
 from bibliocanon.model import Pid
 from bibliocanon.sources.venue import (
     _fetch_crossref,
@@ -14,6 +16,7 @@ from bibliocanon.sources.venue import (
     _fetch_openalex,
     _fetch_wikidata,
 )
+from bibliocanon.venue import VenueFacts
 from bibliofabric.crossref import CrossrefClient, CrossrefSettings
 from bibliofabric.doaj import DoajClient, DoajSettings
 from bibliofabric.issn import IssnClient, IssnLRecord, IssnRecord, IssnSettings
@@ -75,6 +78,26 @@ async def test_doaj_fetch_returns_the_journal(httpx_mock) -> None:
     assert fetched.errors == {}
     models = fetched.found[pid("issn:2041-1723")]
     assert models[0].title == "Nature Communications"
+
+
+async def test_doaj_chargeless_journal_declares_no_apc(httpx_mock) -> None:
+    journal = load("doaj", "2041-1723")
+    journal["bibjson"]["apc"] = {"has_apc": False, "max": []}
+    journal["bibjson"]["license"] = [
+        {"type": "CC BY", "url": "https://creativecommons.org/licenses/by/4.0/"}
+    ]
+    httpx_mock.add_response(json={"results": [journal]})
+    async with DoajClient(settings=settings(DoajSettings)) as client:
+        fetched = await _fetch_doaj(client, [pid("issn:2041-1723")])
+    facts = doaj_venue(
+        fetched.found[pid("issn:2041-1723")][0], fetched_at=datetime(2026, 1, 1)
+    ).facts
+    assert isinstance(facts, VenueFacts)
+    assert facts.apc is None
+    assert facts.has_apc is False
+    # The versioned URL wins over the versionless label, so the SPDX id stays.
+    assert facts.licenses is not None
+    assert [license.spdx for license in facts.licenses] == ["CC-BY-4.0"]
 
 
 async def test_openalex_fetch_batches_sources_and_hosts(httpx_mock) -> None:
@@ -175,14 +198,6 @@ def ror_page(record_id: str, external_ids: list | None = None) -> dict:
     }
 
 
-def empty_ror_page() -> dict:
-    return {
-        "items": [],
-        "number_of_results": 0,
-        "meta": {"types": [], "countries": [], "continents": [], "statuses": []},
-    }
-
-
 async def fetch_nature_with_root(httpx_mock, root: dict, *extra: dict):
     payload = load("openalex", "1476-4687")
     httpx_mock.add_response(json={"results": [payload["source"]]})
@@ -194,59 +209,3 @@ async def fetch_nature_with_root(httpx_mock, root: dict, *extra: dict):
         settings=settings(OpenAlexSettings, api_key=None)
     ) as client:
         return await _fetch_openalex(client, [pid("issn:1476-4687")])
-
-
-async def test_openalex_root_without_ror_resolves_through_ror(httpx_mock) -> None:
-    root = {
-        "id": "https://openalex.org/P4310319965",
-        "display_name": "Springer Nature",
-        "ids": {
-            "openalex": "https://openalex.org/P4310319965",
-            "wikidata": "https://www.wikidata.org/entity/Q180419",
-        },
-        "lineage": ["https://openalex.org/P4310319965"],
-    }
-    fetched = await fetch_nature_with_root(httpx_mock, root, ror_page("0117jxy09"))
-    pair = fetched.found[pid("issn:1476-4687")][0]
-    assert pair.host is not None
-    assert pair.host.name == "Springer Nature"
-    assert pair.host.ror == "0117jxy09"
-
-
-async def test_openalex_ror_falls_back_to_the_grid_id(httpx_mock) -> None:
-    root = {
-        "id": "https://openalex.org/P4310319965",
-        "display_name": "Springer Nature",
-        "ids": {
-            "openalex": "https://openalex.org/P4310319965",
-            "wikidata": "Q99999999",
-            "grid": "grid.419560.e",
-        },
-        "lineage": ["https://openalex.org/P4310319965"],
-    }
-    fetched = await fetch_nature_with_root(
-        httpx_mock,
-        root,
-        empty_ror_page(),
-        ror_page("0117jxy09", [{"type": "grid", "all": ["grid.419560.e"]}]),
-    )
-    pair = fetched.found[pid("issn:1476-4687")][0]
-    assert pair.host is not None and pair.host.ror == "0117jxy09"
-
-
-async def test_openalex_ror_rejects_an_ambiguous_match(httpx_mock) -> None:
-    root = {
-        "id": "https://openalex.org/P4310319965",
-        "display_name": "Springer Nature",
-        "ids": {
-            "openalex": "https://openalex.org/P4310319965",
-            "wikidata": "Q99999999",
-        },
-        "lineage": ["https://openalex.org/P4310319965"],
-    }
-    page = ror_page("0117jxy09")
-    page["items"].append(dict(page["items"][0], id="https://ror.org/02s2vbk84"))
-    page["number_of_results"] = 2
-    fetched = await fetch_nature_with_root(httpx_mock, root, page)
-    pair = fetched.found[pid("issn:1476-4687")][0]
-    assert pair.host is not None and pair.host.ror is None

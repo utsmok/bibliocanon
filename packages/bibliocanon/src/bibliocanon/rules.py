@@ -14,6 +14,7 @@ from __future__ import annotations
 import re
 from collections.abc import Callable, Hashable, Sequence
 from dataclasses import dataclass, field
+from itertools import combinations
 from typing import TYPE_CHECKING, Any
 
 from .model import (
@@ -79,8 +80,26 @@ def compare_labels(values: list[Any]) -> ConflictLevel:
     return ConflictLevel.MINOR if level is ConflictLevel.CONFLICT else level
 
 
+def _same_to_precision(coarse: PartialDate, fine: PartialDate) -> bool:
+    """Whether ``coarse`` agrees with ``fine`` at the coarser date's precision."""
+    if coarse.year != fine.year:
+        return False
+    if coarse.month is None or fine.month is None:
+        return True
+    if coarse.month != fine.month:
+        return False
+    return coarse.day is None or fine.day is None or coarse.day == fine.day
+
+
 def compare_dates(values: list[PartialDate]) -> ConflictLevel:
-    """One year apart (online and print) is minor; more is a conflict."""
+    """One year apart (online and print) is minor; more is a conflict.
+
+    A coarser statement that agrees with a finer one (``2024`` against
+    ``2024-03-15``) is no conflict: the sources name the same date at
+    different precisions.
+    """
+    if all(_same_to_precision(a, b) for a, b in combinations(values, 2)):
+        return ConflictLevel.NONE
     years = {value.year for value in values}
     if max(years) - min(years) > 1:
         return ConflictLevel.CONFLICT
@@ -150,15 +169,40 @@ def compare_amounts(values: list[Amount]) -> ConflictLevel:
     return ConflictLevel.CONFLICT
 
 
+COORD_TOLERANCE = 0.05
+"""Gap in degrees below which two coordinates name one place (about 5 km)."""
+COORD_MINOR = 0.5
+"""Gap in degrees below which two coordinates are a naming variant, not a conflict."""
+
+
+def compare_coords(values: list[float]) -> ConflictLevel:
+    """Coordinates within 0.05 degrees agree; within 0.5 degrees are minor.
+
+    Sources round coordinates differently (``52.239278`` and ``52.24`` are
+    one place), so exact equality would flag almost every organization.
+    """
+    gap = max(values) - min(values)
+    if gap <= COORD_TOLERANCE:
+        return ConflictLevel.NONE
+    if gap <= COORD_MINOR:
+        return ConflictLevel.MINOR
+    return ConflictLevel.CONFLICT
+
+
 def compare_orgs(values: list[OrgRef]) -> ConflictLevel:
-    """Different ROR ids conflict; different names without ROR ids are minor."""
+    """Different ROR ids conflict; different names are minor.
+
+    Names are compared whenever they can disambiguate: two values without
+    ROR ids, or one ROR id beside a value that carries none. Values that
+    all carry the same ROR id are one organization whatever they call it.
+    """
     rors = {value.ror for value in values if value.ror}
     if len(rors) > 1:
         return ConflictLevel.CONFLICT
-    names = [value.name for value in values if value.name]
-    if rors or len(names) < 2:  # noqa: PLR2004
+    named = [value.name for value in values if value.name]
+    if len(named) < 2 or (rors and all(value.ror for value in values)):  # noqa: PLR2004
         return ConflictLevel.NONE
-    return compare_labels(names)
+    return compare_labels(named)
 
 
 def org_key(org: OrgRef) -> Hashable:
@@ -261,23 +305,102 @@ sources name one URL; later sources add what it left empty.
 from the journal's own application.
 """
 
-
 ANY_TRUE = Rule(Strategy.ANY_TRUE)
 """True when any source says true."""
 
 
+SOURCE_NAMES: dict[str, str] = {
+    "crossref": "Crossref",
+    "datacite": "DataCite",
+    "openalex": "OpenAlex",
+    "openaire": "OpenAIRE",
+    "europepmc": "Europe PMC",
+    "opencitations": "OpenCitations",
+    "oai": "OAI-PMH",
+    "orcid": "ORCID",
+    "ror": "ROR",
+    "issn": "ISSN Portal",
+    "doaj": "DOAJ",
+    "wikidata": "Wikidata",
+    "nihreporter": "NIH RePORTER",
+    "ukrigtr": "UKRI Gateway to Research",
+    "nsfawards": "NSF Awards",
+}
+"""Display names for rule sentences and reports; keys are source ids."""
+
+
+def display_name(source: str) -> str:
+    """The display name of ``source``; an unknown id stays as it is."""
+    return SOURCE_NAMES.get(source, source)
+
+
+SOURCE_LICENSES: dict[str, str | None] = {
+    "orcid": "CC0-1.0",
+    "wikidata": "CC0-1.0",
+    "openalex": "CC0-1.0",
+    "datacite": "CC0-1.0",
+    "ror": "CC0-1.0",
+    "opencitations": "CC0-1.0",
+    "doaj": "CC0-1.0",
+    "nihreporter": "LicenseRef-PublicDomain",
+    "nsfawards": "LicenseRef-PublicDomain",
+    "crossref": None,
+    "openaire": None,
+    "europepmc": None,
+    "issn": None,
+    "oai": None,
+    "ukrigtr": None,
+}
+"""The data license each source documents for its records, SPDX where one exists.
+
+``None`` means the source documents no single reuse license: Crossref mixes
+facts, CC0 data, and publisher copyright; repositories over OAI-PMH set their
+own terms. Only :attr:`FusionPolicy.allowed_licenses` reads this table; an
+empty policy lets every source donate values.
+"""
+
+
 @dataclass(frozen=True)
 class FusionPolicy:
-    """Source order per entity kind and per field.
+    """Source order per entity kind and per field, and what sources may give.
 
     ``fields`` keys are ``"<kind>.<field>"`` (``"work.venue"``); a few rules
     have their own key, such as ``"work.author_orcid"`` for the ORCID of a
     work's author. Fields without an entry use the kind's order in ``kinds``,
-    and kinds without an entry use :data:`DEFAULT_ORDER`.
+    and kinds without an entry use :data:`DEFAULT_ORDER`. Sources named in
+    ``comparison_only`` are compared but never chosen, and with
+    ``allowed_licenses`` set only sources that document a listed data license
+    donate values (:attr:`is_canonical_source`).
     """
 
     kinds: dict[EntityKind, tuple[str, ...]] = field(default_factory=dict)
     fields: dict[str, tuple[str, ...]] = field(default_factory=dict)
+    comparison_only: frozenset[str] = frozenset()
+    """Sources shown in comparisons and discrepancy reports whose values
+    fusion never picks, such as ``opencitations`` when citation data should
+    be compared but not reused."""
+    allowed_licenses: frozenset[str] = frozenset()
+    """SPDX data licenses a source must document for fusion to take its values.
+
+    Empty lets every source donate values. With a non-empty set, a source
+    qualifies when :data:`SOURCE_LICENSES` lists one of these licenses for
+    it, and a source without a documented license is barred. Barred sources
+    still appear in provenance values and discrepancy reports.
+    """
+
+    def is_canonical_source(self, source: str) -> bool:
+        """Whether fusion may take canonical values from ``source``.
+
+        A ``comparison_only`` source never donates values. With
+        ``allowed_licenses`` set, a source whose data license is not listed
+        there, or that documents none, donates none either. Barred sources
+        still show up in comparisons and discrepancies.
+        """
+        if source in self.comparison_only:
+            return False
+        if not self.allowed_licenses:
+            return True
+        return SOURCE_LICENSES.get(source) in self.allowed_licenses
 
     def order(self, kind: EntityKind, name: str) -> tuple[str, ...]:
         """Return the source order for field ``name`` of ``kind``."""
@@ -296,20 +419,29 @@ class FusionPolicy:
 
 __all__ = [
     "ANY_TRUE",
+    "COORD_MINOR",
+    "COORD_TOLERANCE",
     "DEFAULT_FIELD_ORDER",
     "DEFAULT_ORDER",
+    "SOURCE_LICENSES",
+    "SOURCE_NAMES",
     "Comparator",
     "FusionPolicy",
     "Fuser",
     "Rule",
     "authority",
+    "compare_coords",
     "compare_dates",
     "compare_equal",
     "compare_labels",
     "compare_never",
+    "compare_orgs",
     "compare_text",
     "custom",
+    "display_name",
     "follows",
+    "org_key",
+    "person_key",
     "texts_agree",
     "topic_key",
     "union",

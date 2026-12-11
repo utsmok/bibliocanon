@@ -369,12 +369,15 @@ def _locations(model: ResearchProduct) -> list[Location] | None:
 def _oa_status(model: ResearchProduct) -> OaStatus | None:
     """The open access color under the open gate: the color counts only
     when the work is open, and a diamond journal outranks it. A closed or
-    missing access right maps to ``closed`` or ``None``."""
+    restricted access right maps to ``closed``; an unknown one (``UNKNOWN``,
+    ``UNDETERMINED``, ``NOT AVAILABLE``) maps to ``None``."""
     label = (model.best_access_right.label or "").strip().casefold()
     if not label:
         return None
-    if label != "open":
+    if label in _CLOSED_ACCESS_RIGHTS:
         return OaStatus.CLOSED
+    if label not in _OPEN_ACCESS_RIGHTS:
+        return None
     if model.is_in_diamond_journal or model.in_diamond_journal:
         return OaStatus.DIAMOND
     color = (model.open_access_color or "").strip().casefold()
@@ -419,7 +422,7 @@ def to_record(
         oa_status=_oa_status(model),
         metrics=SourceMetrics(
             cited_by_count=int(citation_count) if citation_count is not None else None,
-            oa_status=model.best_access_right.label.lower() or None,
+            oa_status=(model.open_access_color or "").strip().lower() or None,
             access_right=access_right,
         ),
     )

@@ -10,13 +10,17 @@ from bibliocanon.vocab import clean_text
 def dates(
     start: PartialDate | None, end: PartialDate | None
 ) -> tuple[PartialDate | None, PartialDate | None]:
-    """The project dates; an end that sorts before its start is a source
-    error and is dropped."""
+    """The project dates; an end that ends before its start is a source
+    error and is dropped.
+
+    A partial end is compared with its last possible day, so a same-year
+    end (``2024-09`` after ``2024-03``) is kept, not misread as January 1.
+    """
     if (
         start is not None
         and end is not None
-        and (end.year, end.month or 0, end.day or 0)
-        < (start.year, start.month or 0, start.day or 0)
+        and (end.year, end.month or 12, end.day or 31)
+        < (start.year, start.month or 1, start.day or 1)
     ):
         return start, None
     return start, end

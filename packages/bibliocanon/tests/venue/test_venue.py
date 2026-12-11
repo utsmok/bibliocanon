@@ -113,7 +113,17 @@ def test_venue_oa_model_follows_open_access_and_apc() -> None:
             open_access=True,
             apc=None,
         ).oa_model
-        == "gold"
+        == "open"
+    )
+    assert (
+        Venue(
+            canonical_id="urn:biblio:venue:issnl:0000-0000",
+            identifiers=[],
+            kind=EntityKind.VENUE,
+            open_access=True,
+            has_apc=False,
+        ).oa_model
+        == "diamond"
     )
     assert Venue(
         canonical_id="urn:biblio:venue:issnl:0000-0000",

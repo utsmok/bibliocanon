@@ -13,7 +13,16 @@ from collections.abc import Sequence
 
 from ..model import EntityKind
 from . import organization, person, project, venue, work
-from .base import Adapter, Fetched, Fetcher, SourceSpec, batch, per_pid, scheme_of
+from .base import (
+    PER_PID_CONCURRENCY,
+    Adapter,
+    Fetched,
+    Fetcher,
+    SourceSpec,
+    batch,
+    per_pid,
+    scheme_of,
+)
 
 SOURCES: dict[EntityKind, dict[str, SourceSpec]] = {
     module.KIND: {spec.name: spec for spec in module.SPECS}
@@ -39,6 +48,7 @@ __all__ = [
     "Adapter",
     "Fetched",
     "Fetcher",
+    "PER_PID_CONCURRENCY",
     "SourceSpec",
     "batch",
     "per_pid",
