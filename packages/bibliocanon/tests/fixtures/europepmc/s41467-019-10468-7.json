@@ -1,0 +1,247 @@
+{
+  "id": "31189871",
+  "source": "MED",
+  "pmid": "31189871",
+  "pmcid": "PMC6561953",
+  "fullTextIdList": {
+    "fullTextId": [
+      "PMC6561953"
+    ]
+  },
+  "doi": "10.1038/s41467-019-10468-7",
+  "title": "Absolute energy level positions in tin- and lead-based halide perovskites.",
+  "authorString": "Tao S, Schmidt I, Brocks G, Jiang J, Tranca I, Meerholz K, Olthof S.",
+  "authorList": {
+    "author": [
+      {
+        "fullName": "Tao S",
+        "lastName": "Tao",
+        "firstName": "Shuxia",
+        "initials": "S",
+        "authorId": {
+          "type": "ORCID",
+          "value": "0000-0002-3658-8497"
+        },
+        "authorAffiliationDetailsList": {
+          "authorAffiliation": [
+            {
+              "affiliation": "Center for Computational Energy Research, Department of Applied Physics, Eindhoven University of Technology, P.O. Box 513,, 5600MB, Eindhoven, The Netherlands. S.X.Tao@Tue.nl."
+            }
+          ]
+        }
+      },
+      {
+        "fullName": "Schmidt I",
+        "lastName": "Schmidt",
+        "firstName": "Ines",
+        "initials": "I",
+        "authorAffiliationDetailsList": {
+          "authorAffiliation": [
+            {
+              "affiliation": "Department of Chemistry, University of Cologne, Luxemburger Straße 116, Cologne, 50939, Germany."
+            }
+          ]
+        }
+      },
+      {
+        "fullName": "Brocks G",
+        "lastName": "Brocks",
+        "firstName": "Geert",
+        "initials": "G",
+        "authorAffiliationDetailsList": {
+          "authorAffiliation": [
+            {
+              "affiliation": "Center for Computational Energy Research, Department of Applied Physics, Eindhoven University of Technology, P.O. Box 513,, 5600MB, Eindhoven, The Netherlands."
+            },
+            {
+              "affiliation": "Computational Materials Science, Faculty of Science and Technology and MESA+ Institute for Nanotechnology, University of Twente, P.O. Box 217,, 7500 AE, Enschede, The Netherlands."
+            }
+          ]
+        }
+      },
+      {
+        "fullName": "Jiang J",
+        "lastName": "Jiang",
+        "firstName": "Junke",
+        "initials": "J",
+        "authorId": {
+          "type": "ORCID",
+          "value": "0000-0003-2962-766X"
+        },
+        "authorAffiliationDetailsList": {
+          "authorAffiliation": [
+            {
+              "affiliation": "Center for Computational Energy Research, Department of Applied Physics, Eindhoven University of Technology, P.O. Box 513,, 5600MB, Eindhoven, The Netherlands."
+            }
+          ]
+        }
+      },
+      {
+        "fullName": "Tranca I",
+        "lastName": "Tranca",
+        "firstName": "Ionut",
+        "initials": "I",
+        "authorAffiliationDetailsList": {
+          "authorAffiliation": [
+            {
+              "affiliation": "Energy Technology, Department of Mechanical Engineering, Eindhoven University of Technology, 5600 MB, Eindhoven, The Netherlands."
+            }
+          ]
+        }
+      },
+      {
+        "fullName": "Meerholz K",
+        "lastName": "Meerholz",
+        "firstName": "Klaus",
+        "initials": "K",
+        "authorId": {
+          "type": "ORCID",
+          "value": "0000-0001-7450-4672"
+        },
+        "authorAffiliationDetailsList": {
+          "authorAffiliation": [
+            {
+              "affiliation": "Department of Chemistry, University of Cologne, Luxemburger Straße 116, Cologne, 50939, Germany."
+            }
+          ]
+        }
+      },
+      {
+        "fullName": "Olthof S",
+        "lastName": "Olthof",
+        "firstName": "Selina",
+        "initials": "S",
+        "authorAffiliationDetailsList": {
+          "authorAffiliation": [
+            {
+              "affiliation": "Department of Chemistry, University of Cologne, Luxemburger Straße 116, Cologne, 50939, Germany. solthof@uni-koel.de."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "authorIdList": {
+    "authorId": [
+      {
+        "type": "ORCID",
+        "value": "0000-0001-7450-4672"
+      },
+      {
+        "type": "ORCID",
+        "value": "0000-0002-3658-8497"
+      },
+      {
+        "type": "ORCID",
+        "value": "0000-0003-2962-766X"
+      }
+    ]
+  },
+  "dataLinksTagsList": {
+    "dataLinkstag": [
+      "altmetrics",
+      "supporting_data"
+    ]
+  },
+  "journalInfo": {
+    "issue": "1",
+    "volume": "10",
+    "journalIssueId": 2823392,
+    "dateOfPublication": "2019 Jun",
+    "monthOfPublication": 6,
+    "yearOfPublication": 2019,
+    "journal": {
+      "medlineAbbreviation": "Nat Commun",
+      "title": "Nature communications",
+      "essn": "2041-1723",
+      "issn": "2041-1723",
+      "isoabbreviation": "Nat Commun",
+      "nlmid": "101528555"
+    },
+    "printPublicationDate": "2019-06-01"
+  },
+  "pubYear": "2019",
+  "pageInfo": "2560",
+  "abstractText": "Metal halide perovskites are promising materials for future optoelectronic applications. One intriguing property, important for many applications, is the tunability of the band gap via compositional engineering. While experimental reports on changes in absorption or photoluminescence show rather good agreement for different compounds, the physical origins of these changes, namely the variations in valence and conduction band positions, are not well characterized. Here, we determine ionization energy and electron affinity values of all primary tin- and lead-based perovskites using photoelectron spectroscopy data, supported by first-principles calculations and a tight-binding analysis. We demonstrate energy level variations are primarily determined by the relative positions of the atomic energy levels of metal cations and halide anions and secondarily influenced by the cation-anion interaction strength. These results mark a significant step towards understanding the electronic structure of this material class and provides the basis for rational design rules regarding the energetics in perovskite optoelectronics.",
+  "affiliation": "Center for Computational Energy Research, Department of Applied Physics, Eindhoven University of Technology, P.O. Box 513,, 5600MB, Eindhoven, The Netherlands. S.X.Tao@Tue.nl.",
+  "publicationStatus": "epublish",
+  "language": "eng",
+  "pubModel": "Electronic",
+  "pubTypeList": {
+    "pubType": [
+      "Research Support, Non-U.S. Gov't",
+      "research-article",
+      "Journal Article"
+    ]
+  },
+  "grantsList": {
+    "grant": [
+      {
+        "agency": "Deutsche Forschungsgemeinschaft (German Research Foundation)",
+        "grantId": "415231147",
+        "orderIn": 0
+      },
+      {
+        "agency": "Deutsche Forschungsgemeinschaft",
+        "grantId": "415231147",
+        "orderIn": 0
+      }
+    ]
+  },
+  "fullTextUrlList": {
+    "fullTextUrl": [
+      {
+        "availability": "Open access",
+        "availabilityCode": "OA",
+        "documentStyle": "pdf",
+        "site": "Unpaywall",
+        "url": "https://www.nature.com/articles/s41467-019-10468-7.pdf"
+      },
+      {
+        "availability": "Subscription required",
+        "availabilityCode": "S",
+        "documentStyle": "doi",
+        "site": "DOI",
+        "url": "https://doi.org/10.1038/s41467-019-10468-7"
+      },
+      {
+        "availability": "Open access",
+        "availabilityCode": "OA",
+        "documentStyle": "html",
+        "site": "Europe_PMC",
+        "url": "https://europepmc.org/articles/PMC6561953"
+      },
+      {
+        "availability": "Open access",
+        "availabilityCode": "OA",
+        "documentStyle": "pdf",
+        "site": "Europe_PMC",
+        "url": "https://europepmc.org/articles/PMC6561953?pdf=render"
+      }
+    ]
+  },
+  "isOpenAccess": "Y",
+  "inEPMC": "Y",
+  "inPMC": "Y",
+  "citedByCount": 245,
+  "hasReferences": "Y",
+  "hasTextMinedTerms": "Y",
+  "hasDbCrossReferences": "N",
+  "hasPDF": "Y",
+  "hasBook": "N",
+  "hasSuppl": "Y",
+  "hasLabsLinks": "Y",
+  "hasData": "Y",
+  "license": "cc by",
+  "authMan": "N",
+  "epmcAuthMan": "N",
+  "nihAuthMan": "N",
+  "hasTMAccessionNumbers": "N",
+  "dateOfCreation": "2019-06-14",
+  "dateOfRevision": "2021-01-09",
+  "electronicPublicationDate": "2019-06-12",
+  "firstPublicationDate": "2019-06-12",
+  "firstIndexDate": "2019-06-14",
+  "fullTextReceivedDate": "2025-02-03",
+  "hasEvaluations": "N"
+}

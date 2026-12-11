@@ -1,0 +1,412 @@
+{
+ "header": {
+  "numFound": 45,
+  "maxScore": 1.0,
+  "queryTime": 133,
+  "page": 1,
+  "pageSize": 50
+ },
+ "results": [
+  {
+   "authors": [
+    {
+     "id": null,
+     "fullName": "Hemati Moghadam, Iman",
+     "name": "Iman",
+     "surname": "Hemati Moghadam",
+     "rank": 1,
+     "pid": {
+      "id": {
+       "scheme": "orcid_pending",
+       "value": "0000-0002-5478-9858"
+      },
+      "provenance": null
+     }
+    },
+    {
+     "id": null,
+     "fullName": "Mohammad Mehdi, Afkhami",
+     "name": "Afkhami",
+     "surname": "Mohammad Mehdi",
+     "rank": 2,
+     "pid": {
+      "id": {
+       "scheme": "orcid_pending",
+       "value": "0000-0001-6223-0475"
+      },
+      "provenance": null
+     }
+    },
+    {
+     "id": null,
+     "fullName": "Kamalipour, Parsa",
+     "name": "Parsa",
+     "surname": "Kamalipour",
+     "rank": 3,
+     "pid": {
+      "id": {
+       "scheme": "orcid_pending",
+       "value": "0000-0003-2546-9676"
+      },
+      "provenance": null
+     }
+    },
+    {
+     "id": null,
+     "fullName": "Vadim, Zaytsev",
+     "name": "Zaytsev",
+     "surname": "Vadim",
+     "rank": 4,
+     "pid": {
+      "id": {
+       "scheme": "orcid_pending",
+       "value": "0000-0001-7764-4224"
+      },
+      "provenance": null
+     }
+    }
+   ],
+   "openAccessColor": null,
+   "publiclyFunded": null,
+   "eoscIfGuidelines": null,
+   "type": "dataset",
+   "language": {
+    "code": "und",
+    "label": "Undetermined"
+   },
+   "countries": [
+    {
+     "code": "NL",
+     "label": "Netherlands",
+     "provenance": null
+    }
+   ],
+   "subjects": [
+    {
+     "subject": {
+      "scheme": "FOS",
+      "value": "0202 electrical engineering, electronic engineering, information engineering"
+     },
+     "provenance": null
+    },
+    {
+     "subject": {
+      "scheme": "FOS",
+      "value": "02 engineering and technology"
+     },
+     "provenance": null
+    }
+   ],
+   "mainTitle": "Extending Refactoring Detection to Kotlin: A Dataset and Comparative Study",
+   "subTitle": null,
+   "descriptions": [
+    "This page serves as supplementary material for the article Extending Refactoring Detection to Kotlin: A Dataset and Comparative Study. In detail, we offer a downloadable dataset in JSON format, comprising 2,043 instances of refactoring instances covering 21 distinct refactoring types. These refactorings are applied within 200 commits across 10 Kotlin repositories and are manually validated by the authors of the paper.   Results.json: The results as a single JSON file.      Overview of JSON Template: Each entry in this file provides details about commits, including their SHA-1 hash, GitHub URL, and an exhaustive list of refactorings identified in that specific commit. Refactorings are defined by their type (e.g., 'RenameClass') and are accompanied by detailed descriptions of the refactoring. Additionally, the entry specifies the tools that detected the refactoring, such as 'RefDetect' and 'KotlinRMiner.' The validation field indicates whether the refactoring was confirmed, using 'TP' for true positive and 'FP' for false positive. Optional comments and validator information may be also included.    AllCommits.zip: The Results for each repository in a single JSON file.  Times.xlsx: The Excel file containing the time taken by each tool (RefDetect and KotlinMiner) to identify refactoring in each commit.  Results.xlsx: The Excel file contains precision, recall, and F-score metrics for all identified refactoring types."
+   ],
+   "publicationDate": "2024-01-06",
+   "publisher": "Zenodo",
+   "embargoEndDate": null,
+   "sources": null,
+   "formats": null,
+   "contributors": null,
+   "coverages": null,
+   "bestAccessRight": {
+    "code": "c_abf2",
+    "label": "OPEN",
+    "scheme": "http://vocabularies.coar-repositories.org/documentation/access_rights/"
+   },
+   "container": null,
+   "documentationUrls": null,
+   "codeRepositoryUrl": null,
+   "programmingLanguage": null,
+   "contactPeople": null,
+   "contactGroups": null,
+   "tools": null,
+   "size": null,
+   "version": null,
+   "geoLocations": null,
+   "id": "doi_dedup___::3db75eec5db3ddafd8f1d8cf41a1669b",
+   "originalIds": [
+    "50|datacite____::3db75eec5db3ddafd8f1d8cf41a1669b",
+    "10.5281/zenodo.10465265",
+    "oai:zenodo.org:10465265",
+    "50|od______2659::3db75eec5db3ddafd8f1d8cf41a1669b",
+    "50|datacite____::ec294d2869fe29025b5588b2bbe61dcc",
+    "10.5281/zenodo.10465264",
+    "50|dris___02403::a2367911cdb11c3a2efc42f195233788",
+    "oai:ris.utwente.nl:openaire_cris_products/e0e56ecf-abe0-4b21-be13-98c6ae2c8490"
+   ],
+   "pids": [
+    {
+     "scheme": "doi",
+     "value": "10.5281/zenodo.10465265"
+    },
+    {
+     "scheme": "doi",
+     "value": "10.5281/zenodo.10465264"
+    }
+   ],
+   "dateOfCollection": null,
+   "lastUpdateTimeStamp": null,
+   "indicators": {
+    "citationImpact": {
+     "citationCount": 0.0,
+     "influence": 2.1220412e-09,
+     "popularity": 1.8488089e-09,
+     "impulse": 0.0,
+     "citationClass": "C5",
+     "influenceClass": "C5",
+     "impulseClass": "C5",
+     "popularityClass": "C5"
+    }
+   },
+   "projects": null,
+   "organizations": [
+    {
+     "legalName": "University of Twente",
+     "acronym": "University of Twente",
+     "id": "openorgs____::604881198363fedbb5d5478f465305f2",
+     "pids": [
+      {
+       "scheme": "orgref",
+       "value": "101629"
+      },
+      {
+       "scheme": "wikidata",
+       "value": "Q1547084"
+      },
+      {
+       "scheme": "mag_id",
+       "value": "94624287"
+      },
+      {
+       "scheme": "OrgReg",
+       "value": "NL0005"
+      },
+      {
+       "scheme": "fundref",
+       "value": "501100009404"
+      },
+      {
+       "scheme": "fundref",
+       "value": "501100007661"
+      },
+      {
+       "scheme": "ISNI",
+       "value": "0000000403998953"
+      },
+      {
+       "scheme": "PIC",
+       "value": "999900833"
+      },
+      {
+       "scheme": "ROR",
+       "value": "https://ror.org/006hf6230"
+      },
+      {
+       "scheme": "PIC",
+       "value": "999660661"
+      },
+      {
+       "scheme": "GRID",
+       "value": "grid.6214.1"
+      },
+      {
+       "scheme": "fundref",
+       "value": "501100001834"
+      },
+      {
+       "scheme": "fundref",
+       "value": "501100015450"
+      }
+     ],
+     "countries": [
+      {
+       "code": "NL",
+       "label": "Netherlands"
+      }
+     ],
+     "websiteurl": "http://www.utwente.nl/en/"
+    },
+    {
+     "legalName": "Vali Asr University of Rafsanjan",
+     "acronym": "VRU",
+     "id": "openorgs____::92eb9a23f9341412c291415d98ef4bfe",
+     "pids": [
+      {
+       "scheme": "ROR",
+       "value": "https://ror.org/056xnk046"
+      },
+      {
+       "scheme": "fundref",
+       "value": "501100005580"
+      },
+      {
+       "scheme": "mag_id",
+       "value": "3020488725"
+      },
+      {
+       "scheme": "GRID",
+       "value": "grid.444845.d"
+      },
+      {
+       "scheme": "orgref",
+       "value": "47000305"
+      }
+     ],
+     "countries": [
+      {
+       "code": "IR",
+       "label": "Iran (Islamic Republic of)"
+      }
+     ],
+     "websiteurl": "http://en.vru.ac.ir/"
+    }
+   ],
+   "communities": [
+    {
+     "code": "eosc",
+     "label": "EOSC",
+     "provenance": null
+    },
+    {
+     "code": "netherlands",
+     "label": "Netherlands Research Portal",
+     "provenance": null
+    }
+   ],
+   "collectedFrom": [
+    {
+     "key": "openaire____::9e3be59865b2c1c335d32dae2fe7b254",
+     "value": "Datacite"
+    },
+    {
+     "key": "opendoar____::358aee4cc897452c00244351e4d91f69",
+     "value": "ZENODO"
+    },
+    {
+     "key": "eurocrisdris::5183b3da90ba1f87fd0673a4ca0bfa39",
+     "value": "University of Twente Research Information "
+    }
+   ],
+   "instances": [
+    {
+     "pids": [
+      {
+       "scheme": "doi",
+       "value": "10.5281/zenodo.10465265"
+      }
+     ],
+     "license": "CC BY",
+     "type": "Dataset",
+     "urls": [
+      "https://dx.doi.org/10.5281/zenodo.10465265"
+     ],
+     "publicationDate": "2024-01-06",
+     "refereed": "nonPeerReviewed",
+     "hostedBy": {
+      "key": "opendoar____::358aee4cc897452c00244351e4d91f69",
+      "value": "ZENODO"
+     },
+     "collectedFrom": {
+      "key": "openaire____::9e3be59865b2c1c335d32dae2fe7b254",
+      "value": "Datacite"
+     }
+    },
+    {
+     "pids": [
+      {
+       "scheme": "doi",
+       "value": "10.5281/zenodo.10465265"
+      }
+     ],
+     "alternateIdentifiers": [
+      {
+       "scheme": "oai",
+       "value": "oai:zenodo.org:10465265"
+      }
+     ],
+     "license": "CC BY",
+     "accessRight": {
+      "code": "c_abf2",
+      "label": "OPEN",
+      "scheme": "http://vocabularies.coar-repositories.org/documentation/access_rights/",
+      "openAccessRoute": null
+     },
+     "type": "Dataset",
+     "urls": [
+      "https://zenodo.org/records/10465265",
+      "http://dx.doi.org/10.5281/zenodo.10465265"
+     ],
+     "publicationDate": "2024-01-06",
+     "refereed": "nonPeerReviewed",
+     "hostedBy": {
+      "key": "opendoar____::358aee4cc897452c00244351e4d91f69",
+      "value": "ZENODO"
+     },
+     "collectedFrom": {
+      "key": "opendoar____::358aee4cc897452c00244351e4d91f69",
+      "value": "ZENODO"
+     }
+    },
+    {
+     "pids": [
+      {
+       "scheme": "doi",
+       "value": "10.5281/zenodo.10465264"
+      }
+     ],
+     "license": "CC BY",
+     "type": "Dataset",
+     "urls": [
+      "https://dx.doi.org/10.5281/zenodo.10465264"
+     ],
+     "publicationDate": "2024-01-06",
+     "refereed": "nonPeerReviewed",
+     "hostedBy": {
+      "key": "opendoar____::358aee4cc897452c00244351e4d91f69",
+      "value": "ZENODO"
+     },
+     "collectedFrom": {
+      "key": "openaire____::9e3be59865b2c1c335d32dae2fe7b254",
+      "value": "Datacite"
+     }
+    },
+    {
+     "alternateIdentifiers": [
+      {
+       "scheme": "doi",
+       "value": "10.5281/zenodo.10465264"
+      }
+     ],
+     "license": "CC BY",
+     "accessRight": {
+      "code": "c_abf2",
+      "label": "OPEN",
+      "scheme": "http://vocabularies.coar-repositories.org/documentation/access_rights/",
+      "openAccessRoute": null
+     },
+     "type": "Dataset",
+     "urls": [
+      "https://research.utwente.nl/en/datasets/e0e56ecf-abe0-4b21-be13-98c6ae2c8490",
+      "https://doi.org/10.5281/zenodo.10465264"
+     ],
+     "refereed": "nonPeerReviewed",
+     "hostedBy": {
+      "key": "eurocrisdris::5183b3da90ba1f87fd0673a4ca0bfa39",
+      "value": "University of Twente Research Information "
+     },
+     "collectedFrom": {
+      "key": "eurocrisdris::5183b3da90ba1f87fd0673a4ca0bfa39",
+      "value": "University of Twente Research Information "
+     }
+    }
+   ],
+   "links": [],
+   "otherTitles": null,
+   "inDiamondJournal": null,
+   "green": null,
+   "isGreen": null,
+   "isInDiamondJournal": null
+  }
+ ]
+}

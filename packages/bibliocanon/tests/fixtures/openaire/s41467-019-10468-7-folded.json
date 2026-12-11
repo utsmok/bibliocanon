@@ -1,0 +1,1063 @@
+{
+ "header": {
+  "numFound": 45,
+  "maxScore": 1.0,
+  "queryTime": 133,
+  "page": 1,
+  "pageSize": 50
+ },
+ "results": [
+  {
+   "authors": [
+    {
+     "id": "orcid_______::e642db4f543ba6626c9fcf8862c1435e",
+     "fullName": "Shuxia Tao",
+     "name": "Shuxia",
+     "surname": "Tao",
+     "rank": 1,
+     "pid": {
+      "id": {
+       "scheme": "orcid",
+       "value": "0000-0002-3658-8497"
+      },
+      "provenance": null
+     }
+    },
+    {
+     "id": null,
+     "fullName": "Ines Schmidt",
+     "name": "Ines",
+     "surname": "Schmidt",
+     "rank": 2,
+     "pid": {
+      "id": {
+       "scheme": "orcid_pending",
+       "value": "0000-0003-0185-6890"
+      },
+      "provenance": null
+     }
+    },
+    {
+     "id": null,
+     "fullName": "Geert Brocks",
+     "name": "Geert",
+     "surname": "Brocks",
+     "rank": 3,
+     "pid": {
+      "id": {
+       "scheme": "orcid_pending",
+       "value": "0000-0002-7639-4638"
+      },
+      "provenance": null
+     }
+    },
+    {
+     "id": "orcid_______::f49d0e02b2ff804ac13984562f9fa71a",
+     "fullName": "Junke Jiang",
+     "name": "Junke",
+     "surname": "Jiang",
+     "rank": 4,
+     "pid": {
+      "id": {
+       "scheme": "orcid",
+       "value": "0000-0003-2962-766x"
+      },
+      "provenance": null
+     }
+    },
+    {
+     "id": "orcid_______::651996c531ccd30d4e46097a887179f9",
+     "fullName": "Ionut Tranca",
+     "name": "Ionut",
+     "surname": "Tranca",
+     "rank": 5,
+     "pid": {
+      "id": {
+       "scheme": "orcid",
+       "value": "0000-0002-6935-7935"
+      },
+      "provenance": null
+     }
+    },
+    {
+     "id": "orcid_______::b25a1470b3853391a573ba346d7ae380",
+     "fullName": "Klaus Meerholz",
+     "name": "Klaus",
+     "surname": "Meerholz",
+     "rank": 6,
+     "pid": {
+      "id": {
+       "scheme": "orcid",
+       "value": "0000-0001-7450-4672"
+      },
+      "provenance": null
+     }
+    },
+    {
+     "id": null,
+     "fullName": "Selina Olthof",
+     "name": "Selina",
+     "surname": "Olthof",
+     "rank": 7,
+     "pid": {
+      "id": {
+       "scheme": "orcid_pending",
+       "value": "0000-0002-8871-1549"
+      },
+      "provenance": null
+     }
+    }
+   ],
+   "openAccessColor": "gold",
+   "publiclyFunded": false,
+   "eoscIfGuidelines": null,
+   "type": "publication",
+   "language": {
+    "code": "eng",
+    "label": "English"
+   },
+   "countries": [
+    {
+     "code": "BE",
+     "label": "Belgium",
+     "provenance": null
+    },
+    {
+     "code": "NL",
+     "label": "Netherlands",
+     "provenance": null
+    },
+    {
+     "code": "NL",
+     "label": "Netherlands",
+     "provenance": null
+    }
+   ],
+   "subjects": [
+    {
+     "subject": {
+      "scheme": "keyword",
+      "value": "Science"
+     },
+     "provenance": null
+    },
+    {
+     "subject": {
+      "scheme": "keyword",
+      "value": "Q"
+     },
+     "provenance": null
+    },
+    {
+     "subject": {
+      "scheme": "keyword",
+      "value": "Materials Science"
+     },
+     "provenance": null
+    },
+    {
+     "subject": {
+      "scheme": "keyword",
+      "value": "Materials Science (cond-mat.mtrl-sci)"
+     },
+     "provenance": null
+    },
+    {
+     "subject": {
+      "scheme": "keyword",
+      "value": "FOS: Physical sciences"
+     },
+     "provenance": null
+    },
+    {
+     "subject": {
+      "scheme": "FOS",
+      "value": "02 engineering and technology"
+     },
+     "provenance": null
+    },
+    {
+     "subject": {
+      "scheme": "FOS",
+      "value": "0210 nano-technology"
+     },
+     "provenance": null
+    },
+    {
+     "subject": {
+      "scheme": "SDG",
+      "value": "7. Clean energy"
+     },
+     "provenance": null
+    },
+    {
+     "subject": {
+      "scheme": "keyword",
+      "value": "Article"
+     },
+     "provenance": null
+    }
+   ],
+   "mainTitle": "Absolute energy level positions in tin- and lead-based halide perovskites",
+   "subTitle": null,
+   "descriptions": [
+    "<jats:title>Abstract</jats:title><jats:p>Metal halide perovskites are promising materials for future optoelectronic applications. One intriguing property, important for many applications, is the tunability of the band gap via compositional engineering. While experimental reports on changes in absorption or photoluminescence show rather good agreement for different compounds, the physical origins of these changes, namely the variations in valence and conduction band positions, are not well characterized. Here, we determine ionization energy and electron affinity values of all primary tin- and lead-based perovskites using photoelectron spectroscopy data, supported by first-principles calculations and a tight-binding analysis. We demonstrate energy level variations are primarily determined by the relative positions of the atomic energy levels of metal cations and halide anions and secondarily influenced by the cation-anion interaction strength. These results mark a significant step towards understanding the electronic structure of this material class and provides the basis for rational design rules regarding the energetics in perovskite optoelectronics.</jats:p>"
+   ],
+   "publicationDate": "2019-06-12",
+   "publisher": "Springer Science and Business Media LLC",
+   "embargoEndDate": "2019-02-01",
+   "sources": [
+    "Crossref",
+    "Nat Commun",
+    "Nature Communications, Vol 10, Iss 1, Pp 1-10 (2019)"
+   ],
+   "formats": null,
+   "contributors": [
+    "Chemistry"
+   ],
+   "coverages": null,
+   "bestAccessRight": {
+    "code": "c_abf2",
+    "label": "OPEN",
+    "scheme": "http://vocabularies.coar-repositories.org/documentation/access_rights/"
+   },
+   "container": {
+    "name": "Nature Communications",
+    "issnPrinted": null,
+    "issnOnline": "2041-1723",
+    "issnLinking": null,
+    "ep": null,
+    "iss": null,
+    "sp": null,
+    "vol": "10",
+    "edition": null,
+    "conferencePlace": null,
+    "conferenceDate": null
+   },
+   "documentationUrls": null,
+   "codeRepositoryUrl": null,
+   "programmingLanguage": null,
+   "contactPeople": null,
+   "contactGroups": null,
+   "tools": null,
+   "size": null,
+   "version": null,
+   "geoLocations": null,
+   "id": "doi_dedup___::c4cf87eb7d8c0650001863f53dbea076",
+   "originalIds": [
+    "10468",
+    "10.1038/s41467-019-10468-7",
+    "50|doiboost____|c4cf87eb7d8c0650001863f53dbea076",
+    "50|datacite____::598eb1bf1acd1c8e44fd8f49184fdb73",
+    "10.48550/arxiv.1902.06646",
+    "od_______267::a02a2e0cd427c8e5d79cfa4cbfa0772b",
+    "31189871",
+    "PMC6561953",
+    "50|od_______267::a02a2e0cd427c8e5d79cfa4cbfa0772b",
+    "oai:pubmedcentral.nih.gov:6561953",
+    "50|od________18::5ed4fbcf8394870e3f894f13136202f6",
+    "oai:arXiv.org:1902.06646",
+    "oai:doaj.org/article:01b16653cec1433d9dc54083aed6e50f",
+    "50|doajarticles::76e3e369c42a0c8d781344cc764ada9f",
+    "oai:pure.tue.nl:openaire_cris_publications/122373d7-7404-431d-8a56-62b58f0db258",
+    "50|dris___01180::952afe343e384505f0134700dfbc14d3",
+    "50|dris___02403::79ae399dfdcb14bf284c6ff51bfaefe7",
+    "oai:ris.utwente.nl:openaire_cris_publications/b731dde4-5ccb-4858-a8e0-d2ab312b3385",
+    "3099070741",
+    "2952776339",
+    "oai:vubissmart:VUBISSMART:2000:159441",
+    "50|od______3848::3ed33012799465aff7f61cbed8f5c6bc"
+   ],
+   "pids": [
+    {
+     "scheme": "doi",
+     "value": "10.1038/s41467-019-10468-7"
+    },
+    {
+     "scheme": "doi",
+     "value": "10.48550/arxiv.1902.06646"
+    },
+    {
+     "scheme": "pmid",
+     "value": "31189871"
+    },
+    {
+     "scheme": "pmc",
+     "value": "PMC6561953"
+    },
+    {
+     "scheme": "arXiv",
+     "value": "1902.06646"
+    }
+   ],
+   "dateOfCollection": null,
+   "lastUpdateTimeStamp": null,
+   "indicators": {
+    "citationImpact": {
+     "citationCount": 724.0,
+     "influence": 2.085045e-08,
+     "popularity": 4.3795913e-07,
+     "impulse": 220.0,
+     "citationClass": "C2",
+     "influenceClass": "C3",
+     "impulseClass": "C2",
+     "popularityClass": "C2"
+    }
+   },
+   "projects": [
+    {
+     "id": "dfgf________::1e5e62235d094afd01cd56e65112fc63",
+     "code": "unidentified",
+     "acronym": null,
+     "title": "unidentified",
+     "funder": "Deutsche Forschungsgemeinschaft",
+     "pids": null
+    }
+   ],
+   "organizations": [
+    {
+     "legalName": "Vrije Universiteit Brussel",
+     "acronym": "VUB",
+     "id": "openorgs____::6363a88f20cca34629ae690d539f9b67",
+     "pids": [
+      {
+       "scheme": "mag_id",
+       "value": "908309457"
+      },
+      {
+       "scheme": "wikidata",
+       "value": "Q612665"
+      },
+      {
+       "scheme": "ROR",
+       "value": "https://ror.org/006e5kg04"
+      },
+      {
+       "scheme": "PIC",
+       "value": "999902094"
+      },
+      {
+       "scheme": "orgref",
+       "value": "385877"
+      },
+      {
+       "scheme": "GRID",
+       "value": "grid.8767.e"
+      },
+      {
+       "scheme": "fundref",
+       "value": "501100004418"
+      },
+      {
+       "scheme": "OrgReg",
+       "value": "BE0061"
+      },
+      {
+       "scheme": "ISNI",
+       "value": "0000000122908069"
+      },
+      {
+       "scheme": "mag_id",
+       "value": "13469542"
+      }
+     ],
+     "countries": [
+      {
+       "code": "BE",
+       "label": "Belgium"
+      }
+     ],
+     "websiteurl": "http://www.vub.ac.be"
+    },
+    {
+     "legalName": "University of Twente",
+     "acronym": "University of Twente",
+     "id": "openorgs____::604881198363fedbb5d5478f465305f2",
+     "pids": [
+      {
+       "scheme": "orgref",
+       "value": "101629"
+      },
+      {
+       "scheme": "wikidata",
+       "value": "Q1547084"
+      },
+      {
+       "scheme": "mag_id",
+       "value": "94624287"
+      },
+      {
+       "scheme": "OrgReg",
+       "value": "NL0005"
+      },
+      {
+       "scheme": "fundref",
+       "value": "501100009404"
+      },
+      {
+       "scheme": "fundref",
+       "value": "501100007661"
+      },
+      {
+       "scheme": "ISNI",
+       "value": "0000000403998953"
+      },
+      {
+       "scheme": "PIC",
+       "value": "999900833"
+      },
+      {
+       "scheme": "ROR",
+       "value": "https://ror.org/006hf6230"
+      },
+      {
+       "scheme": "PIC",
+       "value": "999660661"
+      },
+      {
+       "scheme": "GRID",
+       "value": "grid.6214.1"
+      },
+      {
+       "scheme": "fundref",
+       "value": "501100001834"
+      },
+      {
+       "scheme": "fundref",
+       "value": "501100015450"
+      }
+     ],
+     "countries": [
+      {
+       "code": "NL",
+       "label": "Netherlands"
+      }
+     ],
+     "websiteurl": "http://www.utwente.nl/en/"
+    },
+    {
+     "legalName": "Eindhoven University of Technology",
+     "acronym": "TU/e",
+     "id": "openorgs____::db787c50cf46f2b08e69f830e292e42d",
+     "pids": [
+      {
+       "scheme": "mag_id",
+       "value": "83019370"
+      },
+      {
+       "scheme": "ROR",
+       "value": "https://ror.org/02c2kyt77"
+      },
+      {
+       "scheme": "orgref",
+       "value": "9706"
+      },
+      {
+       "scheme": "RRID",
+       "value": "RRID:SCR_003354"
+      },
+      {
+       "scheme": "ROR",
+       "value": "https://ror.org/02c2kyt77"
+      },
+      {
+       "scheme": "PIC",
+       "value": "999977269"
+      },
+      {
+       "scheme": "GRID",
+       "value": "grid.6852.9"
+      },
+      {
+       "scheme": "OrgReg",
+       "value": "NL0004"
+      },
+      {
+       "scheme": "fundref",
+       "value": "501100003005"
+      },
+      {
+       "scheme": "RRID",
+       "value": "RRID:nlx_151954"
+      },
+      {
+       "scheme": "wikidata",
+       "value": "Q280824"
+      },
+      {
+       "scheme": "ISNI",
+       "value": "0000000403988763"
+      }
+     ],
+     "countries": [
+      {
+       "code": "NL",
+       "label": "Netherlands"
+      }
+     ],
+     "websiteurl": "http://www.tue.nl/"
+    },
+    {
+     "legalName": "Universtity of Cologne",
+     "acronym": "Universtity of Cologne",
+     "id": "pending_org_::69e3d7449be5fdb40a7fbe8e02a7db90",
+     "pids": null,
+     "countries": [
+      {
+       "code": "DE",
+       "label": "Germany"
+      }
+     ],
+     "websiteurl": null
+    },
+    {
+     "legalName": "MESA+ Institute for Nanotechnology",
+     "acronym": "MESA+ Institute for Nanotechnology",
+     "id": "pending_org_::c979708b5692e02cd6d5c6af7ad5b719",
+     "pids": [
+      {
+       "scheme": "mag_id",
+       "value": "81671842"
+      }
+     ],
+     "countries": [
+      {
+       "code": "NL",
+       "label": "Netherlands"
+      }
+     ],
+     "websiteurl": null
+    },
+    {
+     "legalName": "University of Cologne",
+     "acronym": "University of Cologne",
+     "id": "openorgs____::3e082f1c760c62142f900b82dd0fe6c4",
+     "pids": [
+      {
+       "scheme": "orgref",
+       "value": "42754"
+      },
+      {
+       "scheme": "PIC",
+       "value": "999852915"
+      },
+      {
+       "scheme": "GRID",
+       "value": "grid.6190.e"
+      },
+      {
+       "scheme": "OrgReg",
+       "value": "DE0077"
+      },
+      {
+       "scheme": "RRID",
+       "value": "RRID:SCR_002903"
+      },
+      {
+       "scheme": "fundref",
+       "value": "501100009983"
+      },
+      {
+       "scheme": "wikidata",
+       "value": "Q54096"
+      },
+      {
+       "scheme": "RRID",
+       "value": "RRID:nlx_14953"
+      },
+      {
+       "scheme": "mag_id",
+       "value": "180923762"
+      },
+      {
+       "scheme": "fundref",
+       "value": "501100024583"
+      },
+      {
+       "scheme": "fundref",
+       "value": "501100008001"
+      },
+      {
+       "scheme": "ROR",
+       "value": "https://ror.org/00rcxh774"
+      },
+      {
+       "scheme": "ISNI",
+       "value": "0000000085803777"
+      }
+     ],
+     "countries": [
+      {
+       "code": "DE",
+       "label": "Germany"
+      }
+     ],
+     "websiteurl": "http://www.portal.uni-koeln.de/uoc_home.html?&L=1"
+    }
+   ],
+   "communities": [
+    {
+     "code": "netherlands",
+     "label": "Netherlands Research Portal",
+     "provenance": null
+    },
+    {
+     "code": "energy-planning",
+     "label": "Energy Planning",
+     "provenance": null
+    },
+    {
+     "code": "eutopia",
+     "label": "EUTOPIA Open Research Portal",
+     "provenance": null
+    }
+   ],
+   "collectedFrom": [
+    {
+     "key": "openaire____::9e3be59865b2c1c335d32dae2fe7b254",
+     "value": "Datacite"
+    },
+    {
+     "key": "openaire____::8ac8380272269217cb09a928c8caa993",
+     "value": "UnpayWall"
+    },
+    {
+     "key": "opendoar____::42c8938e4cf5777700700e642dc2a8cd",
+     "value": "Vrije Universiteit Brussel Research Portal"
+    },
+    {
+     "key": "driver______::bee53aa31dc2cbb538c10c2b65fa5824",
+     "value": "DOAJ"
+    },
+    {
+     "key": "openaire____::081b82f96300b6a6e3d282bad31cb6e2",
+     "value": "Crossref"
+    },
+    {
+     "key": "openaire____::5f532a3fc4f1ea403f37070f59a7a53a",
+     "value": "Microsoft Academic Graph"
+    },
+    {
+     "key": "eurocrisdris::bc8e62f58a48e1f586b00703d8df2057",
+     "value": "Eindhoven University of Technology Research Portal"
+    },
+    {
+     "key": "opendoar____::8b6dd7db9af49e67306feb59a8bdc52c",
+     "value": "Europe PubMed Central"
+    },
+    {
+     "key": "opendoar____::6f4922f45568161a8cdf4ad2299f6d23",
+     "value": "arXiv.org e-Print Archive"
+    },
+    {
+     "key": "eurocrisdris::5183b3da90ba1f87fd0673a4ca0bfa39",
+     "value": "University of Twente Research Information "
+    },
+    {
+     "key": "opendoar____::eda80a3d5b344bc40f3bc04f65b7a357",
+     "value": "PubMed Central"
+    }
+   ],
+   "instances": [
+    {
+     "pids": [
+      {
+       "scheme": "doi",
+       "value": "10.1038/s41467-019-10468-7"
+      }
+     ],
+     "license": "CC BY",
+     "accessRight": {
+      "code": "c_abf2",
+      "label": "OPEN",
+      "scheme": "http://vocabularies.coar-repositories.org/documentation/access_rights/",
+      "openAccessRoute": "gold"
+     },
+     "type": "Article",
+     "urls": [
+      "https://doi.org/10.1038/s41467-019-10468-7"
+     ],
+     "publicationDate": "2019-06-12",
+     "refereed": "peerReviewed",
+     "hostedBy": {
+      "key": "openaire____::d9b7be21c63bb885703f2a24ff2938cf",
+      "value": "Nature Communications"
+     },
+     "collectedFrom": {
+      "key": "openaire____::081b82f96300b6a6e3d282bad31cb6e2",
+      "value": "Crossref"
+     }
+    },
+    {
+     "pids": [
+      {
+       "scheme": "doi",
+       "value": "10.1038/s41467-019-10468-7"
+      }
+     ],
+     "license": "CC BY",
+     "accessRight": {
+      "code": "c_abf2",
+      "label": "OPEN",
+      "scheme": "http://vocabularies.coar-repositories.org/documentation/access_rights/",
+      "openAccessRoute": "gold"
+     },
+     "type": "Article",
+     "urls": [
+      "https://www.nature.com/articles/s41467-019-10468-7.pdf"
+     ],
+     "refereed": "nonPeerReviewed",
+     "hostedBy": {
+      "key": "openaire____::d9b7be21c63bb885703f2a24ff2938cf",
+      "value": "Nature Communications"
+     },
+     "collectedFrom": {
+      "key": "openaire____::8ac8380272269217cb09a928c8caa993",
+      "value": "UnpayWall"
+     }
+    },
+    {
+     "pids": [
+      {
+       "scheme": "doi",
+       "value": "10.48550/arxiv.1902.06646"
+      }
+     ],
+     "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+     "type": "Article",
+     "urls": [
+      "https://dx.doi.org/10.48550/arxiv.1902.06646"
+     ],
+     "publicationDate": "2019-01-01",
+     "refereed": "nonPeerReviewed",
+     "hostedBy": {
+      "key": "openaire____::55045bd2a65019fd8e6741a755395c8c",
+      "value": "Unknown Repository"
+     },
+     "collectedFrom": {
+      "key": "openaire____::9e3be59865b2c1c335d32dae2fe7b254",
+      "value": "Datacite"
+     }
+    },
+    {
+     "pids": [
+      {
+       "scheme": "pmid",
+       "value": "31189871"
+      },
+      {
+       "scheme": "pmc",
+       "value": "PMC6561953"
+      }
+     ],
+     "alternateIdentifiers": [
+      {
+       "scheme": "doi",
+       "value": "10.1038/s41467-019-10468-7"
+      }
+     ],
+     "accessRight": {
+      "code": "c_abf2",
+      "label": "OPEN",
+      "scheme": "http://vocabularies.coar-repositories.org/documentation/access_rights/",
+      "openAccessRoute": "gold"
+     },
+     "type": "Article",
+     "urls": [
+      "https://pubmed.ncbi.nlm.nih.gov/31189871"
+     ],
+     "refereed": "nonPeerReviewed",
+     "hostedBy": {
+      "key": "openaire____::d9b7be21c63bb885703f2a24ff2938cf",
+      "value": "Nature Communications"
+     },
+     "collectedFrom": {
+      "key": "opendoar____::8b6dd7db9af49e67306feb59a8bdc52c",
+      "value": "Europe PubMed Central"
+     }
+    },
+    {
+     "alternateIdentifiers": [
+      {
+       "scheme": "doi",
+       "value": "10.1038/s41467-019-10468-7"
+      }
+     ],
+     "accessRight": {
+      "code": "c_abf2",
+      "label": "OPEN",
+      "scheme": "http://vocabularies.coar-repositories.org/documentation/access_rights/",
+      "openAccessRoute": null
+     },
+     "type": "Article",
+     "urls": [
+      "http://dx.doi.org/10.1038/s41467-019-10468-7"
+     ],
+     "publicationDate": "2019-06-12",
+     "refereed": "nonPeerReviewed",
+     "hostedBy": {
+      "key": "opendoar____::eda80a3d5b344bc40f3bc04f65b7a357",
+      "value": "PubMed Central"
+     },
+     "collectedFrom": {
+      "key": "opendoar____::eda80a3d5b344bc40f3bc04f65b7a357",
+      "value": "PubMed Central"
+     }
+    },
+    {
+     "pids": [
+      {
+       "scheme": "arXiv",
+       "value": "1902.06646"
+      }
+     ],
+     "alternateIdentifiers": [
+      {
+       "scheme": "doi",
+       "value": "10.1038/s41467-019-10468-7"
+      }
+     ],
+     "accessRight": {
+      "code": "c_abf2",
+      "label": "OPEN",
+      "scheme": "http://vocabularies.coar-repositories.org/documentation/access_rights/",
+      "openAccessRoute": null
+     },
+     "type": "Preprint",
+     "urls": [
+      "http://arxiv.org/abs/1902.06646",
+      "https://arxiv.org/abs/1902.06646"
+     ],
+     "publicationDate": "2019-02-18",
+     "refereed": "nonPeerReviewed",
+     "hostedBy": {
+      "key": "opendoar____::6f4922f45568161a8cdf4ad2299f6d23",
+      "value": "arXiv.org e-Print Archive"
+     },
+     "collectedFrom": {
+      "key": "opendoar____::6f4922f45568161a8cdf4ad2299f6d23",
+      "value": "arXiv.org e-Print Archive"
+     }
+    },
+    {
+     "alternateIdentifiers": [
+      {
+       "scheme": "doi",
+       "value": "10.1038/s41467-019-10468-7"
+      }
+     ],
+     "license": "CC BY",
+     "accessRight": {
+      "code": "c_abf2",
+      "label": "OPEN",
+      "scheme": "http://vocabularies.coar-repositories.org/documentation/access_rights/",
+      "openAccessRoute": "gold"
+     },
+     "type": "Article",
+     "urls": [
+      "https://doaj.org/article/01b16653cec1433d9dc54083aed6e50f"
+     ],
+     "publicationDate": "2019-06-01",
+     "refereed": "peerReviewed",
+     "hostedBy": {
+      "key": "openaire____::d9b7be21c63bb885703f2a24ff2938cf",
+      "value": "Nature Communications"
+     },
+     "collectedFrom": {
+      "key": "driver______::bee53aa31dc2cbb538c10c2b65fa5824",
+      "value": "DOAJ"
+     }
+    },
+    {
+     "alternateIdentifiers": [
+      {
+       "scheme": "doi",
+       "value": "10.1038/s41467-019-10468-7"
+      }
+     ],
+     "accessRight": {
+      "code": "c_abf2",
+      "label": "OPEN",
+      "scheme": "http://vocabularies.coar-repositories.org/documentation/access_rights/",
+      "openAccessRoute": "gold"
+     },
+     "type": "Article",
+     "urls": [
+      "https://research.tue.nl/en/publications/122373d7-7404-431d-8a56-62b58f0db258",
+      "https://doi.org/10.1038/s41467-019-10468-7"
+     ],
+     "publicationDate": "2019-06-12",
+     "refereed": "nonPeerReviewed",
+     "hostedBy": {
+      "key": "openaire____::d9b7be21c63bb885703f2a24ff2938cf",
+      "value": "Nature Communications"
+     },
+     "collectedFrom": {
+      "key": "eurocrisdris::bc8e62f58a48e1f586b00703d8df2057",
+      "value": "Eindhoven University of Technology Research Portal"
+     }
+    },
+    {
+     "alternateIdentifiers": [
+      {
+       "scheme": "doi",
+       "value": "10.1038/s41467-019-10468-7"
+      }
+     ],
+     "license": "CC BY",
+     "accessRight": {
+      "code": "c_abf2",
+      "label": "OPEN",
+      "scheme": "http://vocabularies.coar-repositories.org/documentation/access_rights/",
+      "openAccessRoute": "gold"
+     },
+     "type": "Article",
+     "urls": [
+      "https://research.utwente.nl/en/publications/b731dde4-5ccb-4858-a8e0-d2ab312b3385",
+      "https://doi.org/10.1038/s41467-019-10468-7"
+     ],
+     "publicationDate": "2019-06-12",
+     "refereed": "nonPeerReviewed",
+     "hostedBy": {
+      "key": "openaire____::d9b7be21c63bb885703f2a24ff2938cf",
+      "value": "Nature Communications"
+     },
+     "collectedFrom": {
+      "key": "eurocrisdris::5183b3da90ba1f87fd0673a4ca0bfa39",
+      "value": "University of Twente Research Information "
+     }
+    },
+    {
+     "alternateIdentifiers": [
+      {
+       "scheme": "mag_id",
+       "value": "3099070741"
+      },
+      {
+       "scheme": "doi",
+       "value": "10.1038/s41467-019-10468-7"
+      }
+     ],
+     "type": "Other literature type",
+     "urls": [
+      "https://dx.doi.org/10.1038/s41467-019-10468-7"
+     ],
+     "refereed": "nonPeerReviewed",
+     "hostedBy": {
+      "key": "openaire____::55045bd2a65019fd8e6741a755395c8c",
+      "value": "Unknown Repository"
+     },
+     "collectedFrom": {
+      "key": "openaire____::5f532a3fc4f1ea403f37070f59a7a53a",
+      "value": "Microsoft Academic Graph"
+     }
+    },
+    {
+     "alternateIdentifiers": [
+      {
+       "scheme": "mag_id",
+       "value": "2952776339"
+      },
+      {
+       "scheme": "doi",
+       "value": "10.1038/s41467-019-10468-7"
+      }
+     ],
+     "type": "Article",
+     "urls": [
+      "https://dx.doi.org/10.1038/s41467-019-10468-7"
+     ],
+     "refereed": "nonPeerReviewed",
+     "hostedBy": {
+      "key": "openaire____::55045bd2a65019fd8e6741a755395c8c",
+      "value": "Unknown Repository"
+     },
+     "collectedFrom": {
+      "key": "openaire____::5f532a3fc4f1ea403f37070f59a7a53a",
+      "value": "Microsoft Academic Graph"
+     }
+    },
+    {
+     "alternateIdentifiers": [
+      {
+       "scheme": "pmid",
+       "value": "31189871"
+      }
+     ],
+     "accessRight": {
+      "code": "c_abf2",
+      "label": "OPEN",
+      "scheme": "http://vocabularies.coar-repositories.org/documentation/access_rights/",
+      "openAccessRoute": null
+     },
+     "type": "Article",
+     "urls": [
+      "https://biblio.vub.ac.be/vubir/absolute-energy-level-positions-in-tin-and-leadbased-halide-perovskites(0baf8f61-895e-4499-9bf5-35ea7794dbbd).html"
+     ],
+     "publicationDate": "2019-06-12",
+     "refereed": "nonPeerReviewed",
+     "hostedBy": {
+      "key": "opendoar____::42c8938e4cf5777700700e642dc2a8cd",
+      "value": "Vrije Universiteit Brussel Research Portal"
+     },
+     "collectedFrom": {
+      "key": "opendoar____::42c8938e4cf5777700700e642dc2a8cd",
+      "value": "Vrije Universiteit Brussel Research Portal"
+     }
+    }
+   ],
+   "links": [
+    {
+     "header": {
+      "relationType": "resultProject",
+      "relationClass": "isProducedBy",
+      "relatedIdentifier": "dfgf________::1e5e62235d094afd01cd56e65112fc63",
+      "relatedRecordType": "project",
+      "relationProvenance": "sysimport:actionset",
+      "trust": "0.91"
+     },
+     "collectedfrom": [
+      {
+       "dsId": "openaire____::513d203da49f316ec241afa087643a02",
+       "dsName": "Deutsche Forschungsgemeinschaft"
+      }
+     ],
+     "projectTitle": "unidentified",
+     "code": "unidentified",
+     "funding": {
+      "funder": {
+       "id": "dfgf________::DFG",
+       "shortname": "DFG",
+       "name": "Deutsche Forschungsgemeinschaft",
+       "jurisdiction": {
+        "code": "DE",
+        "label": "Germany"
+       },
+       "pid": null
+      },
+      "level0": {
+       "id": null,
+       "description": null,
+       "name": null
+      },
+      "level1": {
+       "id": null,
+       "description": null,
+       "name": null
+      },
+      "level2": {
+       "id": null,
+       "description": null,
+       "name": null
+      }
+     }
+    }
+   ],
+   "otherTitles": null,
+   "inDiamondJournal": false,
+   "green": true,
+   "isGreen": true,
+   "isInDiamondJournal": false
+  }
+ ]
+}

@@ -1,0 +1,476 @@
+{
+ "status": "ok",
+ "message-type": "work-list",
+ "message-version": "1.0.0",
+ "message": {
+  "items": [
+   {
+    "indexed": {
+     "date-parts": [
+      [
+       2026,
+       11,
+       13
+      ]
+     ],
+     "date-time": "2026-11-13T23:10:04Z",
+     "timestamp": 1794611404998,
+     "version": "4.9.1"
+    },
+    "publisher-location": "Cham",
+    "reference-count": 23,
+    "publisher": "Springer International Publishing",
+    "isbn-type": [
+     {
+      "value": "9783030200619",
+      "type": "print"
+     },
+     {
+      "value": "9783030200626",
+      "type": "electronic"
+     }
+    ],
+    "license": [
+     {
+      "start": {
+       "date-parts": [
+        [
+         2019,
+         1,
+         1
+        ]
+       ],
+       "date-time": "2019-01-01T00:00:00Z",
+       "timestamp": 1546300800000
+      },
+      "content-version": "tdm",
+      "delay-in-days": 0,
+      "URL": "https://creativecommons.org/licenses/by/4.0"
+     },
+     {
+      "start": {
+       "date-parts": [
+        [
+         2019,
+         1,
+         1
+        ]
+       ],
+       "date-time": "2019-01-01T00:00:00Z",
+       "timestamp": 1546300800000
+      },
+      "content-version": "vor",
+      "delay-in-days": 0,
+      "URL": "https://creativecommons.org/licenses/by/4.0"
+     }
+    ],
+    "content-domain": {
+     "domain": [
+      "link.springer.com"
+     ],
+     "crossmark-restriction": false
+    },
+    "published-print": {
+     "date-parts": [
+      [
+       2019
+      ]
+     ]
+    },
+    "abstract": "<jats:title>Abstract</jats:title>\n                  <jats:p>Teachers are increasingly acting as co-designers of curriculum materials, because this process can positively affect their professional development while also yielding resources that are relevant and useful for their teaching practice. This study explores evidence related to the claim that involving teachers in collaborative design is worth the effort. We used two data sources: papers from scientific journals, reflecting the researcher’s perspective, and from professional journals, providing a colloquial corpus reflecting the teacher’s perspective. We conclude that the colloquial corpus justifies our claim that co-design is gaining momentum, but that the scientific corpus is still limited in number of articles. We were able to identify common patterns across the professional articles that complement the patterns identified in the scientific corpus. At the same time, two distinct pictures of design teams emerge from these two corpora, with different process characteristics as well as reported effects.</jats:p>",
+    "DOI": "10.1007/978-3-030-20062-6_3",
+    "type": "book-chapter",
+    "created": {
+     "date-parts": [
+      [
+       2019,
+       9,
+       19
+      ]
+     ],
+     "date-time": "2019-09-19T07:04:13Z",
+     "timestamp": 1568876653000
+    },
+    "page": "35-54",
+    "update-policy": "https://doi.org/10.1007/springer_crossmark_policy",
+    "source": "Crossref",
+    "is-referenced-by-count": 16,
+    "title": [
+     "Teachers as Co-designers: Scientific and Colloquial Evidence on Teacher Professional Development and Curriculum Innovation"
+    ],
+    "prefix": "10.1007",
+    "author": [
+     {
+      "given": "Hanna",
+      "family": "Westbroek",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "given": "Bregje",
+      "family": "de Vries",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "given": "Amber",
+      "family": "Walraven",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "given": "Adam",
+      "family": "Handelzalts",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "given": "Susan",
+      "family": "McKenney",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     }
+    ],
+    "member": "297",
+    "published-online": {
+     "date-parts": [
+      [
+       2019,
+       9,
+       20
+      ]
+     ]
+    },
+    "reference": [
+     {
+      "key": "3_CR1",
+      "doi-asserted-by": "publisher",
+      "first-page": "1405",
+      "DOI": "10.1080/09500690802187041",
+      "volume": "30",
+      "author": "SK Abell",
+      "year": "2008",
+      "unstructured": "Abell, S. K. (2008). Twenty years later: Does pedagogical content knowledge remain a useful idea? International Journal of Science Education, 30, 1405–1416.",
+      "journal-title": "International Journal of Science Education"
+     },
+     {
+      "key": "3_CR2",
+      "doi-asserted-by": "publisher",
+      "first-page": "3",
+      "DOI": "10.3102/0013189X033008003",
+      "volume": "33",
+      "author": "H Borko",
+      "year": "2004",
+      "unstructured": "Borko, H. (2004). Professional development and teacher learning: Mapping the terrain. Educational Researcher, 33, 3–15.",
+      "journal-title": "Educational Researcher"
+     },
+     {
+      "key": "3_CR3",
+      "doi-asserted-by": "publisher",
+      "first-page": "671",
+      "DOI": "10.1016/S0277-9536(02)00064-3",
+      "volume": "56",
+      "author": "R Campbell",
+      "year": "2003",
+      "unstructured": "Campbell, R., Pound, P., Pope, C., Britten, N., Pill, R., Morgan, M., et al. (2003). Evaluating meta-ethnography: A synthesis of qualitative research on lay experiences of diabetes and diabetes care. Social Science and Medicine, 56, 671–684.",
+      "journal-title": "Social Science and Medicine"
+     },
+     {
+      "key": "3_CR4",
+      "doi-asserted-by": "publisher",
+      "first-page": "1",
+      "DOI": "10.1007/BF01189290",
+      "volume": "8",
+      "author": "W Doyle",
+      "year": "1977",
+      "unstructured": "Doyle, W., & Ponder, G. (1977). The practicality ethic in teacher decision-making. Interchange, 8, 1–12.",
+      "journal-title": "Interchange"
+     },
+     {
+      "key": "3_CR5",
+      "unstructured": "Handelzalts, A. (2009). Collaborative curriculum development in teacher design teams. Unpublished doctoral dissertation. Enschede, The Netherlands: University of Twente."
+     },
+     {
+      "issue": "2",
+      "key": "3_CR6",
+      "doi-asserted-by": "publisher",
+      "first-page": "309",
+      "DOI": "10.1007/s11251-015-9346-9",
+      "volume": "43",
+      "author": "PA Kirschner",
+      "year": "2015",
+      "unstructured": "Kirschner, P. A. (2015). Do we need teachers as designers of technology enhanced learning? Instructional Science, 43(2), 309–322.",
+      "journal-title": "Instructional Science"
+     },
+     {
+      "issue": "3",
+      "key": "3_CR7",
+      "first-page": "94",
+      "volume": "21",
+      "author": "MJ Koehler",
+      "year": "2005",
+      "unstructured": "Koehler, M. J., & Mishra, P. (2005). Teachers learning technology by design. Journal of Computing in Teacher Education, 21(3), 94–102.",
+      "journal-title": "Journal of Computing in Teacher Education"
+     },
+     {
+      "key": "3_CR8",
+      "volume-title": "Lesson study: A handbook for teacher-led improvement of instruction",
+      "author": "C Lewis",
+      "year": "2000",
+      "unstructured": "Lewis, C. (2000). Lesson study: A handbook for teacher-led improvement of instruction. Philadelphia: Research for Better Schools."
+     },
+     {
+      "key": "3_CR9",
+      "volume-title": "Conceptualizing and combining evidence for health system guidance",
+      "author": "J Lomas",
+      "year": "2005",
+      "unstructured": "Lomas, J., Culyer, T., McCutcheon, C., McCauley, L., & Law, S. (2005). Conceptualizing and combining evidence for health system guidance. Ottawa, Canada: Canadian Health Services Research Foundation."
+     },
+     {
+      "key": "3_CR10",
+      "doi-asserted-by": "publisher",
+      "first-page": "125",
+      "DOI": "10.1007/s10972-006-9018-3",
+      "volume": "18",
+      "author": "AT Lumpe",
+      "year": "2007",
+      "unstructured": "Lumpe, A. T. (2007). Research-based professional development: Teachers engaged in professional learning communities. Journal of Science Teacher Education, 18, 125–128.",
+      "journal-title": "Journal of Science Teacher Education"
+     },
+     {
+      "key": "3_CR11",
+      "first-page": "109",
+      "volume-title": "Learning to choose: Choosing to learn (Short papers and works in progress)",
+      "author": "S Naidu",
+      "year": "2000",
+      "unstructured": "Naidu, S., Anderson, J., & Riddle, M. (2000). The virtual print exhibition: A case of learning by designing. In R. Sims, M. O’Reilly, & S. Sawkins (Eds.), Learning to choose: Choosing to learn (Short papers and works in progress) (pp. 109–114). Lismore, Australia: Southern Cross University Press."
+     },
+     {
+      "key": "3_CR12",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.4135/9781412985000",
+      "volume-title": "Meta-ethnography: Synthesizing qualitative studies",
+      "author": "GW Noblit",
+      "year": "1988",
+      "unstructured": "Noblit, G. W., & Hare, R. D. (1988). Meta-ethnography: Synthesizing qualitative studies. London: Sage Publications."
+     },
+     {
+      "issue": "4",
+      "key": "3_CR13",
+      "doi-asserted-by": "publisher",
+      "first-page": "921",
+      "DOI": "10.3102/0002831207308221",
+      "volume": "44",
+      "author": "WR Penuel",
+      "year": "2007",
+      "unstructured": "Penuel, W. R., Fishman, B. J., Yamaguchi, R., & Gallagher, L. P. (2007). What makes professional development effective? Strategies that foster curriculum implementation. American Educational Research Journal, 44(4), 921–958.",
+      "journal-title": "American Educational Research Journal"
+     },
+     {
+      "key": "3_CR14",
+      "doi-asserted-by": "publisher",
+      "first-page": "211",
+      "DOI": "10.3102/00346543075002211",
+      "volume": "75",
+      "author": "J Remillard",
+      "year": "2005",
+      "unstructured": "Remillard, J. (2005). Examining key concepts in research on teachers’ use of mathematics curricula. Review of Educational Research, 75, 211–246.",
+      "journal-title": "Review of Educational Research"
+     },
+     {
+      "key": "3_CR15",
+      "doi-asserted-by": "publisher",
+      "first-page": "705",
+      "DOI": "10.1007/s11858-014-0600-4",
+      "volume": "46",
+      "author": "JT Remillard",
+      "year": "2014",
+      "unstructured": "Remillard, J. T., & Heck, D. J. (2014). Conceptualizing the curriculum enactment process in mathematics education. ZDM Mathematics Education, 46, 705–718. https://doi.org/10.1007/s11858-014-0600-4.",
+      "journal-title": "ZDM Mathematics Education"
+     },
+     {
+      "issue": "4",
+      "key": "3_CR16",
+      "doi-asserted-by": "publisher",
+      "first-page": "531",
+      "DOI": "10.1080/10508406.2016.1207541",
+      "volume": "25",
+      "author": "S Severance",
+      "year": "2016",
+      "unstructured": "Severance, S., Penuel, W. R., Sumner, T., & Leary, H. (2016). Organizing for teacher agency in curricular co-design. Journal of the Learning Sciences, 25(4), 531–564.",
+      "journal-title": "Journal of the Learning Sciences"
+     },
+     {
+      "key": "3_CR17",
+      "volume-title": "Curriculum development: Theory and practice",
+      "author": "H Taba",
+      "year": "1962",
+      "unstructured": "Taba, H. (1962). Curriculum development: Theory and practice. New York: Harcourt, Brace & World."
+     },
+     {
+      "key": "3_CR18",
+      "doi-asserted-by": "publisher",
+      "first-page": "17",
+      "DOI": "10.1016/j.edurev.2015.04.002",
+      "volume": "15",
+      "author": "K Van Grieken",
+      "year": "2015",
+      "unstructured": "Van Grieken, K., Dochy, F., Raes, E., & Kyndt, E. (2015). Teacher collaboration: A systematic review. Educational Research Review, 15, 17–40.",
+      "journal-title": "Educational Research Review"
+     },
+     {
+      "key": "3_CR19",
+      "volume-title": "Professionele ontwikkeling van leraren: Een reviewstudie (Professional development of teachers: A review study)",
+      "author": "K Van Veen",
+      "year": "2010",
+      "unstructured": "Van Veen, K., Zwart, R., Meirink, J., & Verloop, N. (2010). Professionele ontwikkeling van leraren: Een reviewstudie (Professional development of teachers: A review study). Leiden, The Netherlands: ICLON."
+     },
+     {
+      "issue": "2",
+      "key": "3_CR20",
+      "doi-asserted-by": "publisher",
+      "first-page": "259",
+      "DOI": "10.1007/s11251-014-9340-7",
+      "volume": "43",
+      "author": "JM Voogt",
+      "year": "2015",
+      "unstructured": "Voogt, J. M., Laferrière, T., Breuleux, A., Itow, R. C., Hickey, D. T., & McKenney, S. E. (2015). Collaborative design as a form of professional development. Instructional Science, 43(2), 259–282. https://doi.org/10.1007/s11251-014-9340-7.",
+      "journal-title": "Instructional Science"
+     },
+     {
+      "issue": "8",
+      "key": "3_CR21",
+      "doi-asserted-by": "publisher",
+      "first-page": "1235",
+      "DOI": "10.1016/j.tate.2011.07.003",
+      "volume": "27",
+      "author": "JM Voogt",
+      "year": "2011",
+      "unstructured": "Voogt, J. M., Westbroek, H., Handelzalts, A., Walraven, A., McKenney, S. E., Pieters, J. M., & De Vries, B. (2011). Teacher learning in collaborative curriculum design. Teaching and Teacher Education, 27(8), 1235–1244.",
+      "journal-title": "Teaching and Teacher Education"
+     },
+     {
+      "key": "3_CR22",
+      "first-page": "139",
+      "volume": "78",
+      "author": "EC Wenger",
+      "year": "2000",
+      "unstructured": "Wenger, E. C., & Snyder, W. M. (2000). Communities of practice: The organizational frontier. Harvard Business Review, 78, 139–145.",
+      "journal-title": "Harvard Business Review"
+     },
+     {
+      "key": "3_CR23",
+      "doi-asserted-by": "crossref",
+      "first-page": "1",
+      "DOI": "10.1007/s11165-014-9454-6",
+      "volume": "46",
+      "author": "HB Westbroek",
+      "year": "2016",
+      "unstructured": "Westbroek, H. B., Janssen, F. J. J. M., & Doyle, W. (2016). Perfectly reasonable in a particle world: Chemistry responses to a change proposal. Research in Science Education, 46, 1–21.",
+      "journal-title": "Research in Science Education"
+     }
+    ],
+    "container-title": [
+     "Collaborative Curriculum Design for Sustainable Innovation and Teacher Learning"
+    ],
+    "language": "en",
+    "link": [
+     {
+      "URL": "https://link.springer.com/content/pdf/10.1007/978-3-030-20062-6_3",
+      "content-type": "unspecified",
+      "content-version": "vor",
+      "intended-application": "similarity-checking"
+     }
+    ],
+    "deposited": {
+     "date-parts": [
+      [
+       2023,
+       2,
+       28
+      ]
+     ],
+     "date-time": "2023-02-28T12:33:48Z",
+     "timestamp": 1677587628000
+    },
+    "score": 0.0,
+    "resource": {
+     "primary": {
+      "URL": "https://link.springer.com/10.1007/978-3-030-20062-6_3"
+     }
+    },
+    "issued": {
+     "date-parts": [
+      [
+       2019
+      ]
+     ]
+    },
+    "ISBN": [
+     "9783030200619",
+     "9783030200626"
+    ],
+    "references-count": 23,
+    "URL": "https://doi.org/10.1007/978-3-030-20062-6_3",
+    "relation": {
+     "is-part-of": [
+      {
+       "id-type": "doi",
+       "id": "https://doi.org/10.1007/978-3-030-20062-6",
+       "asserted-by": "object"
+      }
+     ]
+    },
+    "published": {
+     "date-parts": [
+      [
+       2019
+      ]
+     ]
+    },
+    "assertion": [
+     {
+      "value": "20 September 2019",
+      "order": 1,
+      "name": "first_online",
+      "label": "First Online",
+      "group": {
+       "name": "ChapterHistory",
+       "label": "Chapter History"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

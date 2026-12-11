@@ -1,0 +1,437 @@
+{
+ "status": "ok",
+ "message-type": "work-list",
+ "message-version": "1.0.0",
+ "message": {
+  "items": [
+   {
+    "institution": [
+     {
+      "name": "EGUsphere"
+     }
+    ],
+    "indexed": {
+     "date-parts": [
+      [
+       2026,
+       9,
+       11
+      ]
+     ],
+     "date-time": "2026-09-11T12:32:19Z",
+     "timestamp": 1789129939885,
+     "version": "build-2803163510"
+    },
+    "posted": {
+     "date-parts": [
+      [
+       2024,
+       6,
+       3
+      ]
+     ]
+    },
+    "group-title": "Water Resources Management/Modelling approaches",
+    "reference-count": 0,
+    "publisher": "Copernicus GmbH",
+    "license": [
+     {
+      "start": {
+       "date-parts": [
+        [
+         2024,
+         6,
+         3
+        ]
+       ],
+       "date-time": "2024-06-03T00:00:00Z",
+       "timestamp": 1717372800000
+      },
+      "content-version": "vor",
+      "delay-in-days": 0,
+      "URL": "https://creativecommons.org/licenses/by/4.0/"
+     }
+    ],
+    "funder": [
+     {
+      "DOI": "10.13039/501100001809",
+      "name": "National Natural Science Foundation of China",
+      "doi-asserted-by": "publisher",
+      "award": [
+       "42105119"
+      ],
+      "award-info": [
+       {
+        "award-number": [
+         "42105119"
+        ]
+       }
+      ],
+      "id": [
+       {
+        "id": "10.13039/501100001809",
+        "id-type": "DOI",
+        "asserted-by": "publisher"
+       }
+      ]
+     },
+     {
+      "DOI": "10.13039/501100001809",
+      "name": "National Natural Science Foundation of China",
+      "doi-asserted-by": "publisher",
+      "award": [
+       "41971033"
+      ],
+      "award-info": [
+       {
+        "award-number": [
+         "41971033"
+        ]
+       }
+      ],
+      "id": [
+       {
+        "id": "10.13039/501100001809",
+        "id-type": "DOI",
+        "asserted-by": "publisher"
+       }
+      ]
+     },
+     {
+      "DOI": "10.13039/501100003246",
+      "name": "Nederlandse Organisatie voor Wetenschappelijk Onderzoek",
+      "doi-asserted-by": "publisher",
+      "award": [
+       "KICH1. LWV02.20.004"
+      ],
+      "award-info": [
+       {
+        "award-number": [
+         "KICH1. LWV02.20.004"
+        ]
+       }
+      ],
+      "id": [
+       {
+        "id": "10.13039/501100003246",
+        "id-type": "DOI",
+        "asserted-by": "publisher"
+       }
+      ]
+     },
+     {
+      "DOI": "10.13039/100013407",
+      "name": "Netherlands eScience Center",
+      "doi-asserted-by": "publisher",
+      "award": [
+       "27020G07"
+      ],
+      "award-info": [
+       {
+        "award-number": [
+         "27020G07"
+        ]
+       }
+      ],
+      "id": [
+       {
+        "id": "10.13039/100013407",
+        "id-type": "DOI",
+        "asserted-by": "publisher"
+       }
+      ]
+     }
+    ],
+    "content-domain": {
+     "domain": [],
+     "crossmark-restriction": false
+    },
+    "abstract": "<jats:p>Abstract. Water supply is the most critical constraint for vegetation growth and food security. The amount of water demand by plant growth is usually estimated by plant water requirement which unfortunately cannot be directly measured at any large scale in field conditions. Different estimation methods have been proposed in the past seven decades for estimating plant water requirements using the concept of reference evapotranspiration (ET0) methods or potential evapotranspiration (PET) methods. In addition, using PET or ET0 to estimate actual evapotranspiration (ETa) is a critical approach in hydrological and climate models. However, different PET or ET0 models provide diverse results for irrigation water requirement (IWR) that in turn may result in a huge waste of irrigation water. Here, we assess the suitability of six common methods for estimating PET at 170 eddy covariance flux sites and propose a practical approach for estimating the IWR using a physically consistent model STEMMUS-SCOPE. Notably, the Priestley-Taylor and LSA_SAF method excels in providing reasonable approximations of daily PET. Consequently, in scenarios where net radiation data and ground heat flux are accessible, the Priestley-Taypor method emerges as the recommended choice. The LSA_SAF method is the better one when only net radiation data is available. Alternatively, in cases where only global radiation data is available, the Makkink and Hargreaves methods serve as viable substitutes. Although the FAO56 Penman-Monteith method is much better than the original Penman-Monteith method when wind speed and air humidity data are at hand, its suitability falls short of the preferred status. This study contributes to understanding and quantifying the applicability of different methods in estimating PET and IWR, based on input data availability and physical considerations.</jats:p>",
+    "DOI": "10.5194/egusphere-2024-1321",
+    "type": "posted-content",
+    "created": {
+     "date-parts": [
+      [
+       2024,
+       6,
+       3
+      ]
+     ],
+     "date-time": "2024-06-03T06:51:46Z",
+     "timestamp": 1717397506000
+    },
+    "source": "Crossref",
+    "is-referenced-by-count": 0,
+    "title": [
+     "On the Estimation of Global Plant Water Requirement"
+    ],
+    "prefix": "10.5194",
+    "author": [
+     {
+      "given": "Yunfei",
+      "family": "Wang",
+      "sequence": "first",
+      "affiliation": [
+       {
+        "id": [
+         {
+          "id": "https://ror.org/04ypx8c21",
+          "id-type": "ROR",
+          "asserted-by": "publisher"
+         }
+        ],
+        "name": "Zhengzhou University (Zhengzhou, China)"
+       },
+       {
+        "id": [
+         {
+          "id": "https://ror.org/006hf6230",
+          "id-type": "ROR",
+          "asserted-by": "publisher"
+         }
+        ],
+        "name": "University of Twente (Enschede, Netherlands)"
+       }
+      ],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       },
+       {
+        "role": "corresponding-author",
+        "vocabulary": "crossref"
+       }
+      ]
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-2166-5314",
+      "authenticated-orcid": false,
+      "given": "Yijian",
+      "family": "Zeng",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-2345-9741",
+      "authenticated-orcid": false,
+      "given": "Zengjing",
+      "family": "Song",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-2223-1208",
+      "authenticated-orcid": false,
+      "given": "Danyang",
+      "family": "Yu",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-7481-9754",
+      "authenticated-orcid": false,
+      "given": "Qianqian",
+      "family": "Han",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "ORCID": "https://orcid.org/0009-0005-1238-0367",
+      "authenticated-orcid": false,
+      "given": "Enting",
+      "family": "Tang",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "given": "Henk",
+      "family": "de Bruin",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "given": "Zhongbo",
+      "family": "Su",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "id": [
+         {
+          "id": "https://ror.org/006hf6230",
+          "id-type": "ROR",
+          "asserted-by": "publisher"
+         }
+        ],
+        "name": "University of Twente (Enschede, Netherlands)"
+       }
+      ],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       },
+       {
+        "role": "corresponding-author",
+        "vocabulary": "crossref"
+       }
+      ]
+     }
+    ],
+    "member": "3145",
+    "deposited": {
+     "date-parts": [
+      [
+       2026,
+       9,
+       11
+      ]
+     ],
+     "date-time": "2026-09-11T11:59:39Z",
+     "timestamp": 1789127979000
+    },
+    "score": 0.0,
+    "resource": {
+     "primary": {
+      "URL": "https://egusphere.copernicus.org/preprints/2024/egusphere-2024-1321/"
+     }
+    },
+    "issued": {
+     "date-parts": [
+      [
+       2024,
+       6,
+       3
+      ]
+     ]
+    },
+    "references-count": 0,
+    "URL": "https://doi.org/10.5194/egusphere-2024-1321",
+    "relation": {
+     "has-comment": [
+      {
+       "id-type": "doi",
+       "id": "10.5194/egusphere-2024-1321-CC1",
+       "asserted-by": "subject"
+      },
+      {
+       "id-type": "doi",
+       "id": "10.5194/egusphere-2024-1321-AC1",
+       "asserted-by": "subject"
+      },
+      {
+       "id-type": "doi",
+       "id": "10.5194/egusphere-2024-1321-AC2",
+       "asserted-by": "subject"
+      },
+      {
+       "id-type": "doi",
+       "id": "10.5194/egusphere-2024-1321-AC3",
+       "asserted-by": "subject"
+      }
+     ],
+     "has-review": [
+      {
+       "id-type": "doi",
+       "id": "10.5194/egusphere-2024-1321-RC1",
+       "asserted-by": "subject"
+      },
+      {
+       "id-type": "doi",
+       "id": "10.5194/egusphere-2024-1321-RC2",
+       "asserted-by": "subject"
+      },
+      {
+       "id-type": "doi",
+       "id": "10.5194/egusphere-2024-1321-RC1",
+       "asserted-by": "object"
+      },
+      {
+       "id-type": "doi",
+       "id": "10.5194/egusphere-2024-1321-RC2",
+       "asserted-by": "object"
+      },
+      {
+       "id-type": "doi",
+       "id": "10.5194/egusphere-2024-1321-AC1",
+       "asserted-by": "object"
+      },
+      {
+       "id-type": "doi",
+       "id": "10.5194/egusphere-2024-1321-AC2",
+       "asserted-by": "object"
+      },
+      {
+       "id-type": "doi",
+       "id": "10.5194/egusphere-2024-1321-CC1",
+       "asserted-by": "object"
+      },
+      {
+       "id-type": "doi",
+       "id": "10.5194/egusphere-2024-1321-AC3",
+       "asserted-by": "object"
+      }
+     ],
+     "is-supplemented-by": [
+      {
+       "id-type": "doi",
+       "id": "10.5194/egusphere-2024-1321-supplement",
+       "asserted-by": "subject"
+      },
+      {
+       "id-type": "doi",
+       "id": "10.5194/egusphere-2024-1321-supplement",
+       "asserted-by": "object"
+      }
+     ]
+    },
+    "published": {
+     "date-parts": [
+      [
+       2024,
+       6,
+       3
+      ]
+     ]
+    },
+    "subtype": "preprint"
+   }
+  ]
+ }
+}

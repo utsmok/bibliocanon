@@ -1,0 +1,256 @@
+{
+ "data": {
+  "id": "10.34894/hqqi6o",
+  "type": "dois",
+  "attributes": {
+   "doi": "10.34894/hqqi6o",
+   "prefix": "10.34894",
+   "suffix": "hqqi6o",
+   "identifiers": [
+    {
+     "identifier": "10411/AIE1D3",
+     "identifierType": "Handle"
+    }
+   ],
+   "alternateIdentifiers": [
+    {
+     "alternateIdentifierType": "Handle",
+     "alternateIdentifier": "10411/AIE1D3"
+    }
+   ],
+   "creators": [
+    {
+     "name": "Jaeger, Bastian",
+     "nameType": "Personal",
+     "givenName": "Bastian",
+     "familyName": "Jaeger",
+     "affiliation": [
+      "Tilburg University"
+     ],
+     "nameIdentifiers": []
+    },
+    {
+     "name": "Evans, Anthony M.",
+     "nameType": "Personal",
+     "givenName": "Anthony M.",
+     "familyName": "Evans",
+     "affiliation": [
+      "Tilburg University"
+     ],
+     "nameIdentifiers": []
+    },
+    {
+     "name": "Stel, Mariëlle",
+     "nameType": "Personal",
+     "givenName": "Mariëlle",
+     "familyName": "Stel",
+     "affiliation": [
+      "University of Twente"
+     ],
+     "nameIdentifiers": []
+    },
+    {
+     "name": "van Beest, Ilja",
+     "nameType": "Personal",
+     "givenName": "Ilja",
+     "familyName": "van Beest",
+     "affiliation": [
+      "Tilburg University"
+     ],
+     "nameIdentifiers": []
+    }
+   ],
+   "titles": [
+    {
+     "title": "Who judges a book by its cover? The prevalence, structure, and correlates of physiognomic beliefs"
+    }
+   ],
+   "publisher": "DataverseNL",
+   "container": {},
+   "publicationYear": 2019,
+   "subjects": [
+    {
+     "subject": "Social Sciences"
+    },
+    {
+     "subject": "Physiognomy"
+    },
+    {
+     "subject": "Lay beliefs"
+    },
+    {
+     "subject": "Social perception"
+    },
+    {
+     "subject": "Trait inferences"
+    },
+    {
+     "subject": "Social decision-making"
+    },
+    {
+     "subject": "Tilburg University"
+    }
+   ],
+   "contributors": [
+    {
+     "name": "Tilburg University",
+     "nameType": "Organizational",
+     "affiliation": [],
+     "contributorType": "Producer",
+     "nameIdentifiers": []
+    },
+    {
+     "name": "DataverseNL",
+     "nameType": "Personal",
+     "affiliation": [],
+     "contributorType": "Distributor",
+     "nameIdentifiers": []
+    },
+    {
+     "name": "Jaeger, Bastian",
+     "nameType": "Personal",
+     "givenName": "Bastian",
+     "familyName": "Jaeger",
+     "affiliation": [
+      "Tilburg University"
+     ],
+     "contributorType": "ContactPerson",
+     "nameIdentifiers": []
+    }
+   ],
+   "dates": [
+    {
+     "date": "2019-07-17",
+     "dateType": "Submitted"
+    },
+    {
+     "date": "2019-07-25",
+     "dateType": "Available"
+    },
+    {
+     "date": "2019-07-25",
+     "dateType": "Updated"
+    },
+    {
+     "date": "2017-09-18/2019-04-12",
+     "dateType": "Collected"
+    },
+    {
+     "date": "2019",
+     "dateType": "Issued"
+    }
+   ],
+   "language": null,
+   "types": {
+    "ris": "DATA",
+    "bibtex": "misc",
+    "citeproc": "dataset",
+    "schemaOrg": "Dataset",
+    "resourceType": "Experimental survey data",
+    "resourceTypeGeneral": "Dataset"
+   },
+   "relatedIdentifiers": [],
+   "relatedItems": [],
+   "sizes": [
+    "2343445",
+    "95321"
+   ],
+   "formats": [
+    "application/x-rar-compressed",
+    "application/pdf"
+   ],
+   "version": "1.0",
+   "rightsList": [
+    {
+     "rightsUri": "info:eu-repo/semantics/openAccess"
+    },
+    {
+     "rights": "Creative Commons Zero v1.0 Universal",
+     "rightsUri": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+     "schemeUri": "https://spdx.org/licenses/",
+     "rightsIdentifier": "cc0-1.0",
+     "rightsIdentifierScheme": "SPDX"
+    }
+   ],
+   "descriptions": [
+    {
+     "description": "This data package includes the data, analysis scripts, and relevant documents for the project: Who judges a book by its cover? The prevalence, structure, and correlates of physiognomic beliefs.",
+     "descriptionType": "Abstract"
+    },
+    {
+     "description": "Method: All data was collected in the lab, the online lab, the LISS panel, or via Prolific. \r\nUniverse: Participants were first-year psychology students (Study 1, 4, &amp; 5), Dutch respondents recruited via the LISS panel (Study 2), or British participants recruited via Prolific (Study 3).",
+     "descriptionType": "Other"
+    }
+   ],
+   "geoLocations": [],
+   "fundingReferences": [],
+   "xml": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHJlc291cmNlIHhtbG5zPSJodHRwOi8vZGF0YWNpdGUub3JnL3NjaGVtYS9rZXJuZWwtNCIgeG1sbnM6eHNpPSJodHRwOi8vd3d3LnczLm9yZy8yMDAxL1hNTFNjaGVtYS1pbnN0YW5jZSIgeHNpOnNjaGVtYUxvY2F0aW9uPSJodHRwOi8vZGF0YWNpdGUub3JnL3NjaGVtYS9rZXJuZWwtNCBodHRwOi8vc2NoZW1hLmRhdGFjaXRlLm9yZy9tZXRhL2tlcm5lbC00LjUvbWV0YWRhdGEueHNkIj4KICA8aWRlbnRpZmllciBpZGVudGlmaWVyVHlwZT0iRE9JIj4xMC4zNDg5NC9IUVFJNk88L2lkZW50aWZpZXI+CiAgPGNyZWF0b3JzPgogICAgPGNyZWF0b3I+CiAgICAgIDxjcmVhdG9yTmFtZSBuYW1lVHlwZT0iUGVyc29uYWwiPkphZWdlciwgQmFzdGlhbjwvY3JlYXRvck5hbWU+CiAgICAgIDxnaXZlbk5hbWU+QmFzdGlhbjwvZ2l2ZW5OYW1lPgogICAgICA8ZmFtaWx5TmFtZT5KYWVnZXI8L2ZhbWlseU5hbWU+CiAgICAgIDxhZmZpbGlhdGlvbj5UaWxidXJnIFVuaXZlcnNpdHk8L2FmZmlsaWF0aW9uPgogICAgPC9jcmVhdG9yPgogICAgPGNyZWF0b3I+CiAgICAgIDxjcmVhdG9yTmFtZSBuYW1lVHlwZT0iUGVyc29uYWwiPkV2YW5zLCBBbnRob255IE0uPC9jcmVhdG9yTmFtZT4KICAgICAgPGdpdmVuTmFtZT5BbnRob255IE0uPC9naXZlbk5hbWU+CiAgICAgIDxmYW1pbHlOYW1lPkV2YW5zPC9mYW1pbHlOYW1lPgogICAgICA8YWZmaWxpYXRpb24+VGlsYnVyZyBVbml2ZXJzaXR5PC9hZmZpbGlhdGlvbj4KICAgIDwvY3JlYXRvcj4KICAgIDxjcmVhdG9yPgogICAgICA8Y3JlYXRvck5hbWUgbmFtZVR5cGU9IlBlcnNvbmFsIj5TdGVsLCBNYXJpw6tsbGU8L2NyZWF0b3JOYW1lPgogICAgICA8Z2l2ZW5OYW1lPk1hcmnDq2xsZTwvZ2l2ZW5OYW1lPgogICAgICA8ZmFtaWx5TmFtZT5TdGVsPC9mYW1pbHlOYW1lPgogICAgICA8YWZmaWxpYXRpb24+VW5pdmVyc2l0eSBvZiBUd2VudGU8L2FmZmlsaWF0aW9uPgogICAgPC9jcmVhdG9yPgogICAgPGNyZWF0b3I+CiAgICAgIDxjcmVhdG9yTmFtZSBuYW1lVHlwZT0iUGVyc29uYWwiPnZhbiBCZWVzdCwgSWxqYTwvY3JlYXRvck5hbWU+CiAgICAgIDxnaXZlbk5hbWU+SWxqYTwvZ2l2ZW5OYW1lPgogICAgICA8ZmFtaWx5TmFtZT52YW4gQmVlc3Q8L2ZhbWlseU5hbWU+CiAgICAgIDxhZmZpbGlhdGlvbj5UaWxidXJnIFVuaXZlcnNpdHk8L2FmZmlsaWF0aW9uPgogICAgPC9jcmVhdG9yPgogIDwvY3JlYXRvcnM+CiAgPHRpdGxlcz4KICAgIDx0aXRsZT5XaG8ganVkZ2VzIGEgYm9vayBieSBpdHMgY292ZXI/IFRoZSBwcmV2YWxlbmNlLCBzdHJ1Y3R1cmUsIGFuZCBjb3JyZWxhdGVzIG9mIHBoeXNpb2dub21pYyBiZWxpZWZzPC90aXRsZT4KICA8L3RpdGxlcz4KICA8cHVibGlzaGVyPkRhdGF2ZXJzZU5MPC9wdWJsaXNoZXI+CiAgPHB1YmxpY2F0aW9uWWVhcj4yMDE5PC9wdWJsaWNhdGlvblllYXI+CiAgPHN1YmplY3RzPgogICAgPHN1YmplY3Q+U29jaWFsIFNjaWVuY2VzPC9zdWJqZWN0PgogICAgPHN1YmplY3Q+UGh5c2lvZ25vbXk8L3N1YmplY3Q+CiAgICA8c3ViamVjdD5MYXkgYmVsaWVmczwvc3ViamVjdD4KICAgIDxzdWJqZWN0PlNvY2lhbCBwZXJjZXB0aW9uPC9zdWJqZWN0PgogICAgPHN1YmplY3Q+VHJhaXQgaW5mZXJlbmNlczwvc3ViamVjdD4KICAgIDxzdWJqZWN0PlNvY2lhbCBkZWNpc2lvbi1tYWtpbmc8L3N1YmplY3Q+CiAgICA8c3ViamVjdD5UaWxidXJnIFVuaXZlcnNpdHk8L3N1YmplY3Q+CiAgICA8c3ViamVjdD5Tb2NpYWwgU2NpZW5jZXM8L3N1YmplY3Q+CiAgPC9zdWJqZWN0cz4KICA8Y29udHJpYnV0b3JzPgogICAgPGNvbnRyaWJ1dG9yIGNvbnRyaWJ1dG9yVHlwZT0iUHJvZHVjZXIiPgogICAgICA8Y29udHJpYnV0b3JOYW1lIG5hbWVUeXBlPSJPcmdhbml6YXRpb25hbCI+VGlsYnVyZyBVbml2ZXJzaXR5PC9jb250cmlidXRvck5hbWU+CiAgICA8L2NvbnRyaWJ1dG9yPgogICAgPGNvbnRyaWJ1dG9yIGNvbnRyaWJ1dG9yVHlwZT0iRGlzdHJpYnV0b3IiPgogICAgICA8Y29udHJpYnV0b3JOYW1lIG5hbWVUeXBlPSJQZXJzb25hbCI+RGF0YXZlcnNlTkw8L2NvbnRyaWJ1dG9yTmFtZT4KICAgIDwvY29udHJpYnV0b3I+CiAgICA8Y29udHJpYnV0b3IgY29udHJpYnV0b3JUeXBlPSJDb250YWN0UGVyc29uIj4KICAgICAgPGNvbnRyaWJ1dG9yTmFtZSBuYW1lVHlwZT0iUGVyc29uYWwiPkphZWdlciwgQmFzdGlhbjwvY29udHJpYnV0b3JOYW1lPgogICAgICA8Z2l2ZW5OYW1lPkJhc3RpYW48L2dpdmVuTmFtZT4KICAgICAgPGZhbWlseU5hbWU+SmFlZ2VyPC9mYW1pbHlOYW1lPgogICAgICA8YWZmaWxpYXRpb24+VGlsYnVyZyBVbml2ZXJzaXR5PC9hZmZpbGlhdGlvbj4KICAgIDwvY29udHJpYnV0b3I+CiAgPC9jb250cmlidXRvcnM+CiAgPGRhdGVzPgogICAgPGRhdGUgZGF0ZVR5cGU9IlN1Ym1pdHRlZCI+MjAxOS0wNy0xNzwvZGF0ZT4KICAgIDxkYXRlIGRhdGVUeXBlPSJBdmFpbGFibGUiPjIwMTktMDctMjU8L2RhdGU+CiAgICA8ZGF0ZSBkYXRlVHlwZT0iVXBkYXRlZCI+MjAxOS0wNy0yNTwvZGF0ZT4KICAgIDxkYXRlIGRhdGVUeXBlPSJDb2xsZWN0ZWQiPjIwMTctMDktMTgvMjAxOS0wNC0xMjwvZGF0ZT4KICA8L2RhdGVzPgogIDxyZXNvdXJjZVR5cGUgcmVzb3VyY2VUeXBlR2VuZXJhbD0iRGF0YXNldCI+RXhwZXJpbWVudGFsIHN1cnZleSBkYXRhPC9yZXNvdXJjZVR5cGU+CiAgPGFsdGVybmF0ZUlkZW50aWZpZXJzPgogICAgPGFsdGVybmF0ZUlkZW50aWZpZXIgYWx0ZXJuYXRlSWRlbnRpZmllclR5cGU9IkhhbmRsZSI+MTA0MTEvQUlFMUQzPC9hbHRlcm5hdGVJZGVudGlmaWVyPgogIDwvYWx0ZXJuYXRlSWRlbnRpZmllcnM+CiAgPHNpemVzPgogICAgPHNpemU+MjM0MzQ0NTwvc2l6ZT4KICAgIDxzaXplPjk1MzIxPC9zaXplPgogIDwvc2l6ZXM+CiAgPGZvcm1hdHM+CiAgICA8Zm9ybWF0PmFwcGxpY2F0aW9uL3gtcmFyLWNvbXByZXNzZWQ8L2Zvcm1hdD4KICAgIDxmb3JtYXQ+YXBwbGljYXRpb24vcGRmPC9mb3JtYXQ+CiAgPC9mb3JtYXRzPgogIDx2ZXJzaW9uPjEuMDwvdmVyc2lvbj4KICA8cmlnaHRzTGlzdD4KICAgIDxyaWdodHMgcmlnaHRzVVJJPSJpbmZvOmV1LXJlcG8vc2VtYW50aWNzL29wZW5BY2Nlc3MiLz4KICAgIDxyaWdodHMgcmlnaHRzVVJJPSJodHRwOi8vY3JlYXRpdmVjb21tb25zLm9yZy9wdWJsaWNkb21haW4vemVyby8xLjAiPkNDMC0xLjA8L3JpZ2h0cz4KICA8L3JpZ2h0c0xpc3Q+CiAgPGRlc2NyaXB0aW9ucz4KICAgIDxkZXNjcmlwdGlvbiBkZXNjcmlwdGlvblR5cGU9IkFic3RyYWN0Ij5UaGlzIGRhdGEgcGFja2FnZSBpbmNsdWRlcyB0aGUgZGF0YSwgYW5hbHlzaXMgc2NyaXB0cywgYW5kIHJlbGV2YW50IGRvY3VtZW50cyBmb3IgdGhlIHByb2plY3Q6IFdobyBqdWRnZXMgYSBib29rIGJ5IGl0cyBjb3Zlcj8gVGhlIHByZXZhbGVuY2UsIHN0cnVjdHVyZSwgYW5kIGNvcnJlbGF0ZXMgb2YgcGh5c2lvZ25vbWljIGJlbGllZnMuPC9kZXNjcmlwdGlvbj4KICAgIDxkZXNjcmlwdGlvbiBkZXNjcmlwdGlvblR5cGU9Ik90aGVyIj5NZXRob2Q6IEFsbCBkYXRhIHdhcyBjb2xsZWN0ZWQgaW4gdGhlIGxhYiwgdGhlIG9ubGluZSBsYWIsIHRoZSBMSVNTIHBhbmVsLCBvciB2aWEgUHJvbGlmaWMuICAgICYjMTM7ClVuaXZlcnNlOiBQYXJ0aWNpcGFudHMgd2VyZSBmaXJzdC15ZWFyIHBzeWNob2xvZ3kgc3R1ZGVudHMgKFN0dWR5IDEsIDQsICZhbXA7IDUpLCBEdXRjaCByZXNwb25kZW50cyByZWNydWl0ZWQgdmlhIHRoZSBMSVNTIHBhbmVsIChTdHVkeSAyKSwgb3IgQnJpdGlzaCBwYXJ0aWNpcGFudHMgcmVjcnVpdGVkIHZpYSBQcm9saWZpYyAoU3R1ZHkgMykuPC9kZXNjcmlwdGlvbj4KICA8L2Rlc2NyaXB0aW9ucz4KPC9yZXNvdXJjZT4=",
+   "url": "https://dataverse.nl/citation?persistentId=doi:10.34894/HQQI6O",
+   "contentUrl": null,
+   "metadataVersion": 1,
+   "schemaVersion": "http://datacite.org/schema/kernel-4",
+   "source": "mds",
+   "isActive": true,
+   "state": "findable",
+   "reason": null,
+   "viewCount": 1,
+   "viewsOverTime": [
+    {
+     "yearMonth": "2020-11",
+     "total": 1
+    }
+   ],
+   "downloadCount": 0,
+   "downloadsOverTime": [],
+   "referenceCount": 0,
+   "citationCount": 0,
+   "citationsOverTime": [],
+   "partCount": 0,
+   "partOfCount": 0,
+   "versionCount": 0,
+   "versionOfCount": 0,
+   "created": "2020-06-16T17:34:34.000Z",
+   "registered": "2020-06-16T17:34:35.000Z",
+   "published": "2019",
+   "updated": "2025-07-02T23:02:03.000Z"
+  },
+  "relationships": {
+   "client": {
+    "data": {
+     "id": "dans.dataversenl",
+     "type": "clients"
+    }
+   },
+   "provider": {
+    "data": {
+     "id": "dans",
+     "type": "providers"
+    }
+   },
+   "media": {
+    "data": {
+     "id": "10.34894/hqqi6o",
+     "type": "media"
+    }
+   },
+   "references": {
+    "data": []
+   },
+   "citations": {
+    "data": []
+   },
+   "parts": {
+    "data": []
+   },
+   "partOf": {
+    "data": []
+   },
+   "versions": {
+    "data": []
+   },
+   "versionOf": {
+    "data": []
+   }
+  }
+ }
+}

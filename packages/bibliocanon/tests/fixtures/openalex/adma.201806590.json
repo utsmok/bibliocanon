@@ -1,0 +1,1379 @@
+{
+  "id": "https://openalex.org/W2911923471",
+  "doi": "https://doi.org/10.1002/adma.201806590",
+  "title": "3D‐Bioprinted Mini‐Brain: A Glioblastoma Model to Study Cellular Interactions and Therapeutics",
+  "display_name": "3D‐Bioprinted Mini‐Brain: A Glioblastoma Model to Study Cellular Interactions and Therapeutics",
+  "alternate_titles": [],
+  "publication_year": 2019,
+  "publication_date": "2019-01-31",
+  "publication_date_precision": "day",
+  "ids": {
+    "openalex": "https://openalex.org/W2911923471",
+    "doi": "https://doi.org/10.1002/adma.201806590",
+    "mag": "2911923471",
+    "pmid": "https://pubmed.ncbi.nlm.nih.gov/30702785"
+  },
+  "language": "en",
+  "primary_location": {
+    "id": "doi:10.1002/adma.201806590",
+    "doi": "https://doi.org/10.1002/adma.201806590",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.1002/adma.201806590",
+    "pdf_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/adma.201806590",
+    "source": {
+      "id": "https://openalex.org/S99352657",
+      "display_name": "Advanced Materials",
+      "issn_l": "0935-9648",
+      "issn": [
+        "0935-9648",
+        "1521-4095"
+      ],
+      "is_oa": false,
+      "is_in_doaj": false,
+      "is_core": true,
+      "is_suspected_hijacked": false,
+      "listed_in": [
+        "anvur-scientific",
+        "cwts-core",
+        "dongbi-a",
+        "jufo-3",
+        "ki-jl-3",
+        "medline",
+        "norway-2",
+        "poland-200",
+        "russia-white-list-1",
+        "vabb-shw"
+      ],
+      "host_organization": "https://openalex.org/P4310320595",
+      "host_organization_name": "Wiley",
+      "host_organization_lineage": [
+        "https://openalex.org/P4310320595"
+      ],
+      "host_organization_lineage_names": [
+        "Wiley"
+      ],
+      "type": "journal"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Advanced Materials",
+    "raw_type": "journal-article"
+  },
+  "parent_works": [],
+  "lineage": [
+    "https://openalex.org/W2911923471"
+  ],
+  "child_works_count": 0,
+  "pull_notice_works": [],
+  "type": "article",
+  "is_traditional": true,
+  "indexed_in": [
+    "crossref",
+    "pubmed"
+  ],
+  "open_access": {
+    "is_oa": true,
+    "oa_status": "bronze",
+    "oa_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/adma.201806590",
+    "any_repository_has_fulltext": true
+  },
+  "authorships": [
+    {
+      "author_position": "first",
+      "author": {
+        "id": "https://openalex.org/A5007250175",
+        "display_name": "Marcel Alexander Heinrich",
+        "type": null,
+        "orcid": "https://orcid.org/0000-0003-1392-5697",
+        "observed_orcids": [
+          "https://orcid.org/0000-0003-1392-5697"
+        ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+        {
+          "id": "https://openalex.org/I94624287",
+          "display_name": "University of Twente",
+          "ror": "https://ror.org/006hf6230",
+          "country_code": "NL",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I94624287"
+          ]
+        }
+      ],
+      "countries": [
+        "NL"
+      ],
+      "is_corresponding": true,
+      "contributor_roles": [],
+      "raw_author_name": "Marcel Alexander Heinrich",
+      "raw_affiliation_strings": [
+        "Department of Biomaterials Science and Technology, Targeted Therapeutics Section, Technical Medical Centre, University of Twente, 7500 AE Enschede, The Netherlands"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+        {
+          "raw_affiliation_string": "Department of Biomaterials Science and Technology, Targeted Therapeutics Section, Technical Medical Centre, University of Twente, 7500 AE Enschede, The Netherlands",
+          "institution_ids": [
+            "https://openalex.org/I94624287"
+          ]
+        }
+      ]
+    },
+    {
+      "author_position": "middle",
+      "author": {
+        "id": "https://openalex.org/A5090797998",
+        "display_name": "Ruchi Bansal",
+        "type": null,
+        "orcid": "https://orcid.org/0000-0003-2470-5876",
+        "observed_orcids": [
+          "https://orcid.org/0000-0003-2470-5876"
+        ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+        {
+          "id": "https://openalex.org/I94624287",
+          "display_name": "University of Twente",
+          "ror": "https://ror.org/006hf6230",
+          "country_code": "NL",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I94624287"
+          ]
+        }
+      ],
+      "countries": [
+        "NL"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Ruchi Bansal",
+      "raw_affiliation_strings": [
+        "Department of Biomaterials Science and Technology, Targeted Therapeutics Section, Technical Medical Centre, University of Twente, 7500 AE Enschede, The Netherlands"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+        {
+          "raw_affiliation_string": "Department of Biomaterials Science and Technology, Targeted Therapeutics Section, Technical Medical Centre, University of Twente, 7500 AE Enschede, The Netherlands",
+          "institution_ids": [
+            "https://openalex.org/I94624287"
+          ]
+        }
+      ]
+    },
+    {
+      "author_position": "middle",
+      "author": {
+        "id": "https://openalex.org/A5079522186",
+        "display_name": "Twan Lammers",
+        "type": null,
+        "orcid": "https://orcid.org/0000-0002-1090-6805",
+        "observed_orcids": [
+          "https://orcid.org/0000-0002-1090-6805"
+        ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+        {
+          "id": "https://openalex.org/I4210120689",
+          "display_name": "Universitätsklinikum Aachen",
+          "ror": "https://ror.org/02gm5zw39",
+          "country_code": "DE",
+          "type": "healthcare",
+          "lineage": [
+            "https://openalex.org/I4210120689"
+          ]
+        }
+      ],
+      "countries": [
+        "DE"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Twan Lammers",
+      "raw_affiliation_strings": [
+        "Department of Nanomedicine and Theranostics, Institute for Experimental Molecular Imaging, RWTH Aachen University Clinic, 52074 Aachen, Germany"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+        {
+          "raw_affiliation_string": "Department of Nanomedicine and Theranostics, Institute for Experimental Molecular Imaging, RWTH Aachen University Clinic, 52074 Aachen, Germany",
+          "institution_ids": [
+            "https://openalex.org/I4210120689"
+          ]
+        }
+      ]
+    },
+    {
+      "author_position": "middle",
+      "author": {
+        "id": "https://openalex.org/A5067842712",
+        "display_name": "Yu Shrike Zhang",
+        "type": null,
+        "orcid": "https://orcid.org/0000-0002-0045-0808",
+        "observed_orcids": [
+          "https://orcid.org/0000-0002-0045-0808"
+        ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+        {
+          "id": "https://openalex.org/I1283280774",
+          "display_name": "Brigham and Women's Hospital",
+          "ror": "https://ror.org/04b6nzv94",
+          "country_code": "US",
+          "type": "healthcare",
+          "lineage": [
+            "https://openalex.org/I121934306",
+            "https://openalex.org/I1283280774",
+            "https://openalex.org/I48633490"
+          ]
+        },
+        {
+          "id": "https://openalex.org/I136199984",
+          "display_name": "Harvard University",
+          "ror": "https://ror.org/03vek6s52",
+          "country_code": "US",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I136199984"
+          ]
+        }
+      ],
+      "countries": [
+        "US"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Yu Shrike Zhang",
+      "raw_affiliation_strings": [
+        "Division of Engineering in Medicine, Department of Medicine, Harvard Medical School, Brigham and Women's Hospital, Cambridge, MA, 02139 USA"
+      ],
+      "raw_orcid": "https://orcid.org/0000-0002-0045-0808",
+      "affiliations": [
+        {
+          "raw_affiliation_string": "Division of Engineering in Medicine, Department of Medicine, Harvard Medical School, Brigham and Women's Hospital, Cambridge, MA, 02139 USA",
+          "institution_ids": [
+            "https://openalex.org/I1283280774",
+            "https://openalex.org/I136199984"
+          ]
+        }
+      ]
+    },
+    {
+      "author_position": "middle",
+      "author": {
+        "id": "https://openalex.org/A5025142700",
+        "display_name": "Raymond Michel Schiffelers",
+        "type": null,
+        "orcid": "https://orcid.org/0000-0002-1012-9815",
+        "observed_orcids": [
+          "https://orcid.org/0000-0002-1012-9815",
+          "https://orcid.org/0009-0004-2423-209X"
+        ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+        {
+          "id": "https://openalex.org/I3018483916",
+          "display_name": "University Medical Center Utrecht",
+          "ror": "https://ror.org/0575yy874",
+          "country_code": "NL",
+          "type": "healthcare",
+          "lineage": [
+            "https://openalex.org/I3018483916"
+          ]
+        }
+      ],
+      "countries": [
+        "NL"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Raymond Michel Schiffelers",
+      "raw_affiliation_strings": [
+        "Department of Clinical Chemistry and Hematology, University Medical Center Utrecht, 3584 CX Utrecht, The Netherlands"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+        {
+          "raw_affiliation_string": "Department of Clinical Chemistry and Hematology, University Medical Center Utrecht, 3584 CX Utrecht, The Netherlands",
+          "institution_ids": [
+            "https://openalex.org/I3018483916"
+          ]
+        }
+      ]
+    },
+    {
+      "author_position": "last",
+      "author": {
+        "id": "https://openalex.org/A5100756942",
+        "display_name": "Jai Prakash",
+        "type": null,
+        "orcid": "https://orcid.org/0000-0003-1050-650X",
+        "observed_orcids": [
+          "https://orcid.org/0000-0003-1050-650X"
+        ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+        {
+          "id": "https://openalex.org/I94624287",
+          "display_name": "University of Twente",
+          "ror": "https://ror.org/006hf6230",
+          "country_code": "NL",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I94624287"
+          ]
+        }
+      ],
+      "countries": [
+        "NL"
+      ],
+      "is_corresponding": true,
+      "contributor_roles": [],
+      "raw_author_name": "Jai Prakash",
+      "raw_affiliation_strings": [
+        "Department of Biomaterials Science and Technology, Targeted Therapeutics Section, Technical Medical Centre, University of Twente, 7500 AE Enschede, The Netherlands"
+      ],
+      "raw_orcid": "https://orcid.org/0000-0003-1050-650X",
+      "affiliations": [
+        {
+          "raw_affiliation_string": "Department of Biomaterials Science and Technology, Targeted Therapeutics Section, Technical Medical Centre, University of Twente, 7500 AE Enschede, The Netherlands",
+          "institution_ids": [
+            "https://openalex.org/I94624287"
+          ]
+        }
+      ]
+    }
+  ],
+  "institutions": [],
+  "countries_distinct_count": 3,
+  "institutions_distinct_count": 5,
+  "corresponding_author_ids": [
+    "https://openalex.org/A5007250175",
+    "https://openalex.org/A5100756942"
+  ],
+  "corresponding_institution_ids": [
+    "https://openalex.org/I94624287"
+  ],
+  "apc_list": {
+    "value": 5000,
+    "currency": "USD",
+    "value_usd": 5000
+  },
+  "apc_paid": null,
+  "fwci": 11.9447,
+  "is_authors_truncated": false,
+  "has_fulltext": true,
+  "cited_by_count": 362,
+  "reviewed_by_count": 0,
+  "citation_normalized_percentile": {
+    "value": 0.99487529,
+    "is_in_top_1_percent": true,
+    "is_in_top_10_percent": true
+  },
+  "cited_by_percentile_year": {
+    "min": 99,
+    "max": 100
+  },
+  "biblio": {
+    "volume": "31",
+    "issue": "14",
+    "first_page": "e1806590",
+    "last_page": "e1806590"
+  },
+  "is_retracted": false,
+  "is_pulled": false,
+  "is_paratext": false,
+  "is_xpac": false,
+  "primary_topic": {
+    "id": "https://openalex.org/T11190",
+    "display_name": "3D Printing in Biomedical Research",
+    "score": 0.8647000193595886,
+    "subfield": {
+      "id": "https://openalex.org/subfields/2204",
+      "display_name": "Biomedical Engineering"
+    },
+    "field": {
+      "id": "https://openalex.org/fields/22",
+      "display_name": "Engineering"
+    },
+    "domain": {
+      "id": "https://openalex.org/domains/3",
+      "display_name": "Physical Sciences"
+    }
+  },
+  "topics": [
+    {
+      "id": "https://openalex.org/T11190",
+      "display_name": "3D Printing in Biomedical Research",
+      "score": 0.8647000193595886,
+      "subfield": {
+        "id": "https://openalex.org/subfields/2204",
+        "display_name": "Biomedical Engineering"
+      },
+      "field": {
+        "id": "https://openalex.org/fields/22",
+        "display_name": "Engineering"
+      },
+      "domain": {
+        "id": "https://openalex.org/domains/3",
+        "display_name": "Physical Sciences"
+      }
+    },
+    {
+      "id": "https://openalex.org/T10129",
+      "display_name": "Glioma Diagnosis and Treatment",
+      "score": 0.09390000253915787,
+      "subfield": {
+        "id": "https://openalex.org/subfields/2730",
+        "display_name": "Oncology"
+      },
+      "field": {
+        "id": "https://openalex.org/fields/27",
+        "display_name": "Medicine"
+      },
+      "domain": {
+        "id": "https://openalex.org/domains/4",
+        "display_name": "Health Sciences"
+      }
+    },
+    {
+      "id": "https://openalex.org/T11313",
+      "display_name": "Immune cells in cancer",
+      "score": 0.019700000062584877,
+      "subfield": {
+        "id": "https://openalex.org/subfields/2403",
+        "display_name": "Immunology"
+      },
+      "field": {
+        "id": "https://openalex.org/fields/24",
+        "display_name": "Immunology and Microbiology"
+      },
+      "domain": {
+        "id": "https://openalex.org/domains/1",
+        "display_name": "Life Sciences"
+      }
+    }
+  ],
+  "keywords": [
+    {
+      "id": "https://openalex.org/keywords/glioblastoma",
+      "display_name": "glioblastoma",
+      "score": 0.8489999771118164
+    },
+    {
+      "id": "https://openalex.org/keywords/3d-bioprinting",
+      "display_name": "3D bioprinting",
+      "score": 0.9259999990463257
+    },
+    {
+      "id": "https://openalex.org/keywords/tumor-macrophage-interaction",
+      "display_name": "tumor-macrophage interaction",
+      "score": 0.6809999942779541
+    },
+    {
+      "id": "https://openalex.org/keywords/macrophage-polarization",
+      "display_name": "macrophage polarization",
+      "score": 0.9629999995231628
+    },
+    {
+      "id": "https://openalex.org/keywords/tumor-invasion",
+      "display_name": "tumor invasion",
+      "score": 0.7689999938011169
+    },
+    {
+      "id": "https://openalex.org/keywords/in-vitro-cancer-models",
+      "display_name": "in vitro tumor model",
+      "score": 0.7429999709129333
+    },
+    {
+      "id": "https://openalex.org/keywords/chemosensitivity",
+      "display_name": "chemosensitivity",
+      "score": 0.593999981880188
+    },
+    {
+      "id": "https://openalex.org/keywords/cancer-therapeutics",
+      "display_name": "cancer therapeutics",
+      "score": 0.640999972820282
+    }
+  ],
+  "concepts": [
+    {
+      "id": "https://openalex.org/C2776194525",
+      "wikidata": "https://www.wikidata.org/wiki/Q282142",
+      "display_name": "Glioblastoma",
+      "level": 2,
+      "score": 0.882470965385437
+    },
+    {
+      "id": "https://openalex.org/C169822122",
+      "wikidata": "https://www.wikidata.org/wiki/Q230187",
+      "display_name": "Crosstalk",
+      "level": 2,
+      "score": 0.6645811200141907
+    },
+    {
+      "id": "https://openalex.org/C128473837",
+      "wikidata": "https://www.wikidata.org/wiki/Q7863603",
+      "display_name": "U87",
+      "level": 3,
+      "score": 0.5891612768173218
+    },
+    {
+      "id": "https://openalex.org/C2779130545",
+      "wikidata": "https://www.wikidata.org/wiki/Q233309",
+      "display_name": "Brain tumor",
+      "level": 2,
+      "score": 0.5643425583839417
+    },
+    {
+      "id": "https://openalex.org/C502942594",
+      "wikidata": "https://www.wikidata.org/wiki/Q3421914",
+      "display_name": "Cancer research",
+      "level": 1,
+      "score": 0.5240795016288757
+    },
+    {
+      "id": "https://openalex.org/C2776107976",
+      "wikidata": "https://www.wikidata.org/wiki/Q1786433",
+      "display_name": "Tumor microenvironment",
+      "level": 3,
+      "score": 0.5216017961502075
+    },
+    {
+      "id": "https://openalex.org/C202751555",
+      "wikidata": "https://www.wikidata.org/wiki/Q221681",
+      "display_name": "In vitro",
+      "level": 2,
+      "score": 0.49622899293899536
+    },
+    {
+      "id": "https://openalex.org/C2779256057",
+      "wikidata": "https://www.wikidata.org/wiki/Q16909647",
+      "display_name": "Tumor progression",
+      "level": 3,
+      "score": 0.4261249899864197
+    },
+    {
+      "id": "https://openalex.org/C86803240",
+      "wikidata": "https://www.wikidata.org/wiki/Q420",
+      "display_name": "Biology",
+      "level": 0,
+      "score": 0.40832284092903137
+    },
+    {
+      "id": "https://openalex.org/C169760540",
+      "wikidata": "https://www.wikidata.org/wiki/Q207011",
+      "display_name": "Neuroscience",
+      "level": 1,
+      "score": 0.37540388107299805
+    },
+    {
+      "id": "https://openalex.org/C3020616263",
+      "wikidata": "https://www.wikidata.org/wiki/Q1216998",
+      "display_name": "Tumor cells",
+      "level": 2,
+      "score": 0.34961408376693726
+    },
+    {
+      "id": "https://openalex.org/C121608353",
+      "wikidata": "https://www.wikidata.org/wiki/Q12078",
+      "display_name": "Cancer",
+      "level": 2,
+      "score": 0.2877156734466553
+    },
+    {
+      "id": "https://openalex.org/C71924100",
+      "wikidata": "https://www.wikidata.org/wiki/Q11190",
+      "display_name": "Medicine",
+      "level": 0,
+      "score": 0.22222456336021423
+    },
+    {
+      "id": "https://openalex.org/C142724271",
+      "wikidata": "https://www.wikidata.org/wiki/Q7208",
+      "display_name": "Pathology",
+      "level": 1,
+      "score": 0.18420737981796265
+    },
+    {
+      "id": "https://openalex.org/C55493867",
+      "wikidata": "https://www.wikidata.org/wiki/Q7094",
+      "display_name": "Biochemistry",
+      "level": 1,
+      "score": 0.0
+    },
+    {
+      "id": "https://openalex.org/C120665830",
+      "wikidata": "https://www.wikidata.org/wiki/Q14620",
+      "display_name": "Optics",
+      "level": 1,
+      "score": 0.0
+    },
+    {
+      "id": "https://openalex.org/C54355233",
+      "wikidata": "https://www.wikidata.org/wiki/Q7162",
+      "display_name": "Genetics",
+      "level": 1,
+      "score": 0.0
+    },
+    {
+      "id": "https://openalex.org/C121332964",
+      "wikidata": "https://www.wikidata.org/wiki/Q413",
+      "display_name": "Physics",
+      "level": 0,
+      "score": 0.0
+    }
+  ],
+  "mesh": [
+    {
+      "descriptor_ui": "D000067996",
+      "descriptor_name": "RAW 264.7 Cells",
+      "qualifier_ui": null,
+      "qualifier_name": null,
+      "is_major_topic": false
+    },
+    {
+      "descriptor_ui": "D000818",
+      "descriptor_name": "Animals",
+      "qualifier_ui": null,
+      "qualifier_name": null,
+      "is_major_topic": false
+    },
+    {
+      "descriptor_ui": "D001921",
+      "descriptor_name": "Brain",
+      "qualifier_ui": "Q000473",
+      "qualifier_name": "pathology",
+      "is_major_topic": true
+    },
+    {
+      "descriptor_ui": "D001932",
+      "descriptor_name": "Brain Neoplasms",
+      "qualifier_ui": "Q000473",
+      "qualifier_name": "pathology",
+      "is_major_topic": true
+    },
+    {
+      "descriptor_ui": "D001932",
+      "descriptor_name": "Brain Neoplasms",
+      "qualifier_ui": "Q000628",
+      "qualifier_name": "therapy",
+      "is_major_topic": true
+    },
+    {
+      "descriptor_ui": "D002450",
+      "descriptor_name": "Cell Communication",
+      "qualifier_ui": null,
+      "qualifier_name": null,
+      "is_major_topic": true
+    },
+    {
+      "descriptor_ui": "D005909",
+      "descriptor_name": "Glioblastoma",
+      "qualifier_ui": "Q000473",
+      "qualifier_name": "pathology",
+      "is_major_topic": true
+    },
+    {
+      "descriptor_ui": "D005909",
+      "descriptor_name": "Glioblastoma",
+      "qualifier_ui": "Q000628",
+      "qualifier_name": "therapy",
+      "is_major_topic": true
+    },
+    {
+      "descriptor_ui": "D006801",
+      "descriptor_name": "Humans",
+      "qualifier_ui": null,
+      "qualifier_name": null,
+      "is_major_topic": false
+    },
+    {
+      "descriptor_ui": "D045744",
+      "descriptor_name": "Cell Line, Tumor",
+      "qualifier_ui": null,
+      "qualifier_name": null,
+      "is_major_topic": false
+    },
+    {
+      "descriptor_ui": "D051379",
+      "descriptor_name": "Mice",
+      "qualifier_ui": null,
+      "qualifier_name": null,
+      "is_major_topic": false
+    },
+    {
+      "descriptor_ui": "D066330",
+      "descriptor_name": "Printing, Three-Dimensional",
+      "qualifier_ui": null,
+      "qualifier_name": null,
+      "is_major_topic": true
+    }
+  ],
+  "locations_count": 3,
+  "locations": [
+    {
+      "id": "doi:10.1002/adma.201806590",
+      "doi": "https://doi.org/10.1002/adma.201806590",
+      "is_oa": true,
+      "landing_page_url": "https://doi.org/10.1002/adma.201806590",
+      "pdf_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/adma.201806590",
+      "source": {
+        "id": "https://openalex.org/S99352657",
+        "display_name": "Advanced Materials",
+        "issn_l": "0935-9648",
+        "issn": [
+          "0935-9648",
+          "1521-4095"
+        ],
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": true,
+        "is_suspected_hijacked": false,
+        "listed_in": [
+          "anvur-scientific",
+          "cwts-core",
+          "dongbi-a",
+          "jufo-3",
+          "ki-jl-3",
+          "medline",
+          "norway-2",
+          "poland-200",
+          "russia-white-list-1",
+          "vabb-shw"
+        ],
+        "host_organization": "https://openalex.org/P4310320595",
+        "host_organization_name": "Wiley",
+        "host_organization_lineage": [
+          "https://openalex.org/P4310320595"
+        ],
+        "host_organization_lineage_names": [
+          "Wiley"
+        ],
+        "type": "journal"
+      },
+      "license": null,
+      "license_id": null,
+      "version": "publishedVersion",
+      "is_accepted": true,
+      "is_published": true,
+      "raw_source_name": "Advanced Materials",
+      "raw_type": "journal-article"
+    },
+    {
+      "id": "pmid:30702785",
+      "doi": null,
+      "is_oa": false,
+      "landing_page_url": "https://pubmed.ncbi.nlm.nih.gov/30702785",
+      "pdf_url": null,
+      "source": {
+        "id": "https://openalex.org/S4306525036",
+        "display_name": "PubMed",
+        "issn_l": null,
+        "issn": null,
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": false,
+        "is_suspected_hijacked": false,
+        "listed_in": [],
+        "host_organization": "https://openalex.org/I1299303238",
+        "host_organization_name": "National Institutes of Health",
+        "host_organization_lineage": [
+          "https://openalex.org/I1299303238"
+        ],
+        "host_organization_lineage_names": [],
+        "type": "repository"
+      },
+      "license": null,
+      "license_id": null,
+      "version": "publishedVersion",
+      "is_accepted": true,
+      "is_published": true,
+      "raw_source_name": "Advanced materials (Deerfield Beach, Fla.)",
+      "raw_type": "Journal Article"
+    },
+    {
+      "id": "pmh:oai:ris.utwente.nl:openaire/38afd99c-8850-4ab5-b3e4-45c3b86b6173",
+      "doi": null,
+      "is_oa": true,
+      "landing_page_url": "https://research.utwente.nl/en/publications/38afd99c-8850-4ab5-b3e4-45c3b86b6173",
+      "pdf_url": null,
+      "source": {
+        "id": "https://openalex.org/S4406922991",
+        "display_name": "University of Twente Research Information",
+        "issn_l": null,
+        "issn": null,
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": false,
+        "is_suspected_hijacked": false,
+        "listed_in": [],
+        "host_organization": null,
+        "host_organization_name": null,
+        "host_organization_lineage": [],
+        "host_organization_lineage_names": [],
+        "type": "repository"
+      },
+      "license": "other-oa",
+      "license_id": "https://openalex.org/licenses/other-oa",
+      "version": "publishedVersion",
+      "is_accepted": true,
+      "is_published": true,
+      "raw_source_name": "Heinrich, M A, Bansal, R, Lammers, T, Zhang, Y S, Michel Schiffelers, R & Prakash, J 2019, '3D-Bioprinted Mini-Brain : A Glioblastoma Model to Study Cellular Interactions and Therapeutics', Advanced materials, vol. 31, no. 14, 1806590. https://doi.org/10.1002/adma.201806590",
+      "raw_type": "info:eu-repo/semantics/article"
+    }
+  ],
+  "best_oa_location": {
+    "id": "doi:10.1002/adma.201806590",
+    "doi": "https://doi.org/10.1002/adma.201806590",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.1002/adma.201806590",
+    "pdf_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/adma.201806590",
+    "source": {
+      "id": "https://openalex.org/S99352657",
+      "display_name": "Advanced Materials",
+      "issn_l": "0935-9648",
+      "issn": [
+        "0935-9648",
+        "1521-4095"
+      ],
+      "is_oa": false,
+      "is_in_doaj": false,
+      "is_core": true,
+      "is_suspected_hijacked": false,
+      "listed_in": [
+        "anvur-scientific",
+        "cwts-core",
+        "dongbi-a",
+        "jufo-3",
+        "ki-jl-3",
+        "medline",
+        "norway-2",
+        "poland-200",
+        "russia-white-list-1",
+        "vabb-shw"
+      ],
+      "host_organization": "https://openalex.org/P4310320595",
+      "host_organization_name": "Wiley",
+      "host_organization_lineage": [
+        "https://openalex.org/P4310320595"
+      ],
+      "host_organization_lineage_names": [
+        "Wiley"
+      ],
+      "type": "journal"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Advanced Materials",
+    "raw_type": "journal-article"
+  },
+  "sustainable_development_goals": [
+    {
+      "display_name": "Good health and well-being",
+      "score": 0.9391000270843506,
+      "id": "https://metadata.un.org/sdg/3"
+    }
+  ],
+  "study_designs": [],
+  "awards": [
+    {
+      "id": "https://openalex.org/G1681060431",
+      "display_name": null,
+      "funder_award_id": "15204",
+      "funder_id": "https://openalex.org/F4320322777",
+      "funder_display_name": "KWF Kankerbestrijding"
+    },
+    {
+      "id": "https://openalex.org/G2309725237",
+      "display_name": null,
+      "funder_award_id": "15204",
+      "funder_id": "https://openalex.org/F4320334893",
+      "funder_display_name": "Stichting voor de Technische Wetenschappen"
+    }
+  ],
+  "funders": [
+    {
+      "id": "https://openalex.org/F4320322777",
+      "display_name": "KWF Kankerbestrijding",
+      "ror": "https://ror.org/0368jnd28"
+    },
+    {
+      "id": "https://openalex.org/F4320334893",
+      "display_name": "Stichting voor de Technische Wetenschappen",
+      "ror": "https://ror.org/057tq3593"
+    }
+  ],
+  "has_content": {
+    "pdf": true,
+    "grobid_xml": true
+  },
+  "content_urls": {
+    "pdf": "https://content.openalex.org/works/W2911923471.pdf",
+    "grobid_xml": "https://content.openalex.org/works/W2911923471.grobid-xml"
+  },
+  "referenced_works_count": 33,
+  "referenced_works": [
+    "https://openalex.org/W1980485314",
+    "https://openalex.org/W1996213381",
+    "https://openalex.org/W2001332900",
+    "https://openalex.org/W2033278321",
+    "https://openalex.org/W2062929087",
+    "https://openalex.org/W2073703224",
+    "https://openalex.org/W2126644149",
+    "https://openalex.org/W2144242611",
+    "https://openalex.org/W2236918265",
+    "https://openalex.org/W2286771936",
+    "https://openalex.org/W2401143451",
+    "https://openalex.org/W2462818054",
+    "https://openalex.org/W2502401296",
+    "https://openalex.org/W2511743252",
+    "https://openalex.org/W2519860162",
+    "https://openalex.org/W2575229100",
+    "https://openalex.org/W2582686270",
+    "https://openalex.org/W2614268373",
+    "https://openalex.org/W2626092744",
+    "https://openalex.org/W2626725994",
+    "https://openalex.org/W2735722924",
+    "https://openalex.org/W2741206081",
+    "https://openalex.org/W2751827590",
+    "https://openalex.org/W2765136070",
+    "https://openalex.org/W2766886140",
+    "https://openalex.org/W2781971630",
+    "https://openalex.org/W2784350211",
+    "https://openalex.org/W2787870778",
+    "https://openalex.org/W2788914936",
+    "https://openalex.org/W2791477629",
+    "https://openalex.org/W2793688609",
+    "https://openalex.org/W2799444748",
+    "https://openalex.org/W2801309958"
+  ],
+  "related_works": [
+    "https://openalex.org/W3033565962",
+    "https://openalex.org/W3083505925",
+    "https://openalex.org/W6982632774",
+    "https://openalex.org/W4415205192",
+    "https://openalex.org/W7203829998",
+    "https://openalex.org/W4415941895",
+    "https://openalex.org/W1549993379",
+    "https://openalex.org/W3112183738",
+    "https://openalex.org/W4413637113"
+  ],
+  "abstract_inverted_index": {
+    "Glioblastoma-associated": [
+      0
+    ],
+    "macrophages": [
+      1,
+      52,
+      85,
+      107
+    ],
+    "(GAMs)": [
+      2
+    ],
+    "play": [
+      3
+    ],
+    "a": [
+      4,
+      32,
+      90
+    ],
+    "crucial": [
+      5
+    ],
+    "role": [
+      6
+    ],
+    "in": [
+      7,
+      36,
+      78,
+      114,
+      133
+    ],
+    "the": [
+      8,
+      17,
+      59,
+      79,
+      115,
+      125,
+      154
+    ],
+    "progression": [
+      9,
+      111
+    ],
+    "and": [
+      10,
+      22,
+      51,
+      66,
+      86,
+      98,
+      112,
+      129,
+      137,
+      159
+    ],
+    "invasiveness": [
+      11,
+      113
+    ],
+    "of": [
+      12,
+      34,
+      48,
+      156
+    ],
+    "glioblastoma": [
+      13,
+      23,
+      49,
+      81,
+      109
+    ],
+    "multiforme": [
+      14
+    ],
+    "(GBM);": [
+      15
+    ],
+    "however,": [
+      16
+    ],
+    "exact": [
+      18
+    ],
+    "crosstalk": [
+      19
+    ],
+    "between": [
+      20,
+      61,
+      127
+    ],
+    "GAMs": [
+      21,
+      128
+    ],
+    "cells": [
+      24,
+      50,
+      82,
+      131
+    ],
+    "is": [
+      25,
+      31,
+      75,
+      104,
+      119,
+      143,
+      150
+    ],
+    "not": [
+      26
+    ],
+    "fully": [
+      27
+    ],
+    "understood.": [
+      28
+    ],
+    "Furthermore,": [
+      29,
+      102
+    ],
+    "there": [
+      30
+    ],
+    "lack": [
+      33
+    ],
+    "relevant": [
+      35
+    ],
+    "vitro": [
+      37
+    ],
+    "models": [
+      38
+    ],
+    "to": [
+      39,
+      57,
+      67,
+      96,
+      140,
+      152
+    ],
+    "mimic": [
+      40
+    ],
+    "their": [
+      41
+    ],
+    "interactions.": [
+      42
+    ],
+    "Here,": [
+      43
+    ],
+    "novel": [
+      44,
+      162
+    ],
+    "3D-bioprinted": [
+      45,
+      147
+    ],
+    "mini-brains": [
+      46
+    ],
+    "consisting": [
+      47
+    ],
+    "are": [
+      53
+    ],
+    "presented": [
+      54
+    ],
+    "as": [
+      55
+    ],
+    "tool": [
+      56
+    ],
+    "study": [
+      58
+    ],
+    "interactions": [
+      60
+    ],
+    "these": [
+      62
+    ],
+    "two": [
+      63
+    ],
+    "cell": [
+      64,
+      110
+    ],
+    "types": [
+      65
+    ],
+    "test": [
+      68
+    ],
+    "therapeutics": [
+      69,
+      122
+    ],
+    "that": [
+      70,
+      77,
+      106,
+      145
+    ],
+    "target": [
+      71
+    ],
+    "this": [
+      72,
+      146
+    ],
+    "interaction.": [
+      73
+    ],
+    "It": [
+      74,
+      142
+    ],
+    "demonstrated": [
+      76,
+      120
+    ],
+    "mini-brains,": [
+      80
+    ],
+    "actively": [
+      83
+    ],
+    "recruit": [
+      84
+    ],
+    "polarize": [
+      87
+    ],
+    "them": [
+      88
+    ],
+    "into": [
+      89
+    ],
+    "GAM-specific": [
+      91
+    ],
+    "phenotype,": [
+      92
+    ],
+    "showing": [
+      93
+    ],
+    "clinical": [
+      94
+    ],
+    "relevance": [
+      95
+    ],
+    "transcriptomic": [
+      97
+    ],
+    "patient": [
+      99
+    ],
+    "survival": [
+      100
+    ],
+    "data.": [
+      101
+    ],
+    "it": [
+      103,
+      118
+    ],
+    "shown": [
+      105
+    ],
+    "induce": [
+      108
+    ],
+    "mini-brains.": [
+      116
+    ],
+    "Finally,": [
+      117
+    ],
+    "how": [
+      121
+    ],
+    "can": [
+      123
+    ],
+    "inhibit": [
+      124
+    ],
+    "interaction": [
+      126
+    ],
+    "tumor": [
+      130,
+      135,
+      148,
+      157
+    ],
+    "resulting": [
+      132
+    ],
+    "reduced": [
+      134
+    ],
+    "growth": [
+      136
+    ],
+    "more": [
+      138
+    ],
+    "sensitivity": [
+      139
+    ],
+    "chemotherapy.": [
+      141
+    ],
+    "envisioned": [
+      144
+    ],
+    "model": [
+      149
+    ],
+    "used": [
+      151
+    ],
+    "improve": [
+      153
+    ],
+    "understanding": [
+      155
+    ],
+    "biology": [
+      158
+    ],
+    "for": [
+      160
+    ],
+    "evaluating": [
+      161
+    ],
+    "cancer": [
+      163
+    ],
+    "therapeutics.": [
+      164
+    ]
+  },
+  "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W2911923471",
+  "counts_by_year": [
+    {
+      "year": 2026,
+      "cited_by_count": 34
+    },
+    {
+      "year": 2025,
+      "cited_by_count": 49
+    },
+    {
+      "year": 2024,
+      "cited_by_count": 65
+    },
+    {
+      "year": 2023,
+      "cited_by_count": 51
+    },
+    {
+      "year": 2022,
+      "cited_by_count": 53
+    },
+    {
+      "year": 2021,
+      "cited_by_count": 50
+    },
+    {
+      "year": 2020,
+      "cited_by_count": 49
+    },
+    {
+      "year": 2019,
+      "cited_by_count": 11
+    }
+  ],
+  "updated_date": "2026-12-08T11:01:30.141942",
+  "created_date": "2019-02-21T00:00:00"
+}

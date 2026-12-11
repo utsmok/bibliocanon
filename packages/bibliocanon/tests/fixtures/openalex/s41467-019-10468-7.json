@@ -1,0 +1,1852 @@
+{
+  "id": "https://openalex.org/W2952776339",
+  "doi": "https://doi.org/10.1038/s41467-019-10468-7",
+  "title": "Absolute energy level positions in tin- and lead-based halide perovskites",
+  "display_name": "Absolute energy level positions in tin- and lead-based halide perovskites",
+  "alternate_titles": [],
+  "publication_year": 2019,
+  "publication_date": "2019-06-12",
+  "publication_date_precision": "day",
+  "ids": {
+    "openalex": "https://openalex.org/W2952776339",
+    "doi": "https://doi.org/10.1038/s41467-019-10468-7",
+    "mag": "2952776339",
+    "pmid": "https://pubmed.ncbi.nlm.nih.gov/31189871",
+    "pmcid": "https://www.ncbi.nlm.nih.gov/pmc/articles/6561953",
+    "arxiv": "https://arxiv.org/abs/1902.06646"
+  },
+  "language": "en",
+  "primary_location": {
+    "id": "doi:10.1038/s41467-019-10468-7",
+    "doi": "https://doi.org/10.1038/s41467-019-10468-7",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.1038/s41467-019-10468-7",
+    "pdf_url": "https://www.nature.com/articles/s41467-019-10468-7.pdf",
+    "source": {
+      "id": "https://openalex.org/S64187185",
+      "display_name": "Nature Communications",
+      "issn_l": "2041-1723",
+      "issn": [
+        "2041-1723"
+      ],
+      "is_oa": true,
+      "is_in_doaj": true,
+      "is_core": true,
+      "is_suspected_hijacked": false,
+      "listed_in": [
+        "anvur-class-a",
+        "anvur-scientific",
+        "cwts-core",
+        "doaj",
+        "dongbi-a",
+        "doyens",
+        "jufo-3",
+        "ki-jl-3",
+        "medline",
+        "norway-2",
+        "oarl",
+        "poland-200",
+        "russia-white-list-1",
+        "vabb-shw"
+      ],
+      "host_organization": "https://openalex.org/P4310319908",
+      "host_organization_name": "Nature Portfolio",
+      "host_organization_lineage": [
+        "https://openalex.org/P4310319908",
+        "https://openalex.org/P4310319965"
+      ],
+      "host_organization_lineage_names": [
+        "Nature Portfolio",
+        "Springer Nature"
+      ],
+      "type": "journal"
+    },
+    "license": "cc-by",
+    "license_id": "https://openalex.org/licenses/cc-by",
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Nature Communications",
+    "raw_type": "journal-article"
+  },
+  "parent_works": [],
+  "lineage": [
+    "https://openalex.org/W2952776339"
+  ],
+  "child_works_count": 0,
+  "pull_notice_works": [],
+  "type": "article",
+  "is_traditional": true,
+  "indexed_in": [
+    "arxiv",
+    "crossref",
+    "datacite",
+    "doaj",
+    "pubmed"
+  ],
+  "open_access": {
+    "is_oa": true,
+    "oa_status": "gold",
+    "oa_url": "https://www.nature.com/articles/s41467-019-10468-7.pdf",
+    "any_repository_has_fulltext": true
+  },
+  "authorships": [
+    {
+      "author_position": "first",
+      "author": {
+        "id": "https://openalex.org/A5037141618",
+        "display_name": "Shuxia Tao",
+        "type": null,
+        "orcid": "https://orcid.org/0000-0002-3658-8497",
+        "observed_orcids": [
+          "https://orcid.org/0000-0002-3658-8497"
+        ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+        {
+          "id": "https://openalex.org/I83019370",
+          "display_name": "Eindhoven University of Technology",
+          "ror": "https://ror.org/02c2kyt77",
+          "country_code": "NL",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I83019370"
+          ]
+        }
+      ],
+      "countries": [
+        "NL"
+      ],
+      "is_corresponding": true,
+      "contributor_roles": [],
+      "raw_author_name": "Shuxia Tao",
+      "raw_affiliation_strings": [
+        "Center for Computational Energy Research, Department of Applied Physics, Eindhoven University of Technology, P.O. Box 513,, 5600MB, Eindhoven, The Netherlands. S.X.Tao@Tue.nl"
+      ],
+      "raw_orcid": "https://orcid.org/0000-0002-3658-8497",
+      "affiliations": [
+        {
+          "raw_affiliation_string": "Center for Computational Energy Research, Department of Applied Physics, Eindhoven University of Technology, P.O. Box 513,, 5600MB, Eindhoven, The Netherlands. S.X.Tao@Tue.nl",
+          "institution_ids": [
+            "https://openalex.org/I83019370"
+          ]
+        }
+      ]
+    },
+    {
+      "author_position": "middle",
+      "author": {
+        "id": "https://openalex.org/A5056178399",
+        "display_name": "Ines Schmidt",
+        "type": null,
+        "orcid": "https://orcid.org/0000-0003-0185-6890",
+        "observed_orcids": [
+          "https://orcid.org/0000-0003-0185-6890"
+        ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+        {
+          "id": "https://openalex.org/I180923762",
+          "display_name": "University of Cologne",
+          "ror": "https://ror.org/00rcxh774",
+          "country_code": "DE",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I180923762"
+          ]
+        }
+      ],
+      "countries": [
+        "DE"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Ines Schmidt",
+      "raw_affiliation_strings": [
+        "Department of Chemistry, University of Cologne, Luxemburger Straße 116, Cologne, 50939, Germany"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+        {
+          "raw_affiliation_string": "Department of Chemistry, University of Cologne, Luxemburger Straße 116, Cologne, 50939, Germany",
+          "institution_ids": [
+            "https://openalex.org/I180923762"
+          ]
+        }
+      ]
+    },
+    {
+      "author_position": "middle",
+      "author": {
+        "id": "https://openalex.org/A5047589722",
+        "display_name": "Geert Brocks",
+        "type": null,
+        "orcid": "https://orcid.org/0000-0002-7639-4638",
+        "observed_orcids": [
+          "https://orcid.org/0000-0002-7639-4638"
+        ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+        {
+          "id": "https://openalex.org/I83019370",
+          "display_name": "Eindhoven University of Technology",
+          "ror": "https://ror.org/02c2kyt77",
+          "country_code": "NL",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I83019370"
+          ]
+        },
+        {
+          "id": "https://openalex.org/I94624287",
+          "display_name": "University of Twente",
+          "ror": "https://ror.org/006hf6230",
+          "country_code": "NL",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I94624287"
+          ]
+        }
+      ],
+      "countries": [
+        "NL"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Geert Brocks",
+      "raw_affiliation_strings": [
+        "Center for Computational Energy Research, Department of Applied Physics, Eindhoven University of Technology, P.O. Box 513,, 5600MB, Eindhoven, The Netherlands",
+        "Computational Materials Science, Faculty of Science and Technology and MESA+ Institute for Nanotechnology, University of Twente, P.O. Box 217,, 7500 AE, Enschede, The Netherlands"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+        {
+          "raw_affiliation_string": "Center for Computational Energy Research, Department of Applied Physics, Eindhoven University of Technology, P.O. Box 513,, 5600MB, Eindhoven, The Netherlands",
+          "institution_ids": [
+            "https://openalex.org/I83019370"
+          ]
+        },
+        {
+          "raw_affiliation_string": "Computational Materials Science, Faculty of Science and Technology and MESA+ Institute for Nanotechnology, University of Twente, P.O. Box 217,, 7500 AE, Enschede, The Netherlands",
+          "institution_ids": [
+            "https://openalex.org/I94624287"
+          ]
+        }
+      ]
+    },
+    {
+      "author_position": "middle",
+      "author": {
+        "id": "https://openalex.org/A5084289672",
+        "display_name": "Junke Jiang",
+        "type": null,
+        "orcid": "https://orcid.org/0000-0003-2962-766X",
+        "observed_orcids": [
+          "https://orcid.org/0000-0003-2962-766X"
+        ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+        {
+          "id": "https://openalex.org/I83019370",
+          "display_name": "Eindhoven University of Technology",
+          "ror": "https://ror.org/02c2kyt77",
+          "country_code": "NL",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I83019370"
+          ]
+        }
+      ],
+      "countries": [
+        "NL"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Junke Jiang",
+      "raw_affiliation_strings": [
+        "Center for Computational Energy Research, Department of Applied Physics, Eindhoven University of Technology, P.O. Box 513,, 5600MB, Eindhoven, The Netherlands"
+      ],
+      "raw_orcid": "https://orcid.org/0000-0003-2962-766X",
+      "affiliations": [
+        {
+          "raw_affiliation_string": "Center for Computational Energy Research, Department of Applied Physics, Eindhoven University of Technology, P.O. Box 513,, 5600MB, Eindhoven, The Netherlands",
+          "institution_ids": [
+            "https://openalex.org/I83019370"
+          ]
+        }
+      ]
+    },
+    {
+      "author_position": "middle",
+      "author": {
+        "id": "https://openalex.org/A5080121607",
+        "display_name": "Ionut Trancă",
+        "type": null,
+        "orcid": "https://orcid.org/0000-0002-6935-7935",
+        "observed_orcids": [
+          "https://orcid.org/0000-0002-6935-7935"
+        ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+        {
+          "id": "https://openalex.org/I83019370",
+          "display_name": "Eindhoven University of Technology",
+          "ror": "https://ror.org/02c2kyt77",
+          "country_code": "NL",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I83019370"
+          ]
+        }
+      ],
+      "countries": [
+        "NL"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Ionut Tranca",
+      "raw_affiliation_strings": [
+        "Energy Technology, Department of Mechanical Engineering, Eindhoven University of Technology, 5600 MB, Eindhoven, The Netherlands"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+        {
+          "raw_affiliation_string": "Energy Technology, Department of Mechanical Engineering, Eindhoven University of Technology, 5600 MB, Eindhoven, The Netherlands",
+          "institution_ids": [
+            "https://openalex.org/I83019370"
+          ]
+        }
+      ]
+    },
+    {
+      "author_position": "middle",
+      "author": {
+        "id": "https://openalex.org/A5065367895",
+        "display_name": "Klaus Meerholz",
+        "type": null,
+        "orcid": "https://orcid.org/0000-0001-7450-4672",
+        "observed_orcids": [
+          "https://orcid.org/0000-0001-7450-4672"
+        ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+        {
+          "id": "https://openalex.org/I180923762",
+          "display_name": "University of Cologne",
+          "ror": "https://ror.org/00rcxh774",
+          "country_code": "DE",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I180923762"
+          ]
+        }
+      ],
+      "countries": [
+        "DE"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Klaus Meerholz",
+      "raw_affiliation_strings": [
+        "Department of Chemistry, University of Cologne, Luxemburger Straße 116, Cologne, 50939, Germany"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+        {
+          "raw_affiliation_string": "Department of Chemistry, University of Cologne, Luxemburger Straße 116, Cologne, 50939, Germany",
+          "institution_ids": [
+            "https://openalex.org/I180923762"
+          ]
+        }
+      ]
+    },
+    {
+      "author_position": "last",
+      "author": {
+        "id": "https://openalex.org/A5020359372",
+        "display_name": "Selina Olthof",
+        "type": null,
+        "orcid": "https://orcid.org/0000-0002-8871-1549",
+        "observed_orcids": [
+          "https://orcid.org/0000-0002-8871-1549"
+        ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+        {
+          "id": "https://openalex.org/I180923762",
+          "display_name": "University of Cologne",
+          "ror": "https://ror.org/00rcxh774",
+          "country_code": "DE",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I180923762"
+          ]
+        }
+      ],
+      "countries": [
+        "DE"
+      ],
+      "is_corresponding": true,
+      "contributor_roles": [],
+      "raw_author_name": "Selina Olthof",
+      "raw_affiliation_strings": [
+        "Department of Chemistry, University of Cologne, Luxemburger Straße 116, Cologne, 50939, Germany. solthof@uni-koel.de"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+        {
+          "raw_affiliation_string": "Department of Chemistry, University of Cologne, Luxemburger Straße 116, Cologne, 50939, Germany. solthof@uni-koel.de",
+          "institution_ids": [
+            "https://openalex.org/I180923762"
+          ]
+        }
+      ]
+    }
+  ],
+  "institutions": [],
+  "countries_distinct_count": 2,
+  "institutions_distinct_count": 3,
+  "corresponding_author_ids": [
+    "https://openalex.org/A5020359372",
+    "https://openalex.org/A5037141618"
+  ],
+  "corresponding_institution_ids": [
+    "https://openalex.org/I180923762",
+    "https://openalex.org/I83019370"
+  ],
+  "apc_list": {
+    "value": 5200,
+    "currency": "USD",
+    "value_usd": 5200
+  },
+  "apc_paid": {
+    "value": 5200,
+    "currency": "USD",
+    "value_usd": 5200
+  },
+  "fwci": 23.9592,
+  "is_authors_truncated": false,
+  "has_fulltext": true,
+  "cited_by_count": 905,
+  "reviewed_by_count": 0,
+  "citation_normalized_percentile": {
+    "value": 0.99865425,
+    "is_in_top_1_percent": true,
+    "is_in_top_10_percent": true
+  },
+  "cited_by_percentile_year": {
+    "min": 99,
+    "max": 100
+  },
+  "biblio": {
+    "volume": "10",
+    "issue": "1",
+    "first_page": "2560",
+    "last_page": "2560"
+  },
+  "is_retracted": false,
+  "is_pulled": false,
+  "is_paratext": false,
+  "is_xpac": false,
+  "primary_topic": {
+    "id": "https://openalex.org/T10247",
+    "display_name": "Perovskite Materials and Applications",
+    "score": 0.9990000128746033,
+    "subfield": {
+      "id": "https://openalex.org/subfields/2208",
+      "display_name": "Electrical and Electronic Engineering"
+    },
+    "field": {
+      "id": "https://openalex.org/fields/22",
+      "display_name": "Engineering"
+    },
+    "domain": {
+      "id": "https://openalex.org/domains/3",
+      "display_name": "Physical Sciences"
+    }
+  },
+  "topics": [
+    {
+      "id": "https://openalex.org/T10247",
+      "display_name": "Perovskite Materials and Applications",
+      "score": 0.9990000128746033,
+      "subfield": {
+        "id": "https://openalex.org/subfields/2208",
+        "display_name": "Electrical and Electronic Engineering"
+      },
+      "field": {
+        "id": "https://openalex.org/fields/22",
+        "display_name": "Engineering"
+      },
+      "domain": {
+        "id": "https://openalex.org/domains/3",
+        "display_name": "Physical Sciences"
+      }
+    },
+    {
+      "id": "https://openalex.org/T10275",
+      "display_name": "2D Materials and Applications",
+      "score": 0.00019999999494757503,
+      "subfield": {
+        "id": "https://openalex.org/subfields/2505",
+        "display_name": "Materials Chemistry"
+      },
+      "field": {
+        "id": "https://openalex.org/fields/25",
+        "display_name": "Materials Science"
+      },
+      "domain": {
+        "id": "https://openalex.org/domains/3",
+        "display_name": "Physical Sciences"
+      }
+    },
+    {
+      "id": "https://openalex.org/T11948",
+      "display_name": "Machine Learning in Materials Science",
+      "score": 9.999999747378752e-05,
+      "subfield": {
+        "id": "https://openalex.org/subfields/2505",
+        "display_name": "Materials Chemistry"
+      },
+      "field": {
+        "id": "https://openalex.org/fields/25",
+        "display_name": "Materials Science"
+      },
+      "domain": {
+        "id": "https://openalex.org/domains/3",
+        "display_name": "Physical Sciences"
+      }
+    }
+  ],
+  "keywords": [
+    {
+      "id": "https://openalex.org/keywords/halide-perovskites",
+      "display_name": "halide perovskites",
+      "score": 0.9399999976158142
+    },
+    {
+      "id": "https://openalex.org/keywords/tin-based-perovskites",
+      "display_name": "tin-based perovskites",
+      "score": 0.9150000214576721
+    },
+    {
+      "id": "https://openalex.org/keywords/lead-based-perovskites",
+      "display_name": "lead-based perovskites",
+      "score": 0.9959999918937683
+    },
+    {
+      "id": "https://openalex.org/keywords/band-gap-tuning",
+      "display_name": "band gap tuning",
+      "score": 0.6209999918937683
+    },
+    {
+      "id": "https://openalex.org/keywords/valence-band-position",
+      "display_name": "valence band position",
+      "score": 0.7929999828338623
+    },
+    {
+      "id": "https://openalex.org/keywords/conduction-band-position",
+      "display_name": "conduction band position",
+      "score": 0.9990000128746033
+    },
+    {
+      "id": "https://openalex.org/keywords/ionization-potential",
+      "display_name": "ionization potential",
+      "score": 0.9950000047683716
+    },
+    {
+      "id": "https://openalex.org/keywords/electron-affinity",
+      "display_name": "electron affinity",
+      "score": 1.0
+    },
+    {
+      "id": "https://openalex.org/keywords/electronic-structure",
+      "display_name": "electronic structure",
+      "score": 0.8759999871253967
+    },
+    {
+      "id": "https://openalex.org/keywords/cation-anion-interactions",
+      "display_name": "cation-anion interactions",
+      "score": 0.9290000200271606
+    },
+    {
+      "id": "https://openalex.org/keywords/compositional-engineering",
+      "display_name": "compositional engineering",
+      "score": 0.7979999780654907
+    },
+    {
+      "id": "https://openalex.org/keywords/perovskite-optoelectronics",
+      "display_name": "perovskite optoelectronics",
+      "score": 0.8569999933242798
+    }
+  ],
+  "concepts": [
+    {
+      "id": "https://openalex.org/C171560689",
+      "wikidata": "https://www.wikidata.org/wiki/Q193086",
+      "display_name": "Halide",
+      "level": 2,
+      "score": 0.8210999965667725
+    },
+    {
+      "id": "https://openalex.org/C155011858",
+      "wikidata": "https://www.wikidata.org/wiki/Q3036449",
+      "display_name": "Perovskite (structure)",
+      "level": 2,
+      "score": 0.6751999855041504
+    },
+    {
+      "id": "https://openalex.org/C181966813",
+      "wikidata": "https://www.wikidata.org/wiki/Q806352",
+      "display_name": "Band gap",
+      "level": 2,
+      "score": 0.623199999332428
+    },
+    {
+      "id": "https://openalex.org/C147192597",
+      "wikidata": "https://www.wikidata.org/wiki/Q483769",
+      "display_name": "Ionization energy",
+      "level": 4,
+      "score": 0.5702000260353088
+    },
+    {
+      "id": "https://openalex.org/C192562407",
+      "wikidata": "https://www.wikidata.org/wiki/Q228736",
+      "display_name": "Materials science",
+      "level": 0,
+      "score": 0.5633000135421753
+    },
+    {
+      "id": "https://openalex.org/C93282013",
+      "wikidata": "https://www.wikidata.org/wiki/Q420754",
+      "display_name": "Binding energy",
+      "level": 2,
+      "score": 0.5555999875068665
+    },
+    {
+      "id": "https://openalex.org/C175708663",
+      "wikidata": "https://www.wikidata.org/wiki/Q899559",
+      "display_name": "X-ray photoelectron spectroscopy",
+      "level": 2,
+      "score": 0.5210000276565552
+    },
+    {
+      "id": "https://openalex.org/C544153396",
+      "wikidata": "https://www.wikidata.org/wiki/Q11426",
+      "display_name": "Metal",
+      "level": 2,
+      "score": 0.503600001335144
+    },
+    {
+      "id": "https://openalex.org/C168900304",
+      "wikidata": "https://www.wikidata.org/wiki/Q171407",
+      "display_name": "Valence (chemistry)",
+      "level": 2,
+      "score": 0.48829999566078186
+    },
+    {
+      "id": "https://openalex.org/C86025842",
+      "wikidata": "https://www.wikidata.org/wiki/Q5358432",
+      "display_name": "Electronic structure",
+      "level": 2,
+      "score": 0.4765999913215637
+    },
+    {
+      "id": "https://openalex.org/C147120987",
+      "wikidata": "https://www.wikidata.org/wiki/Q2225",
+      "display_name": "Electron",
+      "level": 2,
+      "score": 0.4490000009536743
+    },
+    {
+      "id": "https://openalex.org/C27067764",
+      "wikidata": "https://www.wikidata.org/wiki/Q528769",
+      "display_name": "Conduction band",
+      "level": 3,
+      "score": 0.44620001316070557
+    },
+    {
+      "id": "https://openalex.org/C198291218",
+      "wikidata": "https://www.wikidata.org/wiki/Q190382",
+      "display_name": "Ionization",
+      "level": 3,
+      "score": 0.44600000977516174
+    },
+    {
+      "id": "https://openalex.org/C85080765",
+      "wikidata": "https://www.wikidata.org/wiki/Q614893",
+      "display_name": "Photoluminescence",
+      "level": 2,
+      "score": 0.44269999861717224
+    },
+    {
+      "id": "https://openalex.org/C159467904",
+      "wikidata": "https://www.wikidata.org/wiki/Q2001702",
+      "display_name": "Chemical physics",
+      "level": 1,
+      "score": 0.4366999864578247
+    },
+    {
+      "id": "https://openalex.org/C125469278",
+      "wikidata": "https://www.wikidata.org/wiki/Q806380",
+      "display_name": "Electronic band structure",
+      "level": 2,
+      "score": 0.43619999289512634
+    },
+    {
+      "id": "https://openalex.org/C32891209",
+      "wikidata": "https://www.wikidata.org/wiki/Q483666",
+      "display_name": "Spectroscopy",
+      "level": 2,
+      "score": 0.4074999988079071
+    },
+    {
+      "id": "https://openalex.org/C119824511",
+      "wikidata": "https://www.wikidata.org/wiki/Q13553575",
+      "display_name": "Absorption spectroscopy",
+      "level": 2,
+      "score": 0.3765999972820282
+    },
+    {
+      "id": "https://openalex.org/C125287762",
+      "wikidata": "https://www.wikidata.org/wiki/Q1758948",
+      "display_name": "Absorption (acoustics)",
+      "level": 2,
+      "score": 0.366100013256073
+    },
+    {
+      "id": "https://openalex.org/C103272658",
+      "wikidata": "https://www.wikidata.org/wiki/Q528769",
+      "display_name": "Valence band",
+      "level": 3,
+      "score": 0.349700003862381
+    },
+    {
+      "id": "https://openalex.org/C51286037",
+      "wikidata": "https://www.wikidata.org/wiki/Q1139350",
+      "display_name": "Photoemission spectroscopy",
+      "level": 3,
+      "score": 0.3490000069141388
+    },
+    {
+      "id": "https://openalex.org/C184779094",
+      "wikidata": "https://www.wikidata.org/wiki/Q26383",
+      "display_name": "Atomic physics",
+      "level": 1,
+      "score": 0.3402999937534332
+    },
+    {
+      "id": "https://openalex.org/C2781238429",
+      "wikidata": "https://www.wikidata.org/wiki/Q5358151",
+      "display_name": "Electron affinity (data page)",
+      "level": 3,
+      "score": 0.3082999885082245
+    },
+    {
+      "id": "https://openalex.org/C41999313",
+      "wikidata": "https://www.wikidata.org/wiki/Q489328",
+      "display_name": "Molecular physics",
+      "level": 1,
+      "score": 0.30390000343322754
+    },
+    {
+      "id": "https://openalex.org/C153688788",
+      "wikidata": "https://www.wikidata.org/wiki/Q494243",
+      "display_name": "Vacuum level",
+      "level": 2,
+      "score": 0.302700012922287
+    },
+    {
+      "id": "https://openalex.org/C108225325",
+      "wikidata": "https://www.wikidata.org/wiki/Q11456",
+      "display_name": "Semiconductor",
+      "level": 2,
+      "score": 0.3010999858379364
+    },
+    {
+      "id": "https://openalex.org/C193154288",
+      "wikidata": "https://www.wikidata.org/wiki/Q959336",
+      "display_name": "Direct and indirect band gaps",
+      "level": 3,
+      "score": 0.29269999265670776
+    },
+    {
+      "id": "https://openalex.org/C185592680",
+      "wikidata": "https://www.wikidata.org/wiki/Q2329",
+      "display_name": "Chemistry",
+      "level": 0,
+      "score": 0.25850000977516174
+    },
+    {
+      "id": "https://openalex.org/C177909632",
+      "wikidata": "https://www.wikidata.org/wiki/Q2033925",
+      "display_name": "Semimetal",
+      "level": 3,
+      "score": 0.2535000145435333
+    }
+  ],
+  "mesh": [],
+  "locations_count": 13,
+  "locations": [
+    {
+      "id": "doi:10.1038/s41467-019-10468-7",
+      "doi": "https://doi.org/10.1038/s41467-019-10468-7",
+      "is_oa": true,
+      "landing_page_url": "https://doi.org/10.1038/s41467-019-10468-7",
+      "pdf_url": "https://www.nature.com/articles/s41467-019-10468-7.pdf",
+      "source": {
+        "id": "https://openalex.org/S64187185",
+        "display_name": "Nature Communications",
+        "issn_l": "2041-1723",
+        "issn": [
+          "2041-1723"
+        ],
+        "is_oa": true,
+        "is_in_doaj": true,
+        "is_core": true,
+        "is_suspected_hijacked": false,
+        "listed_in": [
+          "anvur-class-a",
+          "anvur-scientific",
+          "cwts-core",
+          "doaj",
+          "dongbi-a",
+          "doyens",
+          "jufo-3",
+          "ki-jl-3",
+          "medline",
+          "norway-2",
+          "oarl",
+          "poland-200",
+          "russia-white-list-1",
+          "vabb-shw"
+        ],
+        "host_organization": "https://openalex.org/P4310319908",
+        "host_organization_name": "Nature Portfolio",
+        "host_organization_lineage": [
+          "https://openalex.org/P4310319908",
+          "https://openalex.org/P4310319965"
+        ],
+        "host_organization_lineage_names": [
+          "Nature Portfolio",
+          "Springer Nature"
+        ],
+        "type": "journal"
+      },
+      "license": "cc-by",
+      "license_id": "https://openalex.org/licenses/cc-by",
+      "version": "publishedVersion",
+      "is_accepted": true,
+      "is_published": true,
+      "raw_source_name": "Nature Communications",
+      "raw_type": "journal-article"
+    },
+    {
+      "id": "pmh:oai:pubmedcentral.nih.gov:6561953",
+      "doi": null,
+      "is_oa": true,
+      "landing_page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6561953/",
+      "pdf_url": null,
+      "source": {
+        "id": "https://openalex.org/S2764455111",
+        "display_name": "PubMed Central",
+        "issn_l": null,
+        "issn": null,
+        "is_oa": true,
+        "is_in_doaj": false,
+        "is_core": false,
+        "is_suspected_hijacked": false,
+        "listed_in": [],
+        "host_organization": "https://openalex.org/I1299303238",
+        "host_organization_name": "National Institutes of Health",
+        "host_organization_lineage": [
+          "https://openalex.org/I1299303238"
+        ],
+        "host_organization_lineage_names": [],
+        "type": "repository"
+      },
+      "license": "cc-by",
+      "license_id": "https://openalex.org/licenses/cc-by",
+      "version": "publishedVersion",
+      "is_accepted": true,
+      "is_published": true,
+      "raw_source_name": "Nat Commun",
+      "raw_type": "Text"
+    },
+    {
+      "id": "pmid:31189871",
+      "doi": null,
+      "is_oa": false,
+      "landing_page_url": "https://pubmed.ncbi.nlm.nih.gov/31189871",
+      "pdf_url": null,
+      "source": {
+        "id": "https://openalex.org/S4306525036",
+        "display_name": "PubMed",
+        "issn_l": null,
+        "issn": null,
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": false,
+        "is_suspected_hijacked": false,
+        "listed_in": [],
+        "host_organization": "https://openalex.org/I1299303238",
+        "host_organization_name": "National Institutes of Health",
+        "host_organization_lineage": [
+          "https://openalex.org/I1299303238"
+        ],
+        "host_organization_lineage_names": [],
+        "type": "repository"
+      },
+      "license": null,
+      "license_id": null,
+      "version": "publishedVersion",
+      "is_accepted": true,
+      "is_published": true,
+      "raw_source_name": "Nature communications",
+      "raw_type": "Journal Article"
+    },
+    {
+      "id": "pmh:oai:USBKOELN.ub.uni-koeln.de:13786",
+      "doi": null,
+      "is_oa": false,
+      "landing_page_url": "https://kups.ub.uni-koeln.de/13786/",
+      "pdf_url": null,
+      "source": {
+        "id": "https://openalex.org/S4306400371",
+        "display_name": "Kölner Universitäts PublikationsServer (Universität zu Köln)",
+        "issn_l": null,
+        "issn": null,
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": false,
+        "is_suspected_hijacked": false,
+        "listed_in": [],
+        "host_organization": "https://openalex.org/I180923762",
+        "host_organization_name": "University of Cologne",
+        "host_organization_lineage": [
+          "https://openalex.org/I180923762"
+        ],
+        "host_organization_lineage_names": [],
+        "type": "repository"
+      },
+      "license": null,
+      "license_id": null,
+      "version": "publishedVersion",
+      "is_accepted": true,
+      "is_published": true,
+      "raw_source_name": "",
+      "raw_type": "doc-type:article"
+    },
+    {
+      "id": "pmh:oai:pure.tue.nl:openaire/122373d7-7404-431d-8a56-62b58f0db258",
+      "doi": null,
+      "is_oa": true,
+      "landing_page_url": "https://research.tue.nl/en/publications/122373d7-7404-431d-8a56-62b58f0db258",
+      "pdf_url": null,
+      "source": {
+        "id": "https://openalex.org/S4406922641",
+        "display_name": "TU/e Research Portal",
+        "issn_l": null,
+        "issn": null,
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": false,
+        "is_suspected_hijacked": false,
+        "listed_in": [],
+        "host_organization": null,
+        "host_organization_name": null,
+        "host_organization_lineage": [],
+        "host_organization_lineage_names": [],
+        "type": "repository"
+      },
+      "license": "other-oa",
+      "license_id": "https://openalex.org/licenses/other-oa",
+      "version": "publishedVersion",
+      "is_accepted": true,
+      "is_published": true,
+      "raw_source_name": "Tao, S, Schmidt, I, Brocks, G, Jiang, J, Tranca, I, Meerholz, K & Olthof, S 2019, 'Absolute energy level positions in tin- and lead-based halide perovskites', Nature Communications, vol. 10, no. 1, 2560. https://doi.org/10.1038/s41467-019-10468-7",
+      "raw_type": "info:eu-repo/semantics/article"
+    },
+    {
+      "id": "pmh:oai:ris.utwente.nl:openaire/b731dde4-5ccb-4858-a8e0-d2ab312b3385",
+      "doi": null,
+      "is_oa": true,
+      "landing_page_url": "https://research.utwente.nl/en/publications/b731dde4-5ccb-4858-a8e0-d2ab312b3385",
+      "pdf_url": null,
+      "source": {
+        "id": "https://openalex.org/S4406922991",
+        "display_name": "University of Twente Research Information",
+        "issn_l": null,
+        "issn": null,
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": false,
+        "is_suspected_hijacked": false,
+        "listed_in": [],
+        "host_organization": null,
+        "host_organization_name": null,
+        "host_organization_lineage": [],
+        "host_organization_lineage_names": [],
+        "type": "repository"
+      },
+      "license": "cc-by",
+      "license_id": "https://openalex.org/licenses/cc-by",
+      "version": "publishedVersion",
+      "is_accepted": true,
+      "is_published": true,
+      "raw_source_name": "Tao, S, Schmidt, I, Brocks, G, Jiang, J, Tranca, I, Meerholz, K & Olthof, S 2019, 'Absolute energy level positions in tin- and lead-based halide perovskites', Nature communications, vol. 10, no. 1, 2560. https://doi.org/10.1038/s41467-019-10468-7",
+      "raw_type": "info:eu-repo/semantics/article"
+    },
+    {
+      "id": "pmh:oai:arXiv.org:1902.06646",
+      "doi": "https://doi.org/10.48550/arxiv.1902.06646",
+      "is_oa": true,
+      "landing_page_url": "http://arxiv.org/abs/1902.06646",
+      "pdf_url": "https://arxiv.org/pdf/1902.06646",
+      "source": {
+        "id": "https://openalex.org/S4306400194",
+        "display_name": "arXiv",
+        "issn_l": "2331-8422",
+        "issn": [
+          "2331-8422"
+        ],
+        "is_oa": true,
+        "is_in_doaj": false,
+        "is_core": false,
+        "is_suspected_hijacked": false,
+        "listed_in": [],
+        "host_organization": "https://openalex.org/I4402554005",
+        "host_organization_name": "arXiv",
+        "host_organization_lineage": [
+          "https://openalex.org/I4402554005"
+        ],
+        "host_organization_lineage_names": [],
+        "type": "repository"
+      },
+      "license": null,
+      "license_id": null,
+      "version": "submittedVersion",
+      "is_accepted": false,
+      "is_published": false,
+      "raw_source_name": null,
+      "raw_type": "text"
+    },
+    {
+      "id": "pmh:911254",
+      "doi": null,
+      "is_oa": false,
+      "landing_page_url": "http://library.tue.nl/csp/dare/LinkToRepository.csp?recordnumber=911254",
+      "pdf_url": null,
+      "source": {
+        "id": "https://openalex.org/S4406922641",
+        "display_name": "TU/e Research Portal",
+        "issn_l": null,
+        "issn": null,
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": false,
+        "is_suspected_hijacked": false,
+        "listed_in": [],
+        "host_organization": null,
+        "host_organization_name": null,
+        "host_organization_lineage": [],
+        "host_organization_lineage_names": [],
+        "type": "repository"
+      },
+      "license": null,
+      "license_id": null,
+      "version": "submittedVersion",
+      "is_accepted": false,
+      "is_published": false,
+      "raw_source_name": "ISSN:2041-1723",
+      "raw_type": "Article / Letter to the editor"
+    },
+    {
+      "id": "pmh:oai:RePEc:nat:natcom:v:10:y:2019:i:1:d:10.1038_s41467-019-10468-7",
+      "doi": null,
+      "is_oa": false,
+      "landing_page_url": "https://www.nature.com/articles/s41467-019-10468-7",
+      "pdf_url": null,
+      "source": {
+        "id": "https://openalex.org/S4306401271",
+        "display_name": "RePEc: Research Papers in Economics",
+        "issn_l": null,
+        "issn": null,
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": false,
+        "is_suspected_hijacked": false,
+        "listed_in": [],
+        "host_organization": "https://openalex.org/I77793887",
+        "host_organization_name": "Federal Reserve Bank of St. Louis",
+        "host_organization_lineage": [
+          "https://openalex.org/I77793887"
+        ],
+        "host_organization_lineage_names": [],
+        "type": "repository"
+      },
+      "license": null,
+      "license_id": null,
+      "version": "submittedVersion",
+      "is_accepted": false,
+      "is_published": false,
+      "raw_source_name": null,
+      "raw_type": "article"
+    },
+    {
+      "id": "pmh:oai:doaj.org/article:01b16653cec1433d9dc54083aed6e50f",
+      "doi": null,
+      "is_oa": false,
+      "landing_page_url": "https://doaj.org/article/01b16653cec1433d9dc54083aed6e50f",
+      "pdf_url": null,
+      "source": {
+        "id": "https://openalex.org/S4306401280",
+        "display_name": "DOAJ (DOAJ: Directory of Open Access Journals)",
+        "issn_l": null,
+        "issn": null,
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": false,
+        "is_suspected_hijacked": false,
+        "listed_in": [],
+        "host_organization": null,
+        "host_organization_name": null,
+        "host_organization_lineage": [],
+        "host_organization_lineage_names": [],
+        "type": "repository"
+      },
+      "license": null,
+      "license_id": null,
+      "version": "submittedVersion",
+      "is_accepted": false,
+      "is_published": false,
+      "raw_source_name": "Nature Communications, Vol 10, Iss 1, Pp 1-10 (2019)",
+      "raw_type": "article"
+    },
+    {
+      "id": "pmh:oai:doaj.org/article:98734e3ce96e45a28a392f264e8c98bd",
+      "doi": null,
+      "is_oa": false,
+      "landing_page_url": "https://doaj.org/article/98734e3ce96e45a28a392f264e8c98bd",
+      "pdf_url": null,
+      "source": {
+        "id": "https://openalex.org/S4306401280",
+        "display_name": "DOAJ (DOAJ: Directory of Open Access Journals)",
+        "issn_l": null,
+        "issn": null,
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": false,
+        "is_suspected_hijacked": false,
+        "listed_in": [],
+        "host_organization": null,
+        "host_organization_name": null,
+        "host_organization_lineage": [],
+        "host_organization_lineage_names": [],
+        "type": "repository"
+      },
+      "license": null,
+      "license_id": null,
+      "version": "submittedVersion",
+      "is_accepted": false,
+      "is_published": false,
+      "raw_source_name": "Nature Communications, Vol 10, Iss 1, Pp 1-10 (2019)",
+      "raw_type": "article"
+    },
+    {
+      "id": "pmh:oai:library.tue.nl:911254",
+      "doi": null,
+      "is_oa": false,
+      "landing_page_url": "http://repository.tue.nl/911254",
+      "pdf_url": null,
+      "source": {
+        "id": "https://openalex.org/S4406922641",
+        "display_name": "TU/e Research Portal",
+        "issn_l": null,
+        "issn": null,
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": false,
+        "is_suspected_hijacked": false,
+        "listed_in": [],
+        "host_organization": null,
+        "host_organization_name": null,
+        "host_organization_lineage": [],
+        "host_organization_lineage_names": [],
+        "type": "repository"
+      },
+      "license": null,
+      "license_id": null,
+      "version": "submittedVersion",
+      "is_accepted": false,
+      "is_published": false,
+      "raw_source_name": "ISSN:2041-1723",
+      "raw_type": "Article / Letter to the editor"
+    },
+    {
+      "id": "pmh:oai:vubissmart:VUBISSMART:2000:159441",
+      "doi": null,
+      "is_oa": false,
+      "landing_page_url": "https://biblio.vub.ac.be/vubir/absolute-energy-level-positions-in-tin-and-leadbased-halide-perovskites(0baf8f61-895e-4499-9bf5-35ea7794dbbd).html",
+      "pdf_url": null,
+      "source": {
+        "id": "https://openalex.org/S4306402573",
+        "display_name": "VUBIR (Vrije Universiteit Brussel)",
+        "issn_l": null,
+        "issn": null,
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": false,
+        "is_suspected_hijacked": false,
+        "listed_in": [],
+        "host_organization": "https://openalex.org/I13469542",
+        "host_organization_name": "Vrije Universiteit Brussel",
+        "host_organization_lineage": [
+          "https://openalex.org/I13469542"
+        ],
+        "host_organization_lineage_names": [],
+        "type": "repository"
+      },
+      "license": null,
+      "license_id": null,
+      "version": "submittedVersion",
+      "is_accepted": false,
+      "is_published": false,
+      "raw_source_name": null,
+      "raw_type": "article"
+    }
+  ],
+  "best_oa_location": {
+    "id": "doi:10.1038/s41467-019-10468-7",
+    "doi": "https://doi.org/10.1038/s41467-019-10468-7",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.1038/s41467-019-10468-7",
+    "pdf_url": "https://www.nature.com/articles/s41467-019-10468-7.pdf",
+    "source": {
+      "id": "https://openalex.org/S64187185",
+      "display_name": "Nature Communications",
+      "issn_l": "2041-1723",
+      "issn": [
+        "2041-1723"
+      ],
+      "is_oa": true,
+      "is_in_doaj": true,
+      "is_core": true,
+      "is_suspected_hijacked": false,
+      "listed_in": [
+        "anvur-class-a",
+        "anvur-scientific",
+        "cwts-core",
+        "doaj",
+        "dongbi-a",
+        "doyens",
+        "jufo-3",
+        "ki-jl-3",
+        "medline",
+        "norway-2",
+        "oarl",
+        "poland-200",
+        "russia-white-list-1",
+        "vabb-shw"
+      ],
+      "host_organization": "https://openalex.org/P4310319908",
+      "host_organization_name": "Nature Portfolio",
+      "host_organization_lineage": [
+        "https://openalex.org/P4310319908",
+        "https://openalex.org/P4310319965"
+      ],
+      "host_organization_lineage_names": [
+        "Nature Portfolio",
+        "Springer Nature"
+      ],
+      "type": "journal"
+    },
+    "license": "cc-by",
+    "license_id": "https://openalex.org/licenses/cc-by",
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Nature Communications",
+    "raw_type": "journal-article"
+  },
+  "sustainable_development_goals": [],
+  "study_designs": [],
+  "awards": [
+    {
+      "id": "https://openalex.org/G3769475008",
+      "display_name": null,
+      "funder_award_id": "15CST04-2",
+      "funder_id": "https://openalex.org/F4320321800",
+      "funder_display_name": "Nederlandse Organisatie voor Wetenschappelijk Onderzoek"
+    },
+    {
+      "id": "https://openalex.org/G629107378",
+      "display_name": "Hybride TandemSolarzellen basierend auf der monolithischen Verbindung von Halid Perowskit und organischen Solarzellen (MUJUPO2)",
+      "funder_award_id": "415231147",
+      "funder_id": "https://openalex.org/F4320320879",
+      "funder_display_name": "Deutsche Forschungsgemeinschaft"
+    }
+  ],
+  "funders": [
+    {
+      "id": "https://openalex.org/F4320320879",
+      "display_name": "Deutsche Forschungsgemeinschaft",
+      "ror": "https://ror.org/018mejw64"
+    },
+    {
+      "id": "https://openalex.org/F4320321613",
+      "display_name": "Technische Universität Dresden",
+      "ror": "https://ror.org/042aqky30"
+    },
+    {
+      "id": "https://openalex.org/F4320321800",
+      "display_name": "Nederlandse Organisatie voor Wetenschappelijk Onderzoek",
+      "ror": "https://ror.org/04jsz6e67"
+    },
+    {
+      "id": "https://openalex.org/F4320335322",
+      "display_name": "European Regional Development Fund",
+      "ror": "https://ror.org/00k4n6c32"
+    }
+  ],
+  "has_content": {
+    "pdf": true,
+    "grobid_xml": true
+  },
+  "content_urls": {
+    "pdf": "https://content.openalex.org/works/W2952776339.pdf",
+    "grobid_xml": "https://content.openalex.org/works/W2952776339.grobid-xml"
+  },
+  "referenced_works_count": 89,
+  "referenced_works": [
+    "https://openalex.org/W1499080347",
+    "https://openalex.org/W1553661931",
+    "https://openalex.org/W1696825759",
+    "https://openalex.org/W1845830087",
+    "https://openalex.org/W1870727067",
+    "https://openalex.org/W1946383872",
+    "https://openalex.org/W1963721320",
+    "https://openalex.org/W1964690210",
+    "https://openalex.org/W1965464747",
+    "https://openalex.org/W1981368803",
+    "https://openalex.org/W1981910115",
+    "https://openalex.org/W1984627201",
+    "https://openalex.org/W1984915990",
+    "https://openalex.org/W1988182882",
+    "https://openalex.org/W1990140174",
+    "https://openalex.org/W1996638606",
+    "https://openalex.org/W1998099868",
+    "https://openalex.org/W2007395042",
+    "https://openalex.org/W2018261174",
+    "https://openalex.org/W2020683240",
+    "https://openalex.org/W2032089901",
+    "https://openalex.org/W2041726686",
+    "https://openalex.org/W2042468043",
+    "https://openalex.org/W2044956587",
+    "https://openalex.org/W2051442374",
+    "https://openalex.org/W2054372855",
+    "https://openalex.org/W2054704030",
+    "https://openalex.org/W2056269736",
+    "https://openalex.org/W2057327293",
+    "https://openalex.org/W2062571793",
+    "https://openalex.org/W2064978206",
+    "https://openalex.org/W2081640113",
+    "https://openalex.org/W2082152560",
+    "https://openalex.org/W2083222334",
+    "https://openalex.org/W2088043604",
+    "https://openalex.org/W2089524679",
+    "https://openalex.org/W2113772106",
+    "https://openalex.org/W2114118829",
+    "https://openalex.org/W2123857657",
+    "https://openalex.org/W2135837464",
+    "https://openalex.org/W2136333399",
+    "https://openalex.org/W2167843206",
+    "https://openalex.org/W2180710284",
+    "https://openalex.org/W2190169384",
+    "https://openalex.org/W2234054032",
+    "https://openalex.org/W2258688785",
+    "https://openalex.org/W2261741425",
+    "https://openalex.org/W2277835040",
+    "https://openalex.org/W2280882101",
+    "https://openalex.org/W2301656337",
+    "https://openalex.org/W2317029047",
+    "https://openalex.org/W2322232911",
+    "https://openalex.org/W2327721819",
+    "https://openalex.org/W2329085983",
+    "https://openalex.org/W2334214858",
+    "https://openalex.org/W2338027194",
+    "https://openalex.org/W2340666044",
+    "https://openalex.org/W2400465858",
+    "https://openalex.org/W2460326570",
+    "https://openalex.org/W2497355522",
+    "https://openalex.org/W2511151067",
+    "https://openalex.org/W2517382301",
+    "https://openalex.org/W2519031165",
+    "https://openalex.org/W2533641981",
+    "https://openalex.org/W2544262122",
+    "https://openalex.org/W2572865496",
+    "https://openalex.org/W2576659825",
+    "https://openalex.org/W2578917245",
+    "https://openalex.org/W2598532253",
+    "https://openalex.org/W2606932502",
+    "https://openalex.org/W2729523528",
+    "https://openalex.org/W2734778715",
+    "https://openalex.org/W2742933666",
+    "https://openalex.org/W2768329254",
+    "https://openalex.org/W2780459020",
+    "https://openalex.org/W2783663005",
+    "https://openalex.org/W2791203105",
+    "https://openalex.org/W2791515348",
+    "https://openalex.org/W2793614248",
+    "https://openalex.org/W2795562645",
+    "https://openalex.org/W2809524788",
+    "https://openalex.org/W2886428747",
+    "https://openalex.org/W2887939407",
+    "https://openalex.org/W2890431493",
+    "https://openalex.org/W2891680217",
+    "https://openalex.org/W2892228252",
+    "https://openalex.org/W2945646630",
+    "https://openalex.org/W3120520191",
+    "https://openalex.org/W4231503438"
+  ],
+  "related_works": [
+    "https://openalex.org/W2906154529",
+    "https://openalex.org/W4412488183",
+    "https://openalex.org/W4406593878",
+    "https://openalex.org/W4210849997",
+    "https://openalex.org/W2952998829",
+    "https://openalex.org/W1604239848",
+    "https://openalex.org/W4404763100",
+    "https://openalex.org/W3041019705",
+    "https://openalex.org/W2789336124",
+    "https://openalex.org/W4398149559"
+  ],
+  "abstract_inverted_index": {
+    "Metal": [
+      0
+    ],
+    "halide": [
+      1,
+      111
+    ],
+    "perovskites": [
+      2,
+      77
+    ],
+    "are": [
+      3,
+      58,
+      95
+    ],
+    "promising": [
+      4
+    ],
+    "materials": [
+      5
+    ],
+    "for": [
+      6,
+      14,
+      40,
+      140
+    ],
+    "future": [
+      7
+    ],
+    "optoelectronic": [
+      8
+    ],
+    "applications.": [
+      9
+    ],
+    "One": [
+      10
+    ],
+    "intriguing": [
+      11
+    ],
+    "property,": [
+      12
+    ],
+    "important": [
+      13
+    ],
+    "many": [
+      15
+    ],
+    "applications,": [
+      16
+    ],
+    "is": [
+      17
+    ],
+    "the": [
+      18,
+      21,
+      43,
+      50,
+      99,
+      103,
+      117,
+      129,
+      138,
+      145
+    ],
+    "tunability": [
+      19
+    ],
+    "of": [
+      20,
+      46,
+      71,
+      102,
+      107,
+      132
+    ],
+    "band": [
+      22,
+      56
+    ],
+    "gap": [
+      23
+    ],
+    "via": [
+      24
+    ],
+    "compositional": [
+      25
+    ],
+    "engineering.": [
+      26
+    ],
+    "While": [
+      27
+    ],
+    "experimental": [
+      28
+    ],
+    "reports": [
+      29
+    ],
+    "on": [
+      30
+    ],
+    "changes": [
+      31
+    ],
+    "in": [
+      32,
+      52,
+      147
+    ],
+    "absorption": [
+      33
+    ],
+    "or": [
+      34
+    ],
+    "photoluminescence": [
+      35
+    ],
+    "show": [
+      36
+    ],
+    "rather": [
+      37
+    ],
+    "good": [
+      38
+    ],
+    "agreement": [
+      39
+    ],
+    "different": [
+      41
+    ],
+    "compounds,": [
+      42
+    ],
+    "physical": [
+      44
+    ],
+    "origins": [
+      45
+    ],
+    "these": [
+      47
+    ],
+    "changes,": [
+      48
+    ],
+    "namely": [
+      49
+    ],
+    "variations": [
+      51,
+      94
+    ],
+    "valence": [
+      53
+    ],
+    "and": [
+      54,
+      67,
+      75,
+      86,
+      110,
+      113,
+      136
+    ],
+    "conduction": [
+      55
+    ],
+    "positions,": [
+      57
+    ],
+    "not": [
+      59
+    ],
+    "well": [
+      60
+    ],
+    "characterized.": [
+      61
+    ],
+    "Here,": [
+      62
+    ],
+    "we": [
+      63
+    ],
+    "determine": [
+      64
+    ],
+    "ionization": [
+      65
+    ],
+    "energy": [
+      66,
+      92,
+      105
+    ],
+    "electron": [
+      68
+    ],
+    "affinity": [
+      69
+    ],
+    "values": [
+      70
+    ],
+    "all": [
+      72
+    ],
+    "primary": [
+      73
+    ],
+    "tin-": [
+      74
+    ],
+    "lead-based": [
+      76
+    ],
+    "using": [
+      78
+    ],
+    "photoelectron": [
+      79
+    ],
+    "spectroscopy": [
+      80
+    ],
+    "data,": [
+      81
+    ],
+    "supported": [
+      82
+    ],
+    "by": [
+      83,
+      98,
+      116
+    ],
+    "first-principles": [
+      84
+    ],
+    "calculations": [
+      85
+    ],
+    "a": [
+      87,
+      124
+    ],
+    "tight-binding": [
+      88
+    ],
+    "analysis.": [
+      89
+    ],
+    "We": [
+      90
+    ],
+    "demonstrate": [
+      91
+    ],
+    "level": [
+      93
+    ],
+    "primarily": [
+      96
+    ],
+    "determined": [
+      97
+    ],
+    "relative": [
+      100
+    ],
+    "positions": [
+      101
+    ],
+    "atomic": [
+      104
+    ],
+    "levels": [
+      106
+    ],
+    "metal": [
+      108
+    ],
+    "cations": [
+      109
+    ],
+    "anions": [
+      112
+    ],
+    "secondarily": [
+      114
+    ],
+    "influenced": [
+      115
+    ],
+    "cation-anion": [
+      118
+    ],
+    "interaction": [
+      119
+    ],
+    "strength.": [
+      120
+    ],
+    "These": [
+      121
+    ],
+    "results": [
+      122
+    ],
+    "mark": [
+      123
+    ],
+    "significant": [
+      125
+    ],
+    "step": [
+      126
+    ],
+    "towards": [
+      127
+    ],
+    "understanding": [
+      128
+    ],
+    "electronic": [
+      130
+    ],
+    "structure": [
+      131
+    ],
+    "this": [
+      133
+    ],
+    "material": [
+      134
+    ],
+    "class": [
+      135
+    ],
+    "provides": [
+      137
+    ],
+    "basis": [
+      139
+    ],
+    "rational": [
+      141
+    ],
+    "design": [
+      142
+    ],
+    "rules": [
+      143
+    ],
+    "regarding": [
+      144
+    ],
+    "energetics": [
+      146
+    ],
+    "perovskite": [
+      148
+    ],
+    "optoelectronics.": [
+      149
+    ]
+  },
+  "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W2952776339",
+  "counts_by_year": [
+    {
+      "year": 2026,
+      "cited_by_count": 159
+    },
+    {
+      "year": 2025,
+      "cited_by_count": 164
+    },
+    {
+      "year": 2024,
+      "cited_by_count": 162
+    },
+    {
+      "year": 2023,
+      "cited_by_count": 135
+    },
+    {
+      "year": 2022,
+      "cited_by_count": 99
+    },
+    {
+      "year": 2021,
+      "cited_by_count": 89
+    },
+    {
+      "year": 2020,
+      "cited_by_count": 88
+    },
+    {
+      "year": 2019,
+      "cited_by_count": 7
+    },
+    {
+      "year": 2018,
+      "cited_by_count": 1
+    }
+  ],
+  "updated_date": "2026-12-10T08:27:13.731797",
+  "created_date": "2019-06-27T00:00:00"
+}

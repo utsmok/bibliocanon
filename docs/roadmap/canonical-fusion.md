@@ -8,6 +8,11 @@ title: "Canonical entity fusion architecture"
 library layered above `bibliofabric` and the single-source sibling
 clients.)*
 
+This page is the target architecture. The first version of `bibliocanon`
+lives in `packages/bibliocanon`; [its design page](../bibliocanon/design.md)
+describes what it builds, the lab trial behind each rule, and where it departs
+from this page.
+
 ## Design synthesis from scholarly knowledge graphs
 
 The architecture borrows proven patterns from major scholarly knowledge graphs

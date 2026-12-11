@@ -1,0 +1,333 @@
+{
+ "data": {
+  "id": "10.5281/zenodo.14330484",
+  "type": "dois",
+  "attributes": {
+   "doi": "10.5281/zenodo.14330484",
+   "prefix": "10.5281",
+   "suffix": "zenodo.14330484",
+   "identifiers": [],
+   "alternateIdentifiers": [],
+   "creators": [
+    {
+     "name": "Li, Feng-Lin",
+     "nameType": "Personal",
+     "givenName": "Feng-Lin",
+     "familyName": "Li",
+     "nameIdentifiers": [],
+     "affiliation": []
+    },
+    {
+     "name": "Horkoff, Jennifer",
+     "nameType": "Personal",
+     "givenName": "Jennifer",
+     "familyName": "Horkoff",
+     "affiliation": [
+      "Chalmers University of Technology",
+      "University of Gothenburg"
+     ],
+     "nameIdentifiers": [
+      {
+       "nameIdentifier": "0000-0002-2019-5277",
+       "nameIdentifierScheme": "ORCID"
+      }
+     ]
+    },
+    {
+     "name": "Mylopoulos, John",
+     "nameType": "Personal",
+     "givenName": "John",
+     "familyName": "Mylopoulos",
+     "affiliation": [
+      "University of Ottawa"
+     ],
+     "nameIdentifiers": [
+      {
+       "nameIdentifier": "0000-0002-8698-3292",
+       "nameIdentifierScheme": "ORCID"
+      }
+     ]
+    },
+    {
+     "name": "Borgida, Alexander",
+     "nameType": "Personal",
+     "givenName": "Alexander",
+     "familyName": "Borgida",
+     "affiliation": [
+      "Rutgers, The State University of New Jersey"
+     ],
+     "nameIdentifiers": []
+    },
+    {
+     "name": "Guizzardi, Renata",
+     "nameType": "Personal",
+     "givenName": "Renata",
+     "familyName": "Guizzardi",
+     "affiliation": [
+      "University of Twente"
+     ],
+     "nameIdentifiers": [
+      {
+       "nameIdentifier": "0000-0002-5804-5741",
+       "nameIdentifierScheme": "ORCID"
+      }
+     ]
+    },
+    {
+     "name": "Guizzardi, Giancarlo",
+     "nameType": "Personal",
+     "givenName": "Giancarlo",
+     "familyName": "Guizzardi",
+     "affiliation": [
+      "University of Twente"
+     ],
+     "nameIdentifiers": [
+      {
+       "nameIdentifier": "0000-0002-3452-553X",
+       "nameIdentifierScheme": "ORCID"
+      }
+     ]
+    },
+    {
+     "name": "Liu, Lin",
+     "nameType": "Personal",
+     "givenName": "Lin",
+     "familyName": "Liu",
+     "affiliation": [
+      "Tsinghua University"
+     ],
+     "nameIdentifiers": [
+      {
+       "nameIdentifier": "0000-0002-3704-2322",
+       "nameIdentifierScheme": "ORCID"
+      }
+     ]
+    },
+    {
+     "name": "Peng, Yi",
+     "nameType": "Personal",
+     "givenName": "Yi",
+     "familyName": "Peng",
+     "affiliation": [
+      "Chalmers University of Technology",
+      "University of Gothenburg"
+     ],
+     "nameIdentifiers": [
+      {
+       "nameIdentifier": "0009-0000-2727-8000",
+       "nameIdentifierScheme": "ORCID"
+      }
+     ]
+    }
+   ],
+   "titles": [
+    {
+     "title": "Dataset for a requirements modeling language and the Desiree framework"
+    }
+   ],
+   "publisher": "Zenodo",
+   "container": {
+    "type": "DataRepository",
+    "title": "Graded.membership.calculation.pdf\n\nThis file holds the calculation details of NFR satisfaction as described in the paper \"An Ontological Interpretation of  Non-Functional Requirements\""
+   },
+   "publicationYear": 2024,
+   "subjects": [],
+   "contributors": [],
+   "dates": [
+    {
+     "date": "2024-12-09",
+     "dateType": "Issued"
+    },
+    {
+     "date": "2024-12",
+     "dateType": "Created",
+     "dateInformation": "Dataset profile created by Yi Peng"
+    }
+   ],
+   "language": "en",
+   "types": {
+    "ris": "DATA",
+    "bibtex": "misc",
+    "citeproc": "dataset",
+    "schemaOrg": "Dataset",
+    "resourceType": "",
+    "resourceTypeGeneral": "Dataset"
+   },
+   "relatedIdentifiers": [
+    {
+     "relationType": "IsSupplementTo",
+     "relatedIdentifier": "10.3233/978-1-61499-438-1-344",
+     "resourceTypeGeneral": "Text",
+     "relatedIdentifierType": "DOI"
+    },
+    {
+     "relationType": "IsSupplementTo",
+     "relatedIdentifier": "10.1109/RE.2014.6912271",
+     "resourceTypeGeneral": "Text",
+     "relatedIdentifierType": "DOI"
+    },
+    {
+     "relationType": "IsSupplementTo",
+     "relatedIdentifier": "10.1007/978-3-319-16101-3_11",
+     "resourceTypeGeneral": "Text",
+     "relatedIdentifierType": "DOI"
+    },
+    {
+     "relationType": "IsSupplementTo",
+     "relatedIdentifier": "10.1007/978-3-319-39696-5_14",
+     "resourceTypeGeneral": "Text",
+     "relatedIdentifierType": "DOI"
+    },
+    {
+     "relationType": "IsSupplementTo",
+     "relatedIdentifier": "arXiv:1604.03184",
+     "resourceTypeGeneral": "Dissertation",
+     "relatedIdentifierType": "arXiv"
+    },
+    {
+     "relationType": "HasVersion",
+     "relatedIdentifier": "10.5281/zenodo.14330485",
+     "relatedIdentifierType": "DOI"
+    }
+   ],
+   "relatedItems": [],
+   "sizes": [],
+   "formats": [],
+   "version": null,
+   "rightsList": [
+    {
+     "rights": "Creative Commons Attribution 4.0 International",
+     "rightsUri": "https://creativecommons.org/licenses/by/4.0/legalcode",
+     "schemeUri": "https://spdx.org/licenses/",
+     "rightsIdentifier": "cc-by-4.0",
+     "rightsIdentifierScheme": "SPDX"
+    }
+   ],
+   "descriptions": [
+    {
+     "description": "This dataset includes all the material related to the Desiree framework by Feng-Lin Li et al. It includes a requirements ontology, a description-based formal requirements language, and a prototype tool for the Desiree framework. Part of this repository captures an extension of the PROMISE repository: it provides re-classified PROMISE NFRs using the proposed requirements ontology rewritten in the description-based requirements modeling language.",
+     "descriptionType": "Abstract"
+    },
+    {
+     "description": "Graded.membership.calculation.pdf\n\nThis file holds the calculation details of NFR satisfaction as described in the paper \"An Ontological Interpretation of  Non-Functional Requirements\"",
+     "descriptionType": "SeriesInformation"
+    },
+    {
+     "description": "The list of PROMISE NFRs and ther Quality Goals.pdf\n\nThis file holds the full list with all 370 PROMISE NFR items translated into the proposed quality goal modeling language in the papers \"An Ontological Interpretation of  Non-Functional Requirements\" and \"Non-functional requirements as qualities with a spice of ontology\"",
+     "descriptionType": "SeriesInformation"
+    },
+    {
+     "description": "PROMISE NFRs.xslx, PROMISE FRs.xslx\n\nThese two files hold the more detailed analysis of translating PROMISE requirements into the proposed modeling language.",
+     "descriptionType": "SeriesInformation"
+    },
+    {
+     "description": "Desiree.Evaluation.pdf\n\nThis file reports the evaluation of the effectiveness of the entire Desiree framework through three controlled experiments as described in \"Engineering requirements with Desiree: an empirical evaluation\"",
+     "descriptionType": "SeriesInformation"
+    },
+    {
+     "description": "Tool.zip\n\nThis zip file contains the prototype tool developed for the Desiree framework. It includes the protype itself, and a set of tutorials.",
+     "descriptionType": "SeriesInformation"
+    },
+    {
+     "description": "Desiree Questionnaire.pdf, Desiree Questionnaire Results Original Data.zip\n\nThese two files contain the questionnaire that was given to participents to evaluate the framework, as well as the the results as described in \"Engineering requirements with Desiree: an empirical evaluation\".",
+     "descriptionType": "SeriesInformation"
+    },
+    {
+     "description": "Case Study results.zip\n\nThis zip file contains two complete case studies of a meeting scheduler and a nursing scheduler with a translation of the proposed requirements modeling language to OWL as described in the paper \"From Stakeholder Requirements to Formal Specifications through Refinement\"",
+     "descriptionType": "SeriesInformation"
+    }
+   ],
+   "geoLocations": [],
+   "fundingReferences": [],
+   "xml": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHJlc291cmNlIHhtbG5zOnhzaT0iaHR0cDovL3d3dy53My5vcmcvMjAwMS9YTUxTY2hlbWEtaW5zdGFuY2UiIHhtbG5zPSJodHRwOi8vZGF0YWNpdGUub3JnL3NjaGVtYS9rZXJuZWwtNCIgeHNpOnNjaGVtYUxvY2F0aW9uPSJodHRwOi8vZGF0YWNpdGUub3JnL3NjaGVtYS9rZXJuZWwtNCBodHRwOi8vc2NoZW1hLmRhdGFjaXRlLm9yZy9tZXRhL2tlcm5lbC00L21ldGFkYXRhLnhzZCI+CiAgPGlkZW50aWZpZXIgaWRlbnRpZmllclR5cGU9IkRPSSI+MTAuNTI4MS9aRU5PRE8uMTQzMzA0ODQ8L2lkZW50aWZpZXI+CiAgPGNyZWF0b3JzPgogICAgPGNyZWF0b3I+CiAgICAgIDxjcmVhdG9yTmFtZSBuYW1lVHlwZT0iUGVyc29uYWwiPkxpLCBGZW5nLUxpbjwvY3JlYXRvck5hbWU+CiAgICAgIDxnaXZlbk5hbWU+RmVuZy1MaW48L2dpdmVuTmFtZT4KICAgICAgPGZhbWlseU5hbWU+TGk8L2ZhbWlseU5hbWU+CiAgICA8L2NyZWF0b3I+CiAgICA8Y3JlYXRvcj4KICAgICAgPGNyZWF0b3JOYW1lIG5hbWVUeXBlPSJQZXJzb25hbCI+SG9ya29mZiwgSmVubmlmZXI8L2NyZWF0b3JOYW1lPgogICAgICA8Z2l2ZW5OYW1lPkplbm5pZmVyPC9naXZlbk5hbWU+CiAgICAgIDxmYW1pbHlOYW1lPkhvcmtvZmY8L2ZhbWlseU5hbWU+CiAgICAgIDxuYW1lSWRlbnRpZmllciBuYW1lSWRlbnRpZmllclNjaGVtZT0iT1JDSUQiIHNjaGVtZVVSST0iIj4wMDAwLTAwMDItMjAxOS01Mjc3PC9uYW1lSWRlbnRpZmllcj4KICAgICAgPGFmZmlsaWF0aW9uIGFmZmlsaWF0aW9uSWRlbnRpZmllcj0iaHR0cHM6Ly9yb3Iub3JnLzA0MHdnN2s1OSIgYWZmaWxpYXRpb25JZGVudGlmaWVyU2NoZW1lPSJST1IiPkNoYWxtZXJzIFVuaXZlcnNpdHkgb2YgVGVjaG5vbG9neTwvYWZmaWxpYXRpb24+CiAgICAgIDxhZmZpbGlhdGlvbiBhZmZpbGlhdGlvbklkZW50aWZpZXI9Imh0dHBzOi8vcm9yLm9yZy8wMXRtNmNuODEiIGFmZmlsaWF0aW9uSWRlbnRpZmllclNjaGVtZT0iUk9SIj5Vbml2ZXJzaXR5IG9mIEdvdGhlbmJ1cmc8L2FmZmlsaWF0aW9uPgogICAgPC9jcmVhdG9yPgogICAgPGNyZWF0b3I+CiAgICAgIDxjcmVhdG9yTmFtZSBuYW1lVHlwZT0iUGVyc29uYWwiPk15bG9wb3Vsb3MsIEpvaG48L2NyZWF0b3JOYW1lPgogICAgICA8Z2l2ZW5OYW1lPkpvaG48L2dpdmVuTmFtZT4KICAgICAgPGZhbWlseU5hbWU+TXlsb3BvdWxvczwvZmFtaWx5TmFtZT4KICAgICAgPG5hbWVJZGVudGlmaWVyIG5hbWVJZGVudGlmaWVyU2NoZW1lPSJPUkNJRCIgc2NoZW1lVVJJPSIiPjAwMDAtMDAwMi04Njk4LTMyOTI8L25hbWVJZGVudGlmaWVyPgogICAgICA8YWZmaWxpYXRpb24gYWZmaWxpYXRpb25JZGVudGlmaWVyPSJodHRwczovL3Jvci5vcmcvMDNjNG1tdjE2IiBhZmZpbGlhdGlvbklkZW50aWZpZXJTY2hlbWU9IlJPUiI+VW5pdmVyc2l0eSBvZiBPdHRhd2E8L2FmZmlsaWF0aW9uPgogICAgPC9jcmVhdG9yPgogICAgPGNyZWF0b3I+CiAgICAgIDxjcmVhdG9yTmFtZSBuYW1lVHlwZT0iUGVyc29uYWwiPkJvcmdpZGEsIEFsZXhhbmRlcjwvY3JlYXRvck5hbWU+CiAgICAgIDxnaXZlbk5hbWU+QWxleGFuZGVyPC9naXZlbk5hbWU+CiAgICAgIDxmYW1pbHlOYW1lPkJvcmdpZGE8L2ZhbWlseU5hbWU+CiAgICAgIDxhZmZpbGlhdGlvbiBhZmZpbGlhdGlvbklkZW50aWZpZXI9Imh0dHBzOi8vcm9yLm9yZy8wNXZ0OXFkNTciIGFmZmlsaWF0aW9uSWRlbnRpZmllclNjaGVtZT0iUk9SIj5SdXRnZXJzLCBUaGUgU3RhdGUgVW5pdmVyc2l0eSBvZiBOZXcgSmVyc2V5PC9hZmZpbGlhdGlvbj4KICAgIDwvY3JlYXRvcj4KICAgIDxjcmVhdG9yPgogICAgICA8Y3JlYXRvck5hbWUgbmFtZVR5cGU9IlBlcnNvbmFsIj5HdWl6emFyZGksIFJlbmF0YTwvY3JlYXRvck5hbWU+CiAgICAgIDxnaXZlbk5hbWU+UmVuYXRhPC9naXZlbk5hbWU+CiAgICAgIDxmYW1pbHlOYW1lPkd1aXp6YXJkaTwvZmFtaWx5TmFtZT4KICAgICAgPG5hbWVJZGVudGlmaWVyIG5hbWVJZGVudGlmaWVyU2NoZW1lPSJPUkNJRCIgc2NoZW1lVVJJPSIiPjAwMDAtMDAwMi01ODA0LTU3NDE8L25hbWVJZGVudGlmaWVyPgogICAgICA8YWZmaWxpYXRpb24gYWZmaWxpYXRpb25JZGVudGlmaWVyPSJodHRwczovL3Jvci5vcmcvMDA2aGY2MjMwIiBhZmZpbGlhdGlvbklkZW50aWZpZXJTY2hlbWU9IlJPUiI+VW5pdmVyc2l0eSBvZiBUd2VudGU8L2FmZmlsaWF0aW9uPgogICAgPC9jcmVhdG9yPgogICAgPGNyZWF0b3I+CiAgICAgIDxjcmVhdG9yTmFtZSBuYW1lVHlwZT0iUGVyc29uYWwiPkd1aXp6YXJkaSwgR2lhbmNhcmxvPC9jcmVhdG9yTmFtZT4KICAgICAgPGdpdmVuTmFtZT5HaWFuY2FybG88L2dpdmVuTmFtZT4KICAgICAgPGZhbWlseU5hbWU+R3VpenphcmRpPC9mYW1pbHlOYW1lPgogICAgICA8bmFtZUlkZW50aWZpZXIgbmFtZUlkZW50aWZpZXJTY2hlbWU9Ik9SQ0lEIiBzY2hlbWVVUkk9IiI+MDAwMC0wMDAyLTM0NTItNTUzWDwvbmFtZUlkZW50aWZpZXI+CiAgICAgIDxhZmZpbGlhdGlvbiBhZmZpbGlhdGlvbklkZW50aWZpZXI9Imh0dHBzOi8vcm9yLm9yZy8wMDZoZjYyMzAiIGFmZmlsaWF0aW9uSWRlbnRpZmllclNjaGVtZT0iUk9SIj5Vbml2ZXJzaXR5IG9mIFR3ZW50ZTwvYWZmaWxpYXRpb24+CiAgICA8L2NyZWF0b3I+CiAgICA8Y3JlYXRvcj4KICAgICAgPGNyZWF0b3JOYW1lIG5hbWVUeXBlPSJQZXJzb25hbCI+TGl1LCBMaW48L2NyZWF0b3JOYW1lPgogICAgICA8Z2l2ZW5OYW1lPkxpbjwvZ2l2ZW5OYW1lPgogICAgICA8ZmFtaWx5TmFtZT5MaXU8L2ZhbWlseU5hbWU+CiAgICAgIDxuYW1lSWRlbnRpZmllciBuYW1lSWRlbnRpZmllclNjaGVtZT0iT1JDSUQiIHNjaGVtZVVSST0iIj4wMDAwLTAwMDItMzcwNC0yMzIyPC9uYW1lSWRlbnRpZmllcj4KICAgICAgPGFmZmlsaWF0aW9uIGFmZmlsaWF0aW9uSWRlbnRpZmllcj0iaHR0cHM6Ly9yb3Iub3JnLzAzY3ZlNDU0OSIgYWZmaWxpYXRpb25JZGVudGlmaWVyU2NoZW1lPSJST1IiPlRzaW5naHVhIFVuaXZlcnNpdHk8L2FmZmlsaWF0aW9uPgogICAgPC9jcmVhdG9yPgogICAgPGNyZWF0b3I+CiAgICAgIDxjcmVhdG9yTmFtZSBuYW1lVHlwZT0iUGVyc29uYWwiPlBlbmcsIFlpPC9jcmVhdG9yTmFtZT4KICAgICAgPGdpdmVuTmFtZT5ZaTwvZ2l2ZW5OYW1lPgogICAgICA8ZmFtaWx5TmFtZT5QZW5nPC9mYW1pbHlOYW1lPgogICAgICA8bmFtZUlkZW50aWZpZXIgbmFtZUlkZW50aWZpZXJTY2hlbWU9Ik9SQ0lEIiBzY2hlbWVVUkk9IiI+MDAwOS0wMDAwLTI3MjctODAwMDwvbmFtZUlkZW50aWZpZXI+CiAgICAgIDxhZmZpbGlhdGlvbiBhZmZpbGlhdGlvbklkZW50aWZpZXI9Imh0dHBzOi8vcm9yLm9yZy8wNDB3ZzdrNTkiIGFmZmlsaWF0aW9uSWRlbnRpZmllclNjaGVtZT0iUk9SIj5DaGFsbWVycyBVbml2ZXJzaXR5IG9mIFRlY2hub2xvZ3k8L2FmZmlsaWF0aW9uPgogICAgICA8YWZmaWxpYXRpb24gYWZmaWxpYXRpb25JZGVudGlmaWVyPSJodHRwczovL3Jvci5vcmcvMDF0bTZjbjgxIiBhZmZpbGlhdGlvbklkZW50aWZpZXJTY2hlbWU9IlJPUiI+VW5pdmVyc2l0eSBvZiBHb3RoZW5idXJnPC9hZmZpbGlhdGlvbj4KICAgIDwvY3JlYXRvcj4KICA8L2NyZWF0b3JzPgogIDx0aXRsZXM+CiAgICA8dGl0bGU+RGF0YXNldCBmb3IgYSByZXF1aXJlbWVudHMgbW9kZWxpbmcgbGFuZ3VhZ2UgYW5kIHRoZSBEZXNpcmVlIGZyYW1ld29yazwvdGl0bGU+CiAgPC90aXRsZXM+CiAgPHB1Ymxpc2hlcj5aZW5vZG88L3B1Ymxpc2hlcj4KICA8cHVibGljYXRpb25ZZWFyPjIwMjQ8L3B1YmxpY2F0aW9uWWVhcj4KICA8cmVzb3VyY2VUeXBlIHJlc291cmNlVHlwZUdlbmVyYWw9IkRhdGFzZXQiLz4KICA8ZGF0ZXM+CiAgICA8ZGF0ZSBkYXRlVHlwZT0iSXNzdWVkIj4yMDI0LTEyLTA5PC9kYXRlPgogICAgPGRhdGUgZGF0ZVR5cGU9IkNyZWF0ZWQiIGRhdGVJbmZvcm1hdGlvbj0iRGF0YXNldCBwcm9maWxlIGNyZWF0ZWQgYnkgWWkgUGVuZyI+MjAyNC0xMjwvZGF0ZT4KICA8L2RhdGVzPgogIDxsYW5ndWFnZT5lbmc8L2xhbmd1YWdlPgogIDxyZWxhdGVkSWRlbnRpZmllcnM+CiAgICA8cmVsYXRlZElkZW50aWZpZXIgcmVsYXRlZElkZW50aWZpZXJUeXBlPSJET0kiIHJlbGF0aW9uVHlwZT0iSXNTdXBwbGVtZW50VG8iIHJlc291cmNlVHlwZUdlbmVyYWw9IlRleHQiPjEwLjMyMzMvOTc4LTEtNjE0OTktNDM4LTEtMzQ0PC9yZWxhdGVkSWRlbnRpZmllcj4KICAgIDxyZWxhdGVkSWRlbnRpZmllciByZWxhdGVkSWRlbnRpZmllclR5cGU9IkRPSSIgcmVsYXRpb25UeXBlPSJJc1N1cHBsZW1lbnRUbyIgcmVzb3VyY2VUeXBlR2VuZXJhbD0iVGV4dCI+MTAuMTEwOS9SRS4yMDE0LjY5MTIyNzE8L3JlbGF0ZWRJZGVudGlmaWVyPgogICAgPHJlbGF0ZWRJZGVudGlmaWVyIHJlbGF0ZWRJZGVudGlmaWVyVHlwZT0iRE9JIiByZWxhdGlvblR5cGU9IklzU3VwcGxlbWVudFRvIiByZXNvdXJjZVR5cGVHZW5lcmFsPSJUZXh0Ij4xMC4xMDA3Lzk3OC0zLTMxOS0xNjEwMS0zXzExPC9yZWxhdGVkSWRlbnRpZmllcj4KICAgIDxyZWxhdGVkSWRlbnRpZmllciByZWxhdGVkSWRlbnRpZmllclR5cGU9IkRPSSIgcmVsYXRpb25UeXBlPSJJc1N1cHBsZW1lbnRUbyIgcmVzb3VyY2VUeXBlR2VuZXJhbD0iVGV4dCI+MTAuMTAwNy85NzgtMy0zMTktMzk2OTYtNV8xNDwvcmVsYXRlZElkZW50aWZpZXI+CiAgICA8cmVsYXRlZElkZW50aWZpZXIgcmVsYXRlZElkZW50aWZpZXJUeXBlPSJhclhpdiIgcmVsYXRpb25UeXBlPSJJc1N1cHBsZW1lbnRUbyIgcmVzb3VyY2VUeXBlR2VuZXJhbD0iRGlzc2VydGF0aW9uIj5hclhpdjoxNjA0LjAzMTg0PC9yZWxhdGVkSWRlbnRpZmllcj4KICAgIDxyZWxhdGVkSWRlbnRpZmllciByZWxhdGVkSWRlbnRpZmllclR5cGU9IkRPSSIgcmVsYXRpb25UeXBlPSJIYXNWZXJzaW9uIj4xMC41MjgxL3plbm9kby4xNDMzMDQ4NTwvcmVsYXRlZElkZW50aWZpZXI+CiAgPC9yZWxhdGVkSWRlbnRpZmllcnM+CiAgPHNpemVzLz4KICA8Zm9ybWF0cy8+CiAgPHZlcnNpb24vPgogIDxyaWdodHNMaXN0PgogICAgPHJpZ2h0cyByaWdodHNVUkk9Imh0dHBzOi8vY3JlYXRpdmVjb21tb25zLm9yZy9saWNlbnNlcy9ieS80LjAvbGVnYWxjb2RlIiByaWdodHNJZGVudGlmaWVyPSJjYy1ieS00LjAiIHJpZ2h0c0lkZW50aWZpZXJTY2hlbWU9InNwZHgiPkNyZWF0aXZlIENvbW1vbnMgQXR0cmlidXRpb24gNC4wIEludGVybmF0aW9uYWw8L3JpZ2h0cz4KICA8L3JpZ2h0c0xpc3Q+CiAgPGRlc2NyaXB0aW9ucz4KICAgIDxkZXNjcmlwdGlvbiBkZXNjcmlwdGlvblR5cGU9IkFic3RyYWN0Ij5UaGlzIGRhdGFzZXQgaW5jbHVkZXMgYWxsIHRoZSBtYXRlcmlhbCByZWxhdGVkIHRvIHRoZSBEZXNpcmVlIGZyYW1ld29yayBieSBGZW5nLUxpbiBMaSBldCBhbC4gSXQgaW5jbHVkZXMgYSByZXF1aXJlbWVudHMgb250b2xvZ3ksIGEgZGVzY3JpcHRpb24tYmFzZWQgZm9ybWFsIHJlcXVpcmVtZW50cyBsYW5ndWFnZSwgYW5kIGEgcHJvdG90eXBlIHRvb2wgZm9yIHRoZSBEZXNpcmVlIGZyYW1ld29yay4gUGFydCBvZiB0aGlzIHJlcG9zaXRvcnkgY2FwdHVyZXMgYW4gZXh0ZW5zaW9uIG9mIHRoZSBQUk9NSVNFIHJlcG9zaXRvcnk6IGl0IHByb3ZpZGVzIHJlLWNsYXNzaWZpZWQgUFJPTUlTRSBORlJzIHVzaW5nIHRoZSBwcm9wb3NlZCByZXF1aXJlbWVudHMgb250b2xvZ3kgcmV3cml0dGVuIGluIHRoZSBkZXNjcmlwdGlvbi1iYXNlZCByZXF1aXJlbWVudHMgbW9kZWxpbmcgbGFuZ3VhZ2UuPC9kZXNjcmlwdGlvbj4KICAgIDxkZXNjcmlwdGlvbiBkZXNjcmlwdGlvblR5cGU9IlNlcmllc0luZm9ybWF0aW9uIj5HcmFkZWQubWVtYmVyc2hpcC5jYWxjdWxhdGlvbi5wZGYKClRoaXMgZmlsZSBob2xkcyB0aGUgY2FsY3VsYXRpb24gZGV0YWlscyBvZiBORlIgc2F0aXNmYWN0aW9uIGFzIGRlc2NyaWJlZCBpbiB0aGUgcGFwZXIgIkFuIE9udG9sb2dpY2FsIEludGVycHJldGF0aW9uIG9mIMKgTm9uLUZ1bmN0aW9uYWwgUmVxdWlyZW1lbnRzIjwvZGVzY3JpcHRpb24+CiAgICA8ZGVzY3JpcHRpb24gZGVzY3JpcHRpb25UeXBlPSJTZXJpZXNJbmZvcm1hdGlvbiI+VGhlIGxpc3Qgb2YgUFJPTUlTRSBORlJzIGFuZCB0aGVyIFF1YWxpdHkgR29hbHMucGRmCgpUaGlzIGZpbGUgaG9sZHMgdGhlIGZ1bGwgbGlzdCB3aXRoIGFsbCAzNzAgUFJPTUlTRSBORlIgaXRlbXMgdHJhbnNsYXRlZCBpbnRvIHRoZSBwcm9wb3NlZCBxdWFsaXR5IGdvYWwgbW9kZWxpbmcgbGFuZ3VhZ2UgaW4gdGhlIHBhcGVycyAiQW4gT250b2xvZ2ljYWwgSW50ZXJwcmV0YXRpb24gb2YgwqBOb24tRnVuY3Rpb25hbCBSZXF1aXJlbWVudHMiIGFuZCAiTm9uLWZ1bmN0aW9uYWwgcmVxdWlyZW1lbnRzIGFzIHF1YWxpdGllcyB3aXRoIGEgc3BpY2Ugb2Ygb250b2xvZ3kiPC9kZXNjcmlwdGlvbj4KICAgIDxkZXNjcmlwdGlvbiBkZXNjcmlwdGlvblR5cGU9IlNlcmllc0luZm9ybWF0aW9uIj5QUk9NSVNFIE5GUnMueHNseCwgUFJPTUlTRSBGUnMueHNseAoKVGhlc2UgdHdvIGZpbGVzIGhvbGQgdGhlIG1vcmUgZGV0YWlsZWQgYW5hbHlzaXMgb2YgdHJhbnNsYXRpbmcgUFJPTUlTRSByZXF1aXJlbWVudHMgaW50byB0aGUgcHJvcG9zZWQgbW9kZWxpbmcgbGFuZ3VhZ2UuPC9kZXNjcmlwdGlvbj4KICAgIDxkZXNjcmlwdGlvbiBkZXNjcmlwdGlvblR5cGU9IlNlcmllc0luZm9ybWF0aW9uIj5EZXNpcmVlLkV2YWx1YXRpb24ucGRmCgpUaGlzIGZpbGUgcmVwb3J0cyB0aGUgZXZhbHVhdGlvbiBvZiB0aGUgZWZmZWN0aXZlbmVzcyBvZiB0aGUgZW50aXJlIERlc2lyZWUgZnJhbWV3b3JrIHRocm91Z2ggdGhyZWUgY29udHJvbGxlZCBleHBlcmltZW50cyBhcyBkZXNjcmliZWQgaW4gIkVuZ2luZWVyaW5nIHJlcXVpcmVtZW50cyB3aXRoIERlc2lyZWU6IGFuIGVtcGlyaWNhbCBldmFsdWF0aW9uIjwvZGVzY3JpcHRpb24+CiAgICA8ZGVzY3JpcHRpb24gZGVzY3JpcHRpb25UeXBlPSJTZXJpZXNJbmZvcm1hdGlvbiI+VG9vbC56aXAKClRoaXMgemlwIGZpbGUgY29udGFpbnMgdGhlIHByb3RvdHlwZSB0b29sIGRldmVsb3BlZCBmb3IgdGhlIERlc2lyZWUgZnJhbWV3b3JrLiBJdCBpbmNsdWRlcyB0aGUgcHJvdHlwZSBpdHNlbGYsIGFuZCBhIHNldCBvZiB0dXRvcmlhbHMuPC9kZXNjcmlwdGlvbj4KICAgIDxkZXNjcmlwdGlvbiBkZXNjcmlwdGlvblR5cGU9IlNlcmllc0luZm9ybWF0aW9uIj5EZXNpcmVlIFF1ZXN0aW9ubmFpcmUucGRmLCBEZXNpcmVlIFF1ZXN0aW9ubmFpcmUgUmVzdWx0cyBPcmlnaW5hbCBEYXRhLnppcAoKVGhlc2UgdHdvIGZpbGVzIGNvbnRhaW4gdGhlIHF1ZXN0aW9ubmFpcmUgdGhhdCB3YXMgZ2l2ZW4gdG8gcGFydGljaXBlbnRzIHRvIGV2YWx1YXRlIHRoZSBmcmFtZXdvcmssIGFzIHdlbGwgYXMgdGhlIHRoZSByZXN1bHRzIGFzIGRlc2NyaWJlZCBpbiAiRW5naW5lZXJpbmcgcmVxdWlyZW1lbnRzIHdpdGggRGVzaXJlZTogYW4gZW1waXJpY2FsIGV2YWx1YXRpb24iLjwvZGVzY3JpcHRpb24+CiAgICA8ZGVzY3JpcHRpb24gZGVzY3JpcHRpb25UeXBlPSJTZXJpZXNJbmZvcm1hdGlvbiI+Q2FzZSBTdHVkeSByZXN1bHRzLnppcAoKVGhpcyB6aXAgZmlsZSBjb250YWlucyB0d28gY29tcGxldGUgY2FzZSBzdHVkaWVzIG9mIGEgbWVldGluZyBzY2hlZHVsZXIgYW5kIGEgbnVyc2luZyBzY2hlZHVsZXIgd2l0aCBhIHRyYW5zbGF0aW9uIG9mIHRoZSBwcm9wb3NlZCByZXF1aXJlbWVudHMgbW9kZWxpbmcgbGFuZ3VhZ2UgdG8gT1dMIGFzIGRlc2NyaWJlZCBpbiB0aGUgcGFwZXIgIkZyb20gU3Rha2Vob2xkZXIgUmVxdWlyZW1lbnRzIHRvIEZvcm1hbCBTcGVjaWZpY2F0aW9ucyB0aHJvdWdoIFJlZmluZW1lbnQiPC9kZXNjcmlwdGlvbj4KICA8L2Rlc2NyaXB0aW9ucz4KPC9yZXNvdXJjZT4K",
+   "url": "https://zenodo.org/doi/10.5281/zenodo.14330484",
+   "contentUrl": null,
+   "metadataVersion": 1,
+   "schemaVersion": "http://datacite.org/schema/kernel-4",
+   "source": "api",
+   "isActive": true,
+   "state": "findable",
+   "reason": null,
+   "viewCount": 0,
+   "viewsOverTime": [],
+   "downloadCount": 0,
+   "downloadsOverTime": [],
+   "referenceCount": 0,
+   "citationCount": 4,
+   "citationsOverTime": [
+    {
+     "year": "2026",
+     "total": 4
+    }
+   ],
+   "partCount": 0,
+   "partOfCount": 0,
+   "versionCount": 1,
+   "versionOfCount": 0,
+   "created": "2024-12-10T12:00:05.000Z",
+   "registered": "2024-12-10T12:00:06.000Z",
+   "published": "2024",
+   "updated": "2026-08-18T01:29:31.000Z"
+  },
+  "relationships": {
+   "client": {
+    "data": {
+     "id": "cern.zenodo",
+     "type": "clients"
+    }
+   },
+   "provider": {
+    "data": {
+     "id": "cern",
+     "type": "providers"
+    }
+   },
+   "media": {
+    "data": {
+     "id": "10.5281/zenodo.14330484",
+     "type": "media"
+    }
+   },
+   "references": {
+    "data": []
+   },
+   "citations": {
+    "data": [
+     {
+      "id": "10.1109/re.2014.6912271",
+      "type": "dois"
+     },
+     {
+      "id": "10.1007/978-3-319-16101-3_11",
+      "type": "dois"
+     },
+     {
+      "id": "10.1007/978-3-319-39696-5_14",
+      "type": "dois"
+     },
+     {
+      "id": "10.3233/978-1-61499-438-1-344",
+      "type": "dois"
+     }
+    ]
+   },
+   "parts": {
+    "data": []
+   },
+   "partOf": {
+    "data": []
+   },
+   "versions": {
+    "data": [
+     {
+      "id": "10.5281/zenodo.14330485",
+      "type": "dois"
+     }
+    ]
+   },
+   "versionOf": {
+    "data": []
+   }
+  }
+ }
+}

@@ -1,0 +1,1358 @@
+{
+ "status": "ok",
+ "message-type": "work-list",
+ "message-version": "1.0.0",
+ "message": {
+  "items": [
+   {
+    "indexed": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       8
+      ]
+     ],
+     "date-time": "2026-12-08T16:37:33Z",
+     "timestamp": 1796747853538,
+     "version": "4.11.3"
+    },
+    "reference-count": 172,
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+    "license": [
+     {
+      "start": {
+       "date-parts": [
+        [
+         2024,
+         1,
+         1
+        ]
+       ],
+       "date-time": "2024-01-01T00:00:00Z",
+       "timestamp": 1704067200000
+      },
+      "content-version": "vor",
+      "delay-in-days": 0,
+      "URL": "https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html"
+     },
+     {
+      "start": {
+       "date-parts": [
+        [
+         2024,
+         1,
+         1
+        ]
+       ],
+       "date-time": "2024-01-01T00:00:00Z",
+       "timestamp": 1704067200000
+      },
+      "content-version": "stm-asf",
+      "delay-in-days": 0,
+      "URL": "https://doi.org/10.15223/policy-029"
+     },
+     {
+      "start": {
+       "date-parts": [
+        [
+         2024,
+         1,
+         1
+        ]
+       ],
+       "date-time": "2024-01-01T00:00:00Z",
+       "timestamp": 1704067200000
+      },
+      "content-version": "stm-asf",
+      "delay-in-days": 0,
+      "URL": "https://doi.org/10.15223/policy-037"
+     }
+    ],
+    "funder": [
+     {
+      "DOI": "10.13039/501100001809",
+      "name": "National Natural Science Foundation of China",
+      "doi-asserted-by": "publisher",
+      "award": [
+       "62271250"
+      ],
+      "award-info": [
+       {
+        "award-number": [
+         "62271250"
+        ]
+       }
+      ],
+      "id": [
+       {
+        "id": "10.13039/501100001809",
+        "id-type": "DOI",
+        "asserted-by": "publisher"
+       }
+      ]
+     },
+     {
+      "DOI": "10.13039/501100013068",
+      "name": "Key Technologies Research and Development Program of Jiangsu",
+      "doi-asserted-by": "publisher",
+      "award": [
+       "BE2022067"
+      ],
+      "award-info": [
+       {
+        "award-number": [
+         "BE2022067"
+        ]
+       }
+      ],
+      "id": [
+       {
+        "id": "10.13039/501100013068",
+        "id-type": "DOI",
+        "asserted-by": "publisher"
+       }
+      ]
+     },
+     {
+      "DOI": "10.13039/501100013068",
+      "name": "Key Technologies Research and Development Program of Jiangsu",
+      "doi-asserted-by": "publisher",
+      "award": [
+       "BE2022067-1"
+      ],
+      "award-info": [
+       {
+        "award-number": [
+         "BE2022067-1"
+        ]
+       }
+      ],
+      "id": [
+       {
+        "id": "10.13039/501100013068",
+        "id-type": "DOI",
+        "asserted-by": "publisher"
+       }
+      ]
+     },
+     {
+      "DOI": "10.13039/501100013068",
+      "name": "Key Technologies Research and Development Program of Jiangsu",
+      "doi-asserted-by": "publisher",
+      "award": [
+       "BE2022067-3"
+      ],
+      "award-info": [
+       {
+        "award-number": [
+         "BE2022067-3"
+        ]
+       }
+      ],
+      "id": [
+       {
+        "id": "10.13039/501100013068",
+        "id-type": "DOI",
+        "asserted-by": "publisher"
+       }
+      ]
+     },
+     {
+      "DOI": "10.13039/501100004608",
+      "name": "Natural Science Foundation of Jiangsu Province",
+      "doi-asserted-by": "publisher",
+      "award": [
+       "BK20211182"
+      ],
+      "award-info": [
+       {
+        "award-number": [
+         "BK20211182"
+        ]
+       }
+      ],
+      "id": [
+       {
+        "id": "10.13039/501100004608",
+        "id-type": "DOI",
+        "asserted-by": "publisher"
+       }
+      ]
+     }
+    ],
+    "content-domain": {
+     "domain": [],
+     "crossmark-restriction": false
+    },
+    "short-container-title": [
+     "IEEE Trans. Instrum. Meas."
+    ],
+    "published-print": {
+     "date-parts": [
+      [
+       2024
+      ]
+     ]
+    },
+    "DOI": "10.1109/tim.2024.3436128",
+    "type": "journal-article",
+    "created": {
+     "date-parts": [
+      [
+       2024,
+       7,
+       31
+      ]
+     ],
+     "date-time": "2024-07-31T16:43:02Z",
+     "timestamp": 1722444182000
+    },
+    "page": "1-24",
+    "source": "Crossref",
+    "is-referenced-by-count": 131,
+    "title": [
+     "A Survey on Channel Sounding Technologies and Measurements for UAV-Assisted Communications"
+    ],
+    "prefix": "10.1109",
+    "volume": "73",
+    "author": [
+     {
+      "ORCID": "https://orcid.org/0000-0001-6039-0520",
+      "authenticated-orcid": false,
+      "given": "Kai",
+      "family": "Mao",
+      "sequence": "first",
+      "affiliation": [
+       {
+        "name": "Key Laboratory of Dynamic Cognitive System of Electromagnetic Spectrum Space, College of Electronic and Information Engineering, Nanjing University of Aeronautics and Astronautics, Nanjing, China"
+       }
+      ],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-4995-5970",
+      "authenticated-orcid": false,
+      "given": "Qiuming",
+      "family": "Zhu",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "Key Laboratory of Dynamic Cognitive System of Electromagnetic Spectrum Space, College of Electronic and Information Engineering, Nanjing University of Aeronautics and Astronautics, Nanjing, China"
+       }
+      ],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-9729-9592",
+      "authenticated-orcid": false,
+      "given": "Cheng-Xiang",
+      "family": "Wang",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "National Mobile Communications Research Laboratory, Southeast University, Nanjing, China"
+       }
+      ],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "ORCID": "https://orcid.org/0009-0006-2945-0613",
+      "authenticated-orcid": false,
+      "given": "Xuchao",
+      "family": "Ye",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "Key Laboratory of Dynamic Cognitive System of Electromagnetic Spectrum Space, College of Electronic and Information Engineering, Nanjing University of Aeronautics and Astronautics, Nanjing, China"
+       }
+      ],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-4697-4524",
+      "authenticated-orcid": false,
+      "given": "Jorge",
+      "family": "Gomez-Ponce",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "Ming Hsieh Department of Electrical and Computer Engineering, University of Southern California, Los Angeles, CA, USA"
+       }
+      ],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-7759-7448",
+      "authenticated-orcid": false,
+      "given": "Xuesong",
+      "family": "Cai",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "Department of Electrical and Information Technology, Lund University, Lund, Sweden"
+       }
+      ],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-4007-7478",
+      "authenticated-orcid": false,
+      "given": "Yang",
+      "family": "Miao",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "Department of Radio Systems, Faculty of Electrical Engineering Computer Science and Mathematics (EEMCS), University of Twente, NB Enschede, The Netherlands"
+       }
+      ],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-1892-2276",
+      "authenticated-orcid": false,
+      "given": "Zhuangzhuang",
+      "family": "Cui",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "Department of Electrical Engineering (ESAT), WaveCoRE Division, KU Leuven, Leuven, Belgium"
+       }
+      ],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-9521-5084",
+      "authenticated-orcid": false,
+      "given": "Qihui",
+      "family": "Wu",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "Key Laboratory of Dynamic Cognitive System of Electromagnetic Spectrum Space, College of Electronic and Information Engineering, Nanjing University of Aeronautics and Astronautics, Nanjing, China"
+       }
+      ],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-9835-4485",
+      "authenticated-orcid": false,
+      "given": "Wei",
+      "family": "Fan",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "National Mobile Communications Research Laboratory, School of Information Science and Engineering, Southeast University, Nanjing, China"
+       }
+      ],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     }
+    ],
+    "member": "263",
+    "reference": [
+     {
+      "key": "ref1",
+      "first-page": "280",
+      "article-title": "A review of applications and potential applications of UAV",
+      "volume-title": "Proc. SRIC",
+      "author": "Muchiri"
+     },
+     {
+      "key": "ref2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/ICSEngT.2013.6650191"
+     },
+     {
+      "key": "ref3",
+      "volume-title": "Unmanned Aerial Vehicle (UAV) Market",
+      "year": "2021"
+     },
+     {
+      "key": "ref4",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/MWC.010.2200298"
+     },
+     {
+      "key": "ref5",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TWC.2022.3215941"
+     },
+     {
+      "key": "ref6",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/COMST.2018.2841996"
+     },
+     {
+      "key": "ref7",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/JIOT.2018.2887086"
+     },
+     {
+      "key": "ref8",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TVT.2022.3174404"
+     },
+     {
+      "key": "ref9",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/JIOT.2022.3155773"
+     },
+     {
+      "key": "ref10",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TCOMM.2023.3255900"
+     },
+     {
+      "key": "ref11",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/JSAC.2021.3088664"
+     },
+     {
+      "key": "ref12",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/JIOT.2020.3018479"
+     },
+     {
+      "key": "ref13",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/COMST.2018.2856587"
+     },
+     {
+      "key": "ref14",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/COMST.2019.2915069"
+     },
+     {
+      "key": "ref15",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/AERO.2012.6187152"
+     },
+     {
+      "key": "ref16",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/MVT.2015.2411191"
+     },
+     {
+      "key": "ref17",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/ACCESS.2019.2933173"
+     },
+     {
+      "key": "ref18",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.23919/JCIN.2019.9005432"
+     },
+     {
+      "key": "ref19",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/j.comnet.2020.107122"
+     },
+     {
+      "key": "ref20",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.22214/ijraset.2020.5475"
+     },
+     {
+      "key": "ref21",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/VTC.1985.1623334"
+     },
+     {
+      "key": "ref22",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TAP.1962.1137916"
+     },
+     {
+      "key": "ref23",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/93.809230"
+     },
+     {
+      "key": "ref24",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/7.892684"
+     },
+     {
+      "key": "ref25",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TAES.2004.1292142"
+     },
+     {
+      "key": "ref26",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/MILCOM.2011.6127710"
+     },
+     {
+      "key": "ref27",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/MILCOM.2011.6127720"
+     },
+     {
+      "key": "ref28",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TVT.2011.2136364"
+     },
+     {
+      "key": "ref29",
+      "first-page": "1386",
+      "article-title": "Wideband time-variant air-to-ground radio channel measurements at 5 GHz",
+      "volume-title": "Proc. 5th Eur. Conf. Antennas Propag. (EUCAP)",
+      "author": "Kunisch"
+     },
+     {
+      "key": "ref30",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/MILCOM.2011.6127578"
+     },
+     {
+      "key": "ref31",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/j.aeue.2011.04.006"
+     },
+     {
+      "key": "ref32",
+      "first-page": "1",
+      "article-title": "Air-to-air radio channel measurement at 2.3 GHz for unmanned aircraft services",
+      "volume-title": "Proc. 16th Int. Symp. Wireless Pers. Multimedia Commun. (WPMC)",
+      "author": "Takizawa"
+     },
+     {
+      "key": "ref33",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/MAES.2014.130104"
+     },
+     {
+      "key": "ref34",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/WPMC.2014.7014916"
+     },
+     {
+      "key": "ref35",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/DASC.2014.6979495"
+     },
+     {
+      "key": "ref36",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/MILCOM.2014.69"
+     },
+     {
+      "key": "ref37",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/VTCFall.2014.6965861"
+     },
+     {
+      "key": "ref38",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/ICNSurv.2014.6819996"
+     },
+     {
+      "key": "ref39",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/AERO.2014.6836369"
+     },
+     {
+      "key": "ref40",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/MWC.2014.6940424"
+     },
+     {
+      "key": "ref41",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TVT.2016.2530306"
+     },
+     {
+      "key": "ref42",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/MILCOM.2015.7357682"
+     },
+     {
+      "key": "ref43",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/ICNSURV.2016.7486380"
+     },
+     {
+      "key": "ref44",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TVT.2016.2585504"
+     },
+     {
+      "key": "ref45",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TAES.2016.150451"
+     },
+     {
+      "key": "ref46",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TVT.2017.2659651"
+     },
+     {
+      "key": "ref47",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/ACCESS.2022.3208378"
+     },
+     {
+      "key": "ref48",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1155/2013/890629"
+     },
+     {
+      "key": "ref49",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TAP.2013.2256098"
+     },
+     {
+      "key": "ref50",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/VTCFall.2015.7390963"
+     },
+     {
+      "key": "ref51",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TAP.2017.2669980"
+     },
+     {
+      "key": "ref52",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TAP.2016.2637862"
+     },
+     {
+      "key": "ref53",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/JSAC.2021.3088715"
+     },
+     {
+      "key": "ref54",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/VTC2021-Spring51267.2021.9448716"
+     },
+     {
+      "key": "ref55",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.2514/6.2004-6321"
+     },
+     {
+      "key": "ref56",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/ICCCN.2006.286291"
+     },
+     {
+      "key": "ref57",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1145/1322263.1322275"
+     },
+     {
+      "key": "ref58",
+      "first-page": "1",
+      "article-title": "Experimental characterizations of an air to land channel over sea surface in C band",
+      "volume-title": "Proc. 29th URSI Gen. Assem.",
+      "author": "Lee"
+     },
+     {
+      "key": "ref59",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/WCNC.2009.4917538"
+     },
+     {
+      "key": "ref60",
+      "first-page": "1",
+      "article-title": "UHF/VHF air-to-air propagation measurements",
+      "volume-title": "Proc. 4th Eur. Conf. Antennas Propag.",
+      "author": "Walter"
+     },
+     {
+      "key": "ref61",
+      "first-page": "1",
+      "article-title": "Small UAV radiocommunication channel characterization",
+      "volume-title": "Proc. 4th Eur. Conf. Antennas Propag.",
+      "author": "Romeu"
+     },
+     {
+      "key": "ref62",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/GLOCOMW.2010.5700244"
+     },
+     {
+      "key": "ref63",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/GLOCOMW.2010.5700251"
+     },
+     {
+      "key": "ref64",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TVT.2015.2419738"
+     },
+     {
+      "key": "ref65",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/ICUAS.2017.7991486"
+     },
+     {
+      "key": "ref66",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/ICEICT55736.2022.9908966"
+     },
+     {
+      "key": "ref67",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/GLOCOMW.2011.6162389"
+     },
+     {
+      "key": "ref68",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/INFCOM.2013.6566747"
+     },
+     {
+      "key": "ref69",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/WCNC.2014.6953010"
+     },
+     {
+      "key": "ref70",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/PIMRC.2015.7343625"
+     },
+     {
+      "key": "ref71",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/GLOCOMW.2015.7414180"
+     },
+     {
+      "key": "ref72",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/MAES.2016.150170"
+     },
+     {
+      "key": "ref73",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/GLOCOM.2016.7842372"
+     },
+     {
+      "key": "ref74",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/JSAC.2013.130825"
+     },
+     {
+      "key": "ref75",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/CCNC.2017.7983161"
+     },
+     {
+      "key": "ref76",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.23919/EuCAP.2017.7928479"
+     },
+     {
+      "key": "ref77",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/GLOCOMW.2017.8269204"
+     },
+     {
+      "key": "ref78",
+      "first-page": "13",
+      "article-title": "Aerial sensing and characterization of three-dimensional RF fields",
+      "volume": "10",
+      "author": "Teng",
+      "year": "2016",
+      "journal-title": "Data Process"
+     },
+     {
+      "key": "ref79",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/ICUAS.2017.7991402"
+     },
+     {
+      "key": "ref80",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.23919/EuCAP.2017.7928583"
+     },
+     {
+      "key": "ref81",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/LWC.2017.2710045"
+     },
+     {
+      "key": "ref82",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1155/2017/1587412"
+     },
+     {
+      "key": "ref83",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/VTCFall.2017.8288385"
+     },
+     {
+      "key": "ref84",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/VTCFall.2017.8287894"
+     },
+     {
+      "key": "ref85",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/LWC.2017.2755643"
+     },
+     {
+      "key": "ref86",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1049/iet-map.2019.0067"
+     },
+     {
+      "key": "ref87",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/WCSP.2019.8927975"
+     },
+     {
+      "key": "ref88",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TVT.2018.2886961"
+     },
+     {
+      "key": "ref89",
+      "first-page": "1",
+      "article-title": "Low altitude air-to-ground channel characterization in LTE network",
+      "volume-title": "Proc. 13th Eur. Conf. Antennas Propag. (EuCAP)",
+      "author": "Cai"
+     },
+     {
+      "key": "ref90",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/5GWF.2019.8911712"
+     },
+     {
+      "key": "ref91",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/WCSP.2019.8928089"
+     },
+     {
+      "key": "ref92",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/LAWP.2019.2936264"
+     },
+     {
+      "key": "ref93",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/DASC43569.2019.9081691"
+     },
+     {
+      "key": "ref94",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.23919/EuCAP48036.2020.9135251"
+     },
+     {
+      "key": "ref95",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/LAWP.2020.3012889"
+     },
+     {
+      "key": "ref96",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/ICC40277.2020.9148768"
+     },
+     {
+      "key": "ref97",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/ACCESS.2020.2999659"
+     },
+     {
+      "key": "ref98",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1145/3412060.3418431"
+     },
+     {
+      "key": "ref99",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TAP.2020.3016164"
+     },
+     {
+      "key": "ref100",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TAES.2020.3003104"
+     },
+     {
+      "key": "ref101",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.23919/EuCAP48036.2020.9135494"
+     },
+     {
+      "key": "ref102",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TVT.2022.3168073"
+     },
+     {
+      "key": "ref103",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/j.phycom.2021.101366"
+     },
+     {
+      "key": "ref104",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/ICCWorkshops50388.2021.9473627"
+     },
+     {
+      "key": "ref105",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/WCSP52459.2021.9613210"
+     },
+     {
+      "key": "ref106",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/WoWMoM51794.2021.00055"
+     },
+     {
+      "key": "ref107",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/LWC.2021.3122281"
+     },
+     {
+      "key": "ref108",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/ACCESS.2021.3082312"
+     },
+     {
+      "key": "ref109",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/PIMRC50174.2021.9569561"
+     },
+     {
+      "key": "ref110",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/VTC2021-Spring51267.2021.9448737"
+     },
+     {
+      "key": "ref111",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TIM.2021.3104401"
+     },
+     {
+      "key": "ref112",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/WiMob55322.2022.9941634"
+     },
+     {
+      "key": "ref113",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/ISAPE54070.2021.9753486"
+     },
+     {
+      "key": "ref114",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/MILCOM52596.2021.9653074"
+     },
+     {
+      "key": "ref115",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.23919/JCC.2022.11.003"
+     },
+     {
+      "key": "ref116",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/WCNC51071.2022.9771649"
+     },
+     {
+      "key": "ref117",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/GLOBECOM48099.2022.10001404"
+     },
+     {
+      "key": "ref118",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/j.comcom.2022.10.007"
+     },
+     {
+      "key": "ref119",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/VTC2022-Fall57202.2022.10012768"
+     },
+     {
+      "key": "ref120",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TMC.2020.3013575"
+     },
+     {
+      "key": "ref121",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TIM.2023.3301592"
+     },
+     {
+      "key": "ref122",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/j.vehcom.2023.100707"
+     },
+     {
+      "key": "ref123",
+      "article-title": "UAV-to-ground channel modeling: (Quasi-)closed-form channel statistics and manual parameter estimation",
+      "author": "Zeng",
+      "year": "2024",
+      "journal-title": "China Commun."
+     },
+     {
+      "key": "ref124",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/ACCESS.2021.3138048"
+     },
+     {
+      "key": "ref125",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/AERO.2016.7500739"
+     },
+     {
+      "key": "ref126",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/MCOM.2018.1700818"
+     },
+     {
+      "key": "ref127",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TVT.2005.856194"
+     },
+     {
+      "key": "ref128",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TAP.2021.3060063"
+     },
+     {
+      "key": "ref129",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TWC.2018.2828001"
+     },
+     {
+      "key": "ref130",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.23919/JCC.2022.11.007"
+     },
+     {
+      "key": "ref131",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TVT.2019.2926783"
+     },
+     {
+      "key": "ref132",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/OJAP.2022.3206893"
+     },
+     {
+      "key": "ref133",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/ICOLIM56184.2022.9840738"
+     },
+     {
+      "key": "ref134",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/COMST.2016.2559525"
+     },
+     {
+      "key": "ref135",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1007/s11432-020-3030-2"
+     },
+     {
+      "key": "ref136",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/MWC.001.2000173"
+     },
+     {
+      "key": "ref137",
+      "volume-title": "RUSK MIMO Channel Sounder",
+      "year": "2023"
+     },
+     {
+      "key": "ref138",
+      "volume-title": "Elektrobit PropSound Sounder",
+      "year": "2023"
+     },
+     {
+      "key": "ref139",
+      "volume-title": "Keysight 5G Channel Sounder",
+      "year": "2023"
+     },
+     {
+      "key": "ref140",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.23919/EuCAP53622.2022.9769303"
+     },
+     {
+      "key": "ref141",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/OJAP.2020.2979243"
+     },
+     {
+      "key": "ref142",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1631/FITEE.2000489"
+     },
+     {
+      "key": "ref143",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TAP.2022.3161334"
+     },
+     {
+      "key": "ref144",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/INFCOMW.2019.8845191"
+     },
+     {
+      "key": "ref145",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/JPHOT.2019.2909767"
+     },
+     {
+      "key": "ref146",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TVT.2020.3026975"
+     },
+     {
+      "key": "ref147",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TVT.2022.3181334"
+     },
+     {
+      "key": "ref148",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/ICSPS58776.2022.00123"
+     },
+     {
+      "key": "ref149",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/JLT.2014.2364795"
+     },
+     {
+      "key": "ref150",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TVT.2021.3116953"
+     },
+     {
+      "key": "ref151",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TIV.2022.3167733"
+     },
+     {
+      "key": "ref152",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1002/9780470866597"
+     },
+     {
+      "key": "ref153",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1007/978-981-16-9909-2_13"
+     },
+     {
+      "key": "ref154",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/APWC.2018.8503787"
+     },
+     {
+      "key": "ref155",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/LWC.2021.3117141"
+     },
+     {
+      "key": "ref156",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/ACCESS.2020.3025896"
+     },
+     {
+      "key": "ref157",
+      "article-title": "Enhanced effective aperture distribution function for characterizing large-scale antenna arrays",
+      "author": "Cai",
+      "year": "2022",
+      "journal-title": "arXiv:2209.11483"
+     },
+     {
+      "key": "ref158",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/ITS.1998.713138"
+     },
+     {
+      "key": "ref159",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/twc.2023.3342733"
+     },
+     {
+      "key": "ref160",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/tcomm.2023.3307144"
+     },
+     {
+      "key": "ref161",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TVT.2022.3179695"
+     },
+     {
+      "key": "ref162",
+      "article-title": "Toward 6G with terahertz communications: Understanding the propagation channels",
+      "author": "Cai",
+      "year": "2022",
+      "journal-title": "arXiv:2209.07864"
+     },
+     {
+      "key": "ref163",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/COMST.2021.3124512"
+     },
+     {
+      "key": "ref164",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/ACCESS.2022.3149054"
+     },
+     {
+      "key": "ref165",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/COMST.2023.3249835"
+     },
+     {
+      "key": "ref166",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/MVT.2020.3018436"
+     },
+     {
+      "key": "ref167",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TWC.2023.3309841"
+     },
+     {
+      "key": "ref168",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/JSAC.2022.3196112"
+     },
+     {
+      "key": "ref169",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TVT.2022.3187050"
+     },
+     {
+      "key": "ref170",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TCOMM.2023.3266832"
+     },
+     {
+      "key": "ref171",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1007/s11432-020-2955-6"
+     },
+     {
+      "key": "ref172",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/GLOCOM.2018.8647441"
+     }
+    ],
+    "container-title": [
+     "IEEE Transactions on Instrumentation and Measurement"
+    ],
+    "link": [
+     {
+      "URL": "http://xplorestaging.ieee.org/ielx8/19/10367905/10616106.pdf?arnumber=10616106",
+      "content-type": "unspecified",
+      "content-version": "vor",
+      "intended-application": "similarity-checking"
+     }
+    ],
+    "deposited": {
+     "date-parts": [
+      [
+       2024,
+       9,
+       1
+      ]
+     ],
+     "date-time": "2024-09-01T00:07:34Z",
+     "timestamp": 1725149254000
+    },
+    "score": 0.0,
+    "resource": {
+     "primary": {
+      "URL": "https://ieeexplore.ieee.org/document/10616106/"
+     }
+    },
+    "issued": {
+     "date-parts": [
+      [
+       2024
+      ]
+     ]
+    },
+    "references-count": 172,
+    "URL": "https://doi.org/10.1109/tim.2024.3436128",
+    "relation": {
+     "has-preprint": [
+      {
+       "id-type": "doi",
+       "id": "10.36227/techrxiv.171925703.37863481/v1",
+       "asserted-by": "object"
+      }
+     ]
+    },
+    "ISSN": [
+     "0018-9456",
+     "1557-9662"
+    ],
+    "issn-type": [
+     {
+      "value": "0018-9456",
+      "type": "print"
+     },
+     {
+      "value": "1557-9662",
+      "type": "electronic"
+     }
+    ],
+    "published": {
+     "date-parts": [
+      [
+       2024
+      ]
+     ]
+    }
+   }
+  ]
+ }
+}

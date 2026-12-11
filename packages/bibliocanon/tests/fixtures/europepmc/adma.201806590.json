@@ -1,0 +1,322 @@
+{
+  "id": "30702785",
+  "source": "MED",
+  "pmid": "30702785",
+  "doi": "10.1002/adma.201806590",
+  "title": "3D-Bioprinted Mini-Brain: A Glioblastoma Model to Study Cellular Interactions and Therapeutics.",
+  "authorString": "Heinrich MA, Bansal R, Lammers T, Zhang YS, Michel Schiffelers R, Prakash J.",
+  "authorList": {
+    "author": [
+      {
+        "fullName": "Heinrich MA",
+        "lastName": "Heinrich",
+        "firstName": "Marcel Alexander",
+        "initials": "MA",
+        "authorId": {
+          "type": "ORCID",
+          "value": "0000-0003-1392-5697"
+        },
+        "authorAffiliationDetailsList": {
+          "authorAffiliation": [
+            {
+              "affiliation": "Department of Biomaterials Science and Technology, Targeted Therapeutics Section, Technical Medical Centre, University of Twente, 7500 AE, Enschede, The Netherlands."
+            }
+          ]
+        }
+      },
+      {
+        "fullName": "Bansal R",
+        "lastName": "Bansal",
+        "firstName": "Ruchi",
+        "initials": "R",
+        "authorId": {
+          "type": "ORCID",
+          "value": "0000-0003-2470-5876"
+        },
+        "authorAffiliationDetailsList": {
+          "authorAffiliation": [
+            {
+              "affiliation": "Department of Biomaterials Science and Technology, Targeted Therapeutics Section, Technical Medical Centre, University of Twente, 7500 AE, Enschede, The Netherlands."
+            }
+          ]
+        }
+      },
+      {
+        "fullName": "Lammers T",
+        "lastName": "Lammers",
+        "firstName": "Twan",
+        "initials": "T",
+        "authorId": {
+          "type": "ORCID",
+          "value": "0000-0002-1090-6805"
+        },
+        "authorAffiliationDetailsList": {
+          "authorAffiliation": [
+            {
+              "affiliation": "Department of Nanomedicine and Theranostics, Institute for Experimental Molecular Imaging, RWTH Aachen University Clinic, 52074, Aachen, Germany."
+            }
+          ]
+        }
+      },
+      {
+        "fullName": "Zhang YS",
+        "lastName": "Zhang",
+        "firstName": "Yu Shrike",
+        "initials": "YS",
+        "authorId": {
+          "type": "ORCID",
+          "value": "0000-0002-0045-0808"
+        },
+        "authorAffiliationDetailsList": {
+          "authorAffiliation": [
+            {
+              "affiliation": "Division of Engineering in Medicine, Department of Medicine, Harvard Medical School, Brigham and Women's Hospital, Cambridge, MA, 02139, USA."
+            }
+          ]
+        }
+      },
+      {
+        "fullName": "Michel Schiffelers R",
+        "lastName": "Michel Schiffelers",
+        "firstName": "Raymond",
+        "initials": "R",
+        "authorAffiliationDetailsList": {
+          "authorAffiliation": [
+            {
+              "affiliation": "Department of Clinical Chemistry and Hematology, University Medical Center Utrecht, 3584, CX Utrecht, The Netherlands."
+            }
+          ]
+        }
+      },
+      {
+        "fullName": "Prakash J",
+        "lastName": "Prakash",
+        "firstName": "Jai",
+        "initials": "J",
+        "authorId": {
+          "type": "ORCID",
+          "value": "0000-0003-1050-650X"
+        },
+        "authorAffiliationDetailsList": {
+          "authorAffiliation": [
+            {
+              "affiliation": "Department of Biomaterials Science and Technology, Targeted Therapeutics Section, Technical Medical Centre, University of Twente, 7500 AE, Enschede, The Netherlands."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "authorIdList": {
+    "authorId": [
+      {
+        "type": "ORCID",
+        "value": "0000-0002-0045-0808"
+      },
+      {
+        "type": "ORCID",
+        "value": "0000-0002-1090-6805"
+      },
+      {
+        "type": "ORCID",
+        "value": "0000-0003-1050-650X"
+      },
+      {
+        "type": "ORCID",
+        "value": "0000-0003-1392-5697"
+      },
+      {
+        "type": "ORCID",
+        "value": "0000-0003-2470-5876"
+      }
+    ]
+  },
+  "dataLinksTagsList": {
+    "dataLinkstag": [
+      "altmetrics"
+    ]
+  },
+  "journalInfo": {
+    "issue": "14",
+    "volume": "31",
+    "journalIssueId": 2799983,
+    "dateOfPublication": "2019 Apr",
+    "monthOfPublication": 4,
+    "yearOfPublication": 2019,
+    "journal": {
+      "medlineAbbreviation": "Adv Mater",
+      "title": "Advanced materials (Deerfield Beach, Fla.)",
+      "essn": "1521-4095",
+      "issn": "0935-9648",
+      "nlmid": "9885358",
+      "isoabbreviation": "Adv Mater"
+    },
+    "printPublicationDate": "2019-04-01"
+  },
+  "pubYear": "2019",
+  "pageInfo": "e1806590",
+  "abstractText": "Glioblastoma-associated macrophages (GAMs) play a crucial role in the progression and invasiveness of glioblastoma multiforme (GBM); however, the exact crosstalk between GAMs and glioblastoma cells is not fully understood. Furthermore, there is a lack of relevant in vitro models to mimic their interactions. Here, novel 3D-bioprinted mini-brains consisting of glioblastoma cells and macrophages are presented as tool to study the interactions between these two cell types and to test therapeutics that target this interaction. It is demonstrated that in the mini-brains, glioblastoma cells actively recruit macrophages and polarize them into a GAM-specific phenotype, showing clinical relevance to transcriptomic and patient survival data. Furthermore, it is shown that macrophages induce glioblastoma cell progression and invasiveness in the mini-brains. Finally, it is demonstrated how therapeutics can inhibit the interaction between GAMs and tumor cells resulting in reduced tumor growth and more sensitivity to chemotherapy. It is envisioned that this 3D-bioprinted tumor model is used to improve the understanding of tumor biology and for evaluating novel cancer therapeutics.",
+  "affiliation": "Department of Biomaterials Science and Technology, Targeted Therapeutics Section, Technical Medical Centre, University of Twente, 7500 AE, Enschede, The Netherlands.",
+  "publicationStatus": "ppublish",
+  "language": "eng",
+  "pubModel": "Print-Electronic",
+  "pubTypeList": {
+    "pubType": [
+      "Journal Article"
+    ]
+  },
+  "grantsList": {
+    "grant": [
+      {
+        "agency": "KWF Kankerbestrijding",
+        "grantId": "15204",
+        "orderIn": 0
+      },
+      {
+        "agency": "Stichting voor de Technische Wetenschappen",
+        "orderIn": 0
+      },
+      {
+        "agency": "Dutch Cancer Society",
+        "grantId": "15204",
+        "orderIn": 0
+      },
+      {
+        "agency": "Dutch Technology Foundation",
+        "orderIn": 0
+      }
+    ]
+  },
+  "meshHeadingList": {
+    "meshHeading": [
+      {
+        "majorTopic_YN": "N",
+        "descriptorName": "Brain",
+        "meshQualifierList": {
+          "meshQualifier": [
+            {
+              "majorTopic_YN": "Y",
+              "abbreviation": "PA",
+              "qualifierName": "pathology"
+            }
+          ]
+        }
+      },
+      {
+        "majorTopic_YN": "N",
+        "descriptorName": "Cell Line, Tumor"
+      },
+      {
+        "majorTopic_YN": "N",
+        "descriptorName": "Animals"
+      },
+      {
+        "majorTopic_YN": "N",
+        "descriptorName": "Humans"
+      },
+      {
+        "majorTopic_YN": "N",
+        "descriptorName": "Mice"
+      },
+      {
+        "majorTopic_YN": "N",
+        "descriptorName": "Glioblastoma",
+        "meshQualifierList": {
+          "meshQualifier": [
+            {
+              "majorTopic_YN": "Y",
+              "abbreviation": "PA",
+              "qualifierName": "pathology"
+            },
+            {
+              "majorTopic_YN": "Y",
+              "abbreviation": "TH",
+              "qualifierName": "therapy"
+            }
+          ]
+        }
+      },
+      {
+        "majorTopic_YN": "N",
+        "descriptorName": "Brain Neoplasms",
+        "meshQualifierList": {
+          "meshQualifier": [
+            {
+              "majorTopic_YN": "Y",
+              "abbreviation": "PA",
+              "qualifierName": "pathology"
+            },
+            {
+              "majorTopic_YN": "Y",
+              "abbreviation": "TH",
+              "qualifierName": "therapy"
+            }
+          ]
+        }
+      },
+      {
+        "majorTopic_YN": "Y",
+        "descriptorName": "Cell Communication"
+      },
+      {
+        "majorTopic_YN": "Y",
+        "descriptorName": "Printing, Three-Dimensional"
+      },
+      {
+        "majorTopic_YN": "N",
+        "descriptorName": "RAW 264.7 Cells"
+      }
+    ]
+  },
+  "keywordList": {
+    "keyword": [
+      "Drug screening",
+      "Tumor-associated Macrophages",
+      "3D Bioprinting",
+      "Glioblastoma Microenvironment",
+      "Mini-brain"
+    ]
+  },
+  "subsetList": {
+    "subset": [
+      {
+        "code": "IM",
+        "name": "Index Medicus"
+      }
+    ]
+  },
+  "fullTextUrlList": {
+    "fullTextUrl": [
+      {
+        "availability": "Subscription required",
+        "availabilityCode": "S",
+        "documentStyle": "doi",
+        "site": "DOI",
+        "url": "https://doi.org/10.1002/adma.201806590"
+      }
+    ]
+  },
+  "isOpenAccess": "N",
+  "inEPMC": "N",
+  "inPMC": "N",
+  "citedByCount": 191,
+  "hasReferences": "Y",
+  "hasTextMinedTerms": "Y",
+  "hasDbCrossReferences": "N",
+  "hasPDF": "N",
+  "hasBook": "N",
+  "hasSuppl": "N",
+  "hasLabsLinks": "Y",
+  "hasData": "N",
+  "authMan": "N",
+  "epmcAuthMan": "N",
+  "nihAuthMan": "N",
+  "hasTMAccessionNumbers": "N",
+  "dateOfCompletion": "2019-07-18",
+  "dateOfCreation": "2019-02-01",
+  "dateOfRevision": "2020-09-30",
+  "electronicPublicationDate": "2019-01-31",
+  "firstPublicationDate": "2019-01-31",
+  "firstIndexDate": "2019-02-01",
+  "hasEvaluations": "N"
+}

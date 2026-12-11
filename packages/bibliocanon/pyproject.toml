@@ -1,0 +1,34 @@
+[project]
+name = "bibliocanon"
+version = "0.1.0"
+description = "Fuse the records of many bibliofabric clients into one typed canonical work with per-field provenance"
+readme = "README.md"
+authors = [
+    {name = "Samuel Mok", email = "s.mok@utwente.nl"}
+]
+license = "MIT"
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Framework :: AsyncIO",
+    "Typing :: Typed",
+]
+requires-python = ">=3.12"
+dependencies = [
+    "bibliofabric",
+    "httpx>=0.27.0",
+    "pydantic>=2.9.0",
+]
+
+[tool.uv.sources]
+bibliofabric = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.9.22,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+source-exclude = ["**/AGENTS.md"]
