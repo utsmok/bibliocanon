@@ -42,7 +42,9 @@ def isolated_env(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
 def client(tmp_path: Path) -> Generator[TestClient, None, None]:
     """A sync API client backed by the app on a fresh data directory."""
     app = create_app(tmp_path / "data")
-    with TestClient(app) as test_client:
+    # The app accepts only loopback Host headers; TestClient's default
+    # is "http://testserver".
+    with TestClient(app, base_url="http://127.0.0.1") as test_client:
         yield test_client
 
 

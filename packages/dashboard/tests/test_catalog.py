@@ -93,3 +93,26 @@ def test_get_then_cache_hit_makes_no_second_request(
     assert body["items"][0]["from_cache"] is True
     # pytest-httpx raises on an unmatched request; only the first call may hit.
     assert len(httpx_mock.get_requests()) == 1
+
+
+def test_catalog_hides_filesystem_params_and_plumbing(client: TestClient) -> None:
+    """No ``dest``/``destination`` param and no BaseApiClient plumbing is listed."""
+    catalog = client.get("/api/catalog").json()
+    for client_spec in catalog["clients"]:
+        methods = list(client_spec.get("client_methods", []))
+        for resource in client_spec["resources"]:
+            methods.extend(resource["methods"])
+        for method in methods:
+            assert method["name"] not in {"request", "aclose", "download"}
+            params = {p["name"] for p in method["params"]}
+            assert not params & {"dest", "destination"}
+    # The identifiersdotorg client carries download_resolver_dataset(dest);
+    # it stays listed, but the filesystem parameter is gone.
+    identifiersdotorg = next(
+        c for c in catalog["clients"] if c["module"] == "identifiersdotorg"
+    )
+    methods = [m for r in identifiersdotorg["resources"] for m in r["methods"]] + list(
+        identifiersdotorg.get("client_methods", [])
+    )
+    spec = next(m for m in methods if m["name"] == "download_resolver_dataset")
+    assert {p["name"] for p in spec["params"]} == set()

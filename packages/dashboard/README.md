@@ -18,6 +18,8 @@ The server binds to 127.0.0.1:8765 and opens a browser window. Flags:
 - `--port` (default 8765) and `--host` (default 127.0.0.1)
 - `--data-dir` to use a different data folder
 - `--no-browser` to skip opening the browser
+- `--allow-remote` to bind to a non-loopback address; see below
+- `--allowed-host NAME` to accept one more Host header; repeatable
 - `--skip-build` to not run the frontend build on start
 - `--reload` to restart the server on Python changes
 
@@ -26,6 +28,31 @@ On start the CLI builds the frontend when `frontend/` exists and the built
 first when `node_modules` is missing). When npm is missing and `static/` is
 absent it says so clearly and serves only the API. The API also works on its
 own: every endpoint lives under `/api`, and `/docs` shows the OpenAPI UI.
+
+## Remote access
+
+The dashboard has no authentication. By default it binds to 127.0.0.1, and
+the API answers only requests whose Host header names the local machine:
+`localhost` and any loopback address. To serve the LAN, pass
+`--allow-remote`; the CLI prints a warning about the missing
+authentication. It then also accepts the machine's host name, its FQDN,
+the bound address, and every local interface address. Pass
+`--allowed-host NAME` for anything else, for example a DNS name that
+points at this machine; the flag is repeatable and works together with
+`--allow-remote`.
+
+Two more guards run on every request. A request with a foreign Host
+header gets a 400, so a DNS rebinding attack cannot reach the API
+through an attacker's domain. A POST, PUT, PATCH, or DELETE with an
+Origin header that does not match the request's host and port gets a
+403, so a web page you visit cannot drive the API from your browser.
+
+OAI-PMH endpoints must use http or https, must resolve, and must not
+point at link-local addresses, where cloud metadata services live
+(169.254.0.0/16 and fe80::/10, plus the well-known metadata addresses).
+Loopback and private LAN hosts stay allowed so a local CRIS instance
+works. The same validation applies when the OAI test follows a
+redirect: every redirect target is validated before it is fetched.
 
 `uv run bibliocanon openapi` prints the OpenAPI JSON of the API; the
 frontend generates its TypeScript types from it.

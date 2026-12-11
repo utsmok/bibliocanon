@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import xml.etree.ElementTree as ET
 from typing import Any
 
@@ -21,10 +22,14 @@ from ..schemas import (
     SettingValue,
     ValueOrigin,
 )
+from ..security import validate_oai_url
 from ..settings import SettingsStore
 from . import services
 
 router = APIRouter(prefix="/api/settings", tags=["settings"])
+
+_MAX_REDIRECTS = 5
+"""Redirect hops the OAI test follows; each hop is validated first."""
 
 
 @router.get("")
@@ -67,6 +72,8 @@ def put_dashboard_settings(
     settings: DashboardSettings, app: Request
 ) -> DashboardSettings:
     """Replace the dashboard settings: OAI-PMH repositories, canon, cache."""
+    for repository in settings.oai_repositories:
+        validate_oai_url(repository.endpoint)
     store = services(app).settings_store
     store.set_dashboard_settings(settings)
     return store.dashboard_settings()
@@ -75,11 +82,10 @@ def put_dashboard_settings(
 @router.post("/oai/test")
 async def test_oai_repository(repository: OaiRepository) -> OaiTestResult:
     """Run the OAI Identify verb against one repository endpoint."""
+    await asyncio.to_thread(validate_oai_url, repository.endpoint)
     try:
-        async with httpx.AsyncClient(timeout=15.0, follow_redirects=True) as client:
-            response = await client.get(
-                repository.endpoint, params={"verb": "Identify"}
-            )
+        async with httpx.AsyncClient(timeout=15.0, follow_redirects=False) as client:
+            response = await _oai_get(client, repository.endpoint, {"verb": "Identify"})
         response.raise_for_status()
         root = ET.fromstring(response.content)
         error = root.find(".//{*}error")
@@ -101,6 +107,29 @@ async def test_oai_repository(repository: OaiRepository) -> OaiTestResult:
         )
     except (httpx.HTTPError, ET.ParseError) as error:
         return _oai_result(ok=False, error=f"{type(error).__name__}: {error}")
+
+
+async def _oai_get(
+    client: httpx.AsyncClient, url: str, params: dict[str, str]
+) -> httpx.Response:
+    """GET ``url`` and follow redirects one validated hop at a time.
+
+    httpx's own redirect following would fetch each target before the
+    dashboard could check it, so every hop is validated first; a hop to
+    a link-local or metadata address raises 422.
+    """
+    response = await client.get(url, params=params)
+    hops = 0
+    while response.is_redirect:
+        if hops >= _MAX_REDIRECTS:
+            raise httpx.TooManyRedirects(
+                f"more than {_MAX_REDIRECTS} redirects from {url}"
+            )
+        target = response.url.join(response.headers["location"])
+        await asyncio.to_thread(validate_oai_url, str(target))
+        response = await client.send(client.build_request("GET", target))
+        hops += 1
+    return response
 
 
 def _oai_result(*, ok: bool, error: str) -> OaiTestResult:

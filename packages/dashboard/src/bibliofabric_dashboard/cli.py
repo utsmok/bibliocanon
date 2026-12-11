@@ -14,8 +14,9 @@ import webbrowser
 from collections.abc import Sequence
 from pathlib import Path
 
-from .app import STATIC_DIR, create_app
+from .app import ALLOWED_HOSTS_ENV, STATIC_DIR, create_app
 from .paths import ENV_OVERRIDE, resolve_data_dir
+from .security import compute_allowed_hosts, is_loopback_host
 
 logger = logging.getLogger(__name__)
 
@@ -45,6 +46,18 @@ def main(argv: Sequence[str] | None = None) -> int:
         "--no-browser", action="store_true", help="do not open a browser window"
     )
     dashboard.add_argument(
+        "--allow-remote",
+        action="store_true",
+        help="allow LAN access; the dashboard has no authentication",
+    )
+    dashboard.add_argument(
+        "--allowed-host",
+        action="append",
+        default=[],
+        metavar="NAME",
+        help="extra Host header to accept; repeatable",
+    )
+    dashboard.add_argument(
         "--skip-build",
         action="store_true",
         help="do not run the frontend build, even when it looks stale",
@@ -61,6 +74,23 @@ def main(argv: Sequence[str] | None = None) -> int:
 
 
 def _dashboard(args: argparse.Namespace) -> int:
+    if not is_loopback_host(args.host) and not args.allow_remote:
+        print(
+            f"Refusing to bind to {args.host}: the dashboard has no "
+            "authentication. Keep the default 127.0.0.1, or pass "
+            "--allow-remote to accept the risk.",
+            file=sys.stderr,
+        )
+        return 2
+    if args.allow_remote:
+        print(
+            "Warning: the dashboard has no authentication. Everyone who "
+            "reaches it can read and change your settings and data.",
+            file=sys.stderr,
+        )
+    allowed_hosts = compute_allowed_hosts(
+        args.host, allow_remote=args.allow_remote, extra=args.allowed_host
+    )
     data_dir = resolve_data_dir(args.data_dir)
     if not args.skip_build:
         _build_frontend()
@@ -81,6 +111,7 @@ def _dashboard(args: argparse.Namespace) -> int:
 
     if args.reload:
         os.environ[ENV_OVERRIDE] = str(data_dir)
+        os.environ[ALLOWED_HOSTS_ENV] = ",".join(sorted(allowed_hosts))
         uvicorn.run(
             "bibliofabric_dashboard.app:create_app",
             factory=True,
@@ -91,7 +122,7 @@ def _dashboard(args: argparse.Namespace) -> int:
         )
     else:
         uvicorn.run(
-            create_app(data_dir),
+            create_app(data_dir, allowed_hosts=sorted(allowed_hosts)),
             host=args.host,
             port=args.port,
             log_level="info",

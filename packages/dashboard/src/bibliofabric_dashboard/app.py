@@ -4,7 +4,8 @@ from __future__ import annotations
 
 import logging
 import mimetypes
-from collections.abc import AsyncGenerator
+import os
+from collections.abc import AsyncGenerator, Sequence
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -31,12 +32,20 @@ from .routes import (
     settings as settings_routes,
 )
 from .runner import Runner
+from .security import check_host, check_origin, normalize_host
 from .settings import SettingsStore
 
 logger = logging.getLogger(__name__)
 
 _MODE_PRIVATE_DIR = 0o700
 """File mode of the data directory; it holds settings with plaintext keys."""
+
+ALLOWED_HOSTS_ENV = "BIBLIOFABRIC_DASHBOARD_ALLOWED_HOSTS"
+"""Comma separated Host names the app accepts when built without arguments.
+
+The dashboard command sets it for ``--reload``, where uvicorn rebuilds the
+app in a subprocess that only sees the environment.
+"""
 
 #: The /api routers.
 API_ROUTERS: list[APIRouter] = [
@@ -70,19 +79,52 @@ _NOT_BUILT_HTML = """<!doctype html>
 </html>"""
 
 
-def create_app(data_dir: Path | None = None) -> FastAPI:
-    """Build the app; ``data_dir`` overrides where settings and cache live."""
+def create_app(
+    data_dir: Path | None = None,
+    *,
+    allowed_hosts: Sequence[str] | None = None,
+) -> FastAPI:
+    """Build the app; ``data_dir`` overrides where settings and cache live.
+
+    ``allowed_hosts`` names the ``Host`` headers the app accepts besides
+    loopback. When ``None``, the names come from ``$ALLOWED_HOSTS_ENV``.
+    With neither, only loopback hosts are accepted.
+    """
     app = FastAPI(
         title="bibliofabric dashboard", version=__version__, lifespan=_lifespan
     )
     app.state.data_dir = Path(data_dir) if data_dir is not None else None
+    app.state.allowed_hosts = _resolve_allowed_hosts(allowed_hosts)
     app.add_middleware(GZipMiddleware, minimum_size=1024)
     for router in API_ROUTERS:
         app.include_router(router)
     _add_cache_headers(app)
     _mount_api_fallback(app)
     _mount_frontend(app)
+    _add_request_guards(app)
     return app
+
+
+def _resolve_allowed_hosts(allowed_hosts: Sequence[str] | None) -> frozenset[str]:
+    """The Host allowlist: explicit argument, then the environment, then none."""
+    if allowed_hosts is not None:
+        return frozenset(normalize_host(host) for host in allowed_hosts if host)
+    if env := os.environ.get(ALLOWED_HOSTS_ENV):
+        return frozenset(normalize_host(host) for host in env.split(",") if host)
+    return frozenset()
+
+
+def _add_request_guards(app: FastAPI) -> None:
+    """Reject foreign Host headers and cross-origin unsafe methods."""
+
+    @app.middleware("http")
+    async def request_guards(
+        request: Request, call_next: RequestResponseEndpoint
+    ) -> Response:
+        rejected = check_host(request, app.state.allowed_hosts) or check_origin(request)
+        if rejected is not None:
+            return rejected
+        return await call_next(request)
 
 
 def _mount_api_fallback(app: FastAPI) -> None:

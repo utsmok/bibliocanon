@@ -13,7 +13,7 @@ from bibliofabric_dashboard.app import create_app
 
 def _client(tmp_path: Path) -> TestClient:
     app = create_app(tmp_path / "data")
-    return TestClient(app, headers={"Accept": "text/html"})
+    return TestClient(app, base_url="http://127.0.0.1", headers={"Accept": "text/html"})
 
 
 def test_fallback_serves_the_spa(

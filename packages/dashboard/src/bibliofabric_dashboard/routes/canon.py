@@ -29,6 +29,7 @@ from ..schemas import (
     WhatIfRequest,
     WhatIfResponse,
 )
+from ..security import validate_oai_url
 from . import services
 
 router = APIRouter(prefix="/api/canon", tags=["canon"])
@@ -71,6 +72,7 @@ async def post_resolve(request: Request, body: CanonRequest) -> JobStarted:
 @router.post("/harvest")
 async def post_harvest(request: Request, body: HarvestRequest) -> JobStarted:
     """Harvest an OAI-PMH repository in a background job."""
+    await asyncio.to_thread(validate_oai_url, body.endpoint)
     try:
         return _canon(request).start_harvest(body, _canon_settings(request))
     except ValueError as error:
