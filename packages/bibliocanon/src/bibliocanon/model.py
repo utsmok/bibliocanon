@@ -369,6 +369,9 @@ class FieldProvenance(BaseModel):
     conflict: ConflictLevel = ConflictLevel.NONE
     dissent: list[str] = []
     """Sources whose value differs from the chosen one, at minor or conflict level."""
+    pinned: bool = False
+    """``True`` when a curator's pin set this field; :attr:`chosen` names the
+    pinned source, or ``["curator"]`` for an explicit pinned value."""
 
 
 class ClusterLink(BaseModel):

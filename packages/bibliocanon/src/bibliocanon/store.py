@@ -24,8 +24,15 @@ from pydantic import BaseModel, TypeAdapter
 
 from bibliofabric.utils import sanitize_url
 
+from .curation import (
+    Dismissal,
+    FusionChange,
+    Pin,
+    apply_pins,
+    compare_fusions,
+)
 from .fusion import fuse
-from .model import EntityKind, Link, LinkKind, Pid
+from .model import ConflictLevel, EntityKind, Link, LinkKind, Pid
 from .record import AnyEntity, AnyFacts, SourceRecord
 from .rules import FusionPolicy
 
@@ -107,6 +114,29 @@ CREATE TABLE IF NOT EXISTS asks (
     asked_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS asks_lookup ON asks (source, entity, scheme, value);
+CREATE TABLE IF NOT EXISTS dismissals (
+    id INTEGER PRIMARY KEY,
+    kind TEXT NOT NULL,
+    field TEXT NOT NULL,
+    sources TEXT NOT NULL,
+    level TEXT NOT NULL CHECK (level IN ('minor', 'conflict')),
+    reason TEXT NOT NULL,
+    note TEXT,
+    created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS dismissals_kind ON dismissals (kind, field);
+CREATE TABLE IF NOT EXISTS pins (
+    id INTEGER PRIMARY KEY,
+    kind TEXT NOT NULL,
+    canonical_id TEXT NOT NULL,
+    field TEXT NOT NULL,
+    source TEXT,
+    value TEXT,
+    note TEXT,
+    created_at TEXT NOT NULL,
+    UNIQUE (canonical_id, field)
+);
+CREATE INDEX IF NOT EXISTS pins_kind ON pins (kind);
 """
 
 
@@ -117,7 +147,7 @@ class Store:
 
     def __init__(self, path: str | Path = ":memory:") -> None:
         self._file = str(path)
-        self._db = sqlite3.connect(self._file)
+        self._db = sqlite3.connect(self._file, check_same_thread=False)
         self._lock = threading.RLock()
         with self._lock:
             self._db.execute("PRAGMA foreign_keys = ON")
@@ -520,10 +550,198 @@ class Store:
         ]
 
     def fuse(
-        self, policy: FusionPolicy | None = None, kind: EntityKind | None = None
+        self,
+        policy: FusionPolicy | None = None,
+        kind: EntityKind | None = None,
+        *,
+        curated: bool = True,
     ) -> list[AnyEntity]:
-        """Cluster and fuse the stored records of ``kind`` (every kind by default)."""
-        return fuse(self.records(kind), policy)
+        """Cluster and fuse the stored records of ``kind`` (every kind by default).
+
+        With ``curated`` (the default), stored :class:`~bibliocanon.curation.Pin`
+        entries are applied to the fused entities, so every field a curator
+        pinned carries the pinned value.
+        """
+        entities = fuse(self.records(kind), policy)
+        if not curated:
+            return entities
+        pinned: dict[str, list[Pin]] = {}
+        for pin in self.pins(kind=kind):
+            pinned.setdefault(pin.canonical_id, []).append(pin)
+        return [
+            apply_pins(entity, pinned.get(entity.canonical_id, ()))
+            for entity in entities
+        ]
+
+    def what_if(
+        self,
+        policy: FusionPolicy,
+        kind: EntityKind | None = None,
+        canonical_ids: Iterable[str] | None = None,
+    ) -> list[FusionChange]:
+        """Compare the fused entities under the default policy and under ``policy``.
+
+        Both fusions apply stored pins, so the changes are what the policy
+        alone would alter. ``canonical_ids`` restricts the comparison to those
+        entities.
+        """
+        records = self.records(kind)
+        wanted = set(canonical_ids) if canonical_ids is not None else None
+        default = [
+            entity
+            for entity in fuse(records, None)
+            if wanted is None or entity.canonical_id in wanted
+        ]
+        alternative = [
+            entity
+            for entity in fuse(records, policy)
+            if wanted is None or entity.canonical_id in wanted
+        ]
+        return compare_fusions(default, alternative)
+
+    def add_dismissal(self, dismissal: Dismissal) -> Dismissal:
+        """Store one dismissal; return it with its row id and creation time.
+
+        The sources are stored sorted, whatever order they arrive in.
+        """
+        with self._lock:
+            created_at = dismissal.created_at or datetime.now(UTC)
+            sources = sorted(dismissal.sources)
+            cursor = self._db.execute(
+                "INSERT INTO dismissals (kind, field, sources, level, reason, note, created_at)"
+                " VALUES (?, ?, ?, ?, ?, ?, ?)",
+                (
+                    str(dismissal.kind),
+                    dismissal.field,
+                    json.dumps(sources),
+                    str(dismissal.level),
+                    dismissal.reason,
+                    dismissal.note,
+                    created_at.isoformat(),
+                ),
+            )
+            self._db.commit()
+            row_id = cursor.lastrowid
+            if row_id is None:
+                raise RuntimeError(
+                    "SQLite returned no row id for the inserted dismissal"
+                )
+            return dismissal.model_copy(
+                update={
+                    "id": row_id,
+                    "sources": tuple(sources),
+                    "created_at": created_at,
+                }
+            )
+
+    def dismissals(self, kind: EntityKind | None = None) -> list[Dismissal]:
+        """Return the stored dismissals of ``kind`` (every kind by default), oldest first."""
+        query = (
+            "SELECT id, kind, field, sources, level, reason, note, created_at"
+            " FROM dismissals"
+        )
+        params: tuple[str, ...] = ()
+        if kind is not None:
+            query += " WHERE kind = ?"
+            params = (str(kind),)
+        with self._lock:
+            rows = list(self._db.execute(query + " ORDER BY id", params))
+        return [
+            Dismissal(
+                id=row_id,
+                kind=EntityKind(entity_kind),
+                field=field,
+                sources=tuple(json.loads(sources)),
+                level=ConflictLevel(level),
+                reason=reason,
+                note=note,
+                created_at=datetime.fromisoformat(created_at),
+            )
+            for row_id, entity_kind, field, sources, level, reason, note, created_at in rows
+        ]
+
+    def remove_dismissal(self, dismissal_id: int) -> bool:
+        """Delete the dismissal with id ``dismissal_id``; ``False`` when there is none."""
+        with self._lock:
+            cursor = self._db.execute(
+                "DELETE FROM dismissals WHERE id = ?", (dismissal_id,)
+            )
+            self._db.commit()
+        return cursor.rowcount > 0
+
+    def add_pin(self, pin: Pin) -> Pin:
+        """Store one pin, replacing any pin for the same entity and field.
+
+        Returns the pin with its row id and creation time.
+        """
+        with self._lock:
+            created_at = pin.created_at or datetime.now(UTC)
+            self._db.execute(
+                "DELETE FROM pins WHERE canonical_id = ? AND field = ?",
+                (pin.canonical_id, pin.field),
+            )
+            cursor = self._db.execute(
+                "INSERT INTO pins (kind, canonical_id, field, source, value, note, created_at)"
+                " VALUES (?, ?, ?, ?, ?, ?, ?)",
+                (
+                    str(pin.kind),
+                    pin.canonical_id,
+                    pin.field,
+                    pin.source,
+                    None if pin.source is not None else json.dumps(pin.value),
+                    pin.note,
+                    created_at.isoformat(),
+                ),
+            )
+            self._db.commit()
+            row_id = cursor.lastrowid
+            if row_id is None:
+                raise RuntimeError("SQLite returned no row id for the inserted pin")
+            return pin.model_copy(update={"id": row_id, "created_at": created_at})
+
+    def pins(
+        self,
+        *,
+        kind: EntityKind | None = None,
+        canonical_id: str | None = None,
+    ) -> list[Pin]:
+        """Return the stored pins, oldest first, filtered by kind or entity."""
+        conds = ["TRUE"]
+        params: list[str] = []
+        if kind is not None:
+            conds.append("kind = ?")
+            params.append(str(kind))
+        if canonical_id is not None:
+            conds.append("canonical_id = ?")
+            params.append(canonical_id)
+        with self._lock:
+            rows = list(
+                self._db.execute(
+                    "SELECT id, kind, canonical_id, field, source, value, note, created_at"
+                    f" FROM pins WHERE {' AND '.join(conds)} ORDER BY id",
+                    params,
+                )
+            )
+        return [
+            Pin(
+                id=row_id,
+                kind=EntityKind(entity_kind),
+                canonical_id=entity_id,
+                field=field,
+                source=source,
+                value=None if source is not None else json.loads(value),
+                note=note,
+                created_at=datetime.fromisoformat(created_at),
+            )
+            for row_id, entity_kind, entity_id, field, source, value, note, created_at in rows
+        ]
+
+    def remove_pin(self, pin_id: int) -> bool:
+        """Delete the pin with id ``pin_id``; ``False`` when there is none."""
+        with self._lock:
+            cursor = self._db.execute("DELETE FROM pins WHERE id = ?", (pin_id,))
+            self._db.commit()
+        return cursor.rowcount > 0
 
 
 __all__ = ["ResponseMeta", "StoredAsk", "Store"]

@@ -263,7 +263,57 @@ policy = FusionPolicy(
 ## Export citations
 
 `to_bibtex(work)` returns one BibTeX entry and `to_csl_json(work)` one
-CSL-JSON item. Both drop provenance, funding, and conflicts.
+CSL-JSON item. Both drop provenance, funding, and conflicts. The `_many`
+variants join them for a list of works, and `to_skg_if(entities)` writes any
+mix of entity kinds as one RDA SKG-IF JSON-LD document, with each entity's
+canonical id as its `local_identifier`.
+
+## Curate the fused data
+
+Fusion gets two things wrong that only a person can judge: it reports
+disagreements a person has already triaged, and it cannot know when one
+source's value is simply the right one. Curated state lives in the
+`Store`, so it survives re-fusion and runs:
+
+```python
+from bibliocanon import Dismissal, EntityKind, Pin, Store
+
+with Store("canon.sqlite") as store:
+    store.add_dismissal(
+        Dismissal(
+            kind=EntityKind.WORK,
+            field="title",
+            sources=("crossref", "openalex"),
+            level="conflict",
+            reason="known_difference",
+        )
+    )
+    store.add_pin(
+        Pin(
+            kind=EntityKind.WORK,
+            canonical_id=work.canonical_id,
+            field="title",
+            source="openalex",
+            note="OpenAlex has the corrected title",
+        )
+    )
+```
+
+A dismissal names a field, the source pair it is between (empty for any
+pair), and a level: dismissing a conflict also covers minor disagreements of
+the same field. `discrepancies(entities, dismissals=...)` drops the matching
+items; `store.dismissals()` lists what is stored. A pin sets one field of one
+entity to one source's value, or to an explicit value. `store.fuse()` applies
+the stored pins after fusion; pass `curated=False` to see the raw fusion.
+Every pinned field's provenance carries `pinned=True` and the chosen source
+(`["curator"]` for explicit values), so reports can show what a person set.
+
+`store.what_if(policy, kind)` answers "what would another policy change?" It
+fuses the stored records with the default policy and with `policy`, both with
+pins applied, and returns one `FusionChange` per changed field with the
+before and after values and their sources. `FusionPolicy.to_json()` and
+`FusionPolicy.from_json()` carry a policy through JSON, which is what the
+dashboard's what-if form sends.
 
 ## Fuse records you fetched yourself
 

@@ -416,6 +416,34 @@ class FusionPolicy:
         order = self.order(kind, name)
         return order.index(source) if source in order else len(order)
 
+    @classmethod
+    def from_json(cls, data: dict[str, Any]) -> FusionPolicy:
+        """Build a policy from the JSON :meth:`to_json` returns.
+
+        Missing keys fall back to the defaults: empty ``kinds`` and ``fields``
+        maps, and no comparison-only or license-restricted sources.
+        """
+        return cls(
+            kinds={
+                EntityKind(kind): tuple(sources)
+                for kind, sources in data.get("kinds", {}).items()
+            },
+            fields={
+                key: tuple(sources) for key, sources in data.get("fields", {}).items()
+            },
+            comparison_only=frozenset(data.get("comparison_only", ())),
+            allowed_licenses=frozenset(data.get("allowed_licenses", ())),
+        )
+
+    def to_json(self) -> dict[str, Any]:
+        """Return the policy as JSON, with every source order a list."""
+        return {
+            "kinds": {str(kind): list(sources) for kind, sources in self.kinds.items()},
+            "fields": {key: list(sources) for key, sources in self.fields.items()},
+            "comparison_only": sorted(self.comparison_only),
+            "allowed_licenses": sorted(self.allowed_licenses),
+        }
+
 
 __all__ = [
     "ANY_TRUE",

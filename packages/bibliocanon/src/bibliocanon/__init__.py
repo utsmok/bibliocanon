@@ -13,6 +13,15 @@ of any kind.
 """
 
 from .canon import Canon, pid_for
+from .curation import (
+    Dismissal,
+    DismissReason,
+    FusionChange,
+    Pin,
+    apply_pins,
+    compare_fusions,
+    dismissed_by,
+)
 from .discrepancies import (
     CORRECTIONS,
     Agreement,
@@ -23,7 +32,14 @@ from .discrepancies import (
     to_csv,
     to_markdown,
 )
-from .export import to_bibtex, to_csl_json
+from .export import (
+    SKG_IF_CONTEXT,
+    to_bibtex,
+    to_bibtex_many,
+    to_csl_json,
+    to_csl_json_many,
+    to_skg_if,
+)
 from .fusion import RuleInfo, explain, explain_all, fuse, fuse_cluster
 from .identity import Cluster, JoinEdge, canonical_id, cluster, join_evidence
 from .model import (
@@ -99,12 +115,15 @@ __all__ = [
     "ConflictLevel",
     "Correction",
     "Discrepancy",
+    "DismissReason",
+    "Dismissal",
     "DuplicateCandidate",
     "EntityKind",
     "Facts",
     "FieldProvenance",
     "Funder",
     "Funding",
+    "FusionChange",
     "FusionPolicy",
     "IdentityConflict",
     "InstitutionSummary",
@@ -125,6 +144,7 @@ __all__ = [
     "PersonFacts",
     "PersonRef",
     "Pid",
+    "Pin",
     "Project",
     "ProjectFacts",
     "Resolution",
@@ -147,10 +167,13 @@ __all__ = [
     "WorkRef",
     "WorkType",
     "agreement",
+    "apply_pins",
     "award_pid",
     "canonical_id",
     "cluster",
+    "compare_fusions",
     "discrepancies",
+    "dismissed_by",
     "explain",
     "explain_all",
     "fuse",
@@ -158,7 +181,10 @@ __all__ = [
     "join_evidence",
     "pid_for",
     "to_bibtex",
+    "to_bibtex_many",
     "to_csl_json",
+    "to_csl_json_many",
     "to_csv",
     "to_markdown",
+    "to_skg_if",
 ]

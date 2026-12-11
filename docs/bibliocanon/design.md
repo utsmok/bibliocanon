@@ -612,7 +612,32 @@ request.
 
 `to_csl_json(work)` and `to_bibtex(work)` write the two citation formats from
 a fused `Work`. Both are lossy by design: they drop provenance, funding, and
-conflicts.
+conflicts. The `_many` variants cover a list of works. `to_skg_if(entities)`
+writes any mix of entity kinds as one RDA SKG-IF JSON-LD document: works
+become research products, persons and organisations agents, venues venues,
+and projects grants, with the field names the SKG-IF interoperability
+framework defines and only the fields bibliocanon has. Each object's
+`local_identifier` is its canonical id, and cross-references (authors,
+affiliations, funders) use `urn:biblio:...` strings built from the same ids,
+so an object references the exported object of its kind when the graph
+carries it. A referenced person without an ORCID gets a name-derived
+identifier, which is stable across exports but not guaranteed unique.
+
+## Curation
+
+Disagreement triage and per-field fixes live in the store, not in the fused
+data, so re-fusion under any policy keeps them. A dismissal states a class
+(kind, field, source pair, level), and `dismissed_by` matches a discrepancy
+when the field is the same, the sources are exactly the pair that disagree,
+and the level is covered: a conflict dismissal covers minor items too,
+because a curator who accepts a known difference does not want it reported
+at either strength. Pins are applied after fusion, at read time, for two
+reasons: the stored run results stay untouched evidence, and a policy change
+re-fuses from records, which would otherwise drop the fix. A pin's
+provenance keeps the other sources' values, so the comparison a curator
+based the decision on is still visible. `what_if` compares two curated
+fusions rather than raw ones, so its changes are what the policy alone would
+alter.
 
 ## First run results
 

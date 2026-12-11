@@ -20,6 +20,7 @@ from typing import Any
 
 from pydantic import BaseModel, TypeAdapter
 
+from .curation import Dismissal, dismissed_by
 from .fusion import rules_of
 from .model import Canonical, ConflictLevel, EntityKind, Strategy, dump
 from .record import KINDS
@@ -144,6 +145,7 @@ def discrepancies(
     include_minor: bool = False,
     fields: Iterable[str] | None = None,
     sources: Iterable[str] | None = None,
+    dismissals: Iterable[Dismissal] = (),
 ) -> list[Discrepancy]:
     """List the disagreements in ``entities``.
 
@@ -154,6 +156,8 @@ def discrepancies(
             duplicates.
         fields: Only these fields (``title``, ``identity.orcid``, ...).
         sources: Only disagreements in which one of these sources dissents.
+        dismissals: Disagreement classes a curator has dismissed; matching
+            items are dropped (:func:`~bibliocanon.curation.dismissed_by`).
     """
     wanted_fields = set(fields) if fields is not None else None
     wanted_sources = set(sources) if sources is not None else None
@@ -164,9 +168,10 @@ def discrepancies(
             entity, include_minor=include_minor, fields=wanted_fields
         )
     ]
+    kept = [item for item in found if dismissed_by(item, dismissals) is None]
     if wanted_sources is None:
-        return found
-    return [item for item in found if wanted_sources & set(item.dissent)]
+        return kept
+    return [item for item in kept if wanted_sources & set(item.dissent)]
 
 
 class Agreement(BaseModel):
