@@ -89,14 +89,14 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "bibliofabric", specifier = ">=0.16.0" },
+    { name = "bibliofabric", specifier = ">=0.17.0" },
     { name = "httpx", specifier = ">=0.27.0" },
     { name = "pydantic", specifier = ">=2.9.0" },
 ]
 
 [[package]]
 name = "bibliofabric"
-version = "0.16.0"
+version = "0.17.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "httpx" },
@@ -104,9 +104,9 @@ dependencies = [
     { name = "pydantic-settings" },
     { name = "tenacity" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/37/e1/fbd70b04b2d7175ea53f025d3266d712701443a1b6ef7cf1ce25428e558f/bibliofabric-0.16.0.tar.gz", hash = "sha256:2b3feb525a48946266bf7e696dd9276e2506b6ca2887e856fc2b130268c302ba", size = 1009492, upload-time = "2026-12-11T17:00:34.09Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e5/a3/408d0cbc0abe225bd4246517fc13c8cdfaf7a779271802a8cfacc3118225/bibliofabric-0.17.0.tar.gz", hash = "sha256:0d4f52ca12af3bf4e2baabf98005e52b7b8d0798d343ac63a09266c616e154cc", size = 1017363, upload-time = "2026-12-11T20:57:51.597Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ed/db/d67aaf279942696e79d660da628d06c16c9f0d3c8ecd1a0e084d8d5eb1d9/bibliofabric-0.16.0-py3-none-any.whl", hash = "sha256:531c85080c36c39905ba8991d999a44415f11ecabd2f459388caf2d80295d249", size = 1554990, upload-time = "2026-12-11T17:00:32.319Z" },
+    { url = "https://files.pythonhosted.org/packages/9c/f7/a24fbc0ea135d17cf7f20cb97e1b0643daf7062f35f02f7934e98f3fbfbf/bibliofabric-0.17.0-py3-none-any.whl", hash = "sha256:d8bef60377960a5e1e4c881c2417873cfe9b901c4df360ca9449cc35e5c7ed90", size = 1563382, upload-time = "2026-12-11T20:57:50.066Z" },
 ]
 
 [[package]]
@@ -124,7 +124,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "bibliocanon", editable = "packages/bibliocanon" },
-    { name = "bibliofabric", specifier = ">=0.16.0" },
+    { name = "bibliofabric", specifier = ">=0.17.0" },
     { name = "duckdb", specifier = ">=2.0.0" },
     { name = "fastapi", specifier = ">=0.167.0" },
     { name = "uvicorn", specifier = ">=0.56.0" },
