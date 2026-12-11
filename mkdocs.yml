@@ -34,4 +34,7 @@ nav:
   - Overview: bibliocanon/index.md
   - Design: bibliocanon/design.md
   - API reference: bibliocanon/reference.md
-  - Roadmap: roadmap/canonical-fusion.md
+  - Roadmap:
+      - Canonical entity fusion architecture: roadmap/canonical-fusion.md
+      - Deferred work: roadmap/deferred.md
+      - Venue model trial against journal-browser data: roadmap/venue-eval-journal-browser.md
