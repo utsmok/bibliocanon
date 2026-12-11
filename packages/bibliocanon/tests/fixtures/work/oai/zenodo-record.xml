@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd">
+  <responseDate>2026-12-11T10:43:14Z</responseDate>
+  <request verb="ListRecords" metadataPrefix="oai_dc">https://zenodo.org/oai2d</request>
+  <ListRecords>
+<record>
+      <header>
+        <identifier>oai:zenodo.org:11187634</identifier>
+        <datestamp>2025-01-25T14:01:17Z</datestamp>
+        <setSpec>openaire_data</setSpec>
+      </header>
+      <metadata>
+        <oai_dc:dc xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">
+          <dc:creator>Girgin, Serkan</dc:creator>
+          <dc:creator>Cattaneo, Andrea</dc:creator>
+          <dc:creator>de By, Rolf A.</dc:creator>
+          <dc:creator>McMenomy, Theresa</dc:creator>
+          <dc:creator>Nelson, Andy</dc:creator>
+          <dc:creator>Vaz, Sara</dc:creator>
+          <dc:date>2024-05-15</dc:date>
+          <dc:description>&amp;lt;p&amp;gt;Urban centres are pivotal in shaping societies, yet a systematic global analysis of how countries are organized around multiple urban centres is lacking. We enhance understanding by delineating city-regions worldwide, classifying over 30,000 urban centres into four tiers-town, small, intermediate, and large city-based on population size and mapping their catchment areas based on travel time, differentiating between primary and secondary city-regions. Employing a 3-hour travel time cutoff, we identify 1,403 primary city-regions, increasing to 4,210 with a 1-hour cutoff, more indicative of commuting times. Our findings reveal significant interconnectedness among urban centres and with their surrounding areas, with 3.2 billion people having physical access to multiple tiers within an hour, and 4.7 billion within three hours. Notably, among people living in or closest to towns or small cities, twice as many have easier access to intermediate than to large cities, underscoring intermediate cities' crucial role in connecting surrounding populations. This systematic identification of city-regions globally, uncovers diverse organisational patterns across urban tiers, influenced by geography, level of development and infrastructure, offering a valuable spatial dataset for regional planning, economic development, and resource management.&amp;lt;/p&amp;gt;</dc:description>
+          <dc:description>&amp;lt;p&amp;gt;City-region CSV files are added.&amp;lt;/p&amp;gt;</dc:description>
+          <dc:identifier>https://doi.org/10.5281/zenodo.11187634</dc:identifier>
+          <dc:identifier>oai:zenodo.org:11187634</dc:identifier>
+          <dc:language>eng</dc:language>
+          <dc:publisher>Zenodo</dc:publisher>
+          <dc:relation>https://doi.org/10.5281/zenodo.10473109</dc:relation>
+          <dc:rights>info:eu-repo/semantics/openAccess</dc:rights>
+          <dc:rights>Creative Commons Attribution 4.0 International</dc:rights>
+          <dc:rights>https://creativecommons.org/licenses/by/4.0/legalcode</dc:rights>
+          <dc:subject>Geographic information systems</dc:subject>
+          <dc:subject>Urban studies</dc:subject>
+          <dc:title>Worldwide Delineation of Multi-Tier City-Regions</dc:title>
+          <dc:type>info:eu-repo/semantics/other</dc:type>
+        </oai_dc:dc>
+      </metadata>
+    </record>
+  </ListRecords>
+</OAI-PMH>

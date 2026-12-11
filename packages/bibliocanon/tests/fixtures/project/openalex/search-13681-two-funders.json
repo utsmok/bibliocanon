@@ -1,0 +1,165 @@
+{
+ "results": [
+  {
+   "alternate_funder_award_ids": [],
+   "amount": 41180.0,
+   "amount_usd": 42549.06,
+   "amount_usd_basis": "daily_rate",
+   "amounts_by_year": [],
+   "co_lead_investigator": null,
+   "created_date": "2026-07-13T04:25:58.000Z",
+   "currency": "CAD",
+   "display_name": "Public memory in a networked society:  archival strategies for independent media in Canada",
+   "doi": null,
+   "end_date": null,
+   "end_year": null,
+   "funded_outputs": [],
+   "funded_outputs_count": 0,
+   "funder": {
+    "display_name": "Social Sciences and Humanities Research Council of Canada",
+    "doi": "https://doi.org/10.13039/501100000155",
+    "id": "https://openalex.org/F4320334617",
+    "ror": "https://ror.org/04j5jqy92"
+   },
+   "funder_award_id": "13681",
+   "funder_scheme": "Insight Development Grant",
+   "funding_type": "research",
+   "id": "https://openalex.org/G223652008",
+   "institution_awarded": [
+    {
+     "country_code": "CA",
+     "display_name": "Carleton University",
+     "id": "https://openalex.org/I67031392",
+     "lineage": [
+      "https://openalex.org/I67031392"
+     ],
+     "ror": "https://ror.org/02qtvee93",
+     "type": "education"
+    }
+   ],
+   "investigators": null,
+   "keywords": [
+    {
+     "display_name": "public memory",
+     "id": "https://openalex.org/keywords/public-memory",
+     "score": 0.999
+    },
+    {
+     "display_name": "independent media",
+     "id": "https://openalex.org/keywords/independent-media",
+     "score": 0.694
+    },
+    {
+     "display_name": "archival strategies",
+     "id": "https://openalex.org/keywords/archival-strategies",
+     "score": 0.933
+    },
+    {
+     "display_name": "network society",
+     "id": "https://openalex.org/keywords/network-society",
+     "score": 0.892
+    },
+    {
+     "display_name": "digital archiving",
+     "id": "https://openalex.org/keywords/digital-archiving",
+     "score": 0.586
+    },
+    {
+     "display_name": "media archives",
+     "id": "https://openalex.org/keywords/media-archives",
+     "score": 0.619
+    }
+   ],
+   "landing_page_url": "https://open.canada.ca/data/en/dataset/b4e2b302-9bc6-4b33-b880-6496f8cef0f1",
+   "lead_investigator": {
+    "affiliation": {
+     "country": "Canada",
+     "ids": null,
+     "name": "Carleton University"
+    },
+    "author": {
+     "display_name": "Kirsten Kozolanka",
+     "id": "https://openalex.org/A5002476772",
+     "orcid": null
+    },
+    "family_name": "Kozolanka",
+    "given_name": "Kirsten A.",
+    "institutions": [
+     {
+      "country_code": "CA",
+      "display_name": "Carleton University",
+      "id": "https://openalex.org/I67031392",
+      "lineage": [
+       "https://openalex.org/I67031392"
+      ],
+      "ror": "https://ror.org/02qtvee93",
+      "type": "education"
+     }
+    ],
+    "orcid": null,
+    "role_start": null
+   },
+   "provenance": "sshrc_opendata",
+   "recipient_countries": [],
+   "recipient_regions": [],
+   "recipients": [],
+   "start_date": "2011-04-01",
+   "start_year": 2011,
+   "sub_awards_count": 0,
+   "updated_date": "2026-11-18T03:00:59.000Z",
+   "works_api_url": "https://api.openalex.org/works?filter=awards.id:G223652008"
+  },
+  {
+   "alternate_funder_award_ids": [],
+   "amount": null,
+   "amount_usd": null,
+   "amount_usd_basis": null,
+   "amounts_by_year": [],
+   "co_lead_investigator": null,
+   "created_date": "2026-08-06T20:28:07.000Z",
+   "currency": null,
+   "display_name": null,
+   "doi": null,
+   "end_date": null,
+   "end_year": null,
+   "funded_outputs": [
+    "https://openalex.org/W2613857401",
+    "https://openalex.org/W2793809429",
+    "https://openalex.org/W2904532826",
+    "https://openalex.org/W2910919555",
+    "https://openalex.org/W2966497203",
+    "https://openalex.org/W3004536438",
+    "https://openalex.org/W3005437667",
+    "https://openalex.org/W3034035236",
+    "https://openalex.org/W3036165613",
+    "https://openalex.org/W3041504606",
+    "https://openalex.org/W3093515760"
+   ],
+   "funded_outputs_count": 11,
+   "funder": {
+    "display_name": "Nederlandse Organisatie voor Wetenschappelijk Onderzoek",
+    "doi": "https://doi.org/10.13039/501100003246",
+    "id": "https://openalex.org/F4320321800",
+    "ror": "https://ror.org/04jsz6e67"
+   },
+   "funder_award_id": "13681",
+   "funder_scheme": null,
+   "funding_type": null,
+   "id": "https://openalex.org/G2670971821",
+   "institution_awarded": [],
+   "investigators": null,
+   "keywords": [],
+   "landing_page_url": null,
+   "lead_investigator": null,
+   "provenance": "europepmc_work_funders",
+   "recipient_countries": [],
+   "recipient_regions": [],
+   "recipients": [],
+   "start_date": null,
+   "start_year": null,
+   "sub_awards_count": 0,
+   "updated_date": "2026-12-09T00:01:01.000Z",
+   "works_api_url": "https://api.openalex.org/works?filter=awards.id:G2670971821"
+  }
+ ]
+}

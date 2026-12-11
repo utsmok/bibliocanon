@@ -1,0 +1,207 @@
+{
+ "results": [
+  {
+   "amount": 799446.25,
+   "amount_usd": 898097.92,
+   "amount_usd_basis": "daily_rate",
+   "amounts_by_year": [],
+   "co_lead_investigator": null,
+   "created_date": "2026-07-13T04:29:53.000Z",
+   "currency": "EUR",
+   "description": "Research and Innovation (R&I) in Concentrating Solar Thermal (CST) technologies promises global impacts through new and sustainable solutions to societal challenges. CST technologies include 1) Solar Thermal Electricity (STE/CSP), 2) Solar Heat for Industrial Processes (SHIP), 3) Solar Fuels, and 4) Clean and Fresh Water. Europe is currently a global technology leader in CST, and SolarTwins is designed to strengthen this leadership position. The Goal of SolarTwins is to Step-Up the Scientific Excellence and Innovation Capacity of the Promising Institution METU-GÜNAM's CST research laboratory through Twinning with the Leading Institutions PSA-CIEMAT and DLR. SolarTwins builds on several EU CST R&I networks and activities in which all 3 institutions are participating including EU-SOLARIS, EERA-JP-CSP, and SFERA-III. SolarTwins contains 3 Twinning Work Packages (WPs 1-3). WP1 contains cross-cutting activities including Joint Kick-Off Activities targeting stakeholders and External Training to strengthen local, regional and national R&I capacities. WP2 is dedicated to ESRs and contains 2 summer schools at METU taught be experts from PSA-CIEMAT and DLR, and exchange of METU ESRs to PSA-CIEMAT and DLR for training and research mentoring. WP3 is dedicated to developing joint research lines between METU-GÜNAM and each of PSA-CIEMAT and DLR. WP3 includes activities for METU-GÜNAM personnel at each of PSA-CIEMAT and DLR to formulate joint research lines, and METU-GÜNAM staff exchange to each of PSA-CIEMAT and DLR to develop joint research proposals. WP4 is dedicated to maximising the Impacts of SolarTwins and includes Exploitation, Dissemination, and Communication tasks, and a Final Conference. WP5 is dedicated to project management. SolarTwins is specifically formulated to lead to Joint Research Proposals that target large joint funding opportunities to increase competitive research funds to all partners, and result in more effective use of public research funds.",
+   "display_name": "Solar Twinning to Create Solar Research Twins",
+   "doi": "https://doi.org/10.3030/856619",
+   "end_date": "2023-06-30",
+   "end_year": 2023,
+   "funded_outputs": [
+    "https://openalex.org/W3022996599",
+    "https://openalex.org/W3214973887",
+    "https://openalex.org/W4226074588",
+    "https://openalex.org/W4226135304",
+    "https://openalex.org/W4298007794",
+    "https://openalex.org/W4386581534",
+    "https://openalex.org/W4386581543",
+    "https://openalex.org/W4386582049",
+    "https://openalex.org/W4386582137",
+    "https://openalex.org/W4390054740",
+    "https://openalex.org/W4391262629",
+    "https://openalex.org/W4399213685",
+    "https://openalex.org/W4403016096",
+    "https://openalex.org/W4413796966",
+    "https://openalex.org/W6894088760",
+    "https://openalex.org/W6894187556",
+    "https://openalex.org/W6912954330",
+    "https://openalex.org/W6912961976",
+    "https://openalex.org/W6913060406",
+    "https://openalex.org/W6931493530",
+    "https://openalex.org/W6931796835",
+    "https://openalex.org/W6949999054",
+    "https://openalex.org/W6950292092",
+    "https://openalex.org/W6950454365",
+    "https://openalex.org/W6950633513",
+    "https://openalex.org/W6950843294",
+    "https://openalex.org/W6968666210",
+    "https://openalex.org/W6969114360",
+    "https://openalex.org/W6969659702",
+    "https://openalex.org/W7110548744",
+    "https://openalex.org/W7110629310",
+    "https://openalex.org/W7110686337",
+    "https://openalex.org/W7169606194",
+    "https://openalex.org/W7244943775",
+    "https://openalex.org/W7245416785",
+    "https://openalex.org/W7245437749",
+    "https://openalex.org/W7245647753",
+    "https://openalex.org/W7245682525",
+    "https://openalex.org/W7245916793",
+    "https://openalex.org/W7245947133",
+    "https://openalex.org/W7246009379"
+   ],
+   "funded_outputs_count": 41,
+   "funder": {
+    "display_name": "European Commission",
+    "doi": "https://doi.org/10.13039/501100000780",
+    "id": "https://openalex.org/F4320320300",
+    "ror": "https://ror.org/00k4n6c32"
+   },
+   "funder_award_id": "856619",
+   "funder_scheme": "H2020 - CSA",
+   "funding_type": "grant",
+   "id": "https://openalex.org/G7931441141",
+   "institution_awarded": [
+    {
+     "country_code": "TR",
+     "display_name": "Middle East Technical University",
+     "id": "https://openalex.org/I201799495",
+     "lineage": [
+      "https://openalex.org/I201799495"
+     ],
+     "ror": "https://ror.org/014weej12",
+     "type": "education"
+    }
+   ],
+   "investigators": null,
+   "keywords": [
+    {
+     "display_name": "concentrated solar thermal",
+     "id": "https://openalex.org/keywords/concentrating-solar-thermal-power",
+     "score": 0.764
+    },
+    {
+     "display_name": "research capacity building",
+     "id": "https://openalex.org/keywords/research-capacity-building",
+     "score": 0.675
+    },
+    {
+     "display_name": "concentrated solar power",
+     "id": "https://openalex.org/keywords/concentrated-solar-power",
+     "score": 0.708
+    },
+    {
+     "display_name": "solar fuels",
+     "id": "https://openalex.org/keywords/solar-fuels",
+     "score": 0.999
+    },
+    {
+     "display_name": "clean water production",
+     "id": "https://openalex.org/keywords/clean-water-production",
+     "score": 0.605
+    },
+    {
+     "display_name": "personnel exchange",
+     "id": "https://openalex.org/keywords/staff-exchange",
+     "score": 0.554
+    }
+   ],
+   "landing_page_url": "https://cordis.europa.eu/project/id/856619",
+   "lead_investigator": {
+    "affiliation": {
+     "country": "TR",
+     "ids": null,
+     "name": "MIDDLE EAST TECHNICAL UNIVERSITY"
+    },
+    "author": null,
+    "family_name": null,
+    "given_name": null,
+    "institutions": [
+     {
+      "country_code": "TR",
+      "display_name": "Middle East Technical University",
+      "id": "https://openalex.org/I201799495",
+      "lineage": [
+       "https://openalex.org/I201799495"
+      ],
+      "ror": "https://ror.org/014weej12",
+      "type": "education"
+     }
+    ],
+    "orcid": null,
+    "role_start": null
+   },
+   "provenance": "cordis",
+   "recipient_countries": [
+    {
+     "amount_usd": 448959.15,
+     "basis": "organisation_location",
+     "country_code": "TR",
+     "share": 0.4999
+    },
+    {
+     "amount_usd": 224614.29,
+     "basis": "organisation_location",
+     "country_code": "ES",
+     "share": 0.2501
+    },
+    {
+     "amount_usd": 224524.48,
+     "basis": "organisation_location",
+     "country_code": "DE",
+     "share": 0.25
+    }
+   ],
+   "recipient_regions": [],
+   "recipients": [
+    {
+     "asserted_by": "funder",
+     "basis": "affiliation_matcher",
+     "country_code": "TR",
+     "display_name": "Middle East Technical University",
+     "id": "https://openalex.org/I201799495",
+     "roles": [
+      "lead"
+     ],
+     "ror": "https://ror.org/014weej12",
+     "share": null
+    },
+    {
+     "asserted_by": "funder",
+     "basis": "affiliation_matcher",
+     "country_code": "DE",
+     "display_name": "Deutsches Zentrum für Luft- und Raumfahrt e. V. (DLR)",
+     "id": "https://openalex.org/I2898391981",
+     "roles": [
+      "partner"
+     ],
+     "ror": "https://ror.org/04bwf3e34",
+     "share": null
+    },
+    {
+     "asserted_by": "funder",
+     "basis": "affiliation_matcher",
+     "country_code": "ES",
+     "display_name": "Centro de Investigaciones Energéticas, Medioambientales y Tecnológicas",
+     "id": "https://openalex.org/I4210165411",
+     "roles": [
+      "partner"
+     ],
+     "ror": "https://ror.org/05xx77y52",
+     "share": null
+    }
+   ],
+   "start_date": "2020-01-01",
+   "start_year": 2020,
+   "sub_awards_count": 0,
+   "updated_date": "2026-12-10T00:01:01.000Z",
+   "works_api_url": "https://api.openalex.org/works?filter=awards.id:G7931441141"
+  }
+ ]
+}

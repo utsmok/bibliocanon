@@ -1,0 +1,116 @@
+"""Fetch-layer tests: request shapes, batching, and the 404-is-no-answer rule."""
+
+import json
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from bibliocanon.model import Pid
+from bibliocanon.sources.venue import (
+    _fetch_crossref,
+    _fetch_doaj,
+    _fetch_issn,
+    _fetch_openalex,
+    _fetch_wikidata,
+)
+from bibliofabric.crossref import CrossrefClient, CrossrefSettings
+from bibliofabric.doaj import DoajClient, DoajSettings
+from bibliofabric.issn import IssnClient, IssnLRecord, IssnRecord, IssnSettings
+from bibliofabric.openalex import OpenAlexClient, OpenAlexSettings
+from bibliofabric.wikidata import WikidataClient, WikidataSettings
+
+FIXTURES = Path(__file__).parent.parent / "fixtures" / "venue"
+
+
+def load(kind: str, name: str) -> Any:
+    return json.loads((FIXTURES / kind / f"{name}.json").read_text())
+
+
+def settings(cls, **extra):
+    base = {
+        "_env_file": None,
+        "user_agent": None,
+        "max_requests_per_second": None,
+        "rate_limits": {},
+        "max_concurrency": 8,
+        "max_retries": 0,
+    }
+    return cls(**{**base, **extra})
+
+
+def pid(text: str) -> Pid:
+    built = Pid.of(*text.split(":", 1))
+    assert built is not None
+    return built
+
+
+async def test_issn_fetch_returns_record_and_cluster(httpx_mock) -> None:
+    payload = load("issn", "0028-0836")
+    httpx_mock.add_response(json=payload["record"])
+    httpx_mock.add_response(json=payload["issn_l"])
+    async with IssnClient(settings=settings(IssnSettings)) as client:
+        fetched = await _fetch_issn(client, [pid("issn:0028-0836")])
+    assert fetched.errors == {}
+    assert len(httpx_mock.get_requests()) == 2
+    pairs = fetched.found[pid("issn:0028-0836")]
+    assert len(pairs) == 1
+    assert pairs[0].record.issn == "0028-0836"
+    assert pairs[0].cluster is not None
+
+
+async def test_crossref_404_is_no_answer_not_a_crash(httpx_mock) -> None:
+    httpx_mock.add_response(status_code=404)
+    async with CrossrefClient(settings=settings(CrossrefSettings)) as client:
+        fetched = await _fetch_crossref(client, [pid("issn:2331-8422")])
+    assert fetched.found == {}
+    assert fetched.errors == {}
+
+
+async def test_doaj_fetch_returns_the_journal(httpx_mock) -> None:
+    journal = load("doaj", "2041-1723")
+    httpx_mock.add_response(json={"results": [journal]})
+    async with DoajClient(settings=settings(DoajSettings)) as client:
+        fetched = await _fetch_doaj(client, [pid("issn:2041-1723")])
+    assert fetched.errors == {}
+    models = fetched.found[pid("issn:2041-1723")]
+    assert models[0].title == "Nature Communications"
+
+
+async def test_openalex_fetch_batches_sources_and_hosts(httpx_mock) -> None:
+    payload = load("openalex", "1476-4687")
+    httpx_mock.add_response(json={"results": [payload["source"]]})
+    httpx_mock.add_response(json={"results": [payload["host"]]})
+    async with OpenAlexClient(
+        settings=settings(OpenAlexSettings, api_key=None)
+    ) as client:
+        fetched = await _fetch_openalex(client, [pid("issn:1476-4687")])
+    assert fetched.errors == {}
+    pair = fetched.found[pid("issn:1476-4687")][0]
+    assert pair.source.display_name == "Nature"
+    assert pair.host is not None and pair.host.ror == "03dsk4d59"
+    paths = [str(request.url.path) for request in httpx_mock.get_requests()]
+    assert paths == ["/sources", "/publishers"]
+
+
+async def test_wikidata_fetch_keys_rows_by_issn(httpx_mock) -> None:
+    rows = load("wikidata", "0003-9276") + load("wikidata", "0302-8933")
+    httpx_mock.add_response(
+        json={"head": {"vars": ["issn"]}, "results": {"bindings": rows}}
+    )
+    async with WikidataClient(settings=settings(WikidataSettings)) as client:
+        fetched = await _fetch_wikidata(
+            client, [pid("issn:0003-9276"), pid("issn:0302-8933")]
+        )
+    assert fetched.errors == {}
+    assert len(fetched.found) == 2
+    assert len(fetched.found[pid("issn:0003-9276")]) == 1
+
+
+@pytest.mark.parametrize("name", ["0028-0836", "2041-1723", "0302-8933"])
+def test_fixtures_parse_as_models(name: str) -> None:
+    """Every captured fixture round-trips through the typed client model."""
+    payload = load("issn", name)
+    assert IssnRecord.model_validate(payload["record"]).issn == name
+    if payload["issn_l"] is not None:
+        assert IssnLRecord.model_validate(payload["issn_l"]).issn_l is not None

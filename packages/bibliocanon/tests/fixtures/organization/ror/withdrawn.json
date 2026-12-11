@@ -1,0 +1,82 @@
+{
+ "id": "https://ror.org/040ss6920",
+ "names": [
+  {
+   "lang": "en",
+   "types": [
+    "ror_display",
+    "label"
+   ],
+   "value": "Beaumont Hospital"
+  }
+ ],
+ "types": [
+  "healthcare"
+ ],
+ "status": "withdrawn",
+ "established": null,
+ "domains": [],
+ "links": [
+  {
+   "type": "website",
+   "value": "http://www.beaumonthospitals.com/"
+  }
+ ],
+ "locations": [
+  {
+   "geonames_id": 5007804,
+   "geonames_details": {
+    "continent_code": "NA",
+    "continent_name": "North America",
+    "country_code": "US",
+    "country_name": "United States",
+    "country_subdivision_code": "MI",
+    "country_subdivision_name": "Michigan",
+    "lat": 42.48948,
+    "lng": -83.14465,
+    "name": "Royal Oak"
+   }
+  }
+ ],
+ "external_ids": [
+  {
+   "type": "grid",
+   "all": [
+    "grid.427918.1"
+   ],
+   "preferred": "grid.427918.1"
+  }
+ ],
+ "relationships": [
+  {
+   "id": "https://ror.org/00t64mp36",
+   "label": "Beaumont Eye Institute",
+   "type": "child"
+  },
+  {
+   "id": "https://ror.org/05g2hd893",
+   "label": "Beaumont Health",
+   "type": "parent"
+  },
+  {
+   "id": "https://ror.org/01ythxj32",
+   "label": "Oakland University",
+   "type": "related"
+  },
+  {
+   "id": "https://ror.org/03artm726",
+   "label": "Beaumont Hospital, Royal Oak",
+   "type": "successor"
+  }
+ ],
+ "admin": {
+  "created": {
+   "date": "2018-11-14",
+   "schema_version": "1.0"
+  },
+  "last_modified": {
+   "date": "2024-12-11",
+   "schema_version": "2.1"
+  }
+ }
+}

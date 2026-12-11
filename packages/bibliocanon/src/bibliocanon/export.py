@@ -9,7 +9,8 @@ import re
 import unicodedata
 from typing import Any
 
-from .model import PartialDate, Work, WorkType
+from .model import PartialDate
+from .work import Work, WorkType
 
 _CSL_TYPES: dict[WorkType, str] = {
     WorkType.ARTICLE: "article-journal",

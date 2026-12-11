@@ -1,0 +1,123 @@
+{
+ "meta": {
+  "count": 1,
+  "db_response_time_ms": 19,
+  "page": 1,
+  "per_page": 25,
+  "groups_count": null,
+  "x_query": {
+   "oql": "get authors where ORCID is 0000-0002-2110-9086",
+   "x_new_oql": "get authors where ORCID is 0000-0002-2110-9086",
+   "oqo": {
+    "get_rows": "authors",
+    "filter_rows": [
+     {
+      "column_id": "orcid",
+      "value": "0000-0002-2110-9086"
+     }
+    ]
+   },
+   "url": "/authors?filter=orcid:0000-0002-2110-9086&per_page=25&page=1",
+   "order": "most works first",
+   "order_default": true
+  },
+  "cost_usd": 0.0001
+ },
+ "results": [
+  {
+   "id": "https://openalex.org/A5032918472",
+   "orcid": "https://orcid.org/0000-0002-2110-9086",
+   "observed_orcids": [
+    "https://orcid.org/0000-0002-2110-9086"
+   ],
+   "display_name": "Florian Schuberth",
+   "type": null,
+   "is_claimed": false,
+   "works_count": 86,
+   "cited_by_count": 7073,
+   "ids": {
+    "openalex": "https://openalex.org/A5032918472",
+    "orcid": "https://orcid.org/0000-0002-2110-9086",
+    "observed_orcids": [
+     "https://orcid.org/0000-0002-2110-9086"
+    ]
+   },
+   "affiliations": [
+    {
+     "institution": {
+      "id": "https://openalex.org/I25974101",
+      "ror": "https://ror.org/00fbnyb24",
+      "display_name": "University of Würzburg",
+      "country_code": "DE",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I25974101"
+      ]
+     },
+     "years": [
+      2017,
+      2016
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I83558840",
+      "ror": "https://ror.org/02xankh89",
+      "display_name": "Universidade Nova de Lisboa",
+      "country_code": "PT",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I83558840"
+      ]
+     },
+     "years": [
+      2022,
+      2019
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I94624287",
+      "ror": "https://ror.org/006hf6230",
+      "display_name": "University of Twente",
+      "country_code": "NL",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I94624287"
+      ]
+     },
+     "years": [
+      2026,
+      2025,
+      2024,
+      2023,
+      2022,
+      2021,
+      2020,
+      2019,
+      2018,
+      2016
+     ]
+    }
+   ],
+   "last_known_institutions": [
+    {
+     "id": "https://openalex.org/I94624287",
+     "ror": "https://ror.org/006hf6230",
+     "display_name": "University of Twente",
+     "country_code": "NL",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I94624287"
+     ]
+    }
+   ],
+   "display_name_alternatives": [
+    "Florian Schuberth",
+    "Schuberth, Florian"
+   ],
+   "awards_count": 3
+  }
+ ],
+ "group_by": []
+}

@@ -1,0 +1,34 @@
+[
+ {
+  "issn": {
+   "type": "literal",
+   "value": "2331-8422",
+   "xml_lang": null,
+   "datatype": null
+  },
+  "item": {
+   "type": "uri",
+   "value": "http://www.wikidata.org/entity/Q118398",
+   "xml_lang": null,
+   "datatype": null
+  },
+  "issnl": {
+   "type": "literal",
+   "value": "2331-8422",
+   "xml_lang": null,
+   "datatype": null
+  },
+  "cc": {
+   "type": "literal",
+   "value": "US",
+   "xml_lang": null,
+   "datatype": null
+  },
+  "itemLabel": {
+   "type": "literal",
+   "value": "arXiv",
+   "xml_lang": "en",
+   "datatype": null
+  }
+ }
+]

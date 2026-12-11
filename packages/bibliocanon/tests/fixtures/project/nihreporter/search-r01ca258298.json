@@ -1,0 +1,113 @@
+{
+ "meta": {
+  "limit": 10,
+  "offset": 0,
+  "properties": {
+   "URL": "https:/reporter.nih.gov/search/8USzZOopt0OC-BIGmHi_Og/projects"
+  },
+  "search_id": "8USzZOopt0OC-BIGmHi_Og",
+  "sort_field": null,
+  "sort_order": "ASC",
+  "sorted_by_relevance": true,
+  "total": 5
+ },
+ "results": [
+  {
+   "activity_code": "R01",
+   "agency_code": "NIH",
+   "agency_ic_admin": {
+    "abbreviation": "NCI",
+    "admin_funding_url": "",
+    "admin_org_id": "12500008",
+    "code": "CA",
+    "name": "National Cancer Institute"
+   },
+   "appl_id": 11261056,
+   "arra_funded": "N",
+   "award_amount": 632841,
+   "award_notice_date": "2026-01-15T00:00:00",
+   "award_type": "5",
+   "budget_end": "2027-01-31T00:00:00",
+   "budget_start": "2026-02-01T00:00:00",
+   "cfda_code": "93.394",
+   "cong_dist": "WA-07",
+   "contact_pi_name": "KINAHAN, PAUL E.",
+   "core_project_num": "R01CA258298",
+   "covid_response": null,
+   "date_added": "2026-02-07T17:04:09",
+   "direct_cost_amt": 512763,
+   "fiscal_year": 2026,
+   "funding_mechanism": "Non-SBIR/STTR",
+   "indirect_cost_amt": 120078,
+   "is_active": true,
+   "is_new": false,
+   "mechanism_code_dc": "RP",
+   "multiyear_award_flag": "N",
+   "opportunity_number": "PAR-20-155",
+   "organization": {
+    "city": null,
+    "country": null,
+    "dept_type": "RADIATION-DIAGNOSTIC/ONCOLOGY",
+    "external_org_id": 9087701,
+    "fips_country_code": null,
+    "org_city": "SEATTLE",
+    "org_country": "UNITED STATES",
+    "org_duns": [
+     "605799469"
+    ],
+    "org_fips": "US",
+    "org_ipf_code": "9087701",
+    "org_name": "UNIVERSITY OF WASHINGTON",
+    "org_state": "WA",
+    "org_state_name": null,
+    "org_ueis": [
+     "HD1WMN6945W6"
+    ],
+    "org_zipcode": "981959472",
+    "primary_duns": "605799469",
+    "primary_uei": "HD1WMN6945W6"
+   },
+   "organization_type": {
+    "code": "10",
+    "is_other": false,
+    "name": "SCHOOLS OF MEDICINE"
+   },
+   "principal_investigators": [
+    {
+     "first_name": "Paul",
+     "full_name": "Paul E. Kinahan",
+     "is_contact_pi": true,
+     "last_name": "Kinahan",
+     "middle_name": "E.",
+     "profile_id": 1972615,
+     "title": "PROFESSOR RADIOLOGY, VICE CHAIR RESEARCH"
+    }
+   ],
+   "program_officers": [
+    {
+     "first_name": "BERNARD",
+     "full_name": "BERNARD JOSEPH DARDZINSKI",
+     "last_name": "DARDZINSKI",
+     "middle_name": "JOSEPH"
+    }
+   ],
+   "project_detail_url": "https://reporter.nih.gov/project-details/11261056",
+   "project_end_date": "2027-01-31T00:00:00",
+   "project_num": "5R01CA258298-05",
+   "project_num_split": {
+    "activity_code": "R01",
+    "appl_type_code": "5",
+    "full_support_year": "05",
+    "ic_code": "CA",
+    "serial_num": "258298",
+    "suffix_code": "",
+    "support_year": "05"
+   },
+   "project_serial_num": "CA258298",
+   "project_start_date": "2022-02-25T00:00:00",
+   "project_title": "Characterizing, optimizing, and harmonizing cancer detection with PET imaging",
+   "spending_categories_desc": null,
+   "subproject_id": null
+  }
+ ]
+}

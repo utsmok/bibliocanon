@@ -1,0 +1,1160 @@
+{
+ "id": "https://openalex.org/I2800991832",
+ "display_name": "Dutch Research Council",
+ "ids": {
+  "openalex": "https://openalex.org/I2800991832",
+  "ror": "https://ror.org/04jsz6e67",
+  "grid": "grid.420488.2",
+  "mag": null,
+  "wikidata": "https://www.wikidata.org/wiki/Q129724",
+  "wikipedia": "https://en.wikipedia.org/wiki/Netherlands_Organisation_for_Scientific_Research"
+ },
+ "is_super_system": false,
+ "type": "government",
+ "associated_institutions": [
+  {
+   "id": "https://openalex.org/I4210089348",
+   "display_name": "Data Archiving and Networked Services (DANS)",
+   "country_code": "NL",
+   "ror": "https://ror.org/008pnp284",
+   "type": "facility",
+   "lineage": [],
+   "relationship": "child"
+  },
+  {
+   "id": "https://openalex.org/I4210095242",
+   "display_name": "Netherlands eScience Center",
+   "country_code": "NL",
+   "ror": "https://ror.org/00rbjv475",
+   "type": "nonprofit",
+   "lineage": [],
+   "relationship": "child"
+  },
+  {
+   "id": "https://openalex.org/I4210146080",
+   "display_name": "Taskforce for Applied Research",
+   "country_code": "NL",
+   "ror": "https://ror.org/03r6vqn56",
+   "type": "other",
+   "lineage": [],
+   "relationship": "child"
+  },
+  {
+   "id": "https://openalex.org/I4210167054",
+   "display_name": "Technology Foundation STW",
+   "country_code": "NL",
+   "ror": "https://ror.org/057tq3593",
+   "type": "other",
+   "lineage": [],
+   "relationship": "child"
+  },
+  {
+   "id": "https://openalex.org/I4388446365",
+   "display_name": "National Initiative for Education Research",
+   "country_code": "NL",
+   "ror": "https://ror.org/00yqqb480",
+   "type": "government",
+   "lineage": [],
+   "relationship": "child"
+  },
+  {
+   "id": "https://openalex.org/I4399657942",
+   "display_name": "Open Science NL",
+   "country_code": "NL",
+   "ror": "https://ror.org/01epydt92",
+   "type": "funder",
+   "lineage": [],
+   "relationship": "child"
+  },
+  {
+   "id": "https://openalex.org/I4405253346",
+   "display_name": "Science Europe",
+   "country_code": "BE",
+   "ror": "https://ror.org/00jrey675",
+   "type": "nonprofit",
+   "lineage": [],
+   "relationship": "related"
+  },
+  {
+   "id": "https://openalex.org/I4405262988",
+   "display_name": "NWO-I",
+   "country_code": "NL",
+   "ror": "https://ror.org/010e01376",
+   "type": "other",
+   "lineage": [],
+   "relationship": "child"
+  },
+  {
+   "id": "https://openalex.org/I4405289036",
+   "display_name": "Thematic Digital Competence Centre for the Natural and Engineering Sciences",
+   "country_code": "NL",
+   "ror": "https://ror.org/01bfm7b69",
+   "type": "other",
+   "lineage": [],
+   "relationship": "related"
+  },
+  {
+   "id": "https://openalex.org/I49206369",
+   "display_name": "Space Research Organisation Netherlands",
+   "country_code": "NL",
+   "ror": "https://ror.org/02wc0kq10",
+   "type": "facility",
+   "lineage": [],
+   "relationship": "child"
+  }
+ ],
+ "country_code": "NL",
+ "counts_by_year": [
+  {
+   "year": 2026,
+   "cited_by_count": 9101,
+   "works_count": 54,
+   "oa_works_count": 53
+  },
+  {
+   "year": 2025,
+   "cited_by_count": 7516,
+   "works_count": 45,
+   "oa_works_count": 43
+  },
+  {
+   "year": 2024,
+   "cited_by_count": 6820,
+   "works_count": 46,
+   "oa_works_count": 43
+  },
+  {
+   "year": 2023,
+   "cited_by_count": 5712,
+   "works_count": 44,
+   "oa_works_count": 43
+  },
+  {
+   "year": 2022,
+   "cited_by_count": 5017,
+   "works_count": 54,
+   "oa_works_count": 48
+  },
+  {
+   "year": 2021,
+   "cited_by_count": 4150,
+   "works_count": 59,
+   "oa_works_count": 53
+  },
+  {
+   "year": 2020,
+   "cited_by_count": 3572,
+   "works_count": 47,
+   "oa_works_count": 44
+  },
+  {
+   "year": 2019,
+   "cited_by_count": 2626,
+   "works_count": 57,
+   "oa_works_count": 57
+  },
+  {
+   "year": 2018,
+   "cited_by_count": 1686,
+   "works_count": 19,
+   "oa_works_count": 14
+  },
+  {
+   "year": 2017,
+   "cited_by_count": 1559,
+   "works_count": 24,
+   "oa_works_count": 19
+  },
+  {
+   "year": 2016,
+   "cited_by_count": 1763,
+   "works_count": 27,
+   "oa_works_count": 19
+  },
+  {
+   "year": 2015,
+   "cited_by_count": 1418,
+   "works_count": 28,
+   "oa_works_count": 14
+  },
+  {
+   "year": 2014,
+   "cited_by_count": 1368,
+   "works_count": 42,
+   "oa_works_count": 22
+  },
+  {
+   "year": 2013,
+   "cited_by_count": 1183,
+   "works_count": 34,
+   "oa_works_count": 19
+  },
+  {
+   "year": 2012,
+   "cited_by_count": 1052,
+   "works_count": 29,
+   "oa_works_count": 16
+  },
+  {
+   "year": 2011,
+   "cited_by_count": 0,
+   "works_count": 23,
+   "oa_works_count": 8
+  },
+  {
+   "year": 2010,
+   "cited_by_count": 0,
+   "works_count": 30,
+   "oa_works_count": 14
+  }
+ ],
+ "display_name_acronyms": [
+  "NWO",
+  "ZWO"
+ ],
+ "display_name_alternatives": [
+  "Dutch Foundation for Scientific Research",
+  "Dutch National Science Foundation",
+  "Dutch National Scientific Foundation",
+  "Dutch Organization for Scientific Research",
+  "Dutch Programme Council for Scientific Research",
+  "Dutch Research Council",
+  "Dutch Research Council (NWO)",
+  "Nederlandse Organisatie voor Wetenschappelijk Onderzoek",
+  "Nederlandse Organisatie voor Wetenschappelijk Onderzoek (NWO)",
+  "Nederlandse Organisatie voor Zuiver-Wetenschappelijk Onderzoek",
+  "Netherlands Organisation for Scientific Research",
+  "Netherlands Organization for the Advancement of Pure Research",
+  "Netherlands Research Council",
+  "Netherlands Science Foundation"
+ ],
+ "geo": {
+  "city": "The Hague",
+  "geonames_city_id": "2747373",
+  "region": "South Holland",
+  "country_code": "NL",
+  "country": "The Netherlands",
+  "latitude": 52.07667,
+  "longitude": 4.29861
+ },
+ "homepage_url": "https://www.nwo.nl",
+ "image_thumbnail_url": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/NWO%20logo%20-%20RGB.jpg&width=300",
+ "image_url": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/NWO%20logo%20-%20RGB.jpg",
+ "international": {
+  "display_name": null,
+  "description": null
+ },
+ "lineage": [
+  "https://openalex.org/I2800991832"
+ ],
+ "repositories": [],
+ "roles": [
+  {
+   "role": "funder",
+   "id": "https://openalex.org/F4320321800",
+   "works_count": 232512
+  },
+  {
+   "role": "institution",
+   "id": "https://openalex.org/I2800991832",
+   "works_count": 1008
+  }
+ ],
+ "ror": "https://ror.org/04jsz6e67",
+ "works_count": 1008,
+ "cited_by_count": 61884,
+ "created_date": "2018-05-17T00:00:00",
+ "updated_date": "2026-12-10T18:21:39",
+ "works_api_url": "https://api.openalex.org/works?filter=institutions.id:I2800991832",
+ "awards_api_url": "https://api.openalex.org/awards?filter=institution_awarded.id:I2800991832",
+ "awards_count": 1352,
+ "works_count_with_children": 64915,
+ "works_count_with_children_and_predecessors": 66290,
+ "summary_stats": {
+  "2yr_mean_citedness": 5.822222222222222,
+  "h_index": 100,
+  "i10_index": 544
+ },
+ "status": "active",
+ "x_concepts": [],
+ "topics": [
+  {
+   "id": "https://openalex.org/T11937",
+   "display_name": "Research Data Management Practices",
+   "count": 101,
+   "score": 0.9994999766349792,
+   "subfield": {
+    "id": "https://openalex.org/subfields/1710",
+    "display_name": "Information Systems"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/17",
+    "display_name": "Computer Science"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T10389",
+   "display_name": "Polymer crystallization and properties",
+   "count": 84,
+   "score": 1.0,
+   "subfield": {
+    "id": "https://openalex.org/subfields/2507",
+    "display_name": "Polymers and Plastics"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/25",
+    "display_name": "Materials Science"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T13607",
+   "display_name": "Academic Publishing and Open Access",
+   "count": 83,
+   "score": 0.9696999788284302,
+   "subfield": {
+    "id": "https://openalex.org/subfields/3309",
+    "display_name": "Library and Information Sciences"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/33",
+    "display_name": "Social Sciences"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/2",
+    "display_name": "Social Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T14185",
+   "display_name": "Research, Science, and Academia",
+   "count": 83,
+   "score": 0.9976000189781189,
+   "subfield": {
+    "id": "https://openalex.org/subfields/1405",
+    "display_name": "Management of Technology and Innovation"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/14",
+    "display_name": "Business, Management and Accounting"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/2",
+    "display_name": "Social Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T10744",
+   "display_name": "Astrophysical Phenomena and Observations",
+   "count": 62,
+   "score": 0.9994999766349792,
+   "subfield": {
+    "id": "https://openalex.org/subfields/3103",
+    "display_name": "Astronomy and Astrophysics"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/31",
+    "display_name": "Physics and Astronomy"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T11471",
+   "display_name": "Block Copolymer Self-Assembly",
+   "count": 57,
+   "score": 1.0,
+   "subfield": {
+    "id": "https://openalex.org/subfields/2505",
+    "display_name": "Materials Chemistry"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/25",
+    "display_name": "Materials Science"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T12613",
+   "display_name": "X-ray Diffraction in Crystallography",
+   "count": 54,
+   "score": 0.9980000257492065,
+   "subfield": {
+    "id": "https://openalex.org/subfields/2505",
+    "display_name": "Materials Chemistry"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/25",
+    "display_name": "Materials Science"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T10463",
+   "display_name": "Pulsars and Gravitational Waves Research",
+   "count": 45,
+   "score": 0.9765999913215637,
+   "subfield": {
+    "id": "https://openalex.org/subfields/3103",
+    "display_name": "Astronomy and Astrophysics"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/31",
+    "display_name": "Physics and Astronomy"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T13516",
+   "display_name": "Publishing and Scholarly Communication",
+   "count": 43,
+   "score": 0.9609000086784363,
+   "subfield": {
+    "id": "https://openalex.org/subfields/3309",
+    "display_name": "Library and Information Sciences"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/33",
+    "display_name": "Social Sciences"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/2",
+    "display_name": "Social Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T11733",
+   "display_name": "X-ray Spectroscopy and Fluorescence Analysis",
+   "count": 40,
+   "score": 0.9984999895095825,
+   "subfield": {
+    "id": "https://openalex.org/subfields/3108",
+    "display_name": "Radiation"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/31",
+    "display_name": "Physics and Astronomy"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T10102",
+   "display_name": "scientometrics and bibliometrics research",
+   "count": 38,
+   "score": 0.9922000169754028,
+   "subfield": {
+    "id": "https://openalex.org/subfields/3309",
+    "display_name": "Library and Information Sciences"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/33",
+    "display_name": "Social Sciences"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/2",
+    "display_name": "Social Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T10306",
+   "display_name": "Liquid Crystal Research Advancements",
+   "count": 38,
+   "score": 1.0,
+   "subfield": {
+    "id": "https://openalex.org/subfields/2504",
+    "display_name": "Electronic, Optical and Magnetic Materials"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/25",
+    "display_name": "Materials Science"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T10818",
+   "display_name": "Astrophysics and Cosmic Phenomena",
+   "count": 37,
+   "score": 0.989300012588501,
+   "subfield": {
+    "id": "https://openalex.org/subfields/3106",
+    "display_name": "Nuclear and High Energy Physics"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/31",
+    "display_name": "Physics and Astronomy"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T10405",
+   "display_name": "Advanced Polymer Synthesis and Characterization",
+   "count": 35,
+   "score": 0.9994999766349792,
+   "subfield": {
+    "id": "https://openalex.org/subfields/1605",
+    "display_name": "Organic Chemistry"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/16",
+    "display_name": "Chemistry"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T11986",
+   "display_name": "Scientific Computing and Data Management",
+   "count": 35,
+   "score": 0.8461999893188477,
+   "subfield": {
+    "id": "https://openalex.org/subfields/1802",
+    "display_name": "Information Systems and Management"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/18",
+    "display_name": "Decision Sciences"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/2",
+    "display_name": "Social Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T13673",
+   "display_name": "Library Services and Librarianship",
+   "count": 35,
+   "score": 0.8920999765396118,
+   "subfield": {
+    "id": "https://openalex.org/subfields/3309",
+    "display_name": "Library and Information Sciences"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/33",
+    "display_name": "Social Sciences"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/2",
+    "display_name": "Social Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T10026",
+   "display_name": "Galaxies: Formation, Evolution, Phenomena",
+   "count": 30,
+   "score": 0.9990000128746033,
+   "subfield": {
+    "id": "https://openalex.org/subfields/3103",
+    "display_name": "Astronomy and Astrophysics"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/31",
+    "display_name": "Physics and Astronomy"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T10474",
+   "display_name": "Material Dynamics and Properties",
+   "count": 30,
+   "score": 1.0,
+   "subfield": {
+    "id": "https://openalex.org/subfields/2505",
+    "display_name": "Materials Chemistry"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/25",
+    "display_name": "Materials Science"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T10721",
+   "display_name": "Surfactants and Colloidal Systems",
+   "count": 30,
+   "score": 0.9990000128746033,
+   "subfield": {
+    "id": "https://openalex.org/subfields/1606",
+    "display_name": "Physical and Theoretical Chemistry"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/16",
+    "display_name": "Chemistry"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T11183",
+   "display_name": "Advanced X-ray Imaging Techniques",
+   "count": 29,
+   "score": 0.6172000169754028,
+   "subfield": {
+    "id": "https://openalex.org/subfields/3108",
+    "display_name": "Radiation"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/31",
+    "display_name": "Physics and Astronomy"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T12450",
+   "display_name": "Radio Astronomy Observations and Technology",
+   "count": 29,
+   "score": 0.9702000021934509,
+   "subfield": {
+    "id": "https://openalex.org/subfields/3103",
+    "display_name": "Astronomy and Astrophysics"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/31",
+    "display_name": "Physics and Astronomy"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T14201",
+   "display_name": "Data Analysis and Archiving",
+   "count": 27,
+   "score": 0.8895999789237976,
+   "subfield": {
+    "id": "https://openalex.org/subfields/3312",
+    "display_name": "Sociology and Political Science"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/33",
+    "display_name": "Social Sciences"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/2",
+    "display_name": "Social Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T10477",
+   "display_name": "Astrophysics and Star Formation Studies",
+   "count": 25,
+   "score": 0.9994999766349792,
+   "subfield": {
+    "id": "https://openalex.org/subfields/3103",
+    "display_name": "Astronomy and Astrophysics"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/31",
+    "display_name": "Physics and Astronomy"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T10192",
+   "display_name": "Catalytic Processes in Materials Science",
+   "count": 24,
+   "score": 0.9961000084877014,
+   "subfield": {
+    "id": "https://openalex.org/subfields/2505",
+    "display_name": "Materials Chemistry"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/25",
+    "display_name": "Materials Science"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T11419",
+   "display_name": "Supramolecular Self-Assembly in Materials",
+   "count": 23,
+   "score": 0.9994999766349792,
+   "subfield": {
+    "id": "https://openalex.org/subfields/2502",
+    "display_name": "Biomaterials"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/25",
+    "display_name": "Materials Science"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  }
+ ],
+ "topic_share": [
+  {
+   "id": "https://openalex.org/T11471",
+   "display_name": "Block Copolymer Self-Assembly",
+   "value": 0.0007733,
+   "subfield": {
+    "id": "https://openalex.org/subfields/2505",
+    "display_name": "Materials Chemistry"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/25",
+    "display_name": "Materials Science"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T14201",
+   "display_name": "Data Analysis and Archiving",
+   "value": 0.000738,
+   "subfield": {
+    "id": "https://openalex.org/subfields/3312",
+    "display_name": "Sociology and Political Science"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/33",
+    "display_name": "Social Sciences"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/2",
+    "display_name": "Social Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T13607",
+   "display_name": "Academic Publishing and Open Access",
+   "value": 0.0006189,
+   "subfield": {
+    "id": "https://openalex.org/subfields/3309",
+    "display_name": "Library and Information Sciences"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/33",
+    "display_name": "Social Sciences"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/2",
+    "display_name": "Social Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T12450",
+   "display_name": "Radio Astronomy Observations and Technology",
+   "value": 0.0005651,
+   "subfield": {
+    "id": "https://openalex.org/subfields/3103",
+    "display_name": "Astronomy and Astrophysics"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/31",
+    "display_name": "Physics and Astronomy"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T14320",
+   "display_name": "Optics and Image Analysis",
+   "value": 0.0005499,
+   "subfield": {
+    "id": "https://openalex.org/subfields/3309",
+    "display_name": "Library and Information Sciences"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/33",
+    "display_name": "Social Sciences"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/2",
+    "display_name": "Social Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T12613",
+   "display_name": "X-ray Diffraction in Crystallography",
+   "value": 0.0004988,
+   "subfield": {
+    "id": "https://openalex.org/subfields/2505",
+    "display_name": "Materials Chemistry"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/25",
+    "display_name": "Materials Science"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T14185",
+   "display_name": "Research, Science, and Academia",
+   "value": 0.0003843,
+   "subfield": {
+    "id": "https://openalex.org/subfields/1405",
+    "display_name": "Management of Technology and Innovation"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/14",
+    "display_name": "Business, Management and Accounting"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/2",
+    "display_name": "Social Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T10463",
+   "display_name": "Pulsars and Gravitational Waves Research",
+   "value": 0.0003721,
+   "subfield": {
+    "id": "https://openalex.org/subfields/3103",
+    "display_name": "Astronomy and Astrophysics"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/31",
+    "display_name": "Physics and Astronomy"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T14487",
+   "display_name": "Science and Science Education",
+   "value": 0.0003557,
+   "subfield": {
+    "id": "https://openalex.org/subfields/3320",
+    "display_name": "Political Science and International Relations"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/33",
+    "display_name": "Social Sciences"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/2",
+    "display_name": "Social Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T10389",
+   "display_name": "Polymer crystallization and properties",
+   "value": 0.0003371,
+   "subfield": {
+    "id": "https://openalex.org/subfields/2507",
+    "display_name": "Polymers and Plastics"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/25",
+    "display_name": "Materials Science"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T11183",
+   "display_name": "Advanced X-ray Imaging Techniques",
+   "value": 0.0003216,
+   "subfield": {
+    "id": "https://openalex.org/subfields/3108",
+    "display_name": "Radiation"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/31",
+    "display_name": "Physics and Astronomy"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T13726",
+   "display_name": "International Science and Diplomacy",
+   "value": 0.0003177,
+   "subfield": {
+    "id": "https://openalex.org/subfields/3320",
+    "display_name": "Political Science and International Relations"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/33",
+    "display_name": "Social Sciences"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/2",
+    "display_name": "Social Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T14330",
+   "display_name": "Library Science and Information Systems",
+   "value": 0.0002962,
+   "subfield": {
+    "id": "https://openalex.org/subfields/1710",
+    "display_name": "Information Systems"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/17",
+    "display_name": "Computer Science"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T10306",
+   "display_name": "Liquid Crystal Research Advancements",
+   "value": 0.0002878,
+   "subfield": {
+    "id": "https://openalex.org/subfields/2504",
+    "display_name": "Electronic, Optical and Magnetic Materials"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/25",
+    "display_name": "Materials Science"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T11733",
+   "display_name": "X-ray Spectroscopy and Fluorescence Analysis",
+   "value": 0.0002769,
+   "subfield": {
+    "id": "https://openalex.org/subfields/3108",
+    "display_name": "Radiation"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/31",
+    "display_name": "Physics and Astronomy"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T11986",
+   "display_name": "Scientific Computing and Data Management",
+   "value": 0.0002561,
+   "subfield": {
+    "id": "https://openalex.org/subfields/1802",
+    "display_name": "Information Systems and Management"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/18",
+    "display_name": "Decision Sciences"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/2",
+    "display_name": "Social Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T11419",
+   "display_name": "Supramolecular Self-Assembly in Materials",
+   "value": 0.0002556,
+   "subfield": {
+    "id": "https://openalex.org/subfields/2502",
+    "display_name": "Biomaterials"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/25",
+    "display_name": "Materials Science"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T10744",
+   "display_name": "Astrophysical Phenomena and Observations",
+   "value": 0.000253,
+   "subfield": {
+    "id": "https://openalex.org/subfields/3103",
+    "display_name": "Astronomy and Astrophysics"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/31",
+    "display_name": "Physics and Astronomy"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T11333",
+   "display_name": "Climate change and permafrost",
+   "value": 0.0002524,
+   "subfield": {
+    "id": "https://openalex.org/subfields/1902",
+    "display_name": "Atmospheric Science"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/19",
+    "display_name": "Earth and Planetary Sciences"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T13516",
+   "display_name": "Publishing and Scholarly Communication",
+   "value": 0.0002408,
+   "subfield": {
+    "id": "https://openalex.org/subfields/3309",
+    "display_name": "Library and Information Sciences"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/33",
+    "display_name": "Social Sciences"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/2",
+    "display_name": "Social Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T13526",
+   "display_name": "14-3-3 protein interactions",
+   "value": 0.0002294,
+   "subfield": {
+    "id": "https://openalex.org/subfields/1312",
+    "display_name": "Molecular Biology"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/13",
+    "display_name": "Biochemistry, Genetics and Molecular Biology"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/1",
+    "display_name": "Life Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T10818",
+   "display_name": "Astrophysics and Cosmic Phenomena",
+   "value": 0.0002127,
+   "subfield": {
+    "id": "https://openalex.org/subfields/3106",
+    "display_name": "Nuclear and High Energy Physics"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/31",
+    "display_name": "Physics and Astronomy"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T11937",
+   "display_name": "Research Data Management Practices",
+   "value": 0.0002037,
+   "subfield": {
+    "id": "https://openalex.org/subfields/1710",
+    "display_name": "Information Systems"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/17",
+    "display_name": "Computer Science"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T12080",
+   "display_name": "Injection Molding Process and Properties",
+   "value": 0.0001975,
+   "subfield": {
+    "id": "https://openalex.org/subfields/2210",
+    "display_name": "Mechanical Engineering"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/22",
+    "display_name": "Engineering"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T13587",
+   "display_name": "Q Methodology Applications",
+   "value": 0.000186,
+   "subfield": {
+    "id": "https://openalex.org/subfields/3300",
+    "display_name": "General Social Sciences"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/33",
+    "display_name": "Social Sciences"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/2",
+    "display_name": "Social Sciences"
+   }
+  }
+ ],
+ "type_id": "https://openalex.org/institution-types/government"
+}

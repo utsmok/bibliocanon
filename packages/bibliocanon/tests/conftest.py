@@ -4,7 +4,7 @@ from typing import Any
 
 import pytest
 
-from bibliocanon import Link, LinkKind, Pid, SourceRecord, WorkFacts
+from bibliocanon import AnyFacts, Link, LinkKind, Pid, SourceRecord, WorkFacts
 
 FETCHED_AT = datetime(2026, 12, 11, tzinfo=UTC)
 
@@ -20,7 +20,11 @@ def _pid(text: str) -> Pid:
 
 @pytest.fixture
 def make_record() -> MakeRecord:
-    """Build a record from ``"scheme:value"`` strings and :class:`WorkFacts` fields."""
+    """Build a record from ``"scheme:value"`` strings and facts.
+
+    Pass ``facts=`` for any kind's facts; otherwise the keyword arguments are
+    :class:`WorkFacts` fields.
+    """
 
     def build(
         source: str,
@@ -28,7 +32,8 @@ def make_record() -> MakeRecord:
         *,
         same: Sequence[str] = (),
         links: Sequence[tuple[LinkKind, str]] = (),
-        **facts: Any,
+        facts: AnyFacts | None = None,
+        **fields: Any,
     ) -> SourceRecord:
         return SourceRecord(
             source=source,
@@ -36,7 +41,7 @@ def make_record() -> MakeRecord:
             fetched_at=FETCHED_AT,
             links=[Link(kind=LinkKind.SAME, pid=_pid(text)) for text in same]
             + [Link(kind=kind, pid=_pid(text)) for kind, text in links],
-            facts=WorkFacts.model_validate(facts),
+            facts=facts if facts is not None else WorkFacts.model_validate(fields),
         )
 
     return build

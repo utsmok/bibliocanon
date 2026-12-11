@@ -1,0 +1,40 @@
+[
+ {
+  "issn": {
+   "type": "literal",
+   "value": "2041-1723",
+   "xml_lang": null,
+   "datatype": null
+  },
+  "item": {
+   "type": "uri",
+   "value": "http://www.wikidata.org/entity/Q573880",
+   "xml_lang": null,
+   "datatype": null
+  },
+  "issnl": {
+   "type": "literal",
+   "value": "2041-1723",
+   "xml_lang": null,
+   "datatype": null
+  },
+  "cc": {
+   "type": "literal",
+   "value": "GB",
+   "xml_lang": null,
+   "datatype": null
+  },
+  "itemLabel": {
+   "type": "literal",
+   "value": "Nature Communications",
+   "xml_lang": "en",
+   "datatype": null
+  },
+  "publisherLabel": {
+   "type": "literal",
+   "value": "Nature Portfolio",
+   "xml_lang": "en",
+   "datatype": null
+  }
+ }
+]

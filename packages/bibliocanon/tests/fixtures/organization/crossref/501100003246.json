@@ -1,0 +1,99 @@
+{
+ "id": "501100003246",
+ "name": "Nederlandse Organisatie voor Wetenschappelijk Onderzoek",
+ "tokens": [
+  "nederlandse",
+  "organisatie",
+  "voor",
+  "wetenschappelijk",
+  "onderzoek",
+  "dutch",
+  "research",
+  "council",
+  "nederlandse",
+  "organisatie",
+  "voor",
+  "wetenschappelijk",
+  "onderzoek",
+  "dutch",
+  "research",
+  "council",
+  "netherlands",
+  "the",
+  "dutch",
+  "research",
+  "council",
+  "nwo",
+  "dutch",
+  "research",
+  "council",
+  "dutch",
+  "national",
+  "scientific",
+  "foundation",
+  "nederlandse",
+  "organisatie",
+  "voor",
+  "wetenschappelijk",
+  "onderzoek",
+  "nwo",
+  "nwo:nederlandse",
+  "organisatie",
+  "voor",
+  "wetenschappelijk",
+  "onderzoek",
+  "nwo",
+  "dutch",
+  "national",
+  "science",
+  "foundation",
+  "netherlands",
+  "organisation",
+  "for",
+  "scientific",
+  "research"
+ ],
+ "uri": "https://doi.org/10.13039/501100003246",
+ "location": "The Netherlands",
+ "alt-names": [
+  "Dutch Research Council (Nederlandse Organisatie voor Wetenschappelijk Onderzoek)",
+  "Dutch Research Council, Netherlands",
+  "The Dutch Research Council (NWO)",
+  "Dutch Research Council",
+  "Dutch National Scientific Foundation",
+  "Nederlandse Organisatie voor Wetenschappelijk Onderzoek (NWO)",
+  "NWO:Nederlandse Organisatie voor Wetenschappelijk Onderzoek",
+  "NWO",
+  "Dutch National Science Foundation",
+  "Netherlands Organisation for Scientific Research"
+ ],
+ "replaces": [],
+ "replaced-by": [],
+ "work-count": 46990,
+ "descendant-work-count": 51023,
+ "hierarchy": {
+  "501100003246": {
+   "501100024872": {
+    "more": true
+   },
+   "501100024870": {},
+   "501100024871": {
+    "more": true
+   }
+  }
+ },
+ "hierarchy-names": {
+  "501100003246": "Nederlandse Organisatie voor Wetenschappelijk Onderzoek",
+  "501100024872": "Toegepaste en Technische Wetenschappen, NWO",
+  "501100024870": "Exacte en Natuurwetenschappen",
+  "501100024871": "Sociale en Geesteswetenschappen, NWO"
+ },
+ "descendants": [
+  "501100003958",
+  "501100010071",
+  "501100010409",
+  "501100024870",
+  "501100024871",
+  "501100024872"
+ ]
+}

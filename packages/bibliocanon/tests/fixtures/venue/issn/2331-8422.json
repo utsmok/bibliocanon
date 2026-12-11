@@ -1,0 +1,127 @@
+{
+ "record": {
+  "@context": {
+   "@base": "http://issn.org/resource/ISSN/2331-8422",
+   "@import": "https://raw.githubusercontent.com/sparna-git/issn-jsonld-context/main/issn-jsonld-context.json"
+  },
+  "alternateName": [],
+  "format": "medium:Online",
+  "hasCancelledISSN-L": [],
+  "hasIncorrectISSN": [],
+  "id": "",
+  "identifiedBy": {
+   "#ISSN": {
+    "hasCancelledISSN": [],
+    "status": "idStatus:Valid",
+    "type": "bf:Issn",
+    "value": "2331-8422"
+   },
+   "#ISSN-L": {
+    "status": "idStatus:Valid",
+    "type": "bf:IssnL",
+    "value": "2331-8422"
+   },
+   "#KeyTitle": {
+    "mainTitle": {
+     "@language": "und-Latn",
+     "@value": "ArXiv.org"
+    },
+    "type": [
+     "bf:Identifier",
+     "bf:KeyTitle"
+    ],
+    "value": "ArXiv.org"
+   }
+  },
+  "identifier": "2331-8422",
+  "isPartOf": [
+   {
+    "id": "http://issn.org/resource/ISSN-L/2331-8422",
+    "identifiedBy": {
+     "#ISSN-L": {
+      "status": "idStatus:Valid",
+      "type": "bf:IssnL",
+      "value": "2331-8422"
+     }
+    }
+   }
+  ],
+  "issnBibo": "2331-8422",
+  "issnSchema": "2331-8422",
+  "mainEntityOf": {
+   "generatedBy": {
+    "created": "2013-11-12",
+    "generated": [
+     "#KeyTitle",
+     "#ISSN-L",
+     "#ISSN",
+     "#Record"
+    ],
+    "id": "#RecordCreation",
+    "type": "prov:Activity",
+    "wasAssociatedWith": "issnCenter:_1"
+   },
+   "id": "#Record",
+   "modified": "2026-09-09",
+   "status": "recordStatus:Register",
+   "type": "schema:CreativeWork",
+   "wasAttributedTo": {
+    "id": "issnCenter:_1",
+    "type": "schema:Organization"
+   }
+  },
+  "mainTitle": "ArXiv.org.",
+  "name": [
+   "ArXiv.org.",
+   "ArXiv.org"
+  ],
+  "spatial": [
+   "https://www.iso.org/obp/ui/#iso:code:3166:US",
+   "https://id.loc.gov/vocabulary/countries/nyu.html"
+  ],
+  "title": [
+   "#KeyTitle",
+   {
+    "mainTitle": {
+     "@language": "und-Latn",
+     "@value": "ArXiv.org."
+    },
+    "type": "bf:Title"
+   }
+  ],
+  "type": [
+   "bf:Work",
+   "bf:Instance",
+   "schema:Periodical"
+  ],
+  "typeDct": "formofmaterial:a",
+  "url": [
+   "http://bibpurl.oclc.org/web/7130",
+   "http://arxiv.org/"
+  ]
+ },
+ "issn_l": {
+  "@context": {
+   "@base": "http://issn.org/resource/ISSN-L/2331-8422",
+   "@import": "https://raw.githubusercontent.com/sparna-git/issn-jsonld-context/main/issn-jsonld-context.json"
+  },
+  "hasPart": [
+   {
+    "format": "medium:Online",
+    "id": "resource:ISSN/2331-8422",
+    "identifier": "2331-8422"
+   }
+  ],
+  "id": "",
+  "identifiedBy": {
+   "id": "resource:ISSN/2331-8422#ISSN-L",
+   "status": "idStatus:Valid",
+   "type": "bf:IssnL",
+   "value": "2331-8422"
+  },
+  "type": [
+   "bf:Instance",
+   "bf:Work"
+  ]
+ }
+}

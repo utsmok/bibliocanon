@@ -1,0 +1,209 @@
+{
+ "title": [
+  "Nature Communications"
+ ],
+ "publisher": "Springer Science and Business Media LLC",
+ "ISSN": [
+  "2041-1723"
+ ],
+ "issn-type": [
+  {
+   "type": "electronic",
+   "value": "2041-1723"
+  }
+ ],
+ "counts": {
+  "total-dois": 92921,
+  "backfile-dois": 59075,
+  "current-dois": 33846
+ },
+ "coverage": {
+  "affiliations-current": 0.0,
+  "affiliation-ror-ids-backfile": 0.0,
+  "similarity-checking-current": 0.9794067245760208,
+  "descriptions-current": 0.0,
+  "ror-ids-current": 0.002068191219050996,
+  "funders-backfile": 0.3521286500211595,
+  "licenses-backfile": 0.9999661447312738,
+  "funders-current": 0.5877503988654494,
+  "affiliations-backfile": 0.0,
+  "resource-links-backfile": 0.9999661447312738,
+  "orcids-backfile": 0.7626745662293694,
+  "funder-ror-ids-current": 0.002068191219050996,
+  "update-policies-current": 0.9999704544111564,
+  "ror-ids-backfile": 5.078290308929327e-05,
+  "orcids-current": 0.9938545175205342,
+  "similarity-checking-backfile": 0.9999661447312738,
+  "references-backfile": 0.9631823952602624,
+  "descriptions-backfile": 0.0,
+  "award-numbers-backfile": 0.3151079136690647,
+  "update-policies-backfile": 0.9999492170969106,
+  "licenses-current": 1.0,
+  "award-numbers-current": 0.533091059504816,
+  "abstracts-backfile": 0.864409648751587,
+  "resource-links-current": 1.0,
+  "affiliation-ror-ids-current": 0.0,
+  "funder-ror-ids-backfile": 5.078290308929327e-05,
+  "abstracts-current": 0.4661703007740944,
+  "references-current": 0.9467293033150151
+ },
+ "coverage-type": {
+  "all": {
+   "last-status-check-time": 1791248601953.0,
+   "affiliations": 0.0,
+   "abstracts": 0.7193452573125847,
+   "orcids": 0.8468715697036224,
+   "affiliation-ror-ids": 0.0,
+   "licenses": 0.9999677148576225,
+   "references": 0.9571791394933385,
+   "funders": 0.4379479563504875,
+   "similarity-checking": 0.9924668001119218,
+   "funder-ror-ids": 0.0007856051311852952,
+   "award-numbers": 0.3945029164245281,
+   "ror-ids": 0.0007856051311852952,
+   "update-policies": 0.9999461914293709,
+   "resource-links": 0.9999677148576225,
+   "descriptions": 0.0
+  },
+  "backfile": {
+   "last-status-check-time": 1791248601953.0,
+   "affiliations": 0.0,
+   "abstracts": 0.864409648751587,
+   "orcids": 0.7626745662293694,
+   "affiliation-ror-ids": 0.0,
+   "licenses": 0.9999661447312738,
+   "references": 0.9631823952602624,
+   "funders": 0.3521286500211595,
+   "similarity-checking": 0.9999661447312738,
+   "funder-ror-ids": 5.078290308929327e-05,
+   "award-numbers": 0.3151079136690647,
+   "ror-ids": 5.078290308929327e-05,
+   "update-policies": 0.9999492170969106,
+   "resource-links": 0.9999661447312738,
+   "descriptions": 0.0
+  },
+  "current": {
+   "last-status-check-time": 1791248601953.0,
+   "affiliations": 0.0,
+   "abstracts": 0.4661703007740944,
+   "orcids": 0.9938545175205342,
+   "affiliation-ror-ids": 0.0,
+   "licenses": 1.0,
+   "references": 0.9467293033150151,
+   "funders": 0.5877503988654494,
+   "similarity-checking": 0.9794067245760208,
+   "funder-ror-ids": 0.002068191219050996,
+   "award-numbers": 0.533091059504816,
+   "ror-ids": 0.002068191219050996,
+   "update-policies": 0.9999704544111564,
+   "resource-links": 1.0,
+   "descriptions": 0.0
+  }
+ },
+ "flags": {
+  "deposits-abstracts-current": true,
+  "deposits-orcids-current": true,
+  "deposits-affiliation-ror-ids-current": false,
+  "deposits": true,
+  "deposits-affiliations-backfile": false,
+  "deposits-update-policies-backfile": true,
+  "deposits-similarity-checking-backfile": true,
+  "deposits-award-numbers-current": true,
+  "deposits-resource-links-current": true,
+  "deposits-ror-ids-current": true,
+  "deposits-articles": true,
+  "deposits-affiliations-current": false,
+  "deposits-affiliation-ror-ids-backfile": false,
+  "deposits-funders-current": true,
+  "deposits-references-backfile": true,
+  "deposits-funder-ror-ids-current": true,
+  "deposits-ror-ids-backfile": true,
+  "deposits-abstracts-backfile": true,
+  "deposits-licenses-backfile": true,
+  "deposits-award-numbers-backfile": true,
+  "deposits-descriptions-current": false,
+  "deposits-references-current": true,
+  "deposits-resource-links-backfile": true,
+  "deposits-descriptions-backfile": false,
+  "deposits-orcids-backfile": true,
+  "deposits-funders-backfile": true,
+  "deposits-funder-ror-ids-backfile": true,
+  "deposits-update-policies-current": true,
+  "deposits-similarity-checking-current": true,
+  "deposits-licenses-current": true
+ },
+ "breakdowns": {
+  "dois-by-issued-year": [
+   [
+    2025,
+    12633
+   ],
+   [
+    2024,
+    10926
+   ],
+   [
+    2026,
+    10287
+   ],
+   [
+    2023,
+    8527
+   ],
+   [
+    2022,
+    7977
+   ],
+   [
+    2021,
+    7362
+   ],
+   [
+    2020,
+    6449
+   ],
+   [
+    2019,
+    5831
+   ],
+   [
+    2018,
+    5516
+   ],
+   [
+    2017,
+    4539
+   ],
+   [
+    2016,
+    3686
+   ],
+   [
+    2015,
+    3348
+   ],
+   [
+    2014,
+    2854
+   ],
+   [
+    2013,
+    1657
+   ],
+   [
+    2012,
+    725
+   ],
+   [
+    2011,
+    452
+   ],
+   [
+    2010,
+    152
+   ]
+  ]
+ },
+ "subjects": [],
+ "last-status-check-time": 1791248601953.0
+}

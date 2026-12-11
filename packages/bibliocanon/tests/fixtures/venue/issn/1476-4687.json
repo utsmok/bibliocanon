@@ -1,0 +1,141 @@
+{
+ "record": {
+  "@context": {
+   "@base": "http://issn.org/resource/ISSN/1476-4687",
+   "@import": "https://raw.githubusercontent.com/sparna-git/issn-jsonld-context/main/issn-jsonld-context.json"
+  },
+  "alternateName": [],
+  "format": "medium:Online",
+  "hasCancelledISSN-L": [],
+  "hasIncorrectISSN": [],
+  "id": "",
+  "identifiedBy": {
+   "#ISSN": {
+    "hasCancelledISSN": [],
+    "status": "idStatus:Valid",
+    "type": "bf:Issn",
+    "value": "1476-4687"
+   },
+   "#ISSN-L": {
+    "status": "idStatus:Valid",
+    "type": "bf:IssnL",
+    "value": "0028-0836"
+   },
+   "#KeyTitle": {
+    "mainTitle": {
+     "@language": "und-Latn",
+     "@value": "Nature (Basingstoke. Online)"
+    },
+    "type": [
+     "bf:Identifier",
+     "bf:KeyTitle"
+    ],
+    "value": "Nature (Basingstoke. Online)"
+   }
+  },
+  "identifier": "1476-4687",
+  "isPartOf": [
+   {
+    "id": "http://issn.org/resource/ISSN-L/0028-0836",
+    "identifiedBy": {
+     "#ISSN-L": {
+      "status": "idStatus:Valid",
+      "type": "bf:IssnL",
+      "value": "0028-0836"
+     }
+    }
+   },
+   {
+    "id": "http://issn.org/resource/ISSN-H/9048-0007",
+    "identifiedBy": {
+     "#ISSN-H": {
+      "status": "idStatus:Valid",
+      "type": "bf:Identifier",
+      "value": "9048-0007"
+     }
+    }
+   }
+  ],
+  "issnBibo": "1476-4687",
+  "issnSchema": "1476-4687",
+  "mainEntityOf": {
+   "generatedBy": {
+    "created": "",
+    "generated": [
+     "#KeyTitle",
+     "#ISSN-L",
+     "#ISSN",
+     "#Record"
+    ],
+    "id": "#RecordCreation",
+    "type": "prov:Activity",
+    "wasAssociatedWith": "issnCenter:_2"
+   },
+   "id": "#Record",
+   "modified": "2025-12-16",
+   "status": "recordStatus:Register",
+   "type": "schema:CreativeWork",
+   "wasAttributedTo": {
+    "id": "issnCenter:_2",
+    "type": "schema:Organization"
+   }
+  },
+  "mainTitle": "Nature",
+  "name": [
+   "Nature",
+   "Nature"
+  ],
+  "spatial": [
+   "https://www.iso.org/obp/ui/#iso:code:3166:GB",
+   "https://id.loc.gov/vocabulary/countries/enk.html"
+  ],
+  "title": [
+   "#KeyTitle",
+   {
+    "mainTitle": {
+     "@language": "und-Latn",
+     "@value": "Nature"
+    },
+    "type": "bf:Title"
+   }
+  ],
+  "type": [
+   "bf:Work",
+   "bf:Instance",
+   "schema:Periodical"
+  ],
+  "typeDct": "formofmaterial:a",
+  "url": [
+   "http://www.nature.com/nature/"
+  ]
+ },
+ "issn_l": {
+  "@context": {
+   "@base": "http://issn.org/resource/ISSN-L/0028-0836",
+   "@import": "https://raw.githubusercontent.com/sparna-git/issn-jsonld-context/main/issn-jsonld-context.json"
+  },
+  "hasPart": [
+   {
+    "format": "medium:Online",
+    "id": "resource:ISSN/1476-4687",
+    "identifier": "1476-4687"
+   },
+   {
+    "format": "medium:Print",
+    "id": "resource:ISSN/0028-0836",
+    "identifier": "0028-0836"
+   }
+  ],
+  "id": "",
+  "identifiedBy": {
+   "id": "resource:ISSN/0028-0836#ISSN-L",
+   "status": "idStatus:Valid",
+   "type": "bf:IssnL",
+   "value": "0028-0836"
+  },
+  "type": [
+   "bf:Instance",
+   "bf:Work"
+  ]
+ }
+}

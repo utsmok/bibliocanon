@@ -1,6 +1,6 @@
 import pytest
 
-from bibliocanon import LinkKind, Pid, canonical_id, cluster
+from bibliocanon import EntityKind, LinkKind, PersonFacts, Pid, canonical_id, cluster
 
 
 def test_version_links_never_join_clusters(make_record):
@@ -52,12 +52,68 @@ def test_shared_pmid_joins_records_transitively(make_record):
     ]
 
 
-def test_record_without_identifiers_is_named_by_source():
+def test_canonical_id_uses_the_kind_scheme_order():
     assert canonical_id(
-        [Pid(scheme="openaire", value="x"), Pid(scheme="pmid", value="7")]
+        EntityKind.WORK,
+        [Pid(scheme="openaire", value="x"), Pid(scheme="pmid", value="7")],
     ) == ("urn:biblio:work:pmid:7")
+    assert (
+        canonical_id(
+            EntityKind.ORGANIZATION,
+            [
+                Pid(scheme="doi", value="10.13039/501100003246"),
+                Pid(scheme="ror", value="04jsz6e67"),
+            ],
+        )
+        == "urn:biblio:organization:ror:04jsz6e67"
+    )
     with pytest.raises(ValueError, match="at least one identifier"):
-        canonical_id([])
+        canonical_id(EntityKind.WORK, [])
+
+
+def test_bridge_record_never_joins_two_values_of_a_unique_scheme(make_record):
+    first = make_record(
+        "orcid", "A", same=["orcid:0000-0002-1825-0097"], facts=PersonFacts(name="A")
+    )
+    second = make_record(
+        "orcid", "B", same=["orcid:0000-0001-5109-3700"], facts=PersonFacts(name="B")
+    )
+    bridge = make_record(
+        "openalex",
+        "A1",
+        same=["orcid:0000-0002-1825-0097", "orcid:0000-0001-5109-3700", "openalex:A1"],
+        facts=PersonFacts(name="A"),
+    )
+
+    groups = cluster([first, second, bridge])
+
+    orcids = [
+        [pid.value for pid in group.identifiers if pid.scheme == "orcid"]
+        for group in groups
+    ]
+    assert all(len(values) <= 1 for values in orcids)
+    assert sorted(value for values in orcids for value in values) == [
+        "0000-0001-5109-3700",
+        "0000-0002-1825-0097",
+    ]
+    conflicts = [c for group in groups for c in group.identity_conflicts]
+    assert conflicts
+    assert conflicts[0].scheme == "orcid"
+    assert "openalex:A1" in conflicts[0].records
+
+
+def test_kinds_never_cluster_together(make_record):
+    work = make_record("crossref", "w", same=["wikidata:Q1"])
+    person = make_record(
+        "wikidata", "Q1", same=["wikidata:Q1"], facts=PersonFacts(name="X")
+    )
+
+    groups = cluster([work, person])
+
+    assert sorted(group.kind for group in groups) == [
+        EntityKind.PERSON,
+        EntityKind.WORK,
+    ]
 
 
 @pytest.mark.parametrize(

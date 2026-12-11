@@ -1,0 +1,510 @@
+{
+ "title": [
+  "Archives of Microbiology"
+ ],
+ "publisher": "Springer-Verlag",
+ "ISSN": [
+  "0302-8933",
+  "1432-072X"
+ ],
+ "issn-type": [
+  {
+   "type": "print",
+   "value": "0302-8933"
+  },
+  {
+   "type": "electronic",
+   "value": "1432-072X"
+  }
+ ],
+ "counts": {
+  "total-dois": 14004,
+  "backfile-dois": 12436,
+  "current-dois": 1568
+ },
+ "coverage": {
+  "affiliations-current": 0.0,
+  "affiliation-ror-ids-backfile": 0.0,
+  "similarity-checking-current": 1.0,
+  "descriptions-current": 0.0,
+  "ror-ids-current": 0.05994897959183673,
+  "funders-backfile": 0.1362174332582824,
+  "licenses-backfile": 0.9791733676423287,
+  "funders-current": 0.5478316326530612,
+  "affiliations-backfile": 0.0,
+  "resource-links-backfile": 0.9791733676423287,
+  "orcids-backfile": 0.138308137664844,
+  "funder-ror-ids-current": 0.05994897959183673,
+  "update-policies-current": 1.0,
+  "ror-ids-backfile": 0.001206175619170151,
+  "orcids-current": 0.3360969387755102,
+  "similarity-checking-backfile": 0.9807011900932776,
+  "references-backfile": 0.8702959150852364,
+  "descriptions-backfile": 0.0,
+  "award-numbers-backfile": 0.1217433258282406,
+  "update-policies-backfile": 0.2287713091026053,
+  "licenses-current": 1.0,
+  "award-numbers-current": 0.4489795918367347,
+  "abstracts-backfile": 0.01029269861691862,
+  "resource-links-current": 1.0,
+  "affiliation-ror-ids-current": 0.0,
+  "funder-ror-ids-backfile": 0.001206175619170151,
+  "abstracts-current": 0.06313775510204082,
+  "references-current": 0.9846938775510204
+ },
+ "coverage-type": {
+  "all": {
+   "last-status-check-time": 1796938482959.0,
+   "affiliations": 0.0,
+   "abstracts": 0.01620849696536951,
+   "orcids": 0.1604426990360586,
+   "affiliation-ror-ids": 0.0,
+   "licenses": 0.9814352017136737,
+   "references": 0.8830417707961442,
+   "funders": 0.182292038557658,
+   "similarity-checking": 0.9827918600499821,
+   "funder-ror-ids": 0.007782934666190646,
+   "award-numbers": 0.1583720099964298,
+   "ror-ids": 0.007782934666190646,
+   "update-policies": 0.3151017493752231,
+   "resource-links": 0.9814352017136737,
+   "descriptions": 0.0
+  },
+  "backfile": {
+   "last-status-check-time": 1796938482959.0,
+   "affiliations": 0.0,
+   "abstracts": 0.01029269861691862,
+   "orcids": 0.138308137664844,
+   "affiliation-ror-ids": 0.0,
+   "licenses": 0.9791733676423287,
+   "references": 0.8702959150852364,
+   "funders": 0.1362174332582824,
+   "similarity-checking": 0.9807011900932776,
+   "funder-ror-ids": 0.001206175619170151,
+   "award-numbers": 0.1217433258282406,
+   "ror-ids": 0.001206175619170151,
+   "update-policies": 0.2287713091026053,
+   "resource-links": 0.9791733676423287,
+   "descriptions": 0.0
+  },
+  "current": {
+   "last-status-check-time": 1796938482959.0,
+   "affiliations": 0.0,
+   "abstracts": 0.06313775510204082,
+   "orcids": 0.3360969387755102,
+   "affiliation-ror-ids": 0.0,
+   "licenses": 1.0,
+   "references": 0.9846938775510204,
+   "funders": 0.5478316326530612,
+   "similarity-checking": 1.0,
+   "funder-ror-ids": 0.05994897959183673,
+   "award-numbers": 0.4489795918367347,
+   "ror-ids": 0.05994897959183673,
+   "update-policies": 1.0,
+   "resource-links": 1.0,
+   "descriptions": 0.0
+  }
+ },
+ "flags": {
+  "deposits-abstracts-current": true,
+  "deposits-orcids-current": true,
+  "deposits-affiliation-ror-ids-current": false,
+  "deposits": true,
+  "deposits-affiliations-backfile": false,
+  "deposits-update-policies-backfile": true,
+  "deposits-similarity-checking-backfile": true,
+  "deposits-award-numbers-current": true,
+  "deposits-resource-links-current": true,
+  "deposits-ror-ids-current": true,
+  "deposits-articles": true,
+  "deposits-affiliations-current": false,
+  "deposits-affiliation-ror-ids-backfile": false,
+  "deposits-funders-current": true,
+  "deposits-references-backfile": true,
+  "deposits-funder-ror-ids-current": true,
+  "deposits-ror-ids-backfile": true,
+  "deposits-abstracts-backfile": true,
+  "deposits-licenses-backfile": true,
+  "deposits-award-numbers-backfile": true,
+  "deposits-descriptions-current": false,
+  "deposits-references-current": true,
+  "deposits-resource-links-backfile": true,
+  "deposits-descriptions-backfile": false,
+  "deposits-orcids-backfile": true,
+  "deposits-funders-backfile": true,
+  "deposits-funder-ror-ids-backfile": true,
+  "deposits-update-policies-current": true,
+  "deposits-similarity-checking-current": true,
+  "deposits-licenses-current": true
+ },
+ "breakdowns": {
+  "dois-by-issued-year": [
+   [
+    2026,
+    720
+   ],
+   [
+    2022,
+    668
+   ],
+   [
+    2021,
+    583
+   ],
+   [
+    2024,
+    445
+   ],
+   [
+    2025,
+    403
+   ],
+   [
+    2023,
+    389
+   ],
+   [
+    2020,
+    326
+   ],
+   [
+    1994,
+    280
+   ],
+   [
+    1984,
+    266
+   ],
+   [
+    1972,
+    243
+   ],
+   [
+    1974,
+    242
+   ],
+   [
+    1995,
+    234
+   ],
+   [
+    1973,
+    226
+   ],
+   [
+    1976,
+    223
+   ],
+   [
+    1985,
+    222
+   ],
+   [
+    1986,
+    217
+   ],
+   [
+    1980,
+    214
+   ],
+   [
+    1990,
+    212
+   ],
+   [
+    1975,
+    210
+   ],
+   [
+    1989,
+    209
+   ],
+   [
+    1977,
+    208
+   ],
+   [
+    1982,
+    206
+   ],
+   [
+    1969,
+    200
+   ],
+   [
+    1988,
+    192
+   ],
+   [
+    1981,
+    192
+   ],
+   [
+    1978,
+    191
+   ],
+   [
+    1971,
+    190
+   ],
+   [
+    1991,
+    189
+   ],
+   [
+    2019,
+    183
+   ],
+   [
+    1983,
+    183
+   ],
+   [
+    1979,
+    181
+   ],
+   [
+    1970,
+    175
+   ],
+   [
+    1987,
+    172
+   ],
+   [
+    1993,
+    166
+   ],
+   [
+    1968,
+    152
+   ],
+   [
+    2016,
+    151
+   ],
+   [
+    1997,
+    151
+   ],
+   [
+    2001,
+    150
+   ],
+   [
+    1992,
+    147
+   ],
+   [
+    1967,
+    145
+   ],
+   [
+    2017,
+    141
+   ],
+   [
+    2018,
+    140
+   ],
+   [
+    2007,
+    138
+   ],
+   [
+    2006,
+    134
+   ],
+   [
+    1998,
+    134
+   ],
+   [
+    1996,
+    129
+   ],
+   [
+    2014,
+    128
+   ],
+   [
+    2004,
+    127
+   ],
+   [
+    2010,
+    126
+   ],
+   [
+    2002,
+    123
+   ],
+   [
+    1958,
+    123
+   ],
+   [
+    1962,
+    121
+   ],
+   [
+    2003,
+    120
+   ],
+   [
+    1999,
+    118
+   ],
+   [
+    2000,
+    117
+   ],
+   [
+    2011,
+    113
+   ],
+   [
+    2008,
+    112
+   ],
+   [
+    2015,
+    101
+   ],
+   [
+    1960,
+    100
+   ],
+   [
+    1966,
+    96
+   ],
+   [
+    1959,
+    94
+   ],
+   [
+    2005,
+    93
+   ],
+   [
+    1963,
+    92
+   ],
+   [
+    1965,
+    86
+   ],
+   [
+    1957,
+    84
+   ],
+   [
+    2013,
+    82
+   ],
+   [
+    1964,
+    82
+   ],
+   [
+    2012,
+    81
+   ],
+   [
+    2009,
+    81
+   ],
+   [
+    1961,
+    73
+   ],
+   [
+    1955,
+    60
+   ],
+   [
+    1956,
+    54
+   ],
+   [
+    1952,
+    47
+   ],
+   [
+    1954,
+    43
+   ],
+   [
+    1933,
+    38
+   ],
+   [
+    1936,
+    34
+   ],
+   [
+    1950,
+    33
+   ],
+   [
+    1951,
+    32
+   ],
+   [
+    1932,
+    31
+   ],
+   [
+    1935,
+    30
+   ],
+   [
+    1934,
+    30
+   ],
+   [
+    1940,
+    29
+   ],
+   [
+    1937,
+    28
+   ],
+   [
+    1930,
+    28
+   ],
+   [
+    1938,
+    25
+   ],
+   [
+    1939,
+    24
+   ],
+   [
+    1953,
+    23
+   ],
+   [
+    1942,
+    22
+   ],
+   [
+    1931,
+    21
+   ],
+   [
+    1949,
+    17
+   ],
+   [
+    1948,
+    10
+   ]
+  ]
+ },
+ "subjects": [],
+ "last-status-check-time": 1796938482959.0
+}

@@ -1,0 +1,115 @@
+{
+ "id": "https://ror.org/006hf6230",
+ "names": [
+  {
+   "lang": "nl",
+   "types": [
+    "label"
+   ],
+   "value": "Universiteit Twente"
+  },
+  {
+   "lang": "en",
+   "types": [
+    "ror_display",
+    "label"
+   ],
+   "value": "University of Twente"
+  }
+ ],
+ "types": [
+  "education",
+  "funder"
+ ],
+ "status": "active",
+ "established": 1961,
+ "domains": [
+  "utwente.nl"
+ ],
+ "links": [
+  {
+   "type": "website",
+   "value": "https://www.utwente.nl"
+  },
+  {
+   "type": "wikipedia",
+   "value": "http://en.wikipedia.org/wiki/University_of_Twente"
+  }
+ ],
+ "locations": [
+  {
+   "geonames_id": 2756071,
+   "geonames_details": {
+    "continent_code": "EU",
+    "continent_name": "Europe",
+    "country_code": "NL",
+    "country_name": "The Netherlands",
+    "country_subdivision_code": "OV",
+    "country_subdivision_name": "Overijssel",
+    "lat": 52.21833,
+    "lng": 6.89583,
+    "name": "Enschede"
+   }
+  }
+ ],
+ "external_ids": [
+  {
+   "type": "fundref",
+   "all": [
+    "501100001834",
+    "501100007661",
+    "501100009404",
+    "501100015450"
+   ],
+   "preferred": "501100001834"
+  },
+  {
+   "type": "grid",
+   "all": [
+    "grid.6214.1"
+   ],
+   "preferred": "grid.6214.1"
+  },
+  {
+   "type": "isni",
+   "all": [
+    "0000 0004 0399 8953"
+   ],
+   "preferred": null
+  },
+  {
+   "type": "wikidata",
+   "all": [
+    "Q1547084"
+   ],
+   "preferred": null
+  }
+ ],
+ "relationships": [
+  {
+   "id": "https://ror.org/02n9d1732",
+   "label": "Max Planck University of Twente Center for Complex Fluid Dynamics",
+   "type": "child"
+  },
+  {
+   "id": "https://ror.org/03rsncr94",
+   "label": "4TU",
+   "type": "related"
+  },
+  {
+   "id": "https://ror.org/04zr1vg95",
+   "label": "Thermoplastic Composites Research Center",
+   "type": "related"
+  }
+ ],
+ "admin": {
+  "created": {
+   "date": "2018-11-14",
+   "schema_version": "1.0"
+  },
+  "last_modified": {
+   "date": "2026-07-20",
+   "schema_version": "2.1"
+  }
+ }
+}

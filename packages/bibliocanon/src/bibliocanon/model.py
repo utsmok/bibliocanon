@@ -1,12 +1,12 @@
-"""Typed records: identifiers, links, per-source facts, and the fused work."""
+"""Shared typed values: identifiers, links, references, provenance, and the base
+classes of every entity kind's facts and canonical record."""
 
 from __future__ import annotations
 
 import re
 from collections.abc import Callable
-from datetime import datetime
 from enum import StrEnum
-from typing import Any
+from typing import Any, ClassVar
 
 from pydantic import BaseModel, ConfigDict
 
@@ -14,12 +14,18 @@ from bibliofabric.ids import (
     is_doi,
     normalize_arxiv,
     normalize_doi,
+    normalize_gnd,
     normalize_isbn,
+    normalize_isni,
     normalize_issn,
+    normalize_lei,
     normalize_orcid,
     normalize_pmcid,
     normalize_pmid,
+    normalize_raid,
     normalize_ror,
+    normalize_viaf,
+    normalize_wikidata_qid,
 )
 
 _ORCID_SHAPE = re.compile(r"^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$")
@@ -34,6 +40,20 @@ def _openalex_key(value: str) -> str:
     return value.strip().rsplit("/", 1)[-1].upper()
 
 
+_QID_SHAPE = re.compile(r"^Q\d+$")
+_ISNI_SHAPE = re.compile(r"^\d{15}[\dX]$")
+_RESEARCHERID_SHAPE = re.compile(r"^[A-Z]{1,5}-\d{4}-\d{4}$")
+
+
+def _compact_isni(value: str) -> str:
+    """ISNIs compare as 16 characters; ``normalize_isni`` groups them by four."""
+    return normalize_isni(value).replace(" ", "")
+
+
+def _upper(value: str) -> str:
+    return value.strip().upper()
+
+
 _NORMALIZERS: dict[str, tuple[Callable[[str], str], re.Pattern[str] | None]] = {
     "doi": (normalize_doi, None),
     "pmid": (normalize_pmid, _DIGITS),
@@ -42,25 +62,20 @@ _NORMALIZERS: dict[str, tuple[Callable[[str], str], re.Pattern[str] | None]] = {
     "orcid": (lambda v: normalize_orcid(v).upper(), _ORCID_SHAPE),
     "ror": (normalize_ror, _ROR_SHAPE),
     "issn": (normalize_issn, _ISSN_SHAPE),
+    "issnl": (normalize_issn, _ISSN_SHAPE),
     "isbn": (normalize_isbn, None),
+    "isni": (_compact_isni, _ISNI_SHAPE),
+    "researcherid": (_upper, _RESEARCHERID_SHAPE),
+    "wikidata": (normalize_wikidata_qid, _QID_SHAPE),
+    "gnd": (normalize_gnd, None),
+    "viaf": (normalize_viaf, _DIGITS),
+    "lei": (normalize_lei, None),
+    "raid": (normalize_raid, None),
+    "grid": (str.strip, None),
     "openalex": (_openalex_key, None),
     "mag": (str.strip, _DIGITS),
+    "scopus": (str.strip, _DIGITS),
 }
-
-SCHEME_RANK: tuple[str, ...] = (
-    "doi",
-    "pmid",
-    "pmcid",
-    "arxiv",
-    "isbn",
-    "handle",
-    "openalex",
-    "openaire",
-    "omid",
-    "s2",
-    "mag",
-)
-"""Order in which a cluster's identifiers name it in ``canonical_id``."""
 
 
 class Pid(BaseModel):
@@ -103,6 +118,19 @@ class Pid(BaseModel):
         return f"{self.scheme}:{self.value}"
 
 
+class EntityKind(StrEnum):
+    """The kinds of entity bibliocanon fuses."""
+
+    WORK = "work"
+    PERSON = "person"
+    ORGANIZATION = "organization"
+    """Institutions, companies, and funders; a funder is an organization with the ``funder`` type."""
+    VENUE = "venue"
+    """Journals, book series, conference series, and repositories that publish works."""
+    PROJECT = "project"
+    """Grants and projects, named by funder and award code."""
+
+
 class LinkKind(StrEnum):
     """What an identifier link asserts about the record that carries it."""
 
@@ -127,27 +155,6 @@ class Link(BaseModel):
     pid: Pid
     relation: str | None = None
     """The source's own name for the relation, such as ``has-preprint``."""
-
-
-class WorkType(StrEnum):
-    """Canonical work types; each source type maps to one of these."""
-
-    ARTICLE = "article"
-    REVIEW = "review"
-    PREPRINT = "preprint"
-    BOOK = "book"
-    CHAPTER = "chapter"
-    PROCEEDINGS = "proceedings"
-    PROCEEDINGS_ARTICLE = "proceedings-article"
-    DISSERTATION = "dissertation"
-    REPORT = "report"
-    DATASET = "dataset"
-    SOFTWARE = "software"
-    PEER_REVIEW = "peer-review"
-    EDITORIAL = "editorial"
-    LETTER = "letter"
-    ERRATUM = "erratum"
-    OTHER = "other"
 
 
 class PartialDate(BaseModel):
@@ -253,12 +260,26 @@ class Funding(BaseModel):
     """Sources that assert this funding; filled by fusion."""
 
 
-class SourceMetrics(BaseModel):
-    """Counts and statuses that differ by source definition and are never combined."""
+class Affiliation(BaseModel):
+    """A person's tie to an organization, as a person record states it."""
 
-    cited_by_count: int | None = None
-    references_count: int | None = None
-    oa_status: str | None = None
+    org: OrgRef
+    role: str | None = None
+    """The job title or degree, as the source gives it."""
+    relation: str = "employment"
+    """``employment``, ``education``, ``membership``, or ``affiliation`` when the source does not say."""
+    start: PartialDate | None = None
+    end: PartialDate | None = None
+
+
+class Amount(BaseModel):
+    """A sum of money in one currency."""
+
+    model_config = ConfigDict(frozen=True)
+
+    value: float
+    currency: str
+    """ISO 4217 code (``EUR``)."""
 
 
 class Claim(BaseModel):
@@ -268,69 +289,6 @@ class Claim(BaseModel):
     value: Any
     source: str
     record_id: str
-
-
-class WorkCore(BaseModel):
-    """Fields that fusion chooses or merges across sources; every field is optional."""
-
-    title: str | None = None
-    subtitle: str | None = None
-    type: WorkType | None = None
-    source_type: str | None = None
-    """The source's own type label, before mapping to :class:`WorkType`."""
-    issued: PartialDate | None = None
-    published_online: PartialDate | None = None
-    published_print: PartialDate | None = None
-    venue: VenueRef | None = None
-    volume: str | None = None
-    issue: str | None = None
-    pages: str | None = None
-    publisher: str | None = None
-    abstract: str | None = None
-    language: str | None = None
-    """ISO 639-1 code (``en``) when the source gives one that maps."""
-    authors: list[PersonRef] | None = None
-    licenses: list[License] | None = None
-    funding: list[Funding] | None = None
-    retracted: bool | None = None
-
-    @property
-    def year(self) -> int | None:
-        """The year of :attr:`issued`, else of the online date."""
-        date = self.issued or self.published_online
-        return date.year if date is not None else None
-
-
-class WorkFacts(WorkCore):
-    """What one source record says about a work."""
-
-    metrics: SourceMetrics | None = None
-
-    def claims(self, source: str, record_id: str) -> list[Claim]:
-        """Return one :class:`Claim` per field this record sets."""
-        dumped = self.model_dump(mode="json", exclude_none=True)
-        return [
-            Claim(field=name, value=value, source=source, record_id=record_id)
-            for name, value in dumped.items()
-        ]
-
-
-class SourceRecord(BaseModel):
-    """One record from one source, mapped to facts and typed links."""
-
-    source: str
-    record_id: str
-    """The source's own id for the record (an OpenAlex W-id, a DOI, ...)."""
-    fetched_at: datetime
-    links: list[Link]
-    """Every identifier the record carries; the ``same`` links name the record itself."""
-    facts: WorkFacts
-    response_id: int | None = None
-    """Row id of the stored HTTP response this record came from, when stored."""
-
-    def same_pids(self) -> list[Pid]:
-        """Identifiers that name this record."""
-        return [link.pid for link in self.links if link.kind is LinkKind.SAME]
 
 
 class Strategy(StrEnum):
@@ -360,6 +318,8 @@ class FieldProvenance(BaseModel):
     values: dict[str, Any]
     """Each source's own value, JSON-serialized."""
     conflict: ConflictLevel = ConflictLevel.NONE
+    dissent: list[str] = []
+    """Sources whose value differs from the chosen one, at minor or conflict level."""
 
 
 class ClusterLink(BaseModel):
@@ -371,20 +331,70 @@ class ClusterLink(BaseModel):
     sources: list[str] = []
 
 
-class Work(WorkCore):
-    """A canonical work fused from one or more source records."""
+class IdentityConflict(BaseModel):
+    """Records name two values of a scheme that names one entity only once.
+
+    Two ORCIDs for one person, or two ROR ids for one organization, mean that
+    a source joined records about different entities, or that one entity has
+    a duplicate identifier upstream. Clustering refuses such a merge and
+    reports it on every cluster involved.
+    """
+
+    scheme: str
+    values: list[str]
+    """The values that met, this cluster's own value first."""
+    records: list[str]
+    """The records (``source:record_id``) whose identifiers would have joined them."""
+
+
+class DuplicateCandidate(BaseModel):
+    """Another cluster that may name the same entity, found without a shared identifier."""
 
     canonical_id: str
-    """``urn:biblio:work:<scheme>:<value>`` from the best identifier of the cluster."""
+    rule: str
+    """The match rule that fired, such as ``title+year+first_author``."""
+
+
+class Facts(BaseModel):
+    """What one source record says about one entity.
+
+    Subclasses set :attr:`KIND` and a ``kind`` literal field, and declare each
+    fused field with a :class:`~bibliocanon.rules.Rule` in ``Annotated``
+    metadata. A ``metrics`` field is never fused: the canonical entity keeps
+    it per source.
+    """
+
+    KIND: ClassVar[EntityKind]
+
+    def claims(self, source: str, record_id: str) -> list[Claim]:
+        """Return one :class:`Claim` per field this record sets."""
+        dumped = self.model_dump(mode="json", exclude_none=True, exclude={"kind"})
+        return [
+            Claim(field=name, value=value, source=source, record_id=record_id)
+            for name, value in dumped.items()
+        ]
+
+
+class Canonical(BaseModel):
+    """The parts every fused entity has, whatever its kind."""
+
+    KIND: ClassVar[EntityKind]
+    SCHEMES: ClassVar[tuple[str, ...]]
+    """Order in which the cluster's identifiers name it in ``canonical_id``."""
+    UNIQUE: ClassVar[frozenset[str]]
+    """Schemes with one value per entity; clustering never joins two values."""
+
+    canonical_id: str
+    """``urn:biblio:<kind>:<scheme>:<value>`` from the best identifier of the cluster."""
     identifiers: list[Pid]
-    """Every identifier that names this work (its ``same`` cluster)."""
+    """Every identifier that names this entity (its ``same`` cluster)."""
     links: list[ClusterLink] = []
-    """Versions, parts, supplements, and other related works."""
-    metrics: dict[str, SourceMetrics] = {}
-    """Per-source counts and statuses, keyed by source."""
+    """Typed links to identifiers outside the cluster: versions, parents, members."""
     records: dict[str, list[str]] = {}
     """The record ids each source contributed, keyed by source."""
     provenance: dict[str, FieldProvenance] = {}
+    identity_conflicts: list[IdentityConflict] = []
+    possible_duplicates: list[DuplicateCandidate] = []
 
     def conflicts(self, *, include_minor: bool = False) -> dict[str, FieldProvenance]:
         """Return the fields whose sources disagree."""
@@ -398,17 +408,38 @@ class Work(WorkCore):
         }
 
     def pid(self, scheme: str) -> str | None:
-        """Return the first identifier value of ``scheme``, if the work has one."""
+        """Return the first identifier value of ``scheme``, if the entity has one."""
         return next((p.value for p in self.identifiers if p.scheme == scheme), None)
+
+    def pids(self, scheme: str) -> list[str]:
+        """Return every identifier value of ``scheme``."""
+        return [p.value for p in self.identifiers if p.scheme == scheme]
+
+
+def dump(value: Any) -> Any:
+    """Return ``value`` as JSON-ready data, without empty defaults."""
+    if isinstance(value, BaseModel):
+        return value.model_dump(mode="json", exclude_none=True, exclude_defaults=True)
+    if isinstance(value, list):
+        return [dump(item) for item in value]
+    if isinstance(value, PartialDate):
+        return str(value)
+    return value
 
 
 __all__ = [
-    "SCHEME_RANK",
+    "Affiliation",
+    "Amount",
+    "Canonical",
     "Claim",
     "ClusterLink",
     "ConflictLevel",
+    "DuplicateCandidate",
+    "EntityKind",
+    "Facts",
     "FieldProvenance",
     "Funding",
+    "IdentityConflict",
     "License",
     "Link",
     "LinkKind",
@@ -416,12 +447,7 @@ __all__ = [
     "PartialDate",
     "PersonRef",
     "Pid",
-    "SourceMetrics",
-    "SourceRecord",
     "Strategy",
     "VenueRef",
-    "Work",
-    "WorkCore",
-    "WorkFacts",
-    "WorkType",
+    "dump",
 ]

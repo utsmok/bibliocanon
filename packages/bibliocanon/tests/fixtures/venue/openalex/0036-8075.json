@@ -1,0 +1,1986 @@
+{
+ "source": {
+  "id": "https://openalex.org/S3880285",
+  "display_name": "Science",
+  "ids": {
+   "openalex": "https://openalex.org/S3880285",
+   "issn": [
+    "0036-8075",
+    "0193-4511",
+    "1095-9203"
+   ],
+   "issn_l": "0036-8075",
+   "mag": "3880285",
+   "wikidata": "https://www.wikidata.org/entity/Q192864",
+   "nlm": [
+    "0404511",
+    "8000640"
+   ]
+  },
+  "is_core": true,
+  "is_in_doaj": false,
+  "is_oa": false,
+  "type": "journal",
+  "abbreviated_title": null,
+  "alternate_titles": [
+   "Science on-line",
+   "Science online",
+   "Science magazine online",
+   "Science magazine on-line"
+  ],
+  "apc_prices": [],
+  "apc_usd": null,
+  "apc_usd_by_year": [],
+  "country_code": "US",
+  "counts_by_year": [
+   {
+    "year": 2026,
+    "cited_by_count": 1196034,
+    "works_count": 1937,
+    "oa_works_count": 657
+   },
+   {
+    "year": 2025,
+    "cited_by_count": 1152015,
+    "works_count": 2057,
+    "oa_works_count": 750
+   },
+   {
+    "year": 2024,
+    "cited_by_count": 1119544,
+    "works_count": 2045,
+    "oa_works_count": 689
+   },
+   {
+    "year": 2023,
+    "cited_by_count": 1104803,
+    "works_count": 1971,
+    "oa_works_count": 794
+   },
+   {
+    "year": 2022,
+    "cited_by_count": 1122992,
+    "works_count": 2055,
+    "oa_works_count": 707
+   },
+   {
+    "year": 2021,
+    "cited_by_count": 1190954,
+    "works_count": 3484,
+    "oa_works_count": 763
+   },
+   {
+    "year": 2020,
+    "cited_by_count": 1127962,
+    "works_count": 4634,
+    "oa_works_count": 927
+   },
+   {
+    "year": 2019,
+    "cited_by_count": 1052570,
+    "works_count": 4683,
+    "oa_works_count": 904
+   },
+   {
+    "year": 2018,
+    "cited_by_count": 1005708,
+    "works_count": 4766,
+    "oa_works_count": 954
+   },
+   {
+    "year": 2017,
+    "cited_by_count": 963160,
+    "works_count": 4851,
+    "oa_works_count": 901
+   },
+   {
+    "year": 2016,
+    "cited_by_count": 934668,
+    "works_count": 4786,
+    "oa_works_count": 928
+   },
+   {
+    "year": 2015,
+    "cited_by_count": 897861,
+    "works_count": 5529,
+    "oa_works_count": 952
+   },
+   {
+    "year": 2014,
+    "cited_by_count": 885960,
+    "works_count": 3939,
+    "oa_works_count": 757
+   },
+   {
+    "year": 2013,
+    "cited_by_count": 858302,
+    "works_count": 3972,
+    "oa_works_count": 655
+   },
+   {
+    "year": 2012,
+    "cited_by_count": 814807,
+    "works_count": 3931,
+    "oa_works_count": 640
+   },
+   {
+    "year": 2011,
+    "cited_by_count": 0,
+    "works_count": 4078,
+    "oa_works_count": 588
+   },
+   {
+    "year": 2010,
+    "cited_by_count": 0,
+    "works_count": 4016,
+    "oa_works_count": 606
+   },
+   {
+    "year": 2009,
+    "cited_by_count": 0,
+    "works_count": 4248,
+    "oa_works_count": 605
+   },
+   {
+    "year": 2008,
+    "cited_by_count": 0,
+    "works_count": 4556,
+    "oa_works_count": 489
+   },
+   {
+    "year": 2007,
+    "cited_by_count": 0,
+    "works_count": 4506,
+    "oa_works_count": 327
+   },
+   {
+    "year": 2006,
+    "cited_by_count": 0,
+    "works_count": 4799,
+    "oa_works_count": 292
+   },
+   {
+    "year": 2005,
+    "cited_by_count": 0,
+    "works_count": 4890,
+    "oa_works_count": 246
+   },
+   {
+    "year": 2004,
+    "cited_by_count": 0,
+    "works_count": 4863,
+    "oa_works_count": 202
+   },
+   {
+    "year": 2003,
+    "cited_by_count": 0,
+    "works_count": 4821,
+    "oa_works_count": 203
+   },
+   {
+    "year": 2002,
+    "cited_by_count": 0,
+    "works_count": 4806,
+    "oa_works_count": 182
+   },
+   {
+    "year": 2001,
+    "cited_by_count": 0,
+    "works_count": 4695,
+    "oa_works_count": 136
+   },
+   {
+    "year": 2000,
+    "cited_by_count": 0,
+    "works_count": 4547,
+    "oa_works_count": 106
+   },
+   {
+    "year": 1999,
+    "cited_by_count": 0,
+    "works_count": 4306,
+    "oa_works_count": 90
+   },
+   {
+    "year": 1998,
+    "cited_by_count": 0,
+    "works_count": 4228,
+    "oa_works_count": 85
+   },
+   {
+    "year": 1997,
+    "cited_by_count": 0,
+    "works_count": 3946,
+    "oa_works_count": 68
+   },
+   {
+    "year": 1996,
+    "cited_by_count": 0,
+    "works_count": 4193,
+    "oa_works_count": 93
+   },
+   {
+    "year": 1995,
+    "cited_by_count": 0,
+    "works_count": 3718,
+    "oa_works_count": 66
+   },
+   {
+    "year": 1994,
+    "cited_by_count": 0,
+    "works_count": 4175,
+    "oa_works_count": 52
+   },
+   {
+    "year": 1993,
+    "cited_by_count": 0,
+    "works_count": 4065,
+    "oa_works_count": 50
+   },
+   {
+    "year": 1992,
+    "cited_by_count": 0,
+    "works_count": 3853,
+    "oa_works_count": 29
+   },
+   {
+    "year": 1991,
+    "cited_by_count": 0,
+    "works_count": 3985,
+    "oa_works_count": 46
+   },
+   {
+    "year": 1990,
+    "cited_by_count": 0,
+    "works_count": 3799,
+    "oa_works_count": 43
+   },
+   {
+    "year": 1989,
+    "cited_by_count": 0,
+    "works_count": 3222,
+    "oa_works_count": 37
+   },
+   {
+    "year": 1988,
+    "cited_by_count": 0,
+    "works_count": 3326,
+    "oa_works_count": 29
+   },
+   {
+    "year": 1987,
+    "cited_by_count": 0,
+    "works_count": 3184,
+    "oa_works_count": 28
+   },
+   {
+    "year": 1986,
+    "cited_by_count": 0,
+    "works_count": 3230,
+    "oa_works_count": 38
+   },
+   {
+    "year": 1985,
+    "cited_by_count": 0,
+    "works_count": 2827,
+    "oa_works_count": 32
+   },
+   {
+    "year": 1984,
+    "cited_by_count": 0,
+    "works_count": 2891,
+    "oa_works_count": 19
+   },
+   {
+    "year": 1983,
+    "cited_by_count": 0,
+    "works_count": 2870,
+    "oa_works_count": 24
+   },
+   {
+    "year": 1982,
+    "cited_by_count": 0,
+    "works_count": 3070,
+    "oa_works_count": 26
+   },
+   {
+    "year": 1981,
+    "cited_by_count": 0,
+    "works_count": 3146,
+    "oa_works_count": 29
+   },
+   {
+    "year": 1980,
+    "cited_by_count": 0,
+    "works_count": 2639,
+    "oa_works_count": 26
+   },
+   {
+    "year": 1979,
+    "cited_by_count": 0,
+    "works_count": 2682,
+    "oa_works_count": 17
+   },
+   {
+    "year": 1978,
+    "cited_by_count": 0,
+    "works_count": 2540,
+    "oa_works_count": 28
+   },
+   {
+    "year": 1977,
+    "cited_by_count": 0,
+    "works_count": 2579,
+    "oa_works_count": 26
+   },
+   {
+    "year": 1976,
+    "cited_by_count": 0,
+    "works_count": 2525,
+    "oa_works_count": 15
+   },
+   {
+    "year": 1975,
+    "cited_by_count": 0,
+    "works_count": 2657,
+    "oa_works_count": 17
+   },
+   {
+    "year": 1974,
+    "cited_by_count": 0,
+    "works_count": 2553,
+    "oa_works_count": 10
+   },
+   {
+    "year": 1973,
+    "cited_by_count": 0,
+    "works_count": 2828,
+    "oa_works_count": 18
+   },
+   {
+    "year": 1972,
+    "cited_by_count": 0,
+    "works_count": 2709,
+    "oa_works_count": 16
+   },
+   {
+    "year": 1971,
+    "cited_by_count": 0,
+    "works_count": 2638,
+    "oa_works_count": 16
+   },
+   {
+    "year": 1970,
+    "cited_by_count": 0,
+    "works_count": 3231,
+    "oa_works_count": 11
+   },
+   {
+    "year": 1969,
+    "cited_by_count": 0,
+    "works_count": 3036,
+    "oa_works_count": 9
+   },
+   {
+    "year": 1968,
+    "cited_by_count": 0,
+    "works_count": 3039,
+    "oa_works_count": 9
+   },
+   {
+    "year": 1967,
+    "cited_by_count": 0,
+    "works_count": 3315,
+    "oa_works_count": 13
+   },
+   {
+    "year": 1966,
+    "cited_by_count": 0,
+    "works_count": 3200,
+    "oa_works_count": 19
+   },
+   {
+    "year": 1965,
+    "cited_by_count": 0,
+    "works_count": 3337,
+    "oa_works_count": 17
+   },
+   {
+    "year": 1964,
+    "cited_by_count": 0,
+    "works_count": 3222,
+    "oa_works_count": 20
+   },
+   {
+    "year": 1963,
+    "cited_by_count": 0,
+    "works_count": 2823,
+    "oa_works_count": 13
+   },
+   {
+    "year": 1962,
+    "cited_by_count": 0,
+    "works_count": 2185,
+    "oa_works_count": 11
+   },
+   {
+    "year": 1961,
+    "cited_by_count": 0,
+    "works_count": 1926,
+    "oa_works_count": 11
+   },
+   {
+    "year": 1960,
+    "cited_by_count": 0,
+    "works_count": 2166,
+    "oa_works_count": 4
+   },
+   {
+    "year": 1959,
+    "cited_by_count": 0,
+    "works_count": 1731,
+    "oa_works_count": 8
+   },
+   {
+    "year": 1958,
+    "cited_by_count": 0,
+    "works_count": 1830,
+    "oa_works_count": 4
+   },
+   {
+    "year": 1957,
+    "cited_by_count": 0,
+    "works_count": 1718,
+    "oa_works_count": 2
+   },
+   {
+    "year": 1956,
+    "cited_by_count": 0,
+    "works_count": 1724,
+    "oa_works_count": 5
+   },
+   {
+    "year": 1955,
+    "cited_by_count": 0,
+    "works_count": 1623,
+    "oa_works_count": 6
+   },
+   {
+    "year": 1954,
+    "cited_by_count": 0,
+    "works_count": 1641,
+    "oa_works_count": 5
+   },
+   {
+    "year": 1953,
+    "cited_by_count": 0,
+    "works_count": 1391,
+    "oa_works_count": 8
+   },
+   {
+    "year": 1952,
+    "cited_by_count": 0,
+    "works_count": 1340,
+    "oa_works_count": 3
+   },
+   {
+    "year": 1951,
+    "cited_by_count": 0,
+    "works_count": 1456,
+    "oa_works_count": 8
+   },
+   {
+    "year": 1950,
+    "cited_by_count": 0,
+    "works_count": 1145,
+    "oa_works_count": 10
+   },
+   {
+    "year": 1949,
+    "cited_by_count": 0,
+    "works_count": 1014,
+    "oa_works_count": 12
+   },
+   {
+    "year": 1948,
+    "cited_by_count": 0,
+    "works_count": 1040,
+    "oa_works_count": 7
+   },
+   {
+    "year": 1947,
+    "cited_by_count": 0,
+    "works_count": 1154,
+    "oa_works_count": 4
+   },
+   {
+    "year": 1946,
+    "cited_by_count": 0,
+    "works_count": 1189,
+    "oa_works_count": 2
+   },
+   {
+    "year": 1945,
+    "cited_by_count": 0,
+    "works_count": 1878,
+    "oa_works_count": 4
+   },
+   {
+    "year": 1944,
+    "cited_by_count": 0,
+    "works_count": 1726,
+    "oa_works_count": 4
+   },
+   {
+    "year": 1943,
+    "cited_by_count": 0,
+    "works_count": 1963,
+    "oa_works_count": 3
+   },
+   {
+    "year": 1942,
+    "cited_by_count": 0,
+    "works_count": 2265,
+    "oa_works_count": 5
+   },
+   {
+    "year": 1941,
+    "cited_by_count": 0,
+    "works_count": 2256,
+    "oa_works_count": 2
+   },
+   {
+    "year": 1940,
+    "cited_by_count": 0,
+    "works_count": 2262,
+    "oa_works_count": 5
+   },
+   {
+    "year": 1939,
+    "cited_by_count": 0,
+    "works_count": 2266,
+    "oa_works_count": 8
+   },
+   {
+    "year": 1938,
+    "cited_by_count": 0,
+    "works_count": 2065,
+    "oa_works_count": 4
+   },
+   {
+    "year": 1937,
+    "cited_by_count": 0,
+    "works_count": 2263,
+    "oa_works_count": 4
+   },
+   {
+    "year": 1936,
+    "cited_by_count": 0,
+    "works_count": 1984,
+    "oa_works_count": 7
+   },
+   {
+    "year": 1935,
+    "cited_by_count": 0,
+    "works_count": 2136,
+    "oa_works_count": 7
+   },
+   {
+    "year": 1934,
+    "cited_by_count": 0,
+    "works_count": 2167,
+    "oa_works_count": 4
+   },
+   {
+    "year": 1933,
+    "cited_by_count": 0,
+    "works_count": 2105,
+    "oa_works_count": 3
+   },
+   {
+    "year": 1932,
+    "cited_by_count": 0,
+    "works_count": 2239,
+    "oa_works_count": 6
+   },
+   {
+    "year": 1931,
+    "cited_by_count": 0,
+    "works_count": 2138,
+    "oa_works_count": 4
+   },
+   {
+    "year": 1930,
+    "cited_by_count": 0,
+    "works_count": 2145,
+    "oa_works_count": 4
+   },
+   {
+    "year": 1929,
+    "cited_by_count": 0,
+    "works_count": 2520,
+    "oa_works_count": 9
+   },
+   {
+    "year": 1928,
+    "cited_by_count": 0,
+    "works_count": 2242,
+    "oa_works_count": 11
+   },
+   {
+    "year": 1927,
+    "cited_by_count": 0,
+    "works_count": 2288,
+    "oa_works_count": 5
+   },
+   {
+    "year": 1926,
+    "cited_by_count": 0,
+    "works_count": 1948,
+    "oa_works_count": 8
+   },
+   {
+    "year": 1925,
+    "cited_by_count": 0,
+    "works_count": 2247,
+    "oa_works_count": 7
+   },
+   {
+    "year": 1924,
+    "cited_by_count": 0,
+    "works_count": 2003,
+    "oa_works_count": 2
+   },
+   {
+    "year": 1923,
+    "cited_by_count": 0,
+    "works_count": 1907,
+    "oa_works_count": 2
+   },
+   {
+    "year": 1922,
+    "cited_by_count": 0,
+    "works_count": 1400,
+    "oa_works_count": 807
+   },
+   {
+    "year": 1921,
+    "cited_by_count": 0,
+    "works_count": 1209,
+    "oa_works_count": 739
+   },
+   {
+    "year": 1920,
+    "cited_by_count": 0,
+    "works_count": 1158,
+    "oa_works_count": 767
+   },
+   {
+    "year": 1919,
+    "cited_by_count": 0,
+    "works_count": 1099,
+    "oa_works_count": 708
+   },
+   {
+    "year": 1918,
+    "cited_by_count": 0,
+    "works_count": 1077,
+    "oa_works_count": 731
+   },
+   {
+    "year": 1917,
+    "cited_by_count": 0,
+    "works_count": 1074,
+    "oa_works_count": 716
+   },
+   {
+    "year": 1916,
+    "cited_by_count": 0,
+    "works_count": 1000,
+    "oa_works_count": 734
+   },
+   {
+    "year": 1915,
+    "cited_by_count": 0,
+    "works_count": 1054,
+    "oa_works_count": 756
+   },
+   {
+    "year": 1914,
+    "cited_by_count": 0,
+    "works_count": 1015,
+    "oa_works_count": 775
+   },
+   {
+    "year": 1913,
+    "cited_by_count": 0,
+    "works_count": 1061,
+    "oa_works_count": 786
+   },
+   {
+    "year": 1912,
+    "cited_by_count": 0,
+    "works_count": 1040,
+    "oa_works_count": 776
+   },
+   {
+    "year": 1911,
+    "cited_by_count": 0,
+    "works_count": 1059,
+    "oa_works_count": 777
+   },
+   {
+    "year": 1910,
+    "cited_by_count": 0,
+    "works_count": 1109,
+    "oa_works_count": 789
+   },
+   {
+    "year": 1909,
+    "cited_by_count": 0,
+    "works_count": 1253,
+    "oa_works_count": 910
+   },
+   {
+    "year": 1908,
+    "cited_by_count": 0,
+    "works_count": 1127,
+    "oa_works_count": 869
+   },
+   {
+    "year": 1907,
+    "cited_by_count": 0,
+    "works_count": 1174,
+    "oa_works_count": 894
+   },
+   {
+    "year": 1906,
+    "cited_by_count": 0,
+    "works_count": 1196,
+    "oa_works_count": 900
+   },
+   {
+    "year": 1905,
+    "cited_by_count": 0,
+    "works_count": 1181,
+    "oa_works_count": 861
+   },
+   {
+    "year": 1904,
+    "cited_by_count": 0,
+    "works_count": 1195,
+    "oa_works_count": 867
+   },
+   {
+    "year": 1903,
+    "cited_by_count": 0,
+    "works_count": 1158,
+    "oa_works_count": 860
+   },
+   {
+    "year": 1902,
+    "cited_by_count": 0,
+    "works_count": 1271,
+    "oa_works_count": 933
+   },
+   {
+    "year": 1901,
+    "cited_by_count": 0,
+    "works_count": 1322,
+    "oa_works_count": 1004
+   },
+   {
+    "year": 1900,
+    "cited_by_count": 0,
+    "works_count": 1243,
+    "oa_works_count": 944
+   },
+   {
+    "year": 1899,
+    "cited_by_count": 0,
+    "works_count": 1262,
+    "oa_works_count": 921
+   },
+   {
+    "year": 1898,
+    "cited_by_count": 0,
+    "works_count": 1347,
+    "oa_works_count": 938
+   },
+   {
+    "year": 1897,
+    "cited_by_count": 0,
+    "works_count": 1392,
+    "oa_works_count": 1006
+   },
+   {
+    "year": 1896,
+    "cited_by_count": 0,
+    "works_count": 1633,
+    "oa_works_count": 1093
+   },
+   {
+    "year": 1895,
+    "cited_by_count": 0,
+    "works_count": 1411,
+    "oa_works_count": 928
+   },
+   {
+    "year": 1894,
+    "cited_by_count": 0,
+    "works_count": 247,
+    "oa_works_count": 185
+   },
+   {
+    "year": 1893,
+    "cited_by_count": 0,
+    "works_count": 1353,
+    "oa_works_count": 851
+   },
+   {
+    "year": 1892,
+    "cited_by_count": 0,
+    "works_count": 1100,
+    "oa_works_count": 667
+   },
+   {
+    "year": 1891,
+    "cited_by_count": 0,
+    "works_count": 832,
+    "oa_works_count": 473
+   },
+   {
+    "year": 1890,
+    "cited_by_count": 0,
+    "works_count": 995,
+    "oa_works_count": 625
+   },
+   {
+    "year": 1889,
+    "cited_by_count": 0,
+    "works_count": 1623,
+    "oa_works_count": 1075
+   },
+   {
+    "year": 1888,
+    "cited_by_count": 0,
+    "works_count": 1319,
+    "oa_works_count": 724
+   },
+   {
+    "year": 1887,
+    "cited_by_count": 0,
+    "works_count": 1306,
+    "oa_works_count": 849
+   },
+   {
+    "year": 1886,
+    "cited_by_count": 0,
+    "works_count": 1335,
+    "oa_works_count": 948
+   },
+   {
+    "year": 1885,
+    "cited_by_count": 0,
+    "works_count": 1292,
+    "oa_works_count": 942
+   },
+   {
+    "year": 1884,
+    "cited_by_count": 0,
+    "works_count": 1275,
+    "oa_works_count": 915
+   },
+   {
+    "year": 1883,
+    "cited_by_count": 0,
+    "works_count": 1196,
+    "oa_works_count": 778
+   },
+   {
+    "year": 1882,
+    "cited_by_count": 0,
+    "works_count": 55,
+    "oa_works_count": 35
+   },
+   {
+    "year": 1881,
+    "cited_by_count": 0,
+    "works_count": 1203,
+    "oa_works_count": 528
+   },
+   {
+    "year": 1880,
+    "cited_by_count": 0,
+    "works_count": 774,
+    "oa_works_count": 331
+   },
+   {
+    "year": 1875,
+    "cited_by_count": 0,
+    "works_count": 1,
+    "oa_works_count": 1
+   }
+  ],
+  "homepage_url": "http://www.sciencemag.org/",
+  "host_organization": "https://openalex.org/P4310315823",
+  "host_organization_lineage": [
+   "https://openalex.org/P4310315823"
+  ],
+  "host_organization_name": "American Association for the Advancement of Science",
+  "is_preprint_repository": false,
+  "issn": [
+   "0036-8075",
+   "0193-4511",
+   "1095-9203"
+  ],
+  "issn_l": "0036-8075",
+  "listed_in": [
+   "anvur-class-a",
+   "anvur-scientific",
+   "cwts-core",
+   "dongbi-a",
+   "doyens",
+   "erih-plus",
+   "jufo-3",
+   "ki-jl-3",
+   "medline",
+   "norway-2",
+   "poland-200",
+   "russia-white-list-1",
+   "vabb-shw"
+  ],
+  "societies": [],
+  "works_count": 353764,
+  "cited_by_count": 25398251,
+  "works_api_url": "https://api.openalex.org/works?filter=primary_location.source.id:S3880285",
+  "topics": [
+   {
+    "id": "https://openalex.org/T14185",
+    "display_name": "Research, Science, and Academia",
+    "count": 42877,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1405",
+     "display_name": "Management of Technology and Innovation"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/14",
+     "display_name": "Business, Management and Accounting"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T14475",
+    "display_name": "History of Science and Medicine",
+    "count": 25794,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1207",
+     "display_name": "History and Philosophy of Science"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/12",
+     "display_name": "Arts and Humanities"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T13726",
+    "display_name": "International Science and Diplomacy",
+    "count": 9696,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3320",
+     "display_name": "Political Science and International Relations"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/33",
+     "display_name": "Social Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T12471",
+    "display_name": "History of Science and Natural History",
+    "count": 9616,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1207",
+     "display_name": "History and Philosophy of Science"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/12",
+     "display_name": "Arts and Humanities"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T13495",
+    "display_name": "Biographical and Historical Analysis",
+    "count": 7864,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1202",
+     "display_name": "History"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/12",
+     "display_name": "Arts and Humanities"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10325",
+    "display_name": "Astro and Planetary Science",
+    "count": 7657,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1912",
+     "display_name": "Space and Planetary Science"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/19",
+     "display_name": "Earth and Planetary Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T14487",
+    "display_name": "Science and Science Education",
+    "count": 6854,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3320",
+     "display_name": "Political Science and International Relations"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/33",
+     "display_name": "Social Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T13126",
+    "display_name": "Scientific Research and Discoveries",
+    "count": 6672,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3107",
+     "display_name": "Atomic and Molecular Physics, and Optics"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/31",
+     "display_name": "Physics and Astronomy"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10778",
+    "display_name": "Philosophy of Biology and Scientific Explanation",
+    "count": 6654,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1207",
+     "display_name": "History and Philosophy of Science"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/12",
+     "display_name": "Arts and Humanities"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T13607",
+    "display_name": "Academic Publishing and Open Access",
+    "count": 6653,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3309",
+     "display_name": "Library and Information Sciences"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/33",
+     "display_name": "Social Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T12168",
+    "display_name": "Health and Medical Research Impacts",
+    "count": 6120,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/2739",
+     "display_name": "Public Health, Environmental and Occupational Health"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/27",
+     "display_name": "Medicine"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/4",
+     "display_name": "Health Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T13641",
+    "display_name": "Historical Studies and Socio-cultural Analysis",
+    "count": 5812,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1207",
+     "display_name": "History and Philosophy of Science"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/12",
+     "display_name": "Arts and Humanities"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T11354",
+    "display_name": "Evolution and Paleontology Studies",
+    "count": 5725,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1911",
+     "display_name": "Paleontology"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/19",
+     "display_name": "Earth and Planetary Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10109",
+    "display_name": "Paleontology and Stratigraphy of Fossils",
+    "count": 5678,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1911",
+     "display_name": "Paleontology"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/19",
+     "display_name": "Earth and Planetary Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T12836",
+    "display_name": "History and Developments in Astronomy",
+    "count": 5667,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3103",
+     "display_name": "Astronomy and Astrophysics"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/31",
+     "display_name": "Physics and Astronomy"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10017",
+    "display_name": "Geology and Paleoclimatology Research",
+    "count": 5180,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1902",
+     "display_name": "Atmospheric Science"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/19",
+     "display_name": "Earth and Planetary Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10077",
+    "display_name": "Neuroscience and Neuropharmacology Research",
+    "count": 5125,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/2804",
+     "display_name": "Cellular and Molecular Neuroscience"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/28",
+     "display_name": "Neuroscience"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/1",
+     "display_name": "Life Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10039",
+    "display_name": "Stellar, planetary, and galactic studies",
+    "count": 4949,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3103",
+     "display_name": "Astronomy and Astrophysics"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/31",
+     "display_name": "Physics and Astronomy"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10406",
+    "display_name": "Planetary Science and Exploration",
+    "count": 4763,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1912",
+     "display_name": "Space and Planetary Science"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/19",
+     "display_name": "Earth and Planetary Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T12445",
+    "display_name": "Twentieth Century Scientific Developments",
+    "count": 4708,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1207",
+     "display_name": "History and Philosophy of Science"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/12",
+     "display_name": "Arts and Humanities"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10001",
+    "display_name": "Geological and Geochemical Analysis",
+    "count": 4331,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1906",
+     "display_name": "Geochemistry and Petrology"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/19",
+     "display_name": "Earth and Planetary Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10421",
+    "display_name": "Pleistocene-Era Hominins and Archaeology",
+    "count": 4310,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3314",
+     "display_name": "Anthropology"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/33",
+     "display_name": "Social Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10072",
+    "display_name": "Science Education and Pedagogy",
+    "count": 4285,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3304",
+     "display_name": "Education"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/33",
+     "display_name": "Social Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T12648",
+    "display_name": "Academic Writing and Publishing",
+    "count": 4133,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3309",
+     "display_name": "Library and Information Sciences"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/33",
+     "display_name": "Social Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T13656",
+    "display_name": "Science, Research, and Medicine",
+    "count": 4118,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1306",
+     "display_name": "Cancer Research"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/13",
+     "display_name": "Biochemistry, Genetics and Molecular Biology"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/1",
+     "display_name": "Life Sciences"
+    }
+   }
+  ],
+  "topic_share": [
+   {
+    "id": "https://openalex.org/T14487",
+    "display_name": "Science and Science Education",
+    "value": 0.1192207,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3320",
+     "display_name": "Political Science and International Relations"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/33",
+     "display_name": "Social Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T13726",
+    "display_name": "International Science and Diplomacy",
+    "value": 0.0681215,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3320",
+     "display_name": "Political Science and International Relations"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/33",
+     "display_name": "Social Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T14185",
+    "display_name": "Research, Science, and Academia",
+    "value": 0.0453478,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1405",
+     "display_name": "Management of Technology and Innovation"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/14",
+     "display_name": "Business, Management and Accounting"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T13126",
+    "display_name": "Scientific Research and Discoveries",
+    "value": 0.0418643,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3107",
+     "display_name": "Atomic and Molecular Physics, and Optics"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/31",
+     "display_name": "Physics and Astronomy"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T12445",
+    "display_name": "Twentieth Century Scientific Developments",
+    "value": 0.0345222,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1207",
+     "display_name": "History and Philosophy of Science"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/12",
+     "display_name": "Arts and Humanities"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T13656",
+    "display_name": "Science, Research, and Medicine",
+    "value": 0.030362,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1306",
+     "display_name": "Cancer Research"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/13",
+     "display_name": "Biochemistry, Genetics and Molecular Biology"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/1",
+     "display_name": "Life Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T13967",
+    "display_name": "Conservation, Ecology, Wildlife Education",
+    "value": 0.0278492,
+    "subfield": {
+     "id": "https://openalex.org/subfields/2308",
+     "display_name": "Management, Monitoring, Policy and Law"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/23",
+     "display_name": "Environmental Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T14181",
+    "display_name": "Academic Freedom and Politics",
+    "value": 0.0270388,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3320",
+     "display_name": "Political Science and International Relations"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/33",
+     "display_name": "Social Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T12168",
+    "display_name": "Health and Medical Research Impacts",
+    "value": 0.0264276,
+    "subfield": {
+     "id": "https://openalex.org/subfields/2739",
+     "display_name": "Public Health, Environmental and Occupational Health"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/27",
+     "display_name": "Medicine"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/4",
+     "display_name": "Health Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T13417",
+    "display_name": "Biomedical Ethics and Regulation",
+    "value": 0.0190128,
+    "subfield": {
+     "id": "https://openalex.org/subfields/2910",
+     "display_name": "Issues, ethics and legal aspects"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/29",
+     "display_name": "Nursing"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/4",
+     "display_name": "Health Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T13607",
+    "display_name": "Academic Publishing and Open Access",
+    "value": 0.0182649,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3309",
+     "display_name": "Library and Information Sciences"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/33",
+     "display_name": "Social Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T14329",
+    "display_name": "Science and Climate Studies",
+    "value": 0.017622,
+    "subfield": {
+     "id": "https://openalex.org/subfields/2306",
+     "display_name": "Global and Planetary Change"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/23",
+     "display_name": "Environmental Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10421",
+    "display_name": "Pleistocene-Era Hominins and Archaeology",
+    "value": 0.0173245,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3314",
+     "display_name": "Anthropology"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/33",
+     "display_name": "Social Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T11445",
+    "display_name": "Origins and Evolution of Life",
+    "value": 0.0171477,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3103",
+     "display_name": "Astronomy and Astrophysics"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/31",
+     "display_name": "Physics and Astronomy"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T13703",
+    "display_name": "Attention Economy in Education and Business",
+    "value": 0.0169614,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3304",
+     "display_name": "Education"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/33",
+     "display_name": "Social Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T12471",
+    "display_name": "History of Science and Natural History",
+    "value": 0.0164272,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1207",
+     "display_name": "History and Philosophy of Science"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/12",
+     "display_name": "Arts and Humanities"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T13368",
+    "display_name": "University Challenges and Reforms",
+    "value": 0.0162794,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3304",
+     "display_name": "Education"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/33",
+     "display_name": "Social Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T11492",
+    "display_name": "Academic integrity and plagiarism",
+    "value": 0.0160169,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3304",
+     "display_name": "Education"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/33",
+     "display_name": "Social Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T12788",
+    "display_name": "Space Science and Extraterrestrial Life",
+    "value": 0.0156464,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3103",
+     "display_name": "Astronomy and Astrophysics"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/31",
+     "display_name": "Physics and Astronomy"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10778",
+    "display_name": "Philosophy of Biology and Scientific Explanation",
+    "value": 0.0155818,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1207",
+     "display_name": "History and Philosophy of Science"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/12",
+     "display_name": "Arts and Humanities"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T12090",
+    "display_name": "Language and cultural evolution",
+    "value": 0.0155182,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3316",
+     "display_name": "Cultural Studies"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/33",
+     "display_name": "Social Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T12717",
+    "display_name": "Space exploration and regulation",
+    "value": 0.0151778,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3320",
+     "display_name": "Political Science and International Relations"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/33",
+     "display_name": "Social Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T13297",
+    "display_name": "History and advancements in chemistry",
+    "value": 0.0150612,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1207",
+     "display_name": "History and Philosophy of Science"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/12",
+     "display_name": "Arts and Humanities"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T11764",
+    "display_name": "Evolution and Genetic Dynamics",
+    "value": 0.0148985,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1311",
+     "display_name": "Genetics"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/13",
+     "display_name": "Biochemistry, Genetics and Molecular Biology"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/1",
+     "display_name": "Life Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T12749",
+    "display_name": "Race, Genetics, and Society",
+    "value": 0.0140812,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3314",
+     "display_name": "Anthropology"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/33",
+     "display_name": "Social Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   }
+  ],
+  "relevance_score": null,
+  "oa_flip_year": null,
+  "is_high_oa_rate": false,
+  "is_ojs": false,
+  "is_in_scielo": false,
+  "is_high_oa_rate_since_year": null,
+  "is_in_doaj_since_year": null,
+  "oa_works_count": 51088,
+  "last_publication_year": 2026,
+  "first_publication_year": 1875,
+  "created_date": "2016-06-24T00:00:00",
+  "updated_date": "2026-12-11T02:12:33",
+  "summary_stats": {
+   "2yr_mean_citedness": 22.34,
+   "h_index": 1892,
+   "i10_index": 84794
+  },
+  "is_suspected_hijacked": false
+ },
+ "host": {
+  "id": "https://openalex.org/P4310315823",
+  "display_name": "American Association for the Advancement of Science",
+  "hierarchy_level": 0,
+  "ids": {
+   "openalex": "https://openalex.org/P4310315823",
+   "ror": "https://ror.org/05j0w0e76",
+   "wikidata": "https://www.wikidata.org/entity/Q40358"
+  },
+  "sources_api_url": "https://api.openalex.org/sources?filter=host_organization.id:P4310315823",
+  "alternate_titles": [
+   "AAAS/Science",
+   "Association américaine pour l'avancement des sciences"
+  ],
+  "country_codes": [
+   "US"
+  ],
+  "counts_by_year": [
+   {
+    "year": 2026,
+    "cited_by_count": 1756420,
+    "works_count": 8036,
+    "oa_works_count": null
+   },
+   {
+    "year": 2025,
+    "cited_by_count": 1633920,
+    "works_count": 7837,
+    "oa_works_count": null
+   },
+   {
+    "year": 2024,
+    "cited_by_count": 1519555,
+    "works_count": 6462,
+    "oa_works_count": null
+   },
+   {
+    "year": 2023,
+    "cited_by_count": 1444827,
+    "works_count": 6104,
+    "oa_works_count": null
+   },
+   {
+    "year": 2022,
+    "cited_by_count": 1419530,
+    "works_count": 6236,
+    "oa_works_count": null
+   },
+   {
+    "year": 2021,
+    "cited_by_count": 1447984,
+    "works_count": 7263,
+    "oa_works_count": null
+   },
+   {
+    "year": 2020,
+    "cited_by_count": 1314471,
+    "works_count": 8301,
+    "oa_works_count": null
+   },
+   {
+    "year": 2019,
+    "cited_by_count": 1183881,
+    "works_count": 7155,
+    "oa_works_count": null
+   },
+   {
+    "year": 2018,
+    "cited_by_count": 1103172,
+    "works_count": 6696,
+    "oa_works_count": null
+   },
+   {
+    "year": 2017,
+    "cited_by_count": 1037492,
+    "works_count": 6746,
+    "oa_works_count": null
+   },
+   {
+    "year": 2016,
+    "cited_by_count": 991807,
+    "works_count": 6424,
+    "oa_works_count": null
+   },
+   {
+    "year": 2015,
+    "cited_by_count": 942902,
+    "works_count": 7072,
+    "oa_works_count": null
+   },
+   {
+    "year": 2014,
+    "cited_by_count": 922983,
+    "works_count": 5174,
+    "oa_works_count": null
+   }
+  ],
+  "image_thumbnail_url": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/American Assoc. for the Advancement of Science by Matthew Bisanz.JPG&width=300",
+  "image_url": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/American Assoc. for the Advancement of Science by Matthew Bisanz.JPG",
+  "lineage": [
+   "https://openalex.org/P4310315823"
+  ],
+  "parent_publisher": null,
+  "roles": [
+   {
+    "role": "funder",
+    "id": "https://openalex.org/F4320306220",
+    "works_count": 933
+   },
+   {
+    "role": "institution",
+    "id": "https://openalex.org/I1311206647",
+    "works_count": 6357
+   },
+   {
+    "role": "publisher",
+    "id": "https://openalex.org/P4310315823",
+    "works_count": 412214
+   }
+  ],
+  "works_count": 412214,
+  "cited_by_count": 28491270,
+  "created_date": "2023-01-01T00:00:00",
+  "updated_date": "2026-12-11T02:02:15",
+  "summary_stats": {
+   "2yr_mean_citedness": 16.808053477638072,
+   "h_index": 1912,
+   "i10_index": 115769
+  },
+  "homepage_url": "http://www.aaas.org"
+ }
+}

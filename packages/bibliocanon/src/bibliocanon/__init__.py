@@ -1,30 +1,44 @@
-"""Fuse the records of many bibliofabric clients into typed canonical works.
+"""Fuse the records of many bibliofabric clients into canonical entities.
 
-Each source adapter maps a typed client model to one
-:class:`~bibliocanon.model.WorkFacts` with typed identifier links.
-:func:`~bibliocanon.identity.cluster` groups records that share a ``same``
-identifier, and :func:`~bibliocanon.fusion.fuse_cluster` builds one
-:class:`~bibliocanon.model.Work` per cluster with per-field provenance.
-:class:`~bibliocanon.resolver.WorkResolver` does all of it for a list of DOIs.
+bibliocanon fuses five kinds of entity: works, persons, organizations
+(funders included), venues, and projects. Each source adapter maps a typed
+client model to the facts of one kind, with typed identifier links.
+:func:`~bibliocanon.identity.cluster` groups records that share an
+identifier and refuses merges that would join two values of a unique scheme
+(two ORCID iDs, two ROR ids). :func:`~bibliocanon.fusion.fuse_cluster`
+builds one canonical entity per cluster with per-field provenance, and
+:func:`~bibliocanon.discrepancies.discrepancies` lists where the sources
+disagree. :class:`~bibliocanon.canon.Canon` does all of it for identifiers
+of any kind.
 """
 
-from .export import to_bibtex, to_csl_json
-from .fusion import (
-    DEFAULT_AUTHORITY,
-    DEFAULT_ORCID_AUTHORITY,
-    STRATEGIES,
-    FusionPolicy,
-    fuse,
-    fuse_cluster,
+from .canon import Canon, pid_for
+from .discrepancies import (
+    CORRECTIONS,
+    Agreement,
+    Correction,
+    Discrepancy,
+    agreement,
+    discrepancies,
+    to_csv,
+    to_markdown,
 )
+from .export import to_bibtex, to_csl_json
+from .fusion import fuse, fuse_cluster
 from .identity import Cluster, canonical_id, cluster
 from .model import (
-    SCHEME_RANK,
+    Affiliation,
+    Amount,
+    Canonical,
     Claim,
     ClusterLink,
     ConflictLevel,
+    DuplicateCandidate,
+    EntityKind,
+    Facts,
     FieldProvenance,
     Funding,
+    IdentityConflict,
     License,
     Link,
     LinkKind,
@@ -32,57 +46,94 @@ from .model import (
     PartialDate,
     PersonRef,
     Pid,
-    SourceMetrics,
-    SourceRecord,
     Strategy,
     VenueRef,
-    Work,
-    WorkCore,
-    WorkFacts,
-    WorkType,
 )
-from .resolver import FusionResult, SourceFailure, WorkResolver
-from .sources import DEFAULT_SOURCES, SOURCES, SourceSpec
+from .organization import (
+    Organization,
+    OrganizationFacts,
+    OrgStatus,
+    OrgType,
+)
+from .person import Person, PersonFacts
+from .project import FUNDERS, Funder, Project, ProjectFacts, award_pid
+from .record import KINDS, AnyEntity, AnyFacts, SourceRecord
+from .resolver import Resolution, Resolver, SourceFailure
+from .rules import DEFAULT_FIELD_ORDER, DEFAULT_ORDER, FusionPolicy
+from .sources import SOURCES, SourceSpec
 from .store import Store
+from .venue import Venue, VenueFacts, VenueType
+from .work import Location, SourceMetrics, Work, WorkFacts, WorkType
 
 __all__ = [
-    "DEFAULT_AUTHORITY",
-    "DEFAULT_ORCID_AUTHORITY",
-    "DEFAULT_SOURCES",
-    "SCHEME_RANK",
+    "CORRECTIONS",
+    "DEFAULT_FIELD_ORDER",
+    "DEFAULT_ORDER",
+    "FUNDERS",
+    "KINDS",
     "SOURCES",
-    "STRATEGIES",
+    "Affiliation",
+    "Agreement",
+    "Amount",
+    "AnyEntity",
+    "AnyFacts",
+    "Canon",
+    "Canonical",
     "Claim",
     "Cluster",
     "ClusterLink",
     "ConflictLevel",
+    "Correction",
+    "Discrepancy",
+    "DuplicateCandidate",
+    "EntityKind",
+    "Facts",
     "FieldProvenance",
+    "Funder",
     "Funding",
     "FusionPolicy",
-    "FusionResult",
+    "IdentityConflict",
     "License",
     "Link",
+    "Location",
     "LinkKind",
     "OrgRef",
+    "OrgStatus",
+    "OrgType",
+    "Organization",
+    "OrganizationFacts",
     "PartialDate",
+    "Person",
+    "PersonFacts",
     "PersonRef",
     "Pid",
+    "Project",
+    "ProjectFacts",
+    "Resolution",
+    "Resolver",
     "SourceFailure",
     "SourceMetrics",
     "SourceRecord",
     "SourceSpec",
     "Store",
     "Strategy",
+    "Venue",
+    "VenueFacts",
     "VenueRef",
+    "VenueType",
     "Work",
-    "WorkCore",
     "WorkFacts",
-    "WorkResolver",
     "WorkType",
+    "agreement",
+    "award_pid",
     "canonical_id",
     "cluster",
+    "discrepancies",
     "fuse",
     "fuse_cluster",
+    "pid_for",
     "to_bibtex",
     "to_csl_json",
+    "to_csv",
+    "to_markdown",
 ]

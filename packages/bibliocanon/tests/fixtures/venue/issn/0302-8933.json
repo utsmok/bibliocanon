@@ -1,0 +1,139 @@
+{
+ "record": {
+  "@context": {
+   "@base": "http://issn.org/resource/ISSN/0302-8933",
+   "@import": "https://raw.githubusercontent.com/sparna-git/issn-jsonld-context/main/issn-jsonld-context.json"
+  },
+  "alternateName": [],
+  "format": "medium:Print",
+  "hasCancelledISSN-L": [],
+  "hasIncorrectISSN": [],
+  "id": "",
+  "identifiedBy": {
+   "#ISSN": {
+    "hasCancelledISSN": [],
+    "status": "idStatus:Valid",
+    "type": "bf:Issn",
+    "value": "0302-8933"
+   },
+   "#ISSN-L": {
+    "status": "idStatus:Valid",
+    "type": "bf:IssnL",
+    "value": "0302-8933"
+   },
+   "#KeyTitle": {
+    "mainTitle": {
+     "@language": "und-Latn",
+     "@value": "Archives of microbiology"
+    },
+    "type": [
+     "bf:Identifier",
+     "bf:KeyTitle"
+    ],
+    "value": "Archives of microbiology"
+   }
+  },
+  "identifier": "0302-8933",
+  "isPartOf": [
+   {
+    "id": "http://issn.org/resource/ISSN-L/0302-8933",
+    "identifiedBy": {
+     "#ISSN-L": {
+      "status": "idStatus:Valid",
+      "type": "bf:IssnL",
+      "value": "0302-8933"
+     }
+    }
+   },
+   {
+    "id": "http://issn.org/resource/ISSN-H/9095-5919",
+    "identifiedBy": {
+     "#ISSN-H": {
+      "status": "idStatus:Valid",
+      "type": "bf:Identifier",
+      "value": "9095-5919"
+     }
+    }
+   }
+  ],
+  "issnBibo": "0302-8933",
+  "issnSchema": "0302-8933",
+  "mainEntityOf": {
+   "generatedBy": {
+    "created": "",
+    "generated": [
+     "#KeyTitle",
+     "#ISSN-L",
+     "#ISSN",
+     "#Record"
+    ],
+    "id": "#RecordCreation",
+    "type": "prov:Activity",
+    "wasAssociatedWith": "issnCenter:_0"
+   },
+   "id": "#Record",
+   "modified": "2011-08-05",
+   "status": "recordStatus:Register",
+   "type": "schema:CreativeWork",
+   "wasAttributedTo": {
+    "id": "issnCenter:_6",
+    "type": "schema:Organization"
+   }
+  },
+  "mainTitle": "Archives of microbiology.",
+  "name": [
+   "Archives of microbiology.",
+   "Archives of microbiology"
+  ],
+  "spatial": [
+   "https://www.iso.org/obp/ui/#iso:code:3166:DE",
+   "https://id.loc.gov/vocabulary/countries/gw.html"
+  ],
+  "title": [
+   "#KeyTitle",
+   {
+    "mainTitle": {
+     "@language": "und-Latn",
+     "@value": "Archives of microbiology."
+    },
+    "type": "bf:Title"
+   }
+  ],
+  "type": [
+   "bf:Work",
+   "bf:Instance",
+   "schema:Periodical"
+  ],
+  "typeDct": "formofmaterial:a",
+  "url": []
+ },
+ "issn_l": {
+  "@context": {
+   "@base": "http://issn.org/resource/ISSN-L/0302-8933",
+   "@import": "https://raw.githubusercontent.com/sparna-git/issn-jsonld-context/main/issn-jsonld-context.json"
+  },
+  "hasPart": [
+   {
+    "format": "medium:Print",
+    "id": "resource:ISSN/0302-8933",
+    "identifier": "0302-8933"
+   },
+   {
+    "format": "medium:Online",
+    "id": "resource:ISSN/1432-072X",
+    "identifier": "1432-072X"
+   }
+  ],
+  "id": "",
+  "identifiedBy": {
+   "id": "resource:ISSN/0302-8933#ISSN-L",
+   "status": "idStatus:Valid",
+   "type": "bf:IssnL",
+   "value": "0302-8933"
+  },
+  "type": [
+   "bf:Instance",
+   "bf:Work"
+  ]
+ }
+}

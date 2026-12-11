@@ -1,0 +1,23 @@
+{
+ "id": "100004440",
+ "name": "Wellcome",
+ "tokens": [
+  "wellcome"
+ ],
+ "uri": "https://doi.org/10.13039/100004440",
+ "location": "United Kingdom",
+ "alt-names": [],
+ "replaces": [],
+ "replaced-by": [
+  "100010269"
+ ],
+ "work-count": 23852,
+ "descendant-work-count": 23852,
+ "hierarchy": {
+  "100004440": {}
+ },
+ "hierarchy-names": {
+  "100004440": "Wellcome"
+ },
+ "descendants": []
+}

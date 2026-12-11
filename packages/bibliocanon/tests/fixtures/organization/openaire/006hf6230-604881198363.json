@@ -1,0 +1,2482 @@
+{
+ "id": "openorgs____::604881198363fedbb5d5478f465305f2",
+ "legalShortName": "University of Twente",
+ "legalName": "University of Twente",
+ "alternativeNames": [
+  "Universiteit Twente",
+  "University of Twente"
+ ],
+ "websiteUrl": "http://www.utwente.nl/en/",
+ "country": {
+  "code": "NL",
+  "label": "Netherlands"
+ },
+ "pids": [
+  {
+   "scheme": "orgref",
+   "value": "101629"
+  },
+  {
+   "scheme": "wikidata",
+   "value": "Q1547084"
+  },
+  {
+   "scheme": "mag_id",
+   "value": "94624287"
+  },
+  {
+   "scheme": "OrgReg",
+   "value": "NL0005"
+  },
+  {
+   "scheme": "fundref",
+   "value": "501100009404"
+  },
+  {
+   "scheme": "fundref",
+   "value": "501100007661"
+  },
+  {
+   "scheme": "ISNI",
+   "value": "0000000403998953"
+  },
+  {
+   "scheme": "PIC",
+   "value": "999900833"
+  },
+  {
+   "scheme": "ROR",
+   "value": "https://ror.org/006hf6230"
+  },
+  {
+   "scheme": "PIC",
+   "value": "999660661"
+  },
+  {
+   "scheme": "GRID",
+   "value": "grid.6214.1"
+  },
+  {
+   "scheme": "fundref",
+   "value": "501100001834"
+  },
+  {
+   "scheme": "fundref",
+   "value": "501100015450"
+  }
+ ],
+ "originalIds": [
+  "openorgs____::0000097808"
+ ],
+ "collectedFrom": [
+  {
+   "key": "openaire____::0362fcdb3076765d9c0041ad331553e8",
+   "value": "OpenOrgs Database"
+  }
+ ],
+ "fundings": [
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::H2020",
+    "description": "Horizon 2020 Framework Programme",
+    "name": "H2020"
+   },
+   "level1": {
+    "id": "ec__________::EC::H2020::RIA",
+    "description": "Research and Innovation action",
+    "name": "RIA"
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::HE",
+    "description": "Horizon Europe Framework Programme",
+    "name": "HE"
+   },
+   "level1": {
+    "id": "ec__________::EC::HE::ERC",
+    "description": "European Research Council",
+    "name": "ERC"
+   },
+   "level2": {
+    "id": "ec__________::EC::HE::ERC::HORIZON-ERC",
+    "description": "HORIZON ERC Grants",
+    "name": "HORIZON-ERC"
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::ERASMUS+",
+    "description": "ERASMUS+",
+    "name": "ERASMUS+"
+   },
+   "level1": {
+    "id": "ec__________::EC::ERASMUS+::Partnerships for cooperation and exchanges of practices",
+    "description": "Partnerships for cooperation and exchanges of practices",
+    "name": "Partnerships for cooperation and exchanges of practices"
+   },
+   "level2": {
+    "id": "ec__________::EC::ERASMUS+::Partnerships for cooperation and exchanges of practices::Cooperation partnerships in higher education",
+    "description": "Cooperation partnerships in higher education",
+    "name": "Cooperation partnerships in higher education"
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::H2020",
+    "description": "Horizon 2020 Framework Programme",
+    "name": "H2020"
+   },
+   "level1": {
+    "id": "ec__________::EC::H2020::MSCA-ITN-ETN",
+    "description": "European Training Networks",
+    "name": "MSCA-ITN-ETN"
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::FP7",
+    "description": "SEVENTH FRAMEWORK PROGRAMME",
+    "name": "FP7"
+   },
+   "level1": {
+    "id": "ec__________::EC::FP7::SP1",
+    "description": "SP1-Cooperation",
+    "name": "SP1"
+   },
+   "level2": {
+    "id": "ec__________::EC::FP7::SP1::ICT",
+    "description": "Information and Communication Technologies",
+    "name": "ICT"
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::HE",
+    "description": "Horizon Europe Framework Programme",
+    "name": "HE"
+   },
+   "level1": {
+    "id": "ec__________::EC::HE::HORIZON-JU-RIA",
+    "description": "HORIZON JU Research and Innovation Actions",
+    "name": "HORIZON-JU-RIA"
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::HE",
+    "description": "Horizon Europe Framework Programme",
+    "name": "HE"
+   },
+   "level1": {
+    "id": "ec__________::EC::HE::HORIZON-AG",
+    "description": "HORIZON Action Grant Budget-Based",
+    "name": "HORIZON-AG"
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::HE",
+    "description": "Horizon Europe Framework Programme",
+    "name": "HE"
+   },
+   "level1": {
+    "id": "ec__________::EC::HE::ERC",
+    "description": "European Research Council",
+    "name": "ERC"
+   },
+   "level2": {
+    "id": "ec__________::EC::HE::ERC::HORIZON-ERC-POC",
+    "description": "HORIZON ERC Proof of Concept Grants",
+    "name": "HORIZON-ERC-POC"
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::FP7",
+    "description": "SEVENTH FRAMEWORK PROGRAMME",
+    "name": "FP7"
+   },
+   "level1": {
+    "id": "ec__________::EC::FP7::SP4",
+    "description": "SP4-Capacities",
+    "name": "SP4"
+   },
+   "level2": {
+    "id": "ec__________::EC::FP7::SP4::SiS",
+    "description": "Science in Society",
+    "name": "SiS"
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::HE",
+    "description": "Horizon Europe Framework Programme",
+    "name": "HE"
+   },
+   "level1": {
+    "id": "ec__________::EC::HE::HORIZON-RIA",
+    "description": "HORIZON  Research and Innovation Actions",
+    "name": "HORIZON-RIA"
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::FP7",
+    "description": "SEVENTH FRAMEWORK PROGRAMME",
+    "name": "FP7"
+   },
+   "level1": {
+    "id": "ec__________::EC::FP7::SP1",
+    "description": "SP1-Cooperation",
+    "name": "SP1"
+   },
+   "level2": {
+    "id": "ec__________::EC::FP7::SP1::SP1-JTI",
+    "description": "Joint Technology Initiatives (Annex IV-SP1)",
+    "name": "SP1-JTI"
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::FP7",
+    "description": "SEVENTH FRAMEWORK PROGRAMME",
+    "name": "FP7"
+   },
+   "level1": {
+    "id": "ec__________::EC::FP7::SP1",
+    "description": "SP1-Cooperation",
+    "name": "SP1"
+   },
+   "level2": {
+    "id": "ec__________::EC::FP7::SP1::SSH",
+    "description": "Socio-economic sciences and Humanities",
+    "name": "SSH"
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::HE",
+    "description": "Horizon Europe Framework Programme",
+    "name": "HE"
+   },
+   "level1": {
+    "id": "ec__________::EC::HE::HORIZON-TMA-MSCA-DN",
+    "description": "HORIZON TMA MSCA Doctoral Networks",
+    "name": "HORIZON-TMA-MSCA-DN"
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "anr_________::ANR",
+    "shortname": "ANR",
+    "name": "French National Research Agency (ANR)",
+    "jurisdiction": {
+     "code": "FR",
+     "label": "France"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "",
+    "description": "",
+    "name": ""
+   },
+   "level1": {
+    "id": "",
+    "description": "",
+    "name": ""
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::H2020",
+    "description": "Horizon 2020 Framework Programme",
+    "name": "H2020"
+   },
+   "level1": {
+    "id": "ec__________::EC::H2020::IA",
+    "description": "Innovation action",
+    "name": "IA"
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::HE",
+    "description": "Horizon Europe Framework Programme",
+    "name": "HE"
+   },
+   "level1": {
+    "id": "ec__________::EC::HE::HORIZON-CSA",
+    "description": "HORIZON Coordination and Support Actions",
+    "name": "HORIZON-CSA"
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::H2020",
+    "description": "Horizon 2020 Framework Programme",
+    "name": "H2020"
+   },
+   "level1": {
+    "id": "ec__________::EC::H2020::ERC",
+    "description": "European Research Council",
+    "name": "ERC"
+   },
+   "level2": {
+    "id": "ec__________::EC::H2020::ERC::ERC-POC",
+    "description": "Proof of Concept Grant",
+    "name": "ERC-POC"
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::HE",
+    "description": "Horizon Europe Framework Programme",
+    "name": "HE"
+   },
+   "level1": {
+    "id": "ec__________::EC::HE::HORIZON-AG-UN",
+    "description": "HORIZON Unit Grant",
+    "name": "HORIZON-AG-UN"
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::FP7",
+    "description": "SEVENTH FRAMEWORK PROGRAMME",
+    "name": "FP7"
+   },
+   "level1": {
+    "id": "ec__________::EC::FP7::SP2",
+    "description": "SP2-Ideas",
+    "name": "SP2"
+   },
+   "level2": {
+    "id": "ec__________::EC::FP7::SP2::ERC",
+    "description": "ERC",
+    "name": "ERC"
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::H2020",
+    "description": "Horizon 2020 Framework Programme",
+    "name": "H2020"
+   },
+   "level1": {
+    "id": "ec__________::EC::H2020::CSA",
+    "description": "Coordination and support action",
+    "name": "CSA"
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ukri________::UKRI",
+    "shortname": "UKRI",
+    "name": "UK Research and Innovation",
+    "jurisdiction": {
+     "code": "GB",
+     "label": "United Kingdom"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ukri________::UKRI::NERC",
+    "description": "NERC",
+    "name": "NERC"
+   },
+   "level1": {
+    "id": "",
+    "description": "",
+    "name": ""
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::HE",
+    "description": "Horizon Europe Framework Programme",
+    "name": "HE"
+   },
+   "level1": {
+    "id": "ec__________::EC::HE::HORIZON-EIC",
+    "description": "HORIZON EIC Grants",
+    "name": "HORIZON-EIC"
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::HE",
+    "description": "Horizon Europe Framework Programme",
+    "name": "HE"
+   },
+   "level1": {
+    "id": "ec__________::EC::HE::HORIZON-TMA-MSCA-SE",
+    "description": "HORIZON TMA MSCA Staff Exchanges",
+    "name": "HORIZON-TMA-MSCA-SE"
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::FP7",
+    "description": "SEVENTH FRAMEWORK PROGRAMME",
+    "name": "FP7"
+   },
+   "level1": {
+    "id": "ec__________::EC::FP7::SP1",
+    "description": "SP1-Cooperation",
+    "name": "SP1"
+   },
+   "level2": {
+    "id": "ec__________::EC::FP7::SP1::SEC",
+    "description": "Security",
+    "name": "SEC"
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::HE",
+    "description": "Horizon Europe Framework Programme",
+    "name": "HE"
+   },
+   "level1": {
+    "id": "ec__________::EC::HE::HORIZON-IA",
+    "description": "HORIZON Innovation Actions",
+    "name": "HORIZON-IA"
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::ERASMUS+",
+    "description": "ERASMUS+",
+    "name": "ERASMUS+"
+   },
+   "level1": {
+    "id": "ec__________::EC::ERASMUS+::Cooperation for innovation and the exchange of good practices",
+    "description": "Cooperation for innovation and the exchange of good practices",
+    "name": "Cooperation for innovation and the exchange of good practices"
+   },
+   "level2": {
+    "id": "ec__________::EC::ERASMUS+::Cooperation for innovation and the exchange of good practices::Strategic Partnerships for vocational education and training",
+    "description": "Strategic Partnerships for vocational education and training",
+    "name": "Strategic Partnerships for vocational education and training"
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::HE",
+    "description": "Horizon Europe Framework Programme",
+    "name": "HE"
+   },
+   "level1": {
+    "id": "ec__________::EC::HE::HORIZON-TMA-MSCA-PF-EF",
+    "description": "HORIZON TMA MSCA Postdoctoral Fellowships - European Fellowships",
+    "name": "HORIZON-TMA-MSCA-PF-EF"
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::H2020",
+    "description": "Horizon 2020 Framework Programme",
+    "name": "H2020"
+   },
+   "level1": {
+    "id": "ec__________::EC::H2020::ERC",
+    "description": "European Research Council",
+    "name": "ERC"
+   },
+   "level2": {
+    "id": "ec__________::EC::H2020::ERC::ERC-COG",
+    "description": "Consolidator Grant",
+    "name": "ERC-COG"
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::H2020",
+    "description": "Horizon 2020 Framework Programme",
+    "name": "H2020"
+   },
+   "level1": {
+    "id": "ec__________::EC::H2020::ERC",
+    "description": "European Research Council",
+    "name": "ERC"
+   },
+   "level2": {
+    "id": "ec__________::EC::H2020::ERC::ERC-POC-LS",
+    "description": "ERC Proof of Concept Lump Sum Pilot",
+    "name": "ERC-POC-LS"
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::FP7",
+    "description": "SEVENTH FRAMEWORK PROGRAMME",
+    "name": "FP7"
+   },
+   "level1": {
+    "id": "ec__________::EC::FP7::SP1",
+    "description": "SP1-Cooperation",
+    "name": "SP1"
+   },
+   "level2": {
+    "id": "ec__________::EC::FP7::SP1::NMP",
+    "description": "Nanosciences, Nanotechnologies, Materials and new Production Technologies - NMP",
+    "name": "NMP"
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::ERASMUS+",
+    "description": "ERASMUS+",
+    "name": "ERASMUS+"
+   },
+   "level1": {
+    "id": "ec__________::EC::ERASMUS+::Cooperation for innovation and the exchange of good practices",
+    "description": "Cooperation for innovation and the exchange of good practices",
+    "name": "Cooperation for innovation and the exchange of good practices"
+   },
+   "level2": {
+    "id": "ec__________::EC::ERASMUS+::Cooperation for innovation and the exchange of good practices::Capacity Building in higher education",
+    "description": "Capacity Building in higher education",
+    "name": "Capacity Building in higher education"
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::FP7",
+    "description": "SEVENTH FRAMEWORK PROGRAMME",
+    "name": "FP7"
+   },
+   "level1": {
+    "id": "ec__________::EC::FP7::SP1",
+    "description": "SP1-Cooperation",
+    "name": "SP1"
+   },
+   "level2": {
+    "id": "ec__________::EC::FP7::SP1::TPT",
+    "description": "Transport (including Aeronautics)",
+    "name": "TPT"
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::FP7",
+    "description": "SEVENTH FRAMEWORK PROGRAMME",
+    "name": "FP7"
+   },
+   "level1": {
+    "id": "ec__________::EC::FP7::SP1",
+    "description": "SP1-Cooperation",
+    "name": "SP1"
+   },
+   "level2": {
+    "id": "ec__________::EC::FP7::SP1::KBBE",
+    "description": "Food, Agriculture and Fisheries, and Biotechnology",
+    "name": "KBBE"
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::FP7",
+    "description": "SEVENTH FRAMEWORK PROGRAMME",
+    "name": "FP7"
+   },
+   "level1": {
+    "id": "ec__________::EC::FP7::SP4",
+    "description": "SP4-Capacities",
+    "name": "SP4"
+   },
+   "level2": {
+    "id": "ec__________::EC::FP7::SP4::INFRA",
+    "description": "Research Infrastructures",
+    "name": "INFRA"
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::FP7",
+    "description": "SEVENTH FRAMEWORK PROGRAMME",
+    "name": "FP7"
+   },
+   "level1": {
+    "id": "ec__________::EC::FP7::SP3",
+    "description": "SP3-People",
+    "name": "SP3"
+   },
+   "level2": {
+    "id": "ec__________::EC::FP7::SP3::PEOPLE",
+    "description": "Marie-Curie Actions",
+    "name": "PEOPLE"
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::H2020",
+    "description": "Horizon 2020 Framework Programme",
+    "name": "H2020"
+   },
+   "level1": {
+    "id": "ec__________::EC::H2020::MSCA-IF-EF-ST",
+    "description": "Standard European Fellowships",
+    "name": "MSCA-IF-EF-ST"
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::ERASMUS+",
+    "description": "ERASMUS+",
+    "name": "ERASMUS+"
+   },
+   "level1": {
+    "id": "ec__________::EC::ERASMUS+::Partnerships for cooperation and exchanges of practices",
+    "description": "Partnerships for cooperation and exchanges of practices",
+    "name": "Partnerships for cooperation and exchanges of practices"
+   },
+   "level2": {
+    "id": "ec__________::EC::ERASMUS+::Partnerships for cooperation and exchanges of practices::Erasmus Mundus Joint Master",
+    "description": "Erasmus Mundus Joint Master",
+    "name": "Erasmus Mundus Joint Master"
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::ERASMUS+",
+    "description": "ERASMUS+",
+    "name": "ERASMUS+"
+   },
+   "level1": {
+    "id": "ec__________::EC::ERASMUS+::Partnerships for cooperation and exchanges of practices",
+    "description": "Partnerships for cooperation and exchanges of practices",
+    "name": "Partnerships for cooperation and exchanges of practices"
+   },
+   "level2": {
+    "id": "ec__________::EC::ERASMUS+::Partnerships for cooperation and exchanges of practices::Cooperation partnerships in vocational education and training",
+    "description": "Cooperation partnerships in vocational education and training",
+    "name": "Cooperation partnerships in vocational education and training"
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::FP7",
+    "description": "SEVENTH FRAMEWORK PROGRAMME",
+    "name": "FP7"
+   },
+   "level1": {
+    "id": "ec__________::EC::FP7::SP1",
+    "description": "SP1-Cooperation",
+    "name": "SP1"
+   },
+   "level2": {
+    "id": "ec__________::EC::FP7::SP1::ENERGY",
+    "description": "Energy",
+    "name": "ENERGY"
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::H2020",
+    "description": "Horizon 2020 Framework Programme",
+    "name": "H2020"
+   },
+   "level1": {
+    "id": "ec__________::EC::H2020::ERC",
+    "description": "European Research Council",
+    "name": "ERC"
+   },
+   "level2": {
+    "id": "ec__________::EC::H2020::ERC::ERC-ADG",
+    "description": "Advanced Grant",
+    "name": "ERC-ADG"
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::HE",
+    "description": "Horizon Europe Framework Programme",
+    "name": "HE"
+   },
+   "level1": {
+    "id": "ec__________::EC::HE::HORIZON-TMA-MSCA-DN-ID",
+    "description": "HORIZON TMA MSCA Doctoral Networks - Industrial Doctorates",
+    "name": "HORIZON-TMA-MSCA-DN-ID"
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::FP7",
+    "description": "SEVENTH FRAMEWORK PROGRAMME",
+    "name": "FP7"
+   },
+   "level1": {
+    "id": "ec__________::EC::FP7::SP1",
+    "description": "SP1-Cooperation",
+    "name": "SP1"
+   },
+   "level2": {
+    "id": "ec__________::EC::FP7::SP1::SPA",
+    "description": "Space",
+    "name": "SPA"
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::FP7",
+    "description": "SEVENTH FRAMEWORK PROGRAMME",
+    "name": "FP7"
+   },
+   "level1": {
+    "id": "ec__________::EC::FP7::SP4",
+    "description": "SP4-Capacities",
+    "name": "SP4"
+   },
+   "level2": {
+    "id": "ec__________::EC::FP7::SP4::SME",
+    "description": "Research for the benefit of SMEs",
+    "name": "SME"
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::HE",
+    "description": "Horizon Europe Framework Programme",
+    "name": "HE"
+   },
+   "level1": {
+    "id": "ec__________::EC::HE::HORIZON-AG-LS",
+    "description": "HORIZON Lump Sum Grant",
+    "name": "HORIZON-AG-LS"
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::FP7",
+    "description": "SEVENTH FRAMEWORK PROGRAMME",
+    "name": "FP7"
+   },
+   "level1": {
+    "id": "ec__________::EC::FP7::SP1",
+    "description": "SP1-Cooperation",
+    "name": "SP1"
+   },
+   "level2": {
+    "id": "ec__________::EC::FP7::SP1::ENV",
+    "description": "Environment (including Climate Change)",
+    "name": "ENV"
+   }
+  },
+  {
+   "funder": {
+    "id": "chistera____::CHISTERA",
+    "shortname": "CHIST-ERA",
+    "name": "CHIST-ERA",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "",
+    "description": "",
+    "name": ""
+   },
+   "level1": {
+    "id": "",
+    "description": "",
+    "name": ""
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::H2020",
+    "description": "Horizon 2020 Framework Programme",
+    "name": "H2020"
+   },
+   "level1": {
+    "id": "ec__________::EC::H2020::ERC",
+    "description": "European Research Council",
+    "name": "ERC"
+   },
+   "level2": {
+    "id": "ec__________::EC::H2020::ERC::ERC-STG",
+    "description": "Starting Grant",
+    "name": "ERC-STG"
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::H2020",
+    "description": "Horizon 2020 Framework Programme",
+    "name": "H2020"
+   },
+   "level1": {
+    "id": "ec__________::EC::H2020::MSCA-RISE",
+    "description": "RISE",
+    "name": "MSCA-RISE"
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::HE",
+    "description": "Horizon Europe Framework Programme",
+    "name": "HE"
+   },
+   "level1": {
+    "id": "ec__________::EC::HE::HORIZON-JU-IA",
+    "description": "HORIZON JU Innovation Actions",
+    "name": "HORIZON-JU-IA"
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::ERASMUS+",
+    "description": "ERASMUS+",
+    "name": "ERASMUS+"
+   },
+   "level1": {
+    "id": "ec__________::EC::ERASMUS+::Cooperation for innovation and the exchange of good practices",
+    "description": "Cooperation for innovation and the exchange of good practices",
+    "name": "Cooperation for innovation and the exchange of good practices"
+   },
+   "level2": {
+    "id": "ec__________::EC::ERASMUS+::Cooperation for innovation and the exchange of good practices::Strategic Partnerships for higher education",
+    "description": "Strategic Partnerships for higher education",
+    "name": "Strategic Partnerships for higher education"
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::ERASMUS+",
+    "description": "ERASMUS+",
+    "name": "ERASMUS+"
+   },
+   "level1": {
+    "id": "ec__________::EC::ERASMUS+::Partnerships for cooperation and exchanges of practices",
+    "description": "Partnerships for cooperation and exchanges of practices",
+    "name": "Partnerships for cooperation and exchanges of practices"
+   },
+   "level2": {
+    "id": "ec__________::EC::ERASMUS+::Partnerships for cooperation and exchanges of practices::Centers of Vocational Excellence",
+    "description": "Centers of Vocational Excellence",
+    "name": "Centers of Vocational Excellence"
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::FP7",
+    "description": "SEVENTH FRAMEWORK PROGRAMME",
+    "name": "FP7"
+   },
+   "level1": {
+    "id": "ec__________::EC::FP7::SP1",
+    "description": "SP1-Cooperation",
+    "name": "SP1"
+   },
+   "level2": {
+    "id": "ec__________::EC::FP7::SP1::HEALTH",
+    "description": "Health",
+    "name": "HEALTH"
+   }
+  },
+  {
+   "funder": {
+    "id": "ukri________::UKRI",
+    "shortname": "UKRI",
+    "name": "UK Research and Innovation",
+    "jurisdiction": {
+     "code": "GB",
+     "label": "United Kingdom"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ukri________::UKRI::EPSRC",
+    "description": "EPSRC",
+    "name": "EPSRC"
+   },
+   "level1": {
+    "id": "",
+    "description": "",
+    "name": ""
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::H2020",
+    "description": "Horizon 2020 Framework Programme",
+    "name": "H2020"
+   },
+   "level1": {
+    "id": "ec__________::EC::H2020::MSCA-ITN-EID",
+    "description": "European Industrial Doctorates",
+    "name": "MSCA-ITN-EID"
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::H2020",
+    "description": "Horizon 2020 Framework Programme",
+    "name": "H2020"
+   },
+   "level1": {
+    "id": "ec__________::EC::H2020::MSCA-ITN-EJD",
+    "description": "European Joint Doctorates",
+    "name": "MSCA-ITN-EJD"
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::H2020",
+    "description": "Horizon 2020 Framework Programme",
+    "name": "H2020"
+   },
+   "level1": {
+    "id": "ec__________::EC::H2020::IMI2-RIA",
+    "description": "Research and Innovation action",
+    "name": "IMI2-RIA"
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::ERASMUS+",
+    "description": "ERASMUS+",
+    "name": "ERASMUS+"
+   },
+   "level1": {
+    "id": "ec__________::EC::ERASMUS+::Partnerships for cooperation and exchanges of practices",
+    "description": "Partnerships for cooperation and exchanges of practices",
+    "name": "Partnerships for cooperation and exchanges of practices"
+   },
+   "level2": {
+    "id": "ec__________::EC::ERASMUS+::Partnerships for cooperation and exchanges of practices::Capacity Building in higher education",
+    "description": "Capacity Building in higher education",
+    "name": "Capacity Building in higher education"
+   }
+  },
+  {
+   "funder": {
+    "id": "100004412___::100004412",
+    "shortname": "",
+    "name": "Human Frontier Science Program",
+    "jurisdiction": {
+     "code": "",
+     "label": ""
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "",
+    "description": "",
+    "name": ""
+   },
+   "level1": {
+    "id": "",
+    "description": "",
+    "name": ""
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::H2020",
+    "description": "Horizon 2020 Framework Programme",
+    "name": "H2020"
+   },
+   "level1": {
+    "id": "ec__________::EC::H2020::ECSEL-IA",
+    "description": "ECSEL Innovation Action",
+    "name": "ECSEL-IA"
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::ERASMUS+",
+    "description": "ERASMUS+",
+    "name": "ERASMUS+"
+   },
+   "level1": {
+    "id": "ec__________::EC::ERASMUS+::Partnerships for cooperation and exchanges of practices",
+    "description": "Partnerships for cooperation and exchanges of practices",
+    "name": "Partnerships for cooperation and exchanges of practices"
+   },
+   "level2": {
+    "id": "ec__________::EC::ERASMUS+::Partnerships for cooperation and exchanges of practices::Alliances for Sectoral Cooperation on Skills (implementing the ‘Blueprint’)",
+    "description": "Alliances for Sectoral Cooperation on Skills (implementing the ‘Blueprint’)",
+    "name": "Alliances for Sectoral Cooperation on Skills (implementing the ‘Blueprint’)"
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::HE",
+    "description": "Horizon Europe Framework Programme",
+    "name": "HE"
+   },
+   "level1": {
+    "id": "ec__________::EC::HE::HORIZON-PCP",
+    "description": "HORIZON Pre-commercial Procurement",
+    "name": "HORIZON-PCP"
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::HE",
+    "description": "Horizon Europe Framework Programme",
+    "name": "HE"
+   },
+   "level1": {
+    "id": "ec__________::EC::HE::HORIZON-FPA",
+    "description": "HORIZON Framework Partnerships",
+    "name": "HORIZON-FPA"
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::HE",
+    "description": "Horizon Europe Framework Programme",
+    "name": "HE"
+   },
+   "level1": {
+    "id": "ec__________::EC::HE::HORIZON-TMA-MSCA-PF-GF",
+    "description": "HORIZON TMA MSCA Postdoctoral Fellowships - Global Fellowships",
+    "name": "HORIZON-TMA-MSCA-PF-GF"
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::HE",
+    "description": "Horizon Europe Framework Programme",
+    "name": "HE"
+   },
+   "level1": {
+    "id": "ec__________::EC::HE::HORIZON-COFUND",
+    "description": "HORIZON Programme Cofund Actions",
+    "name": "HORIZON-COFUND"
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::FP7",
+    "description": "SEVENTH FRAMEWORK PROGRAMME",
+    "name": "FP7"
+   },
+   "level1": {
+    "id": "ec__________::EC::FP7::SP4",
+    "description": "SP4-Capacities",
+    "name": "SP4"
+   },
+   "level2": {
+    "id": "ec__________::EC::FP7::SP4::INCO",
+    "description": "Activities of International Cooperation",
+    "name": "INCO"
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::ERASMUS+",
+    "description": "ERASMUS+",
+    "name": "ERASMUS+"
+   },
+   "level1": {
+    "id": "ec__________::EC::ERASMUS+::Partnerships for cooperation and exchanges of practices",
+    "description": "Partnerships for cooperation and exchanges of practices",
+    "name": "Partnerships for cooperation and exchanges of practices"
+   },
+   "level2": {
+    "id": "ec__________::EC::ERASMUS+::Partnerships for cooperation and exchanges of practices::Erasmus Mundus Design Measures",
+    "description": "Erasmus Mundus Design Measures",
+    "name": "Erasmus Mundus Design Measures"
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::ERASMUS+",
+    "description": "ERASMUS+",
+    "name": "ERASMUS+"
+   },
+   "level1": {
+    "id": "ec__________::EC::ERASMUS+::Partnerships for cooperation and exchanges of practices",
+    "description": "Partnerships for cooperation and exchanges of practices",
+    "name": "Partnerships for cooperation and exchanges of practices"
+   },
+   "level2": {
+    "id": "ec__________::EC::ERASMUS+::Partnerships for cooperation and exchanges of practices::Cooperation partnerships in adult education",
+    "description": "Cooperation partnerships in adult education",
+    "name": "Cooperation partnerships in adult education"
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::H2020",
+    "description": "Horizon 2020 Framework Programme",
+    "name": "H2020"
+   },
+   "level1": {
+    "id": "ec__________::EC::H2020::MSCA-IF-GF",
+    "description": "Global Fellowships",
+    "name": "MSCA-IF-GF"
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::H2020",
+    "description": "Horizon 2020 Framework Programme",
+    "name": "H2020"
+   },
+   "level1": {
+    "id": "ec__________::EC::H2020::CS2-RIA",
+    "description": "Research and Innovation action",
+    "name": "CS2-RIA"
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::ERASMUS+",
+    "description": "ERASMUS+",
+    "name": "ERASMUS+"
+   },
+   "level1": {
+    "id": "ec__________::EC::ERASMUS+::Partnerships for cooperation and exchanges of practices",
+    "description": "Partnerships for cooperation and exchanges of practices",
+    "name": "Partnerships for cooperation and exchanges of practices"
+   },
+   "level2": {
+    "id": "ec__________::EC::ERASMUS+::Partnerships for cooperation and exchanges of practices::Alliances for Education and Enterprises",
+    "description": "Alliances for Education and Enterprises",
+    "name": "Alliances for Education and Enterprises"
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::FP7",
+    "description": "SEVENTH FRAMEWORK PROGRAMME",
+    "name": "FP7"
+   },
+   "level1": {
+    "id": "ec__________::EC::FP7::SP5",
+    "description": "SP5-Euratom",
+    "name": "SP5"
+   },
+   "level2": {
+    "id": "ec__________::EC::FP7::SP5::Fission",
+    "description": "Nuclear Fission and Radiation Protection",
+    "name": "Fission"
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::ERASMUS+",
+    "description": "ERASMUS+",
+    "name": "ERASMUS+"
+   },
+   "level1": {
+    "id": "ec__________::EC::ERASMUS+::Cooperation for innovation and the exchange of good practices",
+    "description": "Cooperation for innovation and the exchange of good practices",
+    "name": "Cooperation for innovation and the exchange of good practices"
+   },
+   "level2": {
+    "id": "ec__________::EC::ERASMUS+::Cooperation for innovation and the exchange of good practices::Strategic Partnerships for school education",
+    "description": "Strategic Partnerships for school education",
+    "name": "Strategic Partnerships for school education"
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::HE",
+    "description": "Horizon Europe Framework Programme",
+    "name": "HE"
+   },
+   "level1": {
+    "id": "ec__________::EC::HE::ERC",
+    "description": "European Research Council",
+    "name": "ERC"
+   },
+   "level2": {
+    "id": "ec__________::EC::HE::ERC::HORIZON-ERC-SYG",
+    "description": "HORIZON ERC Synergy Grants",
+    "name": "HORIZON-ERC-SYG"
+   }
+  },
+  {
+   "funder": {
+    "id": "ukri________::UKRI",
+    "shortname": "UKRI",
+    "name": "UK Research and Innovation",
+    "jurisdiction": {
+     "code": "GB",
+     "label": "United Kingdom"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ukri________::UKRI::ESRC",
+    "description": "ESRC",
+    "name": "ESRC"
+   },
+   "level1": {
+    "id": "",
+    "description": "",
+    "name": ""
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::ERASMUS+",
+    "description": "ERASMUS+",
+    "name": "ERASMUS+"
+   },
+   "level1": {
+    "id": "ec__________::EC::ERASMUS+::Cooperation for innovation and the exchange of good practices",
+    "description": "Cooperation for innovation and the exchange of good practices",
+    "name": "Cooperation for innovation and the exchange of good practices"
+   },
+   "level2": {
+    "id": "ec__________::EC::ERASMUS+::Cooperation for innovation and the exchange of good practices::Strategic Partnerships addressing more than one field",
+    "description": "Strategic Partnerships addressing more than one field",
+    "name": "Strategic Partnerships addressing more than one field"
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::H2020",
+    "description": "Horizon 2020 Framework Programme",
+    "name": "H2020"
+   },
+   "level1": {
+    "id": "ec__________::EC::H2020::CS2-IA",
+    "description": "Innovation action",
+    "name": "CS2-IA"
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::ERASMUS+",
+    "description": "ERASMUS+",
+    "name": "ERASMUS+"
+   },
+   "level1": {
+    "id": "ec__________::EC::ERASMUS+::Cooperation for innovation and the exchange of good practices",
+    "description": "Cooperation for innovation and the exchange of good practices",
+    "name": "Cooperation for innovation and the exchange of good practices"
+   },
+   "level2": {
+    "id": "ec__________::EC::ERASMUS+::Cooperation for innovation and the exchange of good practices::European Universities",
+    "description": "European Universities",
+    "name": "European Universities"
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::H2020",
+    "description": "Horizon 2020 Framework Programme",
+    "name": "H2020"
+   },
+   "level1": {
+    "id": "ec__________::EC::H2020::BBI-RIA",
+    "description": "Bio-based Industries Research and Innovation action",
+    "name": "BBI-RIA"
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::ERASMUS+",
+    "description": "ERASMUS+",
+    "name": "ERASMUS+"
+   },
+   "level1": {
+    "id": "ec__________::EC::ERASMUS+::Cooperation for innovation and the exchange of good practices",
+    "description": "Cooperation for innovation and the exchange of good practices",
+    "name": "Cooperation for innovation and the exchange of good practices"
+   },
+   "level2": {
+    "id": "ec__________::EC::ERASMUS+::Cooperation for innovation and the exchange of good practices::Sector Skills Alliances in vocational education and training",
+    "description": "Sector Skills Alliances in vocational education and training",
+    "name": "Sector Skills Alliances in vocational education and training"
+   }
+  },
+  {
+   "funder": {
+    "id": "501100022088::501100022088",
+    "shortname": "",
+    "name": "Urban Studies Foundation",
+    "jurisdiction": {
+     "code": "",
+     "label": ""
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "501100022088::501100022088::Seminar Series Award",
+    "description": "Seminar Series Award",
+    "name": "Seminar Series Award"
+   },
+   "level1": {
+    "id": "",
+    "description": "",
+    "name": ""
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::H2020",
+    "description": "Horizon 2020 Framework Programme",
+    "name": "H2020"
+   },
+   "level1": {
+    "id": "ec__________::EC::H2020::ERC",
+    "description": "European Research Council",
+    "name": "ERC"
+   },
+   "level2": {
+    "id": "ec__________::EC::H2020::ERC::ERC-SyG",
+    "description": "Synergy grant",
+    "name": "ERC-SyG"
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::H2020",
+    "description": "Horizon 2020 Framework Programme",
+    "name": "H2020"
+   },
+   "level1": {
+    "id": "ec__________::EC::H2020::CSA-LSP",
+    "description": "Coordination and support action Lump sum",
+    "name": "CSA-LSP"
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::ERASMUS+",
+    "description": "ERASMUS+",
+    "name": "ERASMUS+"
+   },
+   "level1": {
+    "id": "ec__________::EC::ERASMUS+::Partnerships for cooperation and exchanges of practices",
+    "description": "Partnerships for cooperation and exchanges of practices",
+    "name": "Partnerships for cooperation and exchanges of practices"
+   },
+   "level2": {
+    "id": "ec__________::EC::ERASMUS+::Partnerships for cooperation and exchanges of practices::Cooperation partnerships in school education",
+    "description": "Cooperation partnerships in school education",
+    "name": "Cooperation partnerships in school education"
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::HE",
+    "description": "Horizon Europe Framework Programme",
+    "name": "HE"
+   },
+   "level1": {
+    "id": "ec__________::EC::HE::HORIZON-TMA-MSCA-DN-JD",
+    "description": "HORIZON TMA MSCA Doctoral Networks - Joint Doctorates",
+    "name": "HORIZON-TMA-MSCA-DN-JD"
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::ERASMUS+",
+    "description": "ERASMUS+",
+    "name": "ERASMUS+"
+   },
+   "level1": {
+    "id": "ec__________::EC::ERASMUS+::Partnerships for cooperation and exchanges of practices",
+    "description": "Partnerships for cooperation and exchanges of practices",
+    "name": "Partnerships for cooperation and exchanges of practices"
+   },
+   "level2": {
+    "id": "ec__________::EC::ERASMUS+::Partnerships for cooperation and exchanges of practices::European Universities",
+    "description": "European Universities",
+    "name": "European Universities"
+   }
+  }
+ ],
+ "links": [
+  {
+   "header": {
+    "relationType": "organizationOrganization",
+    "relationClass": "IsParentOf",
+    "relatedIdentifier": "openorgs____::5051dc5a570e109474ca2f2d846ebe37",
+    "relatedRecordType": "organization",
+    "relationProvenance": "sysimport:crosswalk:entityregistry",
+    "trust": "0.950"
+   },
+   "title": "",
+   "websiteurl": "https://www.utwente.nl/en/max-planck-center/",
+   "pid": [
+    {
+     "scheme": "",
+     "value": "Q73526732",
+     "typeCode": "wikidata",
+     "typeLabel": "wikidata"
+    },
+    {
+     "scheme": "",
+     "value": "https://ror.org/02n9d1732",
+     "typeCode": "ROR",
+     "typeLabel": "ROR"
+    },
+    {
+     "scheme": "",
+     "value": "grid.507518.e",
+     "typeCode": "GRID",
+     "typeLabel": "GRID"
+    }
+   ],
+   "collectedfrom": [
+    {
+     "dsId": "openaire____::0362fcdb3076765d9c0041ad331553e8",
+     "dsName": "OpenOrgs Database"
+    }
+   ],
+   "author": [],
+   "description": "",
+   "dateofacceptance": null,
+   "publisher": "",
+   "codeRepositoryUrl": null,
+   "resulttype": null,
+   "instances": [],
+   "officialname": "",
+   "datasourcetype": {
+    "code": "",
+    "label": ""
+   },
+   "datasourcetypeui": {
+    "code": "",
+    "label": ""
+   },
+   "openairecompatibility": {
+    "code": "",
+    "label": ""
+   },
+   "legalname": "Max Planck University of Twente Center for Complex Fluid Dynamics",
+   "legalshortname": "Max Planck University of Twente Center for Complex Fluid Dynamics",
+   "country": {
+    "code": "NL",
+    "label": "Netherlands"
+   },
+   "projectTitle": null,
+   "code": null,
+   "acronym": null,
+   "contracttype": {
+    "code": "",
+    "label": ""
+   },
+   "funding": {
+    "funder": {
+     "id": "",
+     "shortname": "",
+     "name": "",
+     "jurisdiction": {
+      "code": "",
+      "label": ""
+     },
+     "pid": []
+    },
+    "level0": {
+     "id": "",
+     "description": "",
+     "name": ""
+    },
+    "level1": {
+     "id": "",
+     "description": "",
+     "name": ""
+    },
+    "level2": {
+     "id": "",
+     "description": "",
+     "name": ""
+    }
+   },
+   "validationDate": null,
+   "startDate": null,
+   "endDate": null,
+   "givenName": "",
+   "familyName": "",
+   "personRoleInProject": null,
+   "declaredAffiliation": [],
+   "affiliationsTimeline": []
+  }
+ ]
+}

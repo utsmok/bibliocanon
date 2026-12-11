@@ -1,0 +1,138 @@
+{
+ "id": "ef13b44b43f840a688b3efc17d44c265",
+ "bibjson": {
+  "title": "Nature Communications",
+  "alternative_title": null,
+  "publisher": {
+   "name": "Nature Portfolio",
+   "country": "GB"
+  },
+  "license": [
+   {
+    "type": "CC BY",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "by": true,
+    "nc": false,
+    "nd": false,
+    "sa": false
+   },
+   {
+    "type": "CC BY-NC-ND",
+    "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "by": true,
+    "nc": true,
+    "nd": true,
+    "sa": false
+   }
+  ],
+  "pissn": null,
+  "eissn": "2041-1723",
+  "language": [
+   "EN"
+  ],
+  "subject": [
+   {
+    "scheme": "LCC",
+    "code": "Q",
+    "term": "Science"
+   }
+  ],
+  "keywords": [
+   "natural sciences",
+   "biology",
+   "chemistry",
+   "earth sciences",
+   "physics"
+  ],
+  "oa_start": 2015,
+  "publication_time_weeks": 28,
+  "boai": true,
+  "editorial": {
+   "review_process": [
+    "Unspecified peer review"
+   ],
+   "review_url": "https://www.nature.com/ncomms/journal-policies/editorial-process",
+   "board_url": "https://www.nature.com/ncomms/about/editors"
+  },
+  "pid_scheme": {
+   "has_pid_scheme": true,
+   "scheme": [
+    "DOI"
+   ]
+  },
+  "copyright": {
+   "author_retains": false,
+   "url": "https://www.nature.com/ncomms/about/open-access"
+  },
+  "plagiarism": {
+   "detection": true,
+   "url": "https://www.nature.com/authors/policies/plagiarism.html"
+  },
+  "preservation": {
+   "has_preservation": true,
+   "service": [
+    "CLOCKSS",
+    "PMC",
+    "Portico"
+   ],
+   "url": "https://www.nature.com/openresearch/about-open-access/policies-journals/#Digital_preservation"
+  },
+  "deposit_policy": {
+   "has_policy": true,
+   "service": [
+    "Open Policy Finder"
+   ],
+   "url": "https://openpolicyfinder.jisc.ac.uk/publication/24265?from=single_hit"
+  },
+  "article": {
+   "license_display": [
+    "Embed"
+   ],
+   "license_display_example_url": "https://www.nature.com/articles/s41467-018-07146-5"
+  },
+  "apc": {
+   "has_apc": true,
+   "max": [
+    {
+     "price": 6150.0,
+     "currency": "EUR"
+    },
+    {
+     "price": 7350.0,
+     "currency": "USD"
+    },
+    {
+     "price": 5490.0,
+     "currency": "GBP"
+    }
+   ],
+   "url": "https://www.nature.com/ncomms/about/article-processing-charges"
+  },
+  "other_charges": {
+   "has_other_charges": false,
+   "url": null
+  },
+  "waiver": {
+   "has_waiver": true,
+   "url": "https://www.springernature.com/gp/open-research/policies/journal-policies/apc-waiver-countries"
+  },
+  "ref": {
+   "aims_scope": "https://www.nature.com/ncomms/about/aims",
+   "journal": "https://www.nature.com/ncomms/",
+   "oa_statement": "https://www.nature.com/ncomms/about/open-access",
+   "author_instructions": "https://www.nature.com/ncomms/submit/guide-to-authors",
+   "license_terms": "https://www.nature.com/ncomms/about/open-access"
+  }
+ },
+ "admin": {
+  "in_doaj": null,
+  "publisher_record_id": null,
+  "sealed": null,
+  "ticked": true,
+  "last_full_review": "2026-03-17"
+ },
+ "created_date": "2016-01-11T18:43:05Z",
+ "last_updated": "2026-09-17T10:51:24Z",
+ "last_manual_update": null,
+ "es_type": null
+}

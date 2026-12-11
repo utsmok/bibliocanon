@@ -10,7 +10,7 @@ later without network access.
 import asyncio
 import sys
 
-from bibliocanon import Store, WorkResolver, to_bibtex
+from bibliocanon import Canon, Work, to_bibtex, to_markdown
 
 DOIS = [
     "10.1002/adma.201806590",
@@ -20,19 +20,18 @@ DOIS = [
 
 
 async def main(dois: list[str]) -> None:
-    with Store("canon.sqlite") as store:
-        results = await WorkResolver(store=store).resolve(dois)
+    async with Canon(store="canon.sqlite") as canon:
+        results = await canon.works(dois)
     for result in results:
-        print(f"== {result.doi}")
+        print(f"== {result.query}")
         for failure in result.failures:
             print(f"   {failure.source} failed: {failure.error_type}")
-        if result.work is None:
+        work = result.entity
+        if not isinstance(work, Work):
             print("   no source has this DOI")
             continue
-        work = result.work
         print(f"   {work.canonical_id} from {sorted(work.records)}")
-        for name, entry in work.conflicts().items():
-            print(f"   conflict in {name}: {entry.values}")
+        print(to_markdown(Canon.discrepancies([work])))
         print(to_bibtex(work))
 
 

@@ -4,13 +4,45 @@ title: "bibliocanon API reference"
 
 # bibliocanon API reference
 
+## Canon
+
+::: bibliocanon.canon
+
 ## Resolver
 
 ::: bibliocanon.resolver
 
-## Model
+## Discrepancies
+
+::: bibliocanon.discrepancies
+
+## Shared model
 
 ::: bibliocanon.model
+
+## Source records
+
+::: bibliocanon.record
+
+## Works
+
+::: bibliocanon.work
+
+## Persons
+
+::: bibliocanon.person
+
+## Organizations
+
+::: bibliocanon.organization
+
+## Venues
+
+::: bibliocanon.venue
+
+## Projects
+
+::: bibliocanon.project
 
 ## Identity
 
@@ -19,6 +51,14 @@ title: "bibliocanon API reference"
 ## Fusion
 
 ::: bibliocanon.fusion
+
+## Fusion rules
+
+::: bibliocanon.rules
+
+## Repository harvest
+
+::: bibliocanon.harvest
 
 ## Store
 

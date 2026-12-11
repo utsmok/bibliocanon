@@ -1,0 +1,344 @@
+{
+ "acronym": "SolarTwins",
+ "callIdentifier": "H2020-WIDESPREAD-2018-03",
+ "code": "856619",
+ "endDate": "2023-06-30",
+ "funding": {
+  "funder": {
+   "id": "ec__________::EC",
+   "jurisdiction": {
+    "code": "EU",
+    "label": "European Union"
+   },
+   "name": "European Commission",
+   "pid": null,
+   "shortname": "EC"
+  },
+  "level0": {
+   "description": "Horizon 2020 Framework Programme",
+   "id": "ec__________::EC::H2020",
+   "name": "H2020"
+  },
+  "level1": {
+   "description": "Coordination and support action",
+   "id": "ec__________::EC::H2020::CSA",
+   "name": "CSA"
+  },
+  "level2": null
+ },
+ "fundings": [
+  {
+   "fundingStream": {
+    "description": "Horizon 2020 Framework Programme - Coordination and support action",
+    "id": "EC::H2020::CSA"
+   },
+   "jurisdiction": "EU",
+   "name": "European Commission",
+   "shortName": "EC"
+  }
+ ],
+ "granted": {
+  "currency": "EUR",
+  "fundedAmount": 799446.0,
+  "totalCost": 799446.0
+ },
+ "h2020Programmes": null,
+ "id": "corda__h2020::1add62463db5aee52bebe5ab93044024",
+ "keywords": null,
+ "links": [
+  {
+   "acronym": null,
+   "affiliationsTimeline": null,
+   "author": null,
+   "code": null,
+   "codeRepositoryUrl": null,
+   "collectedfrom": [
+    {
+     "dsId": "openaire____::0362fcdb3076765d9c0041ad331553e8",
+     "dsName": "OpenOrgs Database"
+    }
+   ],
+   "contracttype": null,
+   "country": {
+    "code": "ES",
+    "label": "Spain"
+   },
+   "datasourcetype": null,
+   "datasourcetypeui": null,
+   "dateofacceptance": null,
+   "declaredAffiliation": null,
+   "description": null,
+   "endDate": null,
+   "familyName": null,
+   "funding": null,
+   "givenName": null,
+   "header": {
+    "relatedIdentifier": "openorgs____::f58c28b694533a25aac5940dff78145c",
+    "relatedRecordType": "organization",
+    "relationClass": "hasParticipant",
+    "relationProvenance": "sysimport:crosswalk:entityregistry",
+    "relationType": "projectOrganization",
+    "trust": "0.900"
+   },
+   "instances": null,
+   "legalname": "Centro de Investigaciones Energéticas, Medioambientales y Tecnológicas",
+   "legalshortname": "CIEMAT",
+   "officialname": null,
+   "openairecompatibility": null,
+   "personRoleInProject": null,
+   "pid": [
+    {
+     "typeCode": "fundref",
+     "typeLabel": "fundref",
+     "value": "501100009613"
+    },
+    {
+     "typeCode": "GRID",
+     "typeLabel": "GRID",
+     "value": "grid.420019.e"
+    },
+    {
+     "typeCode": "PIC",
+     "typeLabel": "Participant Identification Code",
+     "value": "999614877"
+    },
+    {
+     "typeCode": "ISNI",
+     "typeLabel": "International Standard Name Identifier",
+     "value": "0000000119595823"
+    },
+    {
+     "typeCode": "OrgReg",
+     "typeLabel": "OrgReg",
+     "value": "ES1027"
+    },
+    {
+     "typeCode": "ROR",
+     "typeLabel": "ROR",
+     "value": "https://ror.org/05xx77y52"
+    },
+    {
+     "typeCode": "orgref",
+     "typeLabel": "orgref",
+     "value": "47000070"
+    }
+   ],
+   "projectTitle": null,
+   "publisher": null,
+   "resulttype": null,
+   "startDate": null,
+   "title": null,
+   "validationDate": null,
+   "websiteurl": "http://www.ciemat.es/"
+  },
+  {
+   "acronym": null,
+   "affiliationsTimeline": null,
+   "author": null,
+   "code": null,
+   "codeRepositoryUrl": null,
+   "collectedfrom": [
+    {
+     "dsId": "openaire____::0362fcdb3076765d9c0041ad331553e8",
+     "dsName": "OpenOrgs Database"
+    }
+   ],
+   "contracttype": null,
+   "country": {
+    "code": "TR",
+    "label": "Turkey"
+   },
+   "datasourcetype": null,
+   "datasourcetypeui": null,
+   "dateofacceptance": null,
+   "declaredAffiliation": null,
+   "description": null,
+   "endDate": null,
+   "familyName": null,
+   "funding": null,
+   "givenName": null,
+   "header": {
+    "relatedIdentifier": "openorgs____::53899925a1da99468ee9b43d974b48a4",
+    "relatedRecordType": "organization",
+    "relationClass": "hasParticipant",
+    "relationProvenance": "sysimport:crosswalk:entityregistry",
+    "relationType": "projectOrganization",
+    "trust": "0.900"
+   },
+   "instances": null,
+   "legalname": "Middle East Technical University",
+   "legalshortname": "METU",
+   "officialname": null,
+   "openairecompatibility": null,
+   "personRoleInProject": null,
+   "pid": [
+    {
+     "typeCode": "PIC",
+     "typeLabel": "Participant Identification Code",
+     "value": "999643492"
+    },
+    {
+     "typeCode": "OrgReg",
+     "typeLabel": "OrgReg",
+     "value": "TR0085"
+    },
+    {
+     "typeCode": "ISNI",
+     "typeLabel": "International Standard Name Identifier",
+     "value": "0000000118817391"
+    },
+    {
+     "typeCode": "orgref",
+     "typeLabel": "orgref",
+     "value": "515839"
+    },
+    {
+     "typeCode": "mag_id",
+     "typeLabel": "Microsoft Academic Graph Identifier",
+     "value": "201799495"
+    },
+    {
+     "typeCode": "wikidata",
+     "typeLabel": "wikidata",
+     "value": "Q756126"
+    },
+    {
+     "typeCode": "wikidata",
+     "typeLabel": "wikidata",
+     "value": "Q6103191"
+    },
+    {
+     "typeCode": "fundref",
+     "typeLabel": "fundref",
+     "value": "501100004175"
+    },
+    {
+     "typeCode": "ROR",
+     "typeLabel": "ROR",
+     "value": "https://ror.org/014weej12"
+    },
+    {
+     "typeCode": "GRID",
+     "typeLabel": "GRID",
+     "value": "grid.6935.9"
+    }
+   ],
+   "projectTitle": null,
+   "publisher": null,
+   "resulttype": null,
+   "startDate": null,
+   "title": null,
+   "validationDate": null,
+   "websiteurl": "http://www.metu.edu.tr/"
+  },
+  {
+   "acronym": null,
+   "affiliationsTimeline": null,
+   "author": null,
+   "code": null,
+   "codeRepositoryUrl": null,
+   "collectedfrom": [
+    {
+     "dsId": "openaire____::0362fcdb3076765d9c0041ad331553e8",
+     "dsName": "OpenOrgs Database"
+    }
+   ],
+   "contracttype": null,
+   "country": {
+    "code": "DE",
+    "label": "Germany"
+   },
+   "datasourcetype": null,
+   "datasourcetypeui": null,
+   "dateofacceptance": null,
+   "declaredAffiliation": null,
+   "description": null,
+   "endDate": null,
+   "familyName": null,
+   "funding": null,
+   "givenName": null,
+   "header": {
+    "relatedIdentifier": "openorgs____::3d003ceb4289a4da0941a1ab20469e3e",
+    "relatedRecordType": "organization",
+    "relationClass": "hasParticipant",
+    "relationProvenance": "sysimport:crosswalk:entityregistry",
+    "relationType": "projectOrganization",
+    "trust": "0.900"
+   },
+   "instances": null,
+   "legalname": "German Aerospace Center",
+   "legalshortname": "DLR",
+   "officialname": null,
+   "openairecompatibility": null,
+   "personRoleInProject": null,
+   "pid": [
+    {
+     "typeCode": "wikidata",
+     "typeLabel": "wikidata",
+     "value": "Q38825517"
+    },
+    {
+     "typeCode": "fundref",
+     "typeLabel": "fundref",
+     "value": "501100002946"
+    },
+    {
+     "typeCode": "OrgReg",
+     "typeLabel": "OrgReg",
+     "value": "DE1110"
+    },
+    {
+     "typeCode": "ISNI",
+     "typeLabel": "International Standard Name Identifier",
+     "value": "0000000089837915"
+    },
+    {
+     "typeCode": "orgref",
+     "typeLabel": "orgref",
+     "value": "647619"
+    },
+    {
+     "typeCode": "ROR",
+     "typeLabel": "ROR",
+     "value": "https://ror.org/04bwf3e34"
+    },
+    {
+     "typeCode": "mag_id",
+     "typeLabel": "Microsoft Academic Graph Identifier",
+     "value": "2898391981"
+    },
+    {
+     "typeCode": "wikidata",
+     "typeLabel": "wikidata",
+     "value": "Q157332"
+    },
+    {
+     "typeCode": "GRID",
+     "typeLabel": "GRID",
+     "value": "grid.7551.6"
+    },
+    {
+     "typeCode": "PIC",
+     "typeLabel": "Participant Identification Code",
+     "value": "999981731"
+    }
+   ],
+   "projectTitle": null,
+   "publisher": null,
+   "resulttype": null,
+   "startDate": null,
+   "title": null,
+   "validationDate": null,
+   "websiteurl": "http://www.dlr.de/dlr/en/desktopdefault.aspx/tabid-10002/"
+  }
+ ],
+ "openAccessMandateForDataset": true,
+ "openAccessMandateForPublications": true,
+ "startDate": "2020-01-01",
+ "subjects": [
+  "Twinning"
+ ],
+ "summary": "Research and Innovation (R&I) in Concentrating Solar Thermal (CST) technologies promises global impacts through new and sustainable solutions to societal challenges. CST technologies include 1) Solar Thermal Electricity (STE/CSP), 2) Solar Heat for Industrial Processes (SHIP), 3) Solar Fuels, and 4) Clean and Fresh Water. Europe is currently a global technology leader in CST, and SolarTwins is designed to strengthen this leadership position. The Goal of SolarTwins is to Step-Up the Scientific Excellence and Innovation Capacity of the Promising Institution METU-GÜNAM's CST research laboratory through Twinning with the Leading Institutions PSA-CIEMAT and DLR. SolarTwins builds on several EU CST R&I networks and activities in which all 3 institutions are participating including EU-SOLARIS, EERA-JP-CSP, and SFERA-III. SolarTwins contains 3 Twinning Work Packages (WPs 1-3). WP1 contains cross-cutting activities including Joint Kick-Off Activities targeting stakeholders and External Training to strengthen local, regional and national R&I capacities. WP2 is dedicated to ESRs and contains 2 summer schools at METU taught be experts from PSA-CIEMAT and DLR, and exchange of METU ESRs to PSA-CIEMAT and DLR for training and research mentoring. WP3 is dedicated to developing joint research lines between METU-GÜNAM and each of PSA-CIEMAT and DLR. WP3 includes activities for METU-GÜNAM personnel at each of PSA-CIEMAT and DLR to formulate joint research lines, and METU-GÜNAM staff exchange to each of PSA-CIEMAT and DLR to develop joint research proposals. WP4 is dedicated to maximising the Impacts of SolarTwins and includes Exploitation, Dissemination, and Communication tasks, and a Final Conference. WP5 is dedicated to project management. SolarTwins is specifically formulated to lead to Joint Research Proposals that target large joint funding opportunities to increase competitive research funds to all partners, and result in more effective use of public research funds.",
+ "title": "Solar Twinning to Create Solar Research Twins",
+ "websiteUrl": null
+}

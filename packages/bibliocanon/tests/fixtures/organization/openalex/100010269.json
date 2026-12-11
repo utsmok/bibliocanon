@@ -1,0 +1,525 @@
+{
+ "id": "https://openalex.org/F4320311904",
+ "display_name": "Wellcome Trust",
+ "ids": {
+  "openalex": "https://openalex.org/F4320311904",
+  "doi": "https://doi.org/10.13039/100010269",
+  "crossref": "100010269",
+  "ror": "https://ror.org/029chgv08",
+  "wikidata": "https://www.wikidata.org/entity/Q326276"
+ },
+ "awards_count": 43091,
+ "alternate_titles": [
+  "The Wellcome Trust",
+  "WT",
+  "Wellcome",
+  "wellcome.ac.uk",
+  "wellcome.org",
+  "Wellcome Trust (WELLCOTR)"
+ ],
+ "country_code": "GB",
+ "counts_by_year": [
+  {
+   "year": 2026,
+   "cited_by_count": 1949276,
+   "works_count": 11762,
+   "oa_works_count": 11356
+  },
+  {
+   "year": 2025,
+   "cited_by_count": 1874071,
+   "works_count": 12560,
+   "oa_works_count": 12168
+  },
+  {
+   "year": 2024,
+   "cited_by_count": 1777360,
+   "works_count": 12286,
+   "oa_works_count": 11895
+  },
+  {
+   "year": 2023,
+   "cited_by_count": 1682140,
+   "works_count": 12708,
+   "oa_works_count": 12297
+  },
+  {
+   "year": 2022,
+   "cited_by_count": 1656429,
+   "works_count": 13246,
+   "oa_works_count": 12714
+  },
+  {
+   "year": 2021,
+   "cited_by_count": 1680944,
+   "works_count": 14764,
+   "oa_works_count": 14133
+  },
+  {
+   "year": 2020,
+   "cited_by_count": 1472645,
+   "works_count": 14026,
+   "oa_works_count": 13375
+  },
+  {
+   "year": 2019,
+   "cited_by_count": 1258691,
+   "works_count": 12202,
+   "oa_works_count": 11548
+  },
+  {
+   "year": 2018,
+   "cited_by_count": 1148605,
+   "works_count": 11821,
+   "oa_works_count": 11139
+  },
+  {
+   "year": 2017,
+   "cited_by_count": 1076488,
+   "works_count": 11107,
+   "oa_works_count": 10455
+  },
+  {
+   "year": 2016,
+   "cited_by_count": 997533,
+   "works_count": 10191,
+   "oa_works_count": 9563
+  },
+  {
+   "year": 2015,
+   "cited_by_count": 930679,
+   "works_count": 10194,
+   "oa_works_count": 9158
+  },
+  {
+   "year": 2014,
+   "cited_by_count": 872441,
+   "works_count": 9524,
+   "oa_works_count": 8360
+  },
+  {
+   "year": 2013,
+   "cited_by_count": 796246,
+   "works_count": 9468,
+   "oa_works_count": 8013
+  },
+  {
+   "year": 2012,
+   "cited_by_count": 724579,
+   "works_count": 8631,
+   "oa_works_count": 7037
+  },
+  {
+   "year": 2011,
+   "cited_by_count": 0,
+   "works_count": 7662,
+   "oa_works_count": 6158
+  },
+  {
+   "year": 2010,
+   "cited_by_count": 0,
+   "works_count": 7066,
+   "oa_works_count": 5672
+  },
+  {
+   "year": 2009,
+   "cited_by_count": 0,
+   "works_count": 6569,
+   "oa_works_count": 5021
+  },
+  {
+   "year": 2008,
+   "cited_by_count": 0,
+   "works_count": 6161,
+   "oa_works_count": 4334
+  },
+  {
+   "year": 2007,
+   "cited_by_count": 0,
+   "works_count": 5894,
+   "oa_works_count": 3723
+  },
+  {
+   "year": 2006,
+   "cited_by_count": 0,
+   "works_count": 5823,
+   "oa_works_count": 3255
+  },
+  {
+   "year": 2005,
+   "cited_by_count": 0,
+   "works_count": 5625,
+   "oa_works_count": 3011
+  },
+  {
+   "year": 2004,
+   "cited_by_count": 0,
+   "works_count": 4572,
+   "oa_works_count": 2456
+  },
+  {
+   "year": 2003,
+   "cited_by_count": 0,
+   "works_count": 4404,
+   "oa_works_count": 2356
+  },
+  {
+   "year": 2002,
+   "cited_by_count": 0,
+   "works_count": 3631,
+   "oa_works_count": 1904
+  },
+  {
+   "year": 2001,
+   "cited_by_count": 0,
+   "works_count": 3205,
+   "oa_works_count": 1745
+  },
+  {
+   "year": 2000,
+   "cited_by_count": 0,
+   "works_count": 3111,
+   "oa_works_count": 1718
+  },
+  {
+   "year": 1999,
+   "cited_by_count": 0,
+   "works_count": 4112,
+   "oa_works_count": 1764
+  },
+  {
+   "year": 1998,
+   "cited_by_count": 0,
+   "works_count": 3967,
+   "oa_works_count": 1605
+  },
+  {
+   "year": 1997,
+   "cited_by_count": 0,
+   "works_count": 3605,
+   "oa_works_count": 1319
+  },
+  {
+   "year": 1996,
+   "cited_by_count": 0,
+   "works_count": 3246,
+   "oa_works_count": 1130
+  },
+  {
+   "year": 1995,
+   "cited_by_count": 0,
+   "works_count": 3093,
+   "oa_works_count": 993
+  },
+  {
+   "year": 1994,
+   "cited_by_count": 0,
+   "works_count": 2696,
+   "oa_works_count": 742
+  },
+  {
+   "year": 1993,
+   "cited_by_count": 0,
+   "works_count": 2305,
+   "oa_works_count": 680
+  },
+  {
+   "year": 1992,
+   "cited_by_count": 0,
+   "works_count": 2000,
+   "oa_works_count": 606
+  },
+  {
+   "year": 1991,
+   "cited_by_count": 0,
+   "works_count": 1809,
+   "oa_works_count": 549
+  },
+  {
+   "year": 1990,
+   "cited_by_count": 0,
+   "works_count": 1662,
+   "oa_works_count": 489
+  },
+  {
+   "year": 1989,
+   "cited_by_count": 0,
+   "works_count": 1542,
+   "oa_works_count": 447
+  },
+  {
+   "year": 1988,
+   "cited_by_count": 0,
+   "works_count": 1386,
+   "oa_works_count": 389
+  },
+  {
+   "year": 1987,
+   "cited_by_count": 0,
+   "works_count": 524,
+   "oa_works_count": 192
+  },
+  {
+   "year": 1986,
+   "cited_by_count": 0,
+   "works_count": 426,
+   "oa_works_count": 163
+  },
+  {
+   "year": 1985,
+   "cited_by_count": 0,
+   "works_count": 396,
+   "oa_works_count": 132
+  },
+  {
+   "year": 1984,
+   "cited_by_count": 0,
+   "works_count": 342,
+   "oa_works_count": 140
+  },
+  {
+   "year": 1983,
+   "cited_by_count": 0,
+   "works_count": 303,
+   "oa_works_count": 103
+  },
+  {
+   "year": 1982,
+   "cited_by_count": 0,
+   "works_count": 301,
+   "oa_works_count": 146
+  },
+  {
+   "year": 1981,
+   "cited_by_count": 0,
+   "works_count": 278,
+   "oa_works_count": 133
+  },
+  {
+   "year": 1980,
+   "cited_by_count": 0,
+   "works_count": 244,
+   "oa_works_count": 123
+  },
+  {
+   "year": 1979,
+   "cited_by_count": 0,
+   "works_count": 218,
+   "oa_works_count": 113
+  },
+  {
+   "year": 1978,
+   "cited_by_count": 0,
+   "works_count": 211,
+   "oa_works_count": 95
+  },
+  {
+   "year": 1977,
+   "cited_by_count": 0,
+   "works_count": 204,
+   "oa_works_count": 106
+  },
+  {
+   "year": 1976,
+   "cited_by_count": 0,
+   "works_count": 193,
+   "oa_works_count": 101
+  },
+  {
+   "year": 1975,
+   "cited_by_count": 0,
+   "works_count": 207,
+   "oa_works_count": 99
+  },
+  {
+   "year": 1974,
+   "cited_by_count": 0,
+   "works_count": 200,
+   "oa_works_count": 94
+  },
+  {
+   "year": 1973,
+   "cited_by_count": 0,
+   "works_count": 210,
+   "oa_works_count": 105
+  },
+  {
+   "year": 1972,
+   "cited_by_count": 0,
+   "works_count": 202,
+   "oa_works_count": 108
+  },
+  {
+   "year": 1971,
+   "cited_by_count": 0,
+   "works_count": 140,
+   "oa_works_count": 72
+  },
+  {
+   "year": 1970,
+   "cited_by_count": 0,
+   "works_count": 144,
+   "oa_works_count": 82
+  },
+  {
+   "year": 1969,
+   "cited_by_count": 0,
+   "works_count": 128,
+   "oa_works_count": 75
+  },
+  {
+   "year": 1968,
+   "cited_by_count": 0,
+   "works_count": 69,
+   "oa_works_count": 40
+  },
+  {
+   "year": 1967,
+   "cited_by_count": 0,
+   "works_count": 56,
+   "oa_works_count": 33
+  },
+  {
+   "year": 1966,
+   "cited_by_count": 0,
+   "works_count": 58,
+   "oa_works_count": 34
+  },
+  {
+   "year": 1965,
+   "cited_by_count": 0,
+   "works_count": 39,
+   "oa_works_count": 19
+  },
+  {
+   "year": 1964,
+   "cited_by_count": 0,
+   "works_count": 36,
+   "oa_works_count": 21
+  },
+  {
+   "year": 1963,
+   "cited_by_count": 0,
+   "works_count": 40,
+   "oa_works_count": 22
+  },
+  {
+   "year": 1962,
+   "cited_by_count": 0,
+   "works_count": 25,
+   "oa_works_count": 12
+  },
+  {
+   "year": 1961,
+   "cited_by_count": 0,
+   "works_count": 16,
+   "oa_works_count": 12
+  },
+  {
+   "year": 1960,
+   "cited_by_count": 0,
+   "works_count": 12,
+   "oa_works_count": 5
+  },
+  {
+   "year": 1959,
+   "cited_by_count": 0,
+   "works_count": 9,
+   "oa_works_count": 9
+  },
+  {
+   "year": 1958,
+   "cited_by_count": 0,
+   "works_count": 9,
+   "oa_works_count": 4
+  },
+  {
+   "year": 1957,
+   "cited_by_count": 0,
+   "works_count": 2,
+   "oa_works_count": 1
+  },
+  {
+   "year": 1954,
+   "cited_by_count": 0,
+   "works_count": 4,
+   "oa_works_count": 2
+  },
+  {
+   "year": 1953,
+   "cited_by_count": 0,
+   "works_count": 1,
+   "oa_works_count": 0
+  },
+  {
+   "year": 1952,
+   "cited_by_count": 0,
+   "works_count": 1,
+   "oa_works_count": 1
+  },
+  {
+   "year": 1944,
+   "cited_by_count": 0,
+   "works_count": 1,
+   "oa_works_count": 0
+  },
+  {
+   "year": 1941,
+   "cited_by_count": 0,
+   "works_count": 1,
+   "oa_works_count": 0
+  },
+  {
+   "year": 1936,
+   "cited_by_count": 0,
+   "works_count": 1,
+   "oa_works_count": 0
+  },
+  {
+   "year": 1932,
+   "cited_by_count": 0,
+   "works_count": 1,
+   "oa_works_count": 0
+  },
+  {
+   "year": 1846,
+   "cited_by_count": 0,
+   "works_count": 1,
+   "oa_works_count": 1
+  },
+  {
+   "year": 1839,
+   "cited_by_count": 0,
+   "works_count": 1,
+   "oa_works_count": 1
+  }
+ ],
+ "description": "healthcare research charity based in London, United Kingdom",
+ "homepage_url": "https://wellcome.org",
+ "image_thumbnail_url": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Wellcome Trust logo.svg&width=300",
+ "image_url": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Wellcome Trust logo.svg",
+ "roles": [
+  {
+   "role": "funder",
+   "id": "https://openalex.org/F4320311904",
+   "works_count": 274907
+  },
+  {
+   "role": "institution",
+   "id": "https://openalex.org/I87048295",
+   "works_count": 13953
+  }
+ ],
+ "works_count": 274907,
+ "cited_by_count": 24895587,
+ "created_date": "2023-02-13T20:32:25",
+ "updated_date": "2026-12-11T02:01:30",
+ "works_api_url": "https://api.openalex.org/works?filter=funders.id:F4320311904",
+ "awards_api_url": "https://api.openalex.org/awards?filter=funder.id:F4320311904",
+ "is_global_south": null,
+ "summary_stats": {
+  "2yr_mean_citedness": 8.99,
+  "h_index": 1396,
+  "i10_index": 203966
+ }
+}

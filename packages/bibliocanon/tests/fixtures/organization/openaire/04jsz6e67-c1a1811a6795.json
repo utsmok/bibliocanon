@@ -1,0 +1,2016 @@
+{
+ "id": "openorgs____::c1a1811a679593a3e8b973f41bc8c8ea",
+ "legalShortName": "NWO",
+ "legalName": "Dutch Research Council",
+ "alternativeNames": [
+  "Dutch Research Council",
+  "Nederlandse Organisatie voor Wetenschappelijk Onderzoek",
+  "Netherlands Organisation for Scientific Research",
+  "NWO"
+ ],
+ "websiteUrl": "http://www.nwo.nl/",
+ "country": {
+  "code": "NL",
+  "label": "Netherlands"
+ },
+ "pids": [
+  {
+   "scheme": "ISNI",
+   "value": "0000000110927772"
+  },
+  {
+   "scheme": "wikidata",
+   "value": "Q129724"
+  },
+  {
+   "scheme": "fundref",
+   "value": "501100003246"
+  },
+  {
+   "scheme": "fundref",
+   "value": "501100001345"
+  },
+  {
+   "scheme": "fundref",
+   "value": "501100001712"
+  },
+  {
+   "scheme": "GRID",
+   "value": "grid.420488.2"
+  },
+  {
+   "scheme": "ROR",
+   "value": "https://ror.org/04jsz6e67"
+  }
+ ],
+ "originalIds": [
+  "openorgs____::0000012059"
+ ],
+ "collectedFrom": [
+  {
+   "key": "openaire____::0362fcdb3076765d9c0041ad331553e8",
+   "value": "OpenOrgs Database"
+  }
+ ],
+ "fundings": [
+  {
+   "funder": {
+    "id": "100000015___::100000015",
+    "shortname": "",
+    "name": "US Department of Energy",
+    "jurisdiction": {
+     "code": "",
+     "label": ""
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "",
+    "description": "",
+    "name": ""
+   },
+   "level1": {
+    "id": "",
+    "description": "",
+    "name": ""
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "anr_________::ANR",
+    "shortname": "ANR",
+    "name": "French National Research Agency (ANR)",
+    "jurisdiction": {
+     "code": "FR",
+     "label": "France"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "",
+    "description": "",
+    "name": ""
+   },
+   "level1": {
+    "id": "",
+    "description": "",
+    "name": ""
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::HE",
+    "description": "Horizon Europe Framework Programme",
+    "name": "HE"
+   },
+   "level1": {
+    "id": "ec__________::EC::HE::HORIZON-RIA",
+    "description": "HORIZON  Research and Innovation Actions",
+    "name": "HORIZON-RIA"
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::H2020",
+    "description": "Horizon 2020 Framework Programme",
+    "name": "H2020"
+   },
+   "level1": {
+    "id": "ec__________::EC::H2020::RIA",
+    "description": "Research and Innovation action",
+    "name": "RIA"
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::HE",
+    "description": "Horizon Europe Framework Programme",
+    "name": "HE"
+   },
+   "level1": {
+    "id": "ec__________::EC::HE::HORIZON-CSA",
+    "description": "HORIZON Coordination and Support Actions",
+    "name": "HORIZON-CSA"
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "100004412___::100004412",
+    "shortname": "",
+    "name": "Human Frontier Science Program",
+    "jurisdiction": {
+     "code": "",
+     "label": ""
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "",
+    "description": "",
+    "name": ""
+   },
+   "level1": {
+    "id": "",
+    "description": "",
+    "name": ""
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::HE",
+    "description": "Horizon Europe Framework Programme",
+    "name": "HE"
+   },
+   "level1": {
+    "id": "ec__________::EC::HE::ERC",
+    "description": "European Research Council",
+    "name": "ERC"
+   },
+   "level2": {
+    "id": "ec__________::EC::HE::ERC::HORIZON-ERC",
+    "description": "HORIZON ERC Grants",
+    "name": "HORIZON-ERC"
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::HE",
+    "description": "Horizon Europe Framework Programme",
+    "name": "HE"
+   },
+   "level1": {
+    "id": "ec__________::EC::HE::HORIZON-IA",
+    "description": "HORIZON Innovation Actions",
+    "name": "HORIZON-IA"
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ukri________::UKRI",
+    "shortname": "UKRI",
+    "name": "UK Research and Innovation",
+    "jurisdiction": {
+     "code": "GB",
+     "label": "United Kingdom"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ukri________::UKRI::EPSRC",
+    "description": "EPSRC",
+    "name": "EPSRC"
+   },
+   "level1": {
+    "id": "",
+    "description": "",
+    "name": ""
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::H2020",
+    "description": "Horizon 2020 Framework Programme",
+    "name": "H2020"
+   },
+   "level1": {
+    "id": "ec__________::EC::H2020::IA",
+    "description": "Innovation action",
+    "name": "IA"
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ec__________::EC",
+    "shortname": "EC",
+    "name": "European Commission",
+    "jurisdiction": {
+     "code": "EU",
+     "label": "European Union"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ec__________::EC::HE",
+    "description": "Horizon Europe Framework Programme",
+    "name": "HE"
+   },
+   "level1": {
+    "id": "ec__________::EC::HE::HORIZON-JU-RIA",
+    "description": "HORIZON JU Research and Innovation Actions",
+    "name": "HORIZON-JU-RIA"
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ukri________::UKRI",
+    "shortname": "UKRI",
+    "name": "UK Research and Innovation",
+    "jurisdiction": {
+     "code": "GB",
+     "label": "United Kingdom"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ukri________::UKRI::NERC",
+    "description": "NERC",
+    "name": "NERC"
+   },
+   "level1": {
+    "id": "",
+    "description": "",
+    "name": ""
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ukri________::UKRI",
+    "shortname": "UKRI",
+    "name": "UK Research and Innovation",
+    "jurisdiction": {
+     "code": "GB",
+     "label": "United Kingdom"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ukri________::UKRI::AHRC",
+    "description": "AHRC",
+    "name": "AHRC"
+   },
+   "level1": {
+    "id": "",
+    "description": "",
+    "name": ""
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "ukri________::UKRI",
+    "shortname": "UKRI",
+    "name": "UK Research and Innovation",
+    "jurisdiction": {
+     "code": "GB",
+     "label": "United Kingdom"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "ukri________::UKRI::STFC",
+    "description": "STFC",
+    "name": "STFC"
+   },
+   "level1": {
+    "id": "",
+    "description": "",
+    "name": ""
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  },
+  {
+   "funder": {
+    "id": "fwf_________::FWF",
+    "shortname": "FWF",
+    "name": "Austrian Science Fund (FWF)",
+    "jurisdiction": {
+     "code": "AT",
+     "label": "Austria"
+    },
+    "pid": []
+   },
+   "level0": {
+    "id": "fwf_________::FWF::Erwin Schrödinger",
+    "description": "Erwin Schrödinger",
+    "name": "Erwin Schrödinger"
+   },
+   "level1": {
+    "id": "",
+    "description": "",
+    "name": ""
+   },
+   "level2": {
+    "id": "",
+    "description": "",
+    "name": ""
+   }
+  }
+ ],
+ "links": [
+  {
+   "header": {
+    "relationType": "organizationOrganization",
+    "relationClass": "IsParentOf",
+    "relatedIdentifier": "openorgs____::47f4bfbcef93eb928361dffaabd03b54",
+    "relatedRecordType": "organization",
+    "relationProvenance": "sysimport:crosswalk:entityregistry",
+    "trust": "0.950"
+   },
+   "title": "",
+   "websiteurl": "http://www.cwi.nl/",
+   "pid": [
+    {
+     "scheme": "",
+     "value": "501100020817",
+     "typeCode": "fundref",
+     "typeLabel": "fundref"
+    },
+    {
+     "scheme": "",
+     "value": "NL1009",
+     "typeCode": "OrgReg",
+     "typeLabel": "OrgReg"
+    },
+    {
+     "scheme": "",
+     "value": "0000000403694183",
+     "typeCode": "ISNI",
+     "typeLabel": "International Standard Name Identifier"
+    },
+    {
+     "scheme": "",
+     "value": "grid.6054.7",
+     "typeCode": "GRID",
+     "typeLabel": "GRID"
+    },
+    {
+     "scheme": "",
+     "value": "1341640284",
+     "typeCode": "mag_id",
+     "typeLabel": "Microsoft Academic Graph Identifier"
+    },
+    {
+     "scheme": "",
+     "value": "https://ror.org/00x7ekv49",
+     "typeCode": "ROR",
+     "typeLabel": "ROR"
+    },
+    {
+     "scheme": "",
+     "value": "506063",
+     "typeCode": "orgref",
+     "typeLabel": "orgref"
+    },
+    {
+     "scheme": "",
+     "value": "Q1054410",
+     "typeCode": "wikidata",
+     "typeLabel": "wikidata"
+    }
+   ],
+   "collectedfrom": [
+    {
+     "dsId": "openaire____::0362fcdb3076765d9c0041ad331553e8",
+     "dsName": "OpenOrgs Database"
+    }
+   ],
+   "author": [],
+   "description": "",
+   "dateofacceptance": null,
+   "publisher": "",
+   "codeRepositoryUrl": null,
+   "resulttype": null,
+   "instances": [],
+   "officialname": "",
+   "datasourcetype": {
+    "code": "",
+    "label": ""
+   },
+   "datasourcetypeui": {
+    "code": "",
+    "label": ""
+   },
+   "openairecompatibility": {
+    "code": "",
+    "label": ""
+   },
+   "legalname": "Centrum Wiskunde & Informatica",
+   "legalshortname": "CWI",
+   "country": {
+    "code": "NL",
+    "label": "Netherlands"
+   },
+   "projectTitle": null,
+   "code": null,
+   "acronym": null,
+   "contracttype": {
+    "code": "",
+    "label": ""
+   },
+   "funding": {
+    "funder": {
+     "id": "",
+     "shortname": "",
+     "name": "",
+     "jurisdiction": {
+      "code": "",
+      "label": ""
+     },
+     "pid": []
+    },
+    "level0": {
+     "id": "",
+     "description": "",
+     "name": ""
+    },
+    "level1": {
+     "id": "",
+     "description": "",
+     "name": ""
+    },
+    "level2": {
+     "id": "",
+     "description": "",
+     "name": ""
+    }
+   },
+   "validationDate": null,
+   "startDate": null,
+   "endDate": null,
+   "givenName": "",
+   "familyName": "",
+   "personRoleInProject": null,
+   "declaredAffiliation": [],
+   "affiliationsTimeline": []
+  },
+  {
+   "header": {
+    "relationType": "organizationOrganization",
+    "relationClass": "IsParentOf",
+    "relatedIdentifier": "openorgs____::8013f392da2e600a29868627900dc6e8",
+    "relatedRecordType": "organization",
+    "relationProvenance": "sysimport:crosswalk:entityregistry",
+    "trust": "0.950"
+   },
+   "title": "",
+   "websiteurl": "http://www.regieorgaan-sia.nl/",
+   "pid": [
+    {
+     "scheme": "",
+     "value": "501100010409",
+     "typeCode": "fundref",
+     "typeLabel": "fundref"
+    },
+    {
+     "scheme": "",
+     "value": "Q50037936",
+     "typeCode": "wikidata",
+     "typeLabel": "wikidata"
+    },
+    {
+     "scheme": "",
+     "value": "https://ror.org/03r6vqn56",
+     "typeCode": "ROR",
+     "typeLabel": "ROR"
+    },
+    {
+     "scheme": "",
+     "value": "grid.491271.8",
+     "typeCode": "GRID",
+     "typeLabel": "GRID"
+    },
+    {
+     "scheme": "",
+     "value": "501100013918",
+     "typeCode": "fundref",
+     "typeLabel": "fundref"
+    }
+   ],
+   "collectedfrom": [
+    {
+     "dsId": "openaire____::0362fcdb3076765d9c0041ad331553e8",
+     "dsName": "OpenOrgs Database"
+    }
+   ],
+   "author": [],
+   "description": "",
+   "dateofacceptance": null,
+   "publisher": "",
+   "codeRepositoryUrl": null,
+   "resulttype": null,
+   "instances": [],
+   "officialname": "",
+   "datasourcetype": {
+    "code": "",
+    "label": ""
+   },
+   "datasourcetypeui": {
+    "code": "",
+    "label": ""
+   },
+   "openairecompatibility": {
+    "code": "",
+    "label": ""
+   },
+   "legalname": "Taskforce for Applied Research",
+   "legalshortname": "SIA",
+   "country": {
+    "code": "NL",
+    "label": "Netherlands"
+   },
+   "projectTitle": null,
+   "code": null,
+   "acronym": null,
+   "contracttype": {
+    "code": "",
+    "label": ""
+   },
+   "funding": {
+    "funder": {
+     "id": "",
+     "shortname": "",
+     "name": "",
+     "jurisdiction": {
+      "code": "",
+      "label": ""
+     },
+     "pid": []
+    },
+    "level0": {
+     "id": "",
+     "description": "",
+     "name": ""
+    },
+    "level1": {
+     "id": "",
+     "description": "",
+     "name": ""
+    },
+    "level2": {
+     "id": "",
+     "description": "",
+     "name": ""
+    }
+   },
+   "validationDate": null,
+   "startDate": null,
+   "endDate": null,
+   "givenName": "",
+   "familyName": "",
+   "personRoleInProject": null,
+   "declaredAffiliation": [],
+   "affiliationsTimeline": []
+  },
+  {
+   "header": {
+    "relationType": "organizationOrganization",
+    "relationClass": "IsParentOf",
+    "relatedIdentifier": "openorgs____::4bfe0847ab9fa240154a274f13fa7ce0",
+    "relatedRecordType": "organization",
+    "relationProvenance": "sysimport:crosswalk:entityregistry",
+    "trust": "0.950"
+   },
+   "title": "",
+   "websiteurl": "https://arcnl.nl/",
+   "pid": [
+    {
+     "scheme": "",
+     "value": "Q19720893",
+     "typeCode": "wikidata",
+     "typeLabel": "wikidata"
+    },
+    {
+     "scheme": "",
+     "value": "https://ror.org/04xe7ws48",
+     "typeCode": "ROR",
+     "typeLabel": "ROR"
+    },
+    {
+     "scheme": "",
+     "value": "grid.494537.8",
+     "typeCode": "GRID",
+     "typeLabel": "GRID"
+    }
+   ],
+   "collectedfrom": [
+    {
+     "dsId": "openaire____::0362fcdb3076765d9c0041ad331553e8",
+     "dsName": "OpenOrgs Database"
+    }
+   ],
+   "author": [],
+   "description": "",
+   "dateofacceptance": null,
+   "publisher": "",
+   "codeRepositoryUrl": null,
+   "resulttype": null,
+   "instances": [],
+   "officialname": "",
+   "datasourcetype": {
+    "code": "",
+    "label": ""
+   },
+   "datasourcetypeui": {
+    "code": "",
+    "label": ""
+   },
+   "openairecompatibility": {
+    "code": "",
+    "label": ""
+   },
+   "legalname": "Advanced Research Center for Nanolithography (Netherlands)",
+   "legalshortname": "ARCNL",
+   "country": {
+    "code": "NL",
+    "label": "Netherlands"
+   },
+   "projectTitle": null,
+   "code": null,
+   "acronym": null,
+   "contracttype": {
+    "code": "",
+    "label": ""
+   },
+   "funding": {
+    "funder": {
+     "id": "",
+     "shortname": "",
+     "name": "",
+     "jurisdiction": {
+      "code": "",
+      "label": ""
+     },
+     "pid": []
+    },
+    "level0": {
+     "id": "",
+     "description": "",
+     "name": ""
+    },
+    "level1": {
+     "id": "",
+     "description": "",
+     "name": ""
+    },
+    "level2": {
+     "id": "",
+     "description": "",
+     "name": ""
+    }
+   },
+   "validationDate": null,
+   "startDate": null,
+   "endDate": null,
+   "givenName": "",
+   "familyName": "",
+   "personRoleInProject": null,
+   "declaredAffiliation": [],
+   "affiliationsTimeline": []
+  },
+  {
+   "header": {
+    "relationType": "organizationOrganization",
+    "relationClass": "IsParentOf",
+    "relatedIdentifier": "openorgs____::bc3c03a56c8ac610e083f74395896ed4",
+    "relatedRecordType": "organization",
+    "relationProvenance": "sysimport:crosswalk:entityregistry",
+    "trust": "0.950"
+   },
+   "title": "",
+   "websiteurl": "http://www.astron.nl/",
+   "pid": [
+    {
+     "scheme": "",
+     "value": "0000000111617020",
+     "typeCode": "ISNI",
+     "typeLabel": "International Standard Name Identifier"
+    },
+    {
+     "scheme": "",
+     "value": "Q751860",
+     "typeCode": "wikidata",
+     "typeLabel": "wikidata"
+    },
+    {
+     "scheme": "",
+     "value": "501100014073",
+     "typeCode": "fundref",
+     "typeLabel": "fundref"
+    },
+    {
+     "scheme": "",
+     "value": "https://ror.org/000k1q888",
+     "typeCode": "ROR",
+     "typeLabel": "ROR"
+    },
+    {
+     "scheme": "",
+     "value": "922237871",
+     "typeCode": "mag_id",
+     "typeLabel": "Microsoft Academic Graph Identifier"
+    },
+    {
+     "scheme": "",
+     "value": "grid.425696.a",
+     "typeCode": "GRID",
+     "typeLabel": "GRID"
+    }
+   ],
+   "collectedfrom": [
+    {
+     "dsId": "openaire____::0362fcdb3076765d9c0041ad331553e8",
+     "dsName": "OpenOrgs Database"
+    }
+   ],
+   "author": [],
+   "description": "",
+   "dateofacceptance": null,
+   "publisher": "",
+   "codeRepositoryUrl": null,
+   "resulttype": null,
+   "instances": [],
+   "officialname": "",
+   "datasourcetype": {
+    "code": "",
+    "label": ""
+   },
+   "datasourcetypeui": {
+    "code": "",
+    "label": ""
+   },
+   "openairecompatibility": {
+    "code": "",
+    "label": ""
+   },
+   "legalname": "Netherlands Institute for Radio Astronomy",
+   "legalshortname": "ASTRON",
+   "country": {
+    "code": "NL",
+    "label": "Netherlands"
+   },
+   "projectTitle": null,
+   "code": null,
+   "acronym": null,
+   "contracttype": {
+    "code": "",
+    "label": ""
+   },
+   "funding": {
+    "funder": {
+     "id": "",
+     "shortname": "",
+     "name": "",
+     "jurisdiction": {
+      "code": "",
+      "label": ""
+     },
+     "pid": []
+    },
+    "level0": {
+     "id": "",
+     "description": "",
+     "name": ""
+    },
+    "level1": {
+     "id": "",
+     "description": "",
+     "name": ""
+    },
+    "level2": {
+     "id": "",
+     "description": "",
+     "name": ""
+    }
+   },
+   "validationDate": null,
+   "startDate": null,
+   "endDate": null,
+   "givenName": "",
+   "familyName": "",
+   "personRoleInProject": null,
+   "declaredAffiliation": [],
+   "affiliationsTimeline": []
+  },
+  {
+   "header": {
+    "relationType": "organizationOrganization",
+    "relationClass": "IsParentOf",
+    "relatedIdentifier": "openorgs____::1eaec9171998c0db1b627afe4a969430",
+    "relatedRecordType": "organization",
+    "relationProvenance": "sysimport:crosswalk:entityregistry",
+    "trust": "0.950"
+   },
+   "title": "",
+   "websiteurl": "https://home.sron.nl/",
+   "pid": [
+    {
+     "scheme": "",
+     "value": "49206369",
+     "typeCode": "mag_id",
+     "typeLabel": "Microsoft Academic Graph Identifier"
+    },
+    {
+     "scheme": "",
+     "value": "https://ror.org/02wc0kq10",
+     "typeCode": "ROR",
+     "typeLabel": "ROR"
+    },
+    {
+     "scheme": "",
+     "value": "grid.451248.e",
+     "typeCode": "GRID",
+     "typeLabel": "GRID"
+    },
+    {
+     "scheme": "",
+     "value": "9814171",
+     "typeCode": "orgref",
+     "typeLabel": "orgref"
+    },
+    {
+     "scheme": "",
+     "value": "Q1840606",
+     "typeCode": "wikidata",
+     "typeLabel": "wikidata"
+    },
+    {
+     "scheme": "",
+     "value": "0000000406462222",
+     "typeCode": "ISNI",
+     "typeLabel": "International Standard Name Identifier"
+    }
+   ],
+   "collectedfrom": [
+    {
+     "dsId": "openaire____::0362fcdb3076765d9c0041ad331553e8",
+     "dsName": "OpenOrgs Database"
+    }
+   ],
+   "author": [],
+   "description": "",
+   "dateofacceptance": null,
+   "publisher": "",
+   "codeRepositoryUrl": null,
+   "resulttype": null,
+   "instances": [],
+   "officialname": "",
+   "datasourcetype": {
+    "code": "",
+    "label": ""
+   },
+   "datasourcetypeui": {
+    "code": "",
+    "label": ""
+   },
+   "openairecompatibility": {
+    "code": "",
+    "label": ""
+   },
+   "legalname": "Netherlands Institute for Space Research",
+   "legalshortname": "SRON",
+   "country": {
+    "code": "NL",
+    "label": "Netherlands"
+   },
+   "projectTitle": null,
+   "code": null,
+   "acronym": null,
+   "contracttype": {
+    "code": "",
+    "label": ""
+   },
+   "funding": {
+    "funder": {
+     "id": "",
+     "shortname": "",
+     "name": "",
+     "jurisdiction": {
+      "code": "",
+      "label": ""
+     },
+     "pid": []
+    },
+    "level0": {
+     "id": "",
+     "description": "",
+     "name": ""
+    },
+    "level1": {
+     "id": "",
+     "description": "",
+     "name": ""
+    },
+    "level2": {
+     "id": "",
+     "description": "",
+     "name": ""
+    }
+   },
+   "validationDate": null,
+   "startDate": null,
+   "endDate": null,
+   "givenName": "",
+   "familyName": "",
+   "personRoleInProject": null,
+   "declaredAffiliation": [],
+   "affiliationsTimeline": []
+  },
+  {
+   "header": {
+    "relationType": "organizationOrganization",
+    "relationClass": "IsParentOf",
+    "relatedIdentifier": "openorgs____::eb2f1247784acef155801d95b5ac937b",
+    "relatedRecordType": "organization",
+    "relationProvenance": "sysimport:crosswalk:entityregistry",
+    "trust": "0.950"
+   },
+   "title": "",
+   "websiteurl": "https://www.nioz.nl/institute",
+   "pid": [
+    {
+     "scheme": "",
+     "value": "grid.10914.3d",
+     "typeCode": "GRID",
+     "typeLabel": "GRID"
+    },
+    {
+     "scheme": "",
+     "value": "Q1362890",
+     "typeCode": "wikidata",
+     "typeLabel": "wikidata"
+    },
+    {
+     "scheme": "",
+     "value": "https://ror.org/01gntjh03",
+     "typeCode": "ROR",
+     "typeLabel": "ROR"
+    },
+    {
+     "scheme": "",
+     "value": "501100007770",
+     "typeCode": "fundref",
+     "typeLabel": "fundref"
+    },
+    {
+     "scheme": "",
+     "value": "0000000122274609",
+     "typeCode": "ISNI",
+     "typeLabel": "International Standard Name Identifier"
+    }
+   ],
+   "collectedfrom": [
+    {
+     "dsId": "openaire____::0362fcdb3076765d9c0041ad331553e8",
+     "dsName": "OpenOrgs Database"
+    }
+   ],
+   "author": [],
+   "description": "",
+   "dateofacceptance": null,
+   "publisher": "",
+   "codeRepositoryUrl": null,
+   "resulttype": null,
+   "instances": [],
+   "officialname": "",
+   "datasourcetype": {
+    "code": "",
+    "label": ""
+   },
+   "datasourcetypeui": {
+    "code": "",
+    "label": ""
+   },
+   "openairecompatibility": {
+    "code": "",
+    "label": ""
+   },
+   "legalname": "Royal Netherlands Institute for Sea Research",
+   "legalshortname": "NIOZ",
+   "country": {
+    "code": "NL",
+    "label": "Netherlands"
+   },
+   "projectTitle": null,
+   "code": null,
+   "acronym": null,
+   "contracttype": {
+    "code": "",
+    "label": ""
+   },
+   "funding": {
+    "funder": {
+     "id": "",
+     "shortname": "",
+     "name": "",
+     "jurisdiction": {
+      "code": "",
+      "label": ""
+     },
+     "pid": []
+    },
+    "level0": {
+     "id": "",
+     "description": "",
+     "name": ""
+    },
+    "level1": {
+     "id": "",
+     "description": "",
+     "name": ""
+    },
+    "level2": {
+     "id": "",
+     "description": "",
+     "name": ""
+    }
+   },
+   "validationDate": null,
+   "startDate": null,
+   "endDate": null,
+   "givenName": "",
+   "familyName": "",
+   "personRoleInProject": null,
+   "declaredAffiliation": [],
+   "affiliationsTimeline": []
+  },
+  {
+   "header": {
+    "relationType": "organizationOrganization",
+    "relationClass": "IsParentOf",
+    "relatedIdentifier": "openorgs____::79a0e60afef2e753b0dc12425ecb3f8c",
+    "relatedRecordType": "organization",
+    "relationProvenance": "sysimport:crosswalk:entityregistry",
+    "trust": "0.950"
+   },
+   "title": "",
+   "websiteurl": "https://www.differ.nl/",
+   "pid": [
+    {
+     "scheme": "",
+     "value": "grid.434188.2",
+     "typeCode": "GRID",
+     "typeLabel": "GRID"
+    },
+    {
+     "scheme": "",
+     "value": "https://ror.org/03w5dn804",
+     "typeCode": "ROR",
+     "typeLabel": "ROR"
+    },
+    {
+     "scheme": "",
+     "value": "Q2288739",
+     "typeCode": "wikidata",
+     "typeLabel": "wikidata"
+    },
+    {
+     "scheme": "",
+     "value": "000000008700504X",
+     "typeCode": "ISNI",
+     "typeLabel": "International Standard Name Identifier"
+    }
+   ],
+   "collectedfrom": [
+    {
+     "dsId": "openaire____::0362fcdb3076765d9c0041ad331553e8",
+     "dsName": "OpenOrgs Database"
+    }
+   ],
+   "author": [],
+   "description": "",
+   "dateofacceptance": null,
+   "publisher": "",
+   "codeRepositoryUrl": null,
+   "resulttype": null,
+   "instances": [],
+   "officialname": "",
+   "datasourcetype": {
+    "code": "",
+    "label": ""
+   },
+   "datasourcetypeui": {
+    "code": "",
+    "label": ""
+   },
+   "openairecompatibility": {
+    "code": "",
+    "label": ""
+   },
+   "legalname": "Dutch Institute for Fundamental Energy Research",
+   "legalshortname": "DIFFER",
+   "country": {
+    "code": "NL",
+    "label": "Netherlands"
+   },
+   "projectTitle": null,
+   "code": null,
+   "acronym": null,
+   "contracttype": {
+    "code": "",
+    "label": ""
+   },
+   "funding": {
+    "funder": {
+     "id": "",
+     "shortname": "",
+     "name": "",
+     "jurisdiction": {
+      "code": "",
+      "label": ""
+     },
+     "pid": []
+    },
+    "level0": {
+     "id": "",
+     "description": "",
+     "name": ""
+    },
+    "level1": {
+     "id": "",
+     "description": "",
+     "name": ""
+    },
+    "level2": {
+     "id": "",
+     "description": "",
+     "name": ""
+    }
+   },
+   "validationDate": null,
+   "startDate": null,
+   "endDate": null,
+   "givenName": "",
+   "familyName": "",
+   "personRoleInProject": null,
+   "declaredAffiliation": [],
+   "affiliationsTimeline": []
+  },
+  {
+   "header": {
+    "relationType": "organizationOrganization",
+    "relationClass": "IsParentOf",
+    "relatedIdentifier": "openorgs____::917ca88ffc8c464dc902998c0d89c24e",
+    "relatedRecordType": "organization",
+    "relationProvenance": "sysimport:crosswalk:entityregistry",
+    "trust": "0.950"
+   },
+   "title": "",
+   "websiteurl": "https://www.nscr.nl/en/",
+   "pid": [
+    {
+     "scheme": "",
+     "value": "0000000107283822",
+     "typeCode": "ISNI",
+     "typeLabel": "International Standard Name Identifier"
+    },
+    {
+     "scheme": "",
+     "value": "Q30265141",
+     "typeCode": "wikidata",
+     "typeLabel": "wikidata"
+    },
+    {
+     "scheme": "",
+     "value": "https://ror.org/03124pm05",
+     "typeCode": "ROR",
+     "typeLabel": "ROR"
+    },
+    {
+     "scheme": "",
+     "value": "grid.469980.a",
+     "typeCode": "GRID",
+     "typeLabel": "GRID"
+    }
+   ],
+   "collectedfrom": [
+    {
+     "dsId": "openaire____::0362fcdb3076765d9c0041ad331553e8",
+     "dsName": "OpenOrgs Database"
+    }
+   ],
+   "author": [],
+   "description": "",
+   "dateofacceptance": null,
+   "publisher": "",
+   "codeRepositoryUrl": null,
+   "resulttype": null,
+   "instances": [],
+   "officialname": "",
+   "datasourcetype": {
+    "code": "",
+    "label": ""
+   },
+   "datasourcetypeui": {
+    "code": "",
+    "label": ""
+   },
+   "openairecompatibility": {
+    "code": "",
+    "label": ""
+   },
+   "legalname": "Netherlands Institute for the Study of Crime and Law Enforcement",
+   "legalshortname": "NSCR",
+   "country": {
+    "code": "NL",
+    "label": "Netherlands"
+   },
+   "projectTitle": null,
+   "code": null,
+   "acronym": null,
+   "contracttype": {
+    "code": "",
+    "label": ""
+   },
+   "funding": {
+    "funder": {
+     "id": "",
+     "shortname": "",
+     "name": "",
+     "jurisdiction": {
+      "code": "",
+      "label": ""
+     },
+     "pid": []
+    },
+    "level0": {
+     "id": "",
+     "description": "",
+     "name": ""
+    },
+    "level1": {
+     "id": "",
+     "description": "",
+     "name": ""
+    },
+    "level2": {
+     "id": "",
+     "description": "",
+     "name": ""
+    }
+   },
+   "validationDate": null,
+   "startDate": null,
+   "endDate": null,
+   "givenName": "",
+   "familyName": "",
+   "personRoleInProject": null,
+   "declaredAffiliation": [],
+   "affiliationsTimeline": []
+  },
+  {
+   "header": {
+    "relationType": "organizationOrganization",
+    "relationClass": "IsParentOf",
+    "relatedIdentifier": "openorgs____::990dcc0a2b128304fdde55df641a47b4",
+    "relatedRecordType": "organization",
+    "relationProvenance": "sysimport:crosswalk:entityregistry",
+    "trust": "0.950"
+   },
+   "title": "",
+   "websiteurl": "http://www.amolf.nl/",
+   "pid": [
+    {
+     "scheme": "",
+     "value": "https://ror.org/038x9td67",
+     "typeCode": "ROR",
+     "typeLabel": "ROR"
+    },
+    {
+     "scheme": "",
+     "value": "Q1002486",
+     "typeCode": "wikidata",
+     "typeLabel": "wikidata"
+    },
+    {
+     "scheme": "",
+     "value": "0000000406462441",
+     "typeCode": "ISNI",
+     "typeLabel": "International Standard Name Identifier"
+    },
+    {
+     "scheme": "",
+     "value": "grid.417889.b",
+     "typeCode": "GRID",
+     "typeLabel": "GRID"
+    },
+    {
+     "scheme": "",
+     "value": "2225423",
+     "typeCode": "orgref",
+     "typeLabel": "orgref"
+    }
+   ],
+   "collectedfrom": [
+    {
+     "dsId": "openaire____::0362fcdb3076765d9c0041ad331553e8",
+     "dsName": "OpenOrgs Database"
+    }
+   ],
+   "author": [],
+   "description": "",
+   "dateofacceptance": null,
+   "publisher": "",
+   "codeRepositoryUrl": null,
+   "resulttype": null,
+   "instances": [],
+   "officialname": "",
+   "datasourcetype": {
+    "code": "",
+    "label": ""
+   },
+   "datasourcetypeui": {
+    "code": "",
+    "label": ""
+   },
+   "openairecompatibility": {
+    "code": "",
+    "label": ""
+   },
+   "legalname": "Institute for Atomic and Molecular Physics",
+   "legalshortname": "AMOLF",
+   "country": {
+    "code": "NL",
+    "label": "Netherlands"
+   },
+   "projectTitle": null,
+   "code": null,
+   "acronym": null,
+   "contracttype": {
+    "code": "",
+    "label": ""
+   },
+   "funding": {
+    "funder": {
+     "id": "",
+     "shortname": "",
+     "name": "",
+     "jurisdiction": {
+      "code": "",
+      "label": ""
+     },
+     "pid": []
+    },
+    "level0": {
+     "id": "",
+     "description": "",
+     "name": ""
+    },
+    "level1": {
+     "id": "",
+     "description": "",
+     "name": ""
+    },
+    "level2": {
+     "id": "",
+     "description": "",
+     "name": ""
+    }
+   },
+   "validationDate": null,
+   "startDate": null,
+   "endDate": null,
+   "givenName": "",
+   "familyName": "",
+   "personRoleInProject": null,
+   "declaredAffiliation": [],
+   "affiliationsTimeline": []
+  },
+  {
+   "header": {
+    "relationType": "organizationOrganization",
+    "relationClass": "IsParentOf",
+    "relatedIdentifier": "openorgs____::863c4184481f057bfe695c9c2786a90a",
+    "relatedRecordType": "organization",
+    "relationProvenance": "sysimport:crosswalk:entityregistry",
+    "trust": "0.950"
+   },
+   "title": "",
+   "websiteurl": "https://www.esciencecenter.nl/",
+   "pid": [
+    {
+     "scheme": "",
+     "value": "https://ror.org/00rbjv475",
+     "typeCode": "ROR",
+     "typeLabel": "ROR"
+    },
+    {
+     "scheme": "",
+     "value": "grid.454309.f",
+     "typeCode": "GRID",
+     "typeLabel": "GRID"
+    },
+    {
+     "scheme": "",
+     "value": "Q30297165",
+     "typeCode": "wikidata",
+     "typeLabel": "wikidata"
+    },
+    {
+     "scheme": "",
+     "value": "0000000453457063",
+     "typeCode": "ISNI",
+     "typeLabel": "International Standard Name Identifier"
+    },
+    {
+     "scheme": "",
+     "value": "100013407",
+     "typeCode": "fundref",
+     "typeLabel": "fundref"
+    },
+    {
+     "scheme": "",
+     "value": "946813800",
+     "typeCode": "PIC",
+     "typeLabel": "Participant Identification Code"
+    }
+   ],
+   "collectedfrom": [
+    {
+     "dsId": "openaire____::0362fcdb3076765d9c0041ad331553e8",
+     "dsName": "OpenOrgs Database"
+    }
+   ],
+   "author": [],
+   "description": "",
+   "dateofacceptance": null,
+   "publisher": "",
+   "codeRepositoryUrl": null,
+   "resulttype": null,
+   "instances": [],
+   "officialname": "",
+   "datasourcetype": {
+    "code": "",
+    "label": ""
+   },
+   "datasourcetypeui": {
+    "code": "",
+    "label": ""
+   },
+   "openairecompatibility": {
+    "code": "",
+    "label": ""
+   },
+   "legalname": "Netherlands eScience Center",
+   "legalshortname": "NLeSC",
+   "country": {
+    "code": "NL",
+    "label": "Netherlands"
+   },
+   "projectTitle": null,
+   "code": null,
+   "acronym": null,
+   "contracttype": {
+    "code": "",
+    "label": ""
+   },
+   "funding": {
+    "funder": {
+     "id": "",
+     "shortname": "",
+     "name": "",
+     "jurisdiction": {
+      "code": "",
+      "label": ""
+     },
+     "pid": []
+    },
+    "level0": {
+     "id": "",
+     "description": "",
+     "name": ""
+    },
+    "level1": {
+     "id": "",
+     "description": "",
+     "name": ""
+    },
+    "level2": {
+     "id": "",
+     "description": "",
+     "name": ""
+    }
+   },
+   "validationDate": null,
+   "startDate": null,
+   "endDate": null,
+   "givenName": "",
+   "familyName": "",
+   "personRoleInProject": null,
+   "declaredAffiliation": [],
+   "affiliationsTimeline": []
+  },
+  {
+   "header": {
+    "relationType": "organizationOrganization",
+    "relationClass": "IsParentOf",
+    "relatedIdentifier": "openorgs____::e2d0ca0969cf3610d277907a57b8ae7e",
+    "relatedRecordType": "organization",
+    "relationProvenance": "sysimport:crosswalk:entityregistry",
+    "trust": "0.950"
+   },
+   "title": "",
+   "websiteurl": "https://www.nikhef.nl/",
+   "pid": [
+    {
+     "scheme": "",
+     "value": "Q1535216",
+     "typeCode": "wikidata",
+     "typeLabel": "wikidata"
+    },
+    {
+     "scheme": "",
+     "value": "grid.420012.5",
+     "typeCode": "GRID",
+     "typeLabel": "GRID"
+    },
+    {
+     "scheme": "",
+     "value": "0000000406462193",
+     "typeCode": "ISNI",
+     "typeLabel": "International Standard Name Identifier"
+    },
+    {
+     "scheme": "",
+     "value": "https://ror.org/00f9tz983",
+     "typeCode": "ROR",
+     "typeLabel": "ROR"
+    },
+    {
+     "scheme": "",
+     "value": "12868158",
+     "typeCode": "orgref",
+     "typeLabel": "orgref"
+    }
+   ],
+   "collectedfrom": [
+    {
+     "dsId": "openaire____::0362fcdb3076765d9c0041ad331553e8",
+     "dsName": "OpenOrgs Database"
+    }
+   ],
+   "author": [],
+   "description": "",
+   "dateofacceptance": null,
+   "publisher": "",
+   "codeRepositoryUrl": null,
+   "resulttype": null,
+   "instances": [],
+   "officialname": "",
+   "datasourcetype": {
+    "code": "",
+    "label": ""
+   },
+   "datasourcetypeui": {
+    "code": "",
+    "label": ""
+   },
+   "openairecompatibility": {
+    "code": "",
+    "label": ""
+   },
+   "legalname": "National Institute for Subatomic Physics",
+   "legalshortname": "National Institute for Subatomic Physics",
+   "country": {
+    "code": "NL",
+    "label": "Netherlands"
+   },
+   "projectTitle": null,
+   "code": null,
+   "acronym": null,
+   "contracttype": {
+    "code": "",
+    "label": ""
+   },
+   "funding": {
+    "funder": {
+     "id": "",
+     "shortname": "",
+     "name": "",
+     "jurisdiction": {
+      "code": "",
+      "label": ""
+     },
+     "pid": []
+    },
+    "level0": {
+     "id": "",
+     "description": "",
+     "name": ""
+    },
+    "level1": {
+     "id": "",
+     "description": "",
+     "name": ""
+    },
+    "level2": {
+     "id": "",
+     "description": "",
+     "name": ""
+    }
+   },
+   "validationDate": null,
+   "startDate": null,
+   "endDate": null,
+   "givenName": "",
+   "familyName": "",
+   "personRoleInProject": null,
+   "declaredAffiliation": [],
+   "affiliationsTimeline": []
+  },
+  {
+   "header": {
+    "relationType": "organizationOrganization",
+    "relationClass": "IsParentOf",
+    "relatedIdentifier": "openorgs____::a8767e80afb51d63802fdf1ddabeacb0",
+    "relatedRecordType": "organization",
+    "relationProvenance": "sysimport:crosswalk:entityregistry",
+    "trust": "0.950"
+   },
+   "title": "",
+   "websiteurl": "https://dans.knaw.nl/en",
+   "pid": [
+    {
+     "scheme": "",
+     "value": "grid.500519.8",
+     "typeCode": "GRID",
+     "typeLabel": "GRID"
+    },
+    {
+     "scheme": "",
+     "value": "0000000121792789",
+     "typeCode": "ISNI",
+     "typeLabel": "International Standard Name Identifier"
+    },
+    {
+     "scheme": "",
+     "value": "RRID:SCR_000904",
+     "typeCode": "RRID",
+     "typeLabel": "Research Resource Identifier"
+    },
+    {
+     "scheme": "",
+     "value": "https://ror.org/008pnp284",
+     "typeCode": "ROR",
+     "typeLabel": "ROR"
+    },
+    {
+     "scheme": "",
+     "value": "RRID:nlx_156902",
+     "typeCode": "RRID",
+     "typeLabel": "Research Resource Identifier"
+    },
+    {
+     "scheme": "",
+     "value": "Q13570995",
+     "typeCode": "wikidata",
+     "typeLabel": "wikidata"
+    }
+   ],
+   "collectedfrom": [
+    {
+     "dsId": "openaire____::0362fcdb3076765d9c0041ad331553e8",
+     "dsName": "OpenOrgs Database"
+    }
+   ],
+   "author": [],
+   "description": "",
+   "dateofacceptance": null,
+   "publisher": "",
+   "codeRepositoryUrl": null,
+   "resulttype": null,
+   "instances": [],
+   "officialname": "",
+   "datasourcetype": {
+    "code": "",
+    "label": ""
+   },
+   "datasourcetypeui": {
+    "code": "",
+    "label": ""
+   },
+   "openairecompatibility": {
+    "code": "",
+    "label": ""
+   },
+   "legalname": "Data Archiving and Networked Services",
+   "legalshortname": "DANS",
+   "country": {
+    "code": "NL",
+    "label": "Netherlands"
+   },
+   "projectTitle": null,
+   "code": null,
+   "acronym": null,
+   "contracttype": {
+    "code": "",
+    "label": ""
+   },
+   "funding": {
+    "funder": {
+     "id": "",
+     "shortname": "",
+     "name": "",
+     "jurisdiction": {
+      "code": "",
+      "label": ""
+     },
+     "pid": []
+    },
+    "level0": {
+     "id": "",
+     "description": "",
+     "name": ""
+    },
+    "level1": {
+     "id": "",
+     "description": "",
+     "name": ""
+    },
+    "level2": {
+     "id": "",
+     "description": "",
+     "name": ""
+    }
+   },
+   "validationDate": null,
+   "startDate": null,
+   "endDate": null,
+   "givenName": "",
+   "familyName": "",
+   "personRoleInProject": null,
+   "declaredAffiliation": [],
+   "affiliationsTimeline": []
+  },
+  {
+   "header": {
+    "relationType": "organizationOrganization",
+    "relationClass": "IsParentOf",
+    "relatedIdentifier": "openorgs____::2eb0650f1f86c7f042d430d8935e08f9",
+    "relatedRecordType": "organization",
+    "relationProvenance": "sysimport:crosswalk:entityregistry",
+    "trust": "0.950"
+   },
+   "title": "",
+   "websiteurl": null,
+   "pid": [
+    {
+     "scheme": "",
+     "value": "501100003958",
+     "typeCode": "fundref",
+     "typeLabel": "fundref"
+    },
+    {
+     "scheme": "",
+     "value": "0000000100013256",
+     "typeCode": "ISNI",
+     "typeLabel": "International Standard Name Identifier"
+    },
+    {
+     "scheme": "",
+     "value": "Q2261171",
+     "typeCode": "wikidata",
+     "typeLabel": "wikidata"
+    },
+    {
+     "scheme": "",
+     "value": "grid.438100.e",
+     "typeCode": "GRID",
+     "typeLabel": "GRID"
+    },
+    {
+     "scheme": "",
+     "value": "https://ror.org/057tq3593",
+     "typeCode": "ROR",
+     "typeLabel": "ROR"
+    }
+   ],
+   "collectedfrom": [
+    {
+     "dsId": "openaire____::0362fcdb3076765d9c0041ad331553e8",
+     "dsName": "OpenOrgs Database"
+    }
+   ],
+   "author": [],
+   "description": "",
+   "dateofacceptance": null,
+   "publisher": "",
+   "codeRepositoryUrl": null,
+   "resulttype": null,
+   "instances": [],
+   "officialname": "",
+   "datasourcetype": {
+    "code": "",
+    "label": ""
+   },
+   "datasourcetypeui": {
+    "code": "",
+    "label": ""
+   },
+   "openairecompatibility": {
+    "code": "",
+    "label": ""
+   },
+   "legalname": "Technology Foundation STW",
+   "legalshortname": "Technology Foundation STW",
+   "country": {
+    "code": "NL",
+    "label": "Netherlands"
+   },
+   "projectTitle": null,
+   "code": null,
+   "acronym": null,
+   "contracttype": {
+    "code": "",
+    "label": ""
+   },
+   "funding": {
+    "funder": {
+     "id": "",
+     "shortname": "",
+     "name": "",
+     "jurisdiction": {
+      "code": "",
+      "label": ""
+     },
+     "pid": []
+    },
+    "level0": {
+     "id": "",
+     "description": "",
+     "name": ""
+    },
+    "level1": {
+     "id": "",
+     "description": "",
+     "name": ""
+    },
+    "level2": {
+     "id": "",
+     "description": "",
+     "name": ""
+    }
+   },
+   "validationDate": null,
+   "startDate": null,
+   "endDate": null,
+   "givenName": "",
+   "familyName": "",
+   "personRoleInProject": null,
+   "declaredAffiliation": [],
+   "affiliationsTimeline": []
+  }
+ ]
+}

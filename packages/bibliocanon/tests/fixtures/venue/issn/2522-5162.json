@@ -1,0 +1,129 @@
+{
+ "record": {
+  "@context": {
+   "@base": "http://issn.org/resource/ISSN/2522-5162",
+   "@import": "https://raw.githubusercontent.com/sparna-git/issn-jsonld-context/main/issn-jsonld-context.json"
+  },
+  "alternateName": [],
+  "format": "medium:Print",
+  "hasCancelledISSN-L": [],
+  "hasIncorrectISSN": [],
+  "id": "",
+  "identifiedBy": {
+   "#ISSN": {
+    "hasCancelledISSN": [],
+    "status": "idStatus:Valid",
+    "type": "bf:Issn",
+    "value": "2522-5162"
+   },
+   "#ISSN-L": {
+    "status": "idStatus:Valid",
+    "type": "bf:IssnL",
+    "value": "2522-5162"
+   },
+   "#KeyTitle": {
+    "mainTitle": {
+     "@language": "und-Latn",
+     "@value": "Asset analytics (Print)"
+    },
+    "type": [
+     "bf:Identifier",
+     "bf:KeyTitle"
+    ],
+    "value": "Asset analytics (Print)"
+   }
+  },
+  "identifier": "2522-5162",
+  "isPartOf": [
+   {
+    "id": "http://issn.org/resource/ISSN-L/2522-5162",
+    "identifiedBy": {
+     "#ISSN-L": {
+      "status": "idStatus:Valid",
+      "type": "bf:IssnL",
+      "value": "2522-5162"
+     }
+    }
+   }
+  ],
+  "issnBibo": "2522-5162",
+  "issnSchema": "2522-5162",
+  "mainEntityOf": {
+   "generatedBy": {
+    "created": "2020-07-21",
+    "generated": [
+     "#KeyTitle",
+     "#ISSN-L",
+     "#ISSN",
+     "#Record"
+    ],
+    "id": "#RecordCreation",
+    "type": "prov:Activity",
+    "wasAssociatedWith": "issnCenter:_0"
+   },
+   "id": "#Record",
+   "modified": "2023-05-08",
+   "status": "recordStatus:Register",
+   "type": "schema:CreativeWork",
+   "wasAttributedTo": {
+    "id": "issnCenter:p4",
+    "type": "schema:Organization"
+   }
+  },
+  "mainTitle": "Asset analytics.",
+  "name": [
+   "Asset analytics.",
+   "Asset analytics"
+  ],
+  "spatial": [
+   "https://www.iso.org/obp/ui/#iso:code:3166:SG",
+   "https://id.loc.gov/vocabulary/countries/si.html"
+  ],
+  "title": [
+   "#KeyTitle",
+   {
+    "mainTitle": {
+     "@language": "und-Latn",
+     "@value": "Asset analytics."
+    },
+    "type": "bf:Title"
+   }
+  ],
+  "type": [
+   "bf:Work",
+   "bf:Instance",
+   "schema:Periodical"
+  ],
+  "typeDct": "formofmaterial:a",
+  "url": []
+ },
+ "issn_l": {
+  "@context": {
+   "@base": "http://issn.org/resource/ISSN-L/2522-5162",
+   "@import": "https://raw.githubusercontent.com/sparna-git/issn-jsonld-context/main/issn-jsonld-context.json"
+  },
+  "hasPart": [
+   {
+    "format": "medium:Print",
+    "id": "resource:ISSN/2522-5162",
+    "identifier": "2522-5162"
+   },
+   {
+    "format": "medium:Online",
+    "id": "resource:ISSN/2522-5170",
+    "identifier": "2522-5170"
+   }
+  ],
+  "id": "",
+  "identifiedBy": {
+   "id": "resource:ISSN/2522-5162#ISSN-L",
+   "status": "idStatus:Valid",
+   "type": "bf:IssnL",
+   "value": "2522-5162"
+  },
+  "type": [
+   "bf:Instance",
+   "bf:Work"
+  ]
+ }
+}

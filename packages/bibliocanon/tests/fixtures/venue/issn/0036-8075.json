@@ -1,0 +1,144 @@
+{
+ "record": {
+  "@context": {
+   "@base": "http://issn.org/resource/ISSN/0036-8075",
+   "@import": "https://raw.githubusercontent.com/sparna-git/issn-jsonld-context/main/issn-jsonld-context.json"
+  },
+  "alternateName": [],
+  "format": "medium:Print",
+  "hasCancelledISSN-L": [],
+  "hasIncorrectISSN": [
+   "003--8076"
+  ],
+  "id": "",
+  "identifiedBy": {
+   "#ISSN": {
+    "hasCancelledISSN": [],
+    "status": "idStatus:Valid",
+    "type": "bf:Issn",
+    "value": "0036-8075"
+   },
+   "#ISSN-L": {
+    "status": "idStatus:Valid",
+    "type": "bf:IssnL",
+    "value": "0036-8075"
+   },
+   "#KeyTitle": {
+    "mainTitle": {
+     "@language": "und-Latn",
+     "@value": "Science (New York, N.Y.)"
+    },
+    "type": [
+     "bf:Identifier",
+     "bf:KeyTitle"
+    ],
+    "value": "Science (New York, N.Y.)"
+   }
+  },
+  "identifier": "0036-8075",
+  "isPartOf": [
+   {
+    "id": "http://issn.org/resource/ISSN-L/0036-8075",
+    "identifiedBy": {
+     "#ISSN-L": {
+      "status": "idStatus:Valid",
+      "type": "bf:IssnL",
+      "value": "0036-8075"
+     }
+    }
+   },
+   {
+    "id": "http://issn.org/resource/ISSN-H/9029-4343",
+    "identifiedBy": {
+     "#ISSN-H": {
+      "status": "idStatus:Valid",
+      "type": "bf:Identifier",
+      "value": "9029-4343"
+     }
+    }
+   }
+  ],
+  "issnBibo": "0036-8075",
+  "issnSchema": "0036-8075",
+  "mainEntityOf": {
+   "generatedBy": {
+    "created": "",
+    "generated": [
+     "#KeyTitle",
+     "#ISSN-L",
+     "#ISSN",
+     "#Record"
+    ],
+    "id": "#RecordCreation",
+    "type": "prov:Activity",
+    "wasAssociatedWith": "issnCenter:BO"
+   },
+   "id": "#Record",
+   "modified": "2026-12-03",
+   "status": "recordStatus:Register",
+   "type": "schema:CreativeWork",
+   "wasAttributedTo": {
+    "id": "issnCenter:_1",
+    "type": "schema:Organization"
+   }
+  },
+  "mainTitle": "Science.",
+  "name": [
+   "Science.",
+   "Science"
+  ],
+  "spatial": [
+   "https://www.iso.org/obp/ui/#iso:code:3166:US",
+   "https://id.loc.gov/vocabulary/countries/dcu.html"
+  ],
+  "title": [
+   "#KeyTitle",
+   {
+    "mainTitle": {
+     "@language": "und-Latn",
+     "@value": "Science."
+    },
+    "type": "bf:Title"
+   }
+  ],
+  "type": [
+   "bf:Work",
+   "bf:Instance",
+   "schema:Periodical"
+  ],
+  "typeDct": "formofmaterial:a",
+  "url": [
+   "http://www.jstor.org/journals/00368075.html",
+   "http://www.sciencemag.org/archive/"
+  ]
+ },
+ "issn_l": {
+  "@context": {
+   "@base": "http://issn.org/resource/ISSN-L/0036-8075",
+   "@import": "https://raw.githubusercontent.com/sparna-git/issn-jsonld-context/main/issn-jsonld-context.json"
+  },
+  "hasPart": [
+   {
+    "format": "medium:Print",
+    "id": "resource:ISSN/0036-8075",
+    "identifier": "0036-8075"
+   },
+   {
+    "format": "medium:Online",
+    "id": "resource:ISSN/1095-9203",
+    "identifier": "1095-9203"
+   }
+  ],
+  "id": "",
+  "identifiedBy": {
+   "id": "resource:ISSN/0036-8075#ISSN-L",
+   "status": "idStatus:Valid",
+   "type": "bf:IssnL",
+   "value": "0036-8075"
+  },
+  "type": [
+   "bf:Instance",
+   "bf:Work"
+  ]
+ }
+}

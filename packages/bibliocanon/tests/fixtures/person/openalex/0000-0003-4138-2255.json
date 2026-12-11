@@ -1,0 +1,611 @@
+{
+ "meta": {
+  "count": 1,
+  "db_response_time_ms": 28,
+  "page": 1,
+  "per_page": 25,
+  "groups_count": null,
+  "x_query": {
+   "oql": "get authors where ORCID is 0000-0003-4138-2255",
+   "x_new_oql": "get authors where ORCID is 0000-0003-4138-2255",
+   "oqo": {
+    "get_rows": "authors",
+    "filter_rows": [
+     {
+      "column_id": "orcid",
+      "value": "0000-0003-4138-2255"
+     }
+    ]
+   },
+   "url": "/authors?filter=orcid:0000-0003-4138-2255&per_page=25&page=1",
+   "order": "most works first",
+   "order_default": true
+  },
+  "cost_usd": 0.0001
+ },
+ "results": [
+  {
+   "id": "https://openalex.org/A5066010665",
+   "orcid": "https://orcid.org/0000-0003-4138-2255",
+   "observed_orcids": [
+    "https://orcid.org/0000-0003-4138-2255"
+   ],
+   "display_name": "Detlef Lohse",
+   "type": null,
+   "is_claimed": false,
+   "works_count": 1428,
+   "cited_by_count": 63339,
+   "ids": {
+    "openalex": "https://openalex.org/A5066010665",
+    "orcid": "https://orcid.org/0000-0003-4138-2255",
+    "observed_orcids": [
+     "https://orcid.org/0000-0003-4138-2255"
+    ]
+   },
+   "affiliations": [
+    {
+     "institution": {
+      "id": "https://openalex.org/I1294671590",
+      "ror": "https://ror.org/02feahw73",
+      "display_name": "Centre National de la Recherche Scientifique",
+      "country_code": "FR",
+      "type": "government",
+      "lineage": [
+       "https://openalex.org/I1294671590"
+      ]
+     },
+     "years": [
+      2024
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I136199984",
+      "ror": "https://ror.org/03vek6s52",
+      "display_name": "Harvard University",
+      "country_code": "US",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I136199984"
+      ]
+     },
+     "years": [
+      2002
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I145311948",
+      "ror": "https://ror.org/00za53h95",
+      "display_name": "Johns Hopkins University",
+      "country_code": "US",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I145311948"
+      ]
+     },
+     "years": [
+      2009
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I149899117",
+      "ror": "https://ror.org/01hhn8329",
+      "display_name": "Max Planck Society",
+      "country_code": "DE",
+      "type": "nonprofit",
+      "lineage": [
+       "https://openalex.org/I149899117"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I154570441",
+      "ror": "https://ror.org/02t274463",
+      "display_name": "University of California, Santa Barbara",
+      "country_code": "US",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I154570441"
+      ]
+     },
+     "years": [
+      2009
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I161103922",
+      "ror": "https://ror.org/01rdrb571",
+      "display_name": "Philipps University of Marburg",
+      "country_code": "DE",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I161103922"
+      ]
+     },
+     "years": [
+      2008,
+      1999,
+      1998,
+      1997,
+      1996,
+      1995,
+      1994,
+      1993,
+      1992,
+      1991
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I171892758",
+      "ror": "https://ror.org/02nv7yv05",
+      "display_name": "Forschungszentrum Jülich",
+      "country_code": "DE",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I1305996414",
+       "https://openalex.org/I171892758"
+      ]
+     },
+     "years": [
+      1990
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I185261750",
+      "ror": "https://ror.org/03dbr7087",
+      "display_name": "University of Toronto",
+      "country_code": "CA",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I185261750"
+      ]
+     },
+     "years": [
+      1996
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I20231570",
+      "ror": "https://ror.org/02v51f717",
+      "display_name": "Peking University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I20231570"
+      ]
+     },
+     "years": [
+      2020
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I2801952686",
+      "ror": "https://ror.org/018906e22",
+      "display_name": "Erasmus MC",
+      "country_code": "NL",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I2801952686"
+      ]
+     },
+     "years": [
+      2013
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I36443711",
+      "ror": "https://ror.org/0530bdk91",
+      "display_name": "Magna Graecia University",
+      "country_code": "IT",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I36443711"
+      ]
+     },
+     "years": [
+      2006
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I39804081",
+      "ror": "https://ror.org/02en5vm52",
+      "display_name": "Sorbonne Université",
+      "country_code": "FR",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I39804081"
+      ]
+     },
+     "years": [
+      2024
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I40347166",
+      "ror": "https://ror.org/024mw5h28",
+      "display_name": "University of Chicago",
+      "country_code": "US",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I40347166"
+      ]
+     },
+     "years": [
+      1997,
+      1996,
+      1995,
+      1994
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210088711",
+      "ror": "https://ror.org/0087djs12",
+      "display_name": "Max Planck Institute for Dynamics and Self-Organization",
+      "country_code": "DE",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I149899117",
+       "https://openalex.org/I4210088711"
+      ]
+     },
+     "years": [
+      2027,
+      2026,
+      2025,
+      2024,
+      2023,
+      2022,
+      2021,
+      2020,
+      2019,
+      2018,
+      2017,
+      2016,
+      2015
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210093035",
+      "ror": "https://ror.org/00fyemf28",
+      "display_name": "Materials innovation institute",
+      "country_code": "NL",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I4210093035"
+      ]
+     },
+     "years": [
+      2015
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210122839",
+      "ror": "https://ror.org/02n9d1732",
+      "display_name": "Max Planck University of Twente Center for Complex Fluid Dynamics",
+      "country_code": "NL",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I149899117",
+       "https://openalex.org/I4210122839",
+       "https://openalex.org/I94624287"
+      ]
+     },
+     "years": [
+      2027,
+      2026,
+      2025,
+      2024,
+      2023,
+      2022,
+      2021,
+      2020,
+      2019,
+      2018,
+      2017,
+      2015,
+      2013,
+      2007,
+      2006,
+      2005,
+      2004,
+      2002,
+      2000,
+      1999
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210133716",
+      "ror": "https://ror.org/043we9s22",
+      "display_name": "Institut Jean Le Rond d'Alembert",
+      "country_code": "FR",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I1294671590",
+       "https://openalex.org/I39804081",
+       "https://openalex.org/I4210095849",
+       "https://openalex.org/I4210133716"
+      ]
+     },
+     "years": [
+      2024
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210134898",
+      "ror": "https://ror.org/035jnav47",
+      "display_name": "J.M. Burgerscentrum",
+      "country_code": "NL",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I4210134898"
+      ]
+     },
+     "years": [
+      2021,
+      2020,
+      2019,
+      2018,
+      2017,
+      2016,
+      2015,
+      2014,
+      2013,
+      2012,
+      2011,
+      2010
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210137410",
+      "ror": "https://ror.org/03nvvdm73",
+      "display_name": "Canon (Netherlands)",
+      "country_code": "NL",
+      "type": "company",
+      "lineage": [
+       "https://openalex.org/I1320697193",
+       "https://openalex.org/I4210137410"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210156266",
+      "ror": "https://ror.org/052d0h423",
+      "display_name": "Max Planck Institute for Nuclear Physics",
+      "country_code": "DE",
+      "type": "nonprofit",
+      "lineage": [
+       "https://openalex.org/I149899117",
+       "https://openalex.org/I4210156266"
+      ]
+     },
+     "years": [
+      1996
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I50357001",
+      "ror": "https://ror.org/03ths8210",
+      "display_name": "Universidad Carlos III de Madrid",
+      "country_code": "ES",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I50357001"
+      ]
+     },
+     "years": [
+      2017
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I53964585",
+      "ror": "https://ror.org/0316ej306",
+      "display_name": "Weizmann Institute of Science",
+      "country_code": "IL",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I53964585"
+      ]
+     },
+     "years": [
+      1994
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I63966007",
+      "ror": "https://ror.org/042nb2s44",
+      "display_name": "Massachusetts Institute of Technology",
+      "country_code": "US",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I63966007"
+      ]
+     },
+     "years": [
+      1998
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I8204097",
+      "ror": "https://ror.org/05591te55",
+      "display_name": "Ludwig-Maximilians-Universität München",
+      "country_code": "DE",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I8204097"
+      ]
+     },
+     "years": [
+      1999
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I82951845",
+      "ror": "https://ror.org/04ttjf776",
+      "display_name": "RMIT University",
+      "country_code": "AU",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I82951845"
+      ]
+     },
+     "years": [
+      2015
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I83019370",
+      "ror": "https://ror.org/02c2kyt77",
+      "display_name": "Eindhoven University of Technology",
+      "country_code": "NL",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I83019370"
+      ]
+     },
+     "years": [
+      2012
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I94624287",
+      "ror": "https://ror.org/006hf6230",
+      "display_name": "University of Twente",
+      "country_code": "NL",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I94624287"
+      ]
+     },
+     "years": [
+      2027,
+      2026,
+      2025,
+      2024,
+      2023,
+      2022,
+      2021,
+      2020,
+      2019,
+      2018,
+      2017,
+      2016,
+      2015,
+      2014,
+      2013,
+      2012,
+      2011,
+      2010,
+      2009,
+      2008,
+      2007,
+      2006,
+      2005,
+      2004,
+      2003,
+      2002,
+      2001,
+      2000,
+      1999,
+      1998
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I99065089",
+      "ror": "https://ror.org/03cve4549",
+      "display_name": "Tsinghua University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I99065089"
+      ]
+     },
+     "years": [
+      2021,
+      2019,
+      2018
+     ]
+    }
+   ],
+   "last_known_institutions": [
+    {
+     "id": "https://openalex.org/I4210088711",
+     "ror": "https://ror.org/0087djs12",
+     "display_name": "Max Planck Institute for Dynamics and Self-Organization",
+     "country_code": "DE",
+     "type": "facility",
+     "lineage": [
+      "https://openalex.org/I149899117",
+      "https://openalex.org/I4210088711"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210122839",
+     "ror": "https://ror.org/02n9d1732",
+     "display_name": "Max Planck University of Twente Center for Complex Fluid Dynamics",
+     "country_code": "NL",
+     "type": "facility",
+     "lineage": [
+      "https://openalex.org/I149899117",
+      "https://openalex.org/I4210122839",
+      "https://openalex.org/I94624287"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I94624287",
+     "ror": "https://ror.org/006hf6230",
+     "display_name": "University of Twente",
+     "country_code": "NL",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I94624287"
+     ]
+    }
+   ],
+   "display_name_alternatives": [
+    "D Lohse",
+    "D. LOHSE",
+    "D. Lohse",
+    "DETLEF LOHSE",
+    "Detlef Lohse",
+    "Lohse, D.",
+    "Lohse, D. (Detlef)",
+    "Lohse, D.L.",
+    "Lohse, Detlef"
+   ],
+   "awards_count": 50
+  }
+ ],
+ "group_by": []
+}

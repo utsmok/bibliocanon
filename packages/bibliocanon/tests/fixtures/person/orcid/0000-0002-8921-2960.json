@@ -1,0 +1,452 @@
+{
+ "orcid-identifier": {
+  "uri": "https://orcid.org/0000-0002-8921-2960",
+  "path": "0000-0002-8921-2960",
+  "host": "orcid.org"
+ },
+ "preferences": {
+  "locale": "en"
+ },
+ "history": {
+  "creation-method": "DIRECT",
+  "completion-date": null,
+  "submission-date": {
+   "value": 1542103018571
+  },
+  "last-modified-date": {
+   "value": 1782769808468
+  },
+  "claimed": true,
+  "source": null,
+  "deactivation-date": null,
+  "verified-email": true,
+  "verified-primary-email": true
+ },
+ "person": {
+  "last-modified-date": null,
+  "name": {
+   "created-date": {
+    "value": 1542103018571
+   },
+   "last-modified-date": {
+    "value": 1542103018806
+   },
+   "given-names": {
+    "value": "Rolf A."
+   },
+   "family-name": {
+    "value": "de By"
+   },
+   "credit-name": null,
+   "source": null,
+   "visibility": "public",
+   "path": "0000-0002-8921-2960"
+  },
+  "other-names": {
+   "last-modified-date": null,
+   "other-name": [],
+   "path": "/0000-0002-8921-2960/other-names"
+  },
+  "biography": null,
+  "researcher-urls": {
+   "last-modified-date": null,
+   "researcher-url": [],
+   "path": "/0000-0002-8921-2960/researcher-urls"
+  },
+  "emails": {
+   "last-modified-date": null,
+   "email": [],
+   "path": "/0000-0002-8921-2960/email"
+  },
+  "addresses": {
+   "last-modified-date": null,
+   "address": [],
+   "path": "/0000-0002-8921-2960/address"
+  },
+  "keywords": {
+   "last-modified-date": null,
+   "keyword": [],
+   "path": "/0000-0002-8921-2960/keywords"
+  },
+  "external-identifiers": {
+   "last-modified-date": null,
+   "external-identifier": [],
+   "path": "/0000-0002-8921-2960/external-identifiers"
+  },
+  "path": "/0000-0002-8921-2960/person"
+ },
+ "activities-summary": {
+  "last-modified-date": {
+   "value": 1782769808494
+  },
+  "distinctions": null,
+  "educations": {
+   "last-modified-date": null,
+   "affiliation-group": [],
+   "path": "/0000-0002-8921-2960/educations"
+  },
+  "employments": {
+   "last-modified-date": {
+    "value": 1576043098550
+   },
+   "affiliation-group": [
+    {
+     "last-modified-date": {
+      "value": 1576043098550
+     },
+     "external-ids": {
+      "external-id": []
+     },
+     "summaries": [
+      {
+       "employment-summary": {
+        "created-date": {
+         "value": 1542107101637
+        },
+        "last-modified-date": {
+         "value": 1576043098550
+        },
+        "source": {
+         "source-orcid": {
+          "uri": "https://orcid.org/0000-0002-8921-2960",
+          "path": "0000-0002-8921-2960",
+          "host": "orcid.org"
+         },
+         "source-client-id": null,
+         "source-name": {
+          "value": "Rolf A. de By"
+         },
+         "assertion-origin-orcid": null,
+         "assertion-origin-client-id": null,
+         "assertion-origin-name": null
+        },
+        "put-code": 6780862,
+        "department-name": "Faculty of Geo-information Science and Earth Observation",
+        "role-title": "Associate professor",
+        "start-date": {
+         "year": {
+          "value": "1996"
+         },
+         "month": {
+          "value": "09"
+         },
+         "day": {
+          "value": "01"
+         }
+        },
+        "end-date": null,
+        "organization": {
+         "name": "University of Twente",
+         "address": {
+          "city": "Enschede",
+          "region": null,
+          "country": "NL"
+         },
+         "disambiguated-organization": {
+          "disambiguated-organization-identifier": "http://dx.doi.org/10.13039/501100001834",
+          "disambiguation-source": "FUNDREF"
+         }
+        },
+        "url": {
+         "value": "http://www.itc.nl"
+        },
+        "external-ids": null,
+        "display-index": "1",
+        "visibility": "public",
+        "path": "/0000-0002-8921-2960/employment/6780862"
+       }
+      }
+     ]
+    }
+   ],
+   "path": "/0000-0002-8921-2960/employments"
+  },
+  "fundings": null,
+  "invited-positions": null,
+  "memberships": null,
+  "peer-reviews": null,
+  "qualifications": null,
+  "research-resources": null,
+  "services": null,
+  "works": {
+   "last-modified-date": {
+    "value": 1782769808494
+   },
+   "group": [
+    {
+     "last-modified-date": {
+      "value": 1773466661008
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.5194/egusphere-egu26-18770",
+        "external-id-normalized": {
+         "value": "10.5194/egusphere-egu26-18770",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "https://doi.org/10.5194/egusphere-egu26-18770"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "work-summary": [
+      {
+       "put-code": 208439318,
+       "created-date": {
+        "value": 1773466661008
+       },
+       "last-modified-date": {
+        "value": 1773466661008
+       },
+       "source": {
+        "source-orcid": null,
+        "source-client-id": {
+         "uri": "https://orcid.org/client/0000-0001-9884-1913",
+         "path": "0000-0001-9884-1913",
+         "host": "orcid.org"
+        },
+        "source-name": {
+         "value": "Crossref"
+        },
+        "assertion-origin-orcid": null,
+        "assertion-origin-client-id": null,
+        "assertion-origin-name": null
+       },
+       "title": {
+        "title": {
+         "value": "Energy Efficiency in Cloud-Based Earth Observation Data Processing: Gap Analysis and Research Directions"
+        },
+        "subtitle": null,
+        "translated-title": null
+       },
+       "external-ids": {
+        "external-id": [
+         {
+          "external-id-type": "doi",
+          "external-id-value": "10.5194/egusphere-egu26-18770",
+          "external-id-normalized": {
+           "value": "10.5194/egusphere-egu26-18770",
+           "transient": true
+          },
+          "external-id-normalized-error": null,
+          "external-id-url": {
+           "value": "https://doi.org/10.5194/egusphere-egu26-18770"
+          },
+          "external-id-relationship": "self"
+         }
+        ]
+       },
+       "url": {
+        "value": "https://doi.org/10.5194/egusphere-egu26-18770"
+       },
+       "type": "preprint",
+       "publication-date": {
+        "year": {
+         "value": "2026"
+        },
+        "month": {
+         "value": "03"
+        },
+        "day": {
+         "value": "14"
+        }
+       },
+       "journal-title": null,
+       "visibility": "public",
+       "path": "/0000-0002-8921-2960/work/208439318",
+       "display-index": "1"
+      }
+     ]
+    },
+    {
+     "last-modified-date": {
+      "value": 1782769808494
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.1109/JSTARS.2026.3698556",
+        "external-id-normalized": {
+         "value": "10.1109/jstars.2026.3698556",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "https://doi.org/10.1109/JSTARS.2026.3698556"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "work-summary": [
+      {
+       "put-code": 219129835,
+       "created-date": {
+        "value": 1782769808494
+       },
+       "last-modified-date": {
+        "value": 1782769808494
+       },
+       "source": {
+        "source-orcid": null,
+        "source-client-id": {
+         "uri": "https://orcid.org/client/0000-0001-9884-1913",
+         "path": "0000-0001-9884-1913",
+         "host": "orcid.org"
+        },
+        "source-name": {
+         "value": "Crossref"
+        },
+        "assertion-origin-orcid": null,
+        "assertion-origin-client-id": null,
+        "assertion-origin-name": null
+       },
+       "title": {
+        "title": {
+         "value": "Integrating Earth Observation and Digital Tools for Agricultural Mapping and Monitoring: The Mozambique Case Study"
+        },
+        "subtitle": null,
+        "translated-title": null
+       },
+       "external-ids": {
+        "external-id": [
+         {
+          "external-id-type": "doi",
+          "external-id-value": "10.1109/JSTARS.2026.3698556",
+          "external-id-normalized": {
+           "value": "10.1109/jstars.2026.3698556",
+           "transient": true
+          },
+          "external-id-normalized-error": null,
+          "external-id-url": {
+           "value": "https://doi.org/10.1109/JSTARS.2026.3698556"
+          },
+          "external-id-relationship": "self"
+         }
+        ]
+       },
+       "url": {
+        "value": "https://doi.org/10.1109/JSTARS.2026.3698556"
+       },
+       "type": "journal-article",
+       "publication-date": {
+        "year": {
+         "value": "2026"
+        },
+        "month": null,
+        "day": null
+       },
+       "journal-title": {
+        "value": "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing"
+       },
+       "visibility": "public",
+       "path": "/0000-0002-8921-2960/work/219129835",
+       "display-index": "1"
+      }
+     ]
+    },
+    {
+     "last-modified-date": {
+      "value": 1673980499545
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.3390/s22093273",
+        "external-id-normalized": {
+         "value": "10.3390/s22093273",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "https://doi.org/10.3390/s22093273"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "work-summary": [
+      {
+       "put-code": 126734822,
+       "created-date": {
+        "value": 1673980499545
+       },
+       "last-modified-date": {
+        "value": 1673980499545
+       },
+       "source": {
+        "source-orcid": null,
+        "source-client-id": {
+         "uri": "https://orcid.org/client/0000-0001-9884-1913",
+         "path": "0000-0001-9884-1913",
+         "host": "orcid.org"
+        },
+        "source-name": {
+         "value": "Crossref"
+        },
+        "assertion-origin-orcid": null,
+        "assertion-origin-client-id": null,
+        "assertion-origin-name": null
+       },
+       "title": {
+        "title": {
+         "value": "Utilization of Internet of Things and Wireless Sensor Networks for Sustainable Smallholder Agriculture"
+        },
+        "subtitle": null,
+        "translated-title": null
+       },
+       "external-ids": {
+        "external-id": [
+         {
+          "external-id-type": "doi",
+          "external-id-value": "10.3390/s22093273",
+          "external-id-normalized": {
+           "value": "10.3390/s22093273",
+           "transient": true
+          },
+          "external-id-normalized-error": null,
+          "external-id-url": {
+           "value": "https://doi.org/10.3390/s22093273"
+          },
+          "external-id-relationship": "self"
+         }
+        ]
+       },
+       "url": {
+        "value": "https://doi.org/10.3390/s22093273"
+       },
+       "type": "journal-article",
+       "publication-date": {
+        "year": {
+         "value": "2022"
+        },
+        "month": {
+         "value": "04"
+        },
+        "day": {
+         "value": "24"
+        }
+       },
+       "journal-title": {
+        "value": "Sensors"
+       },
+       "visibility": "public",
+       "path": "/0000-0002-8921-2960/work/126734822",
+       "display-index": "0"
+      }
+     ]
+    }
+   ],
+   "path": "/0000-0002-8921-2960/works"
+  },
+  "path": "/0000-0002-8921-2960/activities"
+ },
+ "path": "/0000-0002-8921-2960"
+}

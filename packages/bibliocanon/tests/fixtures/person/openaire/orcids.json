@@ -1,0 +1,159 @@
+{
+ "0000-0002-2110-9086": {
+  "id": "orcid_______::e8c31c04543b4cb8699bc70ea448b8de",
+  "originalId": [
+   "0000-0002-2110-9086"
+  ],
+  "pid": [
+   {
+    "value": "B-4606-2017",
+    "typeCode": "ResearcherID",
+    "typeLabel": "ResearcherID"
+   },
+   {
+    "value": "576562",
+    "typeCode": "Loop profile",
+    "typeLabel": "Loop profile"
+   },
+   {
+    "value": "57190884819",
+    "typeCode": "Scopus Author ID",
+    "typeLabel": "Scopus Author ID"
+   },
+   {
+    "value": "57190884819",
+    "typeCode": "Scopus Author ID",
+    "typeLabel": "Scopus Author ID"
+   },
+   {
+    "value": "0000-0002-2110-9086",
+    "typeCode": "orcid",
+    "typeLabel": "Open Researcher and Contributor ID"
+   }
+  ],
+  "givenName": "Florian",
+  "familyName": "Schuberth",
+  "alternativeNames": null,
+  "biography": null
+ },
+ "0000-0003-4138-2255": {
+  "id": "orcid_______::d26a7bb17169776ad93c3c673d61cc66",
+  "originalId": [
+   "0000-0003-4138-2255"
+  ],
+  "pid": [
+   {
+    "value": "7005589198",
+    "typeCode": "Scopus Author ID",
+    "typeLabel": "Scopus Author ID"
+   },
+   {
+    "value": "0000-0003-4138-2255",
+    "typeCode": "orcid",
+    "typeLabel": "Open Researcher and Contributor ID"
+   }
+  ],
+  "givenName": "Detlef",
+  "familyName": "Lohse",
+  "alternativeNames": null,
+  "biography": null
+ },
+ "0000-0002-8921-2960": {
+  "id": "orcid_______::424118e9e863f22d104bfa1bdb892862",
+  "originalId": [
+   "0000-0002-8921-2960"
+  ],
+  "pid": [
+   {
+    "value": "0000-0002-8921-2960",
+    "typeCode": "orcid",
+    "typeLabel": "Open Researcher and Contributor ID"
+   }
+  ],
+  "givenName": "Rolf A.",
+  "familyName": "de By",
+  "alternativeNames": null,
+  "biography": null
+ },
+ "0000-0002-9729-9592": {
+  "id": "orcid_______::bda5b4c83be0ffe2e495ffdc8a03db2d",
+  "originalId": [
+   "0000-0002-9729-9592"
+  ],
+  "pid": [
+   {
+    "value": "A-2233-2013",
+    "typeCode": "ResearcherID",
+    "typeLabel": "ResearcherID"
+   },
+   {
+    "value": "0000-0002-9729-9592",
+    "typeCode": "orcid",
+    "typeLabel": "Open Researcher and Contributor ID"
+   }
+  ],
+  "givenName": "Cheng-Xiang",
+  "familyName": "Wang",
+  "alternativeNames": null,
+  "biography": "Cheng-Xiang Wang received the B.Sc. and M.Eng. degrees in communication and information systems from Shandong University, China, in 1997 and 2000, respectively, and the Ph.D. degree in wireless communications from Aalborg University, Denmark, in 2004. He was a Research Assistant with the Hamburg University of Technology, Hamburg, Germany, from 2000 to 2001, a Visiting Researcher with Siemens AG Mo"
+ },
+ "0000-0001-6039-0520": {
+  "id": "orcid_______::ed480f72b43e6affb009dce325b1c8a1",
+  "originalId": [
+   "0000-0001-6039-0520"
+  ],
+  "pid": [
+   {
+    "value": "57205420289",
+    "typeCode": "Scopus Author ID",
+    "typeLabel": "Scopus Author ID"
+   },
+   {
+    "value": "0000-0001-6039-0520",
+    "typeCode": "orcid",
+    "typeLabel": "Open Researcher and Contributor ID"
+   }
+  ],
+  "givenName": "Mao",
+  "familyName": "Kai",
+  "alternativeNames": null,
+  "biography": null
+ },
+ "0000-0001-7813-3362": {
+  "id": "orcid_______::f1d8e8b277eebd14fa524ec2f2ed3bdc",
+  "originalId": [
+   "0000-0001-7813-3362"
+  ],
+  "pid": [
+   {
+    "value": "56462752500",
+    "typeCode": "Scopus Author ID",
+    "typeLabel": "Scopus Author ID"
+   },
+   {
+    "value": "1328940",
+    "typeCode": "Loop profile",
+    "typeLabel": "Loop profile"
+   },
+   {
+    "value": "S-1290-2019",
+    "typeCode": "ResearcherID",
+    "typeLabel": "ResearcherID"
+   },
+   {
+    "value": "1494192",
+    "typeCode": "SciProfiles",
+    "typeLabel": "SciProfiles"
+   },
+   {
+    "value": "0000-0001-7813-3362",
+    "typeCode": "orcid",
+    "typeLabel": "Open Researcher and Contributor ID"
+   }
+  ],
+  "givenName": "Esmat",
+  "familyName": "Zaidan",
+  "alternativeNames": null,
+  "biography": "Dr. Esmat Zaidan currently holds the position of Associate Professor at Hamad Bin Khalifa University's College of Public Policy (CPP). Before joining HBKU, she had worked as an Associate Professor of Policy, Planning, and Development and the Director of the Honors Program at Qatar University, an Assistant Professor of Urban Planning and Sustainability at United Arab Emirates University (UAEU), and"
+ }
+}

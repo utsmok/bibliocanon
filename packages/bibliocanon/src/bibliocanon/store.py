@@ -1,7 +1,7 @@
 """SQLite store for raw responses, source records, and their links.
 
 Fusion reads only ``records`` and ``links``, so :meth:`Store.fuse` rebuilds
-every work under another :class:`~bibliocanon.fusion.FusionPolicy` without
+every entity under another :class:`~bibliocanon.rules.FusionPolicy` without
 network access. ``responses`` keeps each HTTP body as received, because a
 model dump is not the payload: pydantic turns nulls into empty lists and
 renames aliased keys.
@@ -17,9 +17,14 @@ from types import TracebackType
 from typing import Self
 
 import httpx
+from pydantic import TypeAdapter
 
-from .fusion import FusionPolicy, fuse
-from .model import Link, LinkKind, Pid, SourceRecord, Work, WorkFacts
+from .fusion import fuse
+from .model import EntityKind, Link, LinkKind, Pid
+from .record import AnyEntity, AnyFacts, SourceRecord
+from .rules import FusionPolicy
+
+_FACTS: TypeAdapter[AnyFacts] = TypeAdapter(AnyFacts)
 
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS responses (
@@ -34,23 +39,27 @@ CREATE TABLE IF NOT EXISTS responses (
 );
 CREATE TABLE IF NOT EXISTS records (
     source TEXT NOT NULL,
+    entity TEXT NOT NULL,
     record_id TEXT NOT NULL,
     response_id INTEGER REFERENCES responses(id),
     fetched_at TEXT NOT NULL,
     facts TEXT NOT NULL,
-    PRIMARY KEY (source, record_id)
+    PRIMARY KEY (source, entity, record_id)
 );
+CREATE INDEX IF NOT EXISTS records_entity ON records (entity);
 CREATE TABLE IF NOT EXISTS links (
     source TEXT NOT NULL,
+    entity TEXT NOT NULL,
     record_id TEXT NOT NULL,
     kind TEXT NOT NULL,
     scheme TEXT NOT NULL,
     value TEXT NOT NULL,
     relation TEXT,
-    FOREIGN KEY (source, record_id) REFERENCES records(source, record_id) ON DELETE CASCADE
+    FOREIGN KEY (source, entity, record_id)
+        REFERENCES records(source, entity, record_id) ON DELETE CASCADE
 );
 CREATE INDEX IF NOT EXISTS links_pid ON links (scheme, value);
-CREATE INDEX IF NOT EXISTS links_record ON links (source, record_id);
+CREATE INDEX IF NOT EXISTS links_record ON links (source, entity, record_id);
 """
 
 
@@ -115,15 +124,16 @@ class Store:
     def add_records(self, records: Iterable[SourceRecord]) -> None:
         """Insert or replace records together with their links."""
         for record in records:
-            key = (record.source, record.record_id)
+            key = (record.source, str(record.kind), record.record_id)
             self._db.execute(
-                "DELETE FROM links WHERE source = ? AND record_id = ?", key
+                "DELETE FROM links WHERE source = ? AND entity = ? AND record_id = ?",
+                key,
             )
             self._db.execute(
-                "INSERT INTO records (source, record_id, response_id, fetched_at, facts)"
-                " VALUES (?, ?, ?, ?, ?) ON CONFLICT (source, record_id) DO UPDATE SET"
-                " response_id = excluded.response_id, fetched_at = excluded.fetched_at,"
-                " facts = excluded.facts",
+                "INSERT INTO records (source, entity, record_id, response_id, fetched_at, facts)"
+                " VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (source, entity, record_id) DO UPDATE SET"
+                " response_id = excluded.response_id,"
+                " fetched_at = excluded.fetched_at, facts = excluded.facts",
                 (
                     *key,
                     record.response_id,
@@ -132,8 +142,8 @@ class Store:
                 ),
             )
             self._db.executemany(
-                "INSERT INTO links (source, record_id, kind, scheme, value, relation)"
-                " VALUES (?, ?, ?, ?, ?, ?)",
+                "INSERT INTO links (source, entity, record_id, kind, scheme, value, relation)"
+                " VALUES (?, ?, ?, ?, ?, ?, ?)",
                 [
                     (
                         *key,
@@ -147,36 +157,52 @@ class Store:
             )
         self._db.commit()
 
-    def records(self) -> list[SourceRecord]:
-        """Load every stored record with its links, in insertion order."""
-        links: dict[tuple[str, str], list[Link]] = {}
-        for source, record_id, kind, scheme, value, relation in self._db.execute(
-            "SELECT source, record_id, kind, scheme, value, relation FROM links ORDER BY rowid"
+    def records(self, kind: EntityKind | None = None) -> list[SourceRecord]:
+        """Load the stored records of ``kind`` (every kind by default) with their links."""
+        links: dict[tuple[str, str, str], list[Link]] = {}
+        for (
+            source,
+            entity,
+            record_id,
+            link_kind,
+            scheme,
+            value,
+            relation,
+        ) in self._db.execute(
+            "SELECT source, entity, record_id, kind, scheme, value, relation"
+            " FROM links ORDER BY rowid"
         ):
-            links.setdefault((source, record_id), []).append(
+            links.setdefault((source, entity, record_id), []).append(
                 Link(
-                    kind=LinkKind(kind),
+                    kind=LinkKind(link_kind),
                     pid=Pid(scheme=scheme, value=value),
                     relation=relation,
                 )
             )
+        query = "SELECT source, entity, record_id, response_id, fetched_at, facts FROM records"
+        params: tuple[str, ...] = ()
+        if kind is not None:
+            query += " WHERE entity = ?"
+            params = (str(kind),)
         return [
             SourceRecord(
                 source=source,
                 record_id=record_id,
                 response_id=response_id,
                 fetched_at=datetime.fromisoformat(fetched_at),
-                facts=WorkFacts.model_validate_json(facts),
-                links=links.get((source, record_id), []),
+                facts=_FACTS.validate_json(facts),
+                links=links.get((source, entity, record_id), []),
             )
-            for source, record_id, response_id, fetched_at, facts in self._db.execute(
-                "SELECT source, record_id, response_id, fetched_at, facts FROM records ORDER BY rowid"
+            for source, entity, record_id, response_id, fetched_at, facts in (
+                self._db.execute(query + " ORDER BY rowid", params)
             )
         ]
 
-    def fuse(self, policy: FusionPolicy | None = None) -> list[Work]:
-        """Cluster and fuse every stored record under ``policy``."""
-        return fuse(self.records(), policy)
+    def fuse(
+        self, policy: FusionPolicy | None = None, kind: EntityKind | None = None
+    ) -> list[AnyEntity]:
+        """Cluster and fuse the stored records of ``kind`` (every kind by default)."""
+        return fuse(self.records(kind), policy)
 
 
 __all__ = ["Store"]

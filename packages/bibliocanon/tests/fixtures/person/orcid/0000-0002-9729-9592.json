@@ -1,0 +1,1177 @@
+{
+ "orcid-identifier": {
+  "uri": "https://orcid.org/0000-0002-9729-9592",
+  "path": "0000-0002-9729-9592",
+  "host": "orcid.org"
+ },
+ "preferences": {
+  "locale": "en"
+ },
+ "history": {
+  "creation-method": "MEMBER_REFERRED",
+  "completion-date": null,
+  "submission-date": {
+   "value": 1400171370230
+  },
+  "last-modified-date": {
+   "value": 1796681136146
+  },
+  "claimed": true,
+  "source": null,
+  "deactivation-date": null,
+  "verified-email": true,
+  "verified-primary-email": true
+ },
+ "person": {
+  "last-modified-date": {
+   "value": 1538490466942
+  },
+  "name": {
+   "created-date": {
+    "value": 1460762644639
+   },
+   "last-modified-date": {
+    "value": 1493009059435
+   },
+   "given-names": {
+    "value": "Cheng-Xiang"
+   },
+   "family-name": {
+    "value": "Wang"
+   },
+   "credit-name": {
+    "value": "Cheng-Xiang Wang"
+   },
+   "source": null,
+   "visibility": "public",
+   "path": "0000-0002-9729-9592"
+  },
+  "other-names": {
+   "last-modified-date": null,
+   "other-name": [],
+   "path": "/0000-0002-9729-9592/other-names"
+  },
+  "biography": {
+   "created-date": {
+    "value": 1460762644642
+   },
+   "last-modified-date": {
+    "value": 1758358818183
+   },
+   "content": "Cheng-Xiang Wang received the B.Sc. and M.Eng. degrees in communication and information systems from Shandong University, China, in 1997 and 2000, respectively, and the Ph.D. degree in wireless communications from Aalborg University, Denmark, in 2004.\n\nHe was a Research Assistant with the Hamburg University of Technology, Hamburg, Germany, from 2000 to 2001, a Visiting Researcher with Siemens AG Mobile Phones, Munich, Germany, in 2004, and a Research Fellow with the University of Agder, Grimstad, Norway, from 2001 to 2005. He was with Heriot-Watt University, Edinburgh, U.K., from 2005 to 2018,",
+   "visibility": "public",
+   "path": "/0000-0002-9729-9592/biography"
+  },
+  "researcher-urls": {
+   "last-modified-date": null,
+   "researcher-url": [],
+   "path": "/0000-0002-9729-9592/researcher-urls"
+  },
+  "emails": {
+   "last-modified-date": null,
+   "email": [],
+   "path": "/0000-0002-9729-9592/email"
+  },
+  "addresses": {
+   "last-modified-date": {
+    "value": 1538490428142
+   },
+   "address": [
+    {
+     "created-date": {
+      "value": 1453658872488
+     },
+     "last-modified-date": {
+      "value": 1538490428142
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-9729-9592",
+       "path": "0000-0002-9729-9592",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Cheng-Xiang Wang"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "country": {
+      "value": "CN"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-9729-9592/address/58536",
+     "put-code": 58536,
+     "display-index": 0
+    }
+   ],
+   "path": "/0000-0002-9729-9592/address"
+  },
+  "keywords": {
+   "last-modified-date": {
+    "value": 1538490466942
+   },
+   "keyword": [
+    {
+     "created-date": {
+      "value": 1538490450333
+     },
+     "last-modified-date": {
+      "value": 1538490466942
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-9729-9592",
+       "path": "0000-0002-9729-9592",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Cheng-Xiang Wang"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "content": "Wireless communication networks",
+     "visibility": "public",
+     "path": "/0000-0002-9729-9592/keywords/1090606",
+     "put-code": 1090606,
+     "display-index": 1
+    }
+   ],
+   "path": "/0000-0002-9729-9592/keywords"
+  },
+  "external-identifiers": {
+   "last-modified-date": {
+    "value": 1517869567419
+   },
+   "external-identifier": [
+    {
+     "created-date": {
+      "value": 1400171403804
+     },
+     "last-modified-date": {
+      "value": 1517869567419
+     },
+     "source": {
+      "source-orcid": null,
+      "source-client-id": {
+       "uri": "https://orcid.org/client/0000-0003-1377-5676",
+       "path": "0000-0003-1377-5676",
+       "host": "orcid.org"
+      },
+      "source-name": {
+       "value": "ResearcherID"
+      },
+      "assertion-origin-orcid": {
+       "uri": "https://orcid.org/0000-0002-9729-9592",
+       "path": "0000-0002-9729-9592",
+       "host": "orcid.org"
+      },
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": {
+       "value": "Cheng-Xiang Wang"
+      }
+     },
+     "external-id-type": "ResearcherID",
+     "external-id-value": "A-2233-2013",
+     "external-id-url": {
+      "value": "http://www.researcherid.com/rid/A-2233-2013"
+     },
+     "external-id-relationship": "self",
+     "visibility": "public",
+     "path": "/0000-0002-9729-9592/external-identifiers/92215",
+     "put-code": 92215,
+     "display-index": 0
+    }
+   ],
+   "path": "/0000-0002-9729-9592/external-identifiers"
+  },
+  "path": "/0000-0002-9729-9592/person"
+ },
+ "activities-summary": {
+  "last-modified-date": {
+   "value": 1796681136185
+  },
+  "distinctions": null,
+  "educations": {
+   "last-modified-date": {
+    "value": 1570809960115
+   },
+   "affiliation-group": [
+    {
+     "last-modified-date": {
+      "value": 1570809960115
+     },
+     "external-ids": {
+      "external-id": []
+     },
+     "summaries": [
+      {
+       "education-summary": {
+        "created-date": {
+         "value": 1449509588966
+        },
+        "last-modified-date": {
+         "value": 1570809960115
+        },
+        "source": {
+         "source-orcid": {
+          "uri": "https://orcid.org/0000-0002-9729-9592",
+          "path": "0000-0002-9729-9592",
+          "host": "orcid.org"
+         },
+         "source-client-id": null,
+         "source-name": {
+          "value": "Cheng-Xiang Wang"
+         },
+         "assertion-origin-orcid": null,
+         "assertion-origin-client-id": null,
+         "assertion-origin-name": null
+        },
+        "put-code": 1393295,
+        "department-name": "Centre of Wireless Communications",
+        "role-title": "PhD",
+        "start-date": {
+         "year": {
+          "value": "2001"
+         },
+         "month": {
+          "value": "10"
+         },
+         "day": {
+          "value": "01"
+         }
+        },
+        "end-date": {
+         "year": {
+          "value": "2004"
+         },
+         "month": {
+          "value": "10"
+         },
+         "day": {
+          "value": "20"
+         }
+        },
+        "organization": {
+         "name": "Aalborg University",
+         "address": {
+          "city": "Aalborg",
+          "region": null,
+          "country": "DK"
+         },
+         "disambiguated-organization": {
+          "disambiguated-organization-identifier": "1004",
+          "disambiguation-source": "RINGGOLD"
+         }
+        },
+        "url": null,
+        "external-ids": null,
+        "display-index": "0",
+        "visibility": "public",
+        "path": "/0000-0002-9729-9592/education/1393295"
+       }
+      }
+     ]
+    },
+    {
+     "last-modified-date": {
+      "value": 1449509493956
+     },
+     "external-ids": {
+      "external-id": []
+     },
+     "summaries": [
+      {
+       "education-summary": {
+        "created-date": {
+         "value": 1449509493956
+        },
+        "last-modified-date": {
+         "value": 1449509493956
+        },
+        "source": {
+         "source-orcid": {
+          "uri": "https://orcid.org/0000-0002-9729-9592",
+          "path": "0000-0002-9729-9592",
+          "host": "orcid.org"
+         },
+         "source-client-id": null,
+         "source-name": {
+          "value": "Cheng-Xiang Wang"
+         },
+         "assertion-origin-orcid": null,
+         "assertion-origin-client-id": null,
+         "assertion-origin-name": null
+        },
+        "put-code": 1393287,
+        "department-name": "Department of Electrical Engineering",
+        "role-title": "MEng",
+        "start-date": {
+         "year": {
+          "value": "1997"
+         },
+         "month": {
+          "value": "09"
+         },
+         "day": {
+          "value": "01"
+         }
+        },
+        "end-date": {
+         "year": {
+          "value": "2000"
+         },
+         "month": {
+          "value": "07"
+         },
+         "day": {
+          "value": "01"
+         }
+        },
+        "organization": {
+         "name": "Shandong University",
+         "address": {
+          "city": "Jinan",
+          "region": "Shandong",
+          "country": "CN"
+         },
+         "disambiguated-organization": {
+          "disambiguated-organization-identifier": "12589",
+          "disambiguation-source": "RINGGOLD"
+         }
+        },
+        "url": null,
+        "external-ids": null,
+        "display-index": "0",
+        "visibility": "public",
+        "path": "/0000-0002-9729-9592/education/1393287"
+       }
+      }
+     ]
+    },
+    {
+     "last-modified-date": {
+      "value": 1449509418205
+     },
+     "external-ids": {
+      "external-id": []
+     },
+     "summaries": [
+      {
+       "education-summary": {
+        "created-date": {
+         "value": 1449509418205
+        },
+        "last-modified-date": {
+         "value": 1449509418205
+        },
+        "source": {
+         "source-orcid": {
+          "uri": "https://orcid.org/0000-0002-9729-9592",
+          "path": "0000-0002-9729-9592",
+          "host": "orcid.org"
+         },
+         "source-client-id": null,
+         "source-name": {
+          "value": "Cheng-Xiang Wang"
+         },
+         "assertion-origin-orcid": null,
+         "assertion-origin-client-id": null,
+         "assertion-origin-name": null
+        },
+        "put-code": 1393283,
+        "department-name": "Department of Electrical Engineering",
+        "role-title": "BSc",
+        "start-date": {
+         "year": {
+          "value": "1993"
+         },
+         "month": {
+          "value": "09"
+         },
+         "day": {
+          "value": "01"
+         }
+        },
+        "end-date": {
+         "year": {
+          "value": "1997"
+         },
+         "month": {
+          "value": "07"
+         },
+         "day": {
+          "value": "01"
+         }
+        },
+        "organization": {
+         "name": "Shandong University",
+         "address": {
+          "city": "Jinan",
+          "region": "Shandong",
+          "country": "CN"
+         },
+         "disambiguated-organization": {
+          "disambiguated-organization-identifier": "12589",
+          "disambiguation-source": "RINGGOLD"
+         }
+        },
+        "url": null,
+        "external-ids": null,
+        "display-index": "0",
+        "visibility": "public",
+        "path": "/0000-0002-9729-9592/education/1393283"
+       }
+      }
+     ]
+    }
+   ],
+   "path": "/0000-0002-9729-9592/educations"
+  },
+  "employments": {
+   "last-modified-date": {
+    "value": 1538492877417
+   },
+   "affiliation-group": [
+    {
+     "last-modified-date": {
+      "value": 1538492618177
+     },
+     "external-ids": {
+      "external-id": []
+     },
+     "summaries": [
+      {
+       "employment-summary": {
+        "created-date": {
+         "value": 1538492618177
+        },
+        "last-modified-date": {
+         "value": 1538492618177
+        },
+        "source": {
+         "source-orcid": {
+          "uri": "https://orcid.org/0000-0002-9729-9592",
+          "path": "0000-0002-9729-9592",
+          "host": "orcid.org"
+         },
+         "source-client-id": null,
+         "source-name": {
+          "value": "Cheng-Xiang Wang"
+         },
+         "assertion-origin-orcid": null,
+         "assertion-origin-client-id": null,
+         "assertion-origin-name": null
+        },
+        "put-code": 6524589,
+        "department-name": "School of Information Sciences and Engineering",
+        "role-title": "Professor",
+        "start-date": {
+         "year": {
+          "value": "2018"
+         },
+         "month": {
+          "value": "07"
+         },
+         "day": {
+          "value": "01"
+         }
+        },
+        "end-date": null,
+        "organization": {
+         "name": "Southeast University",
+         "address": {
+          "city": "Nanjing",
+          "region": null,
+          "country": "CN"
+         },
+         "disambiguated-organization": null
+        },
+        "url": null,
+        "external-ids": null,
+        "display-index": "1",
+        "visibility": "public",
+        "path": "/0000-0002-9729-9592/employment/6524589"
+       }
+      }
+     ]
+    },
+    {
+     "last-modified-date": {
+      "value": 1538492877417
+     },
+     "external-ids": {
+      "external-id": []
+     },
+     "summaries": [
+      {
+       "employment-summary": {
+        "created-date": {
+         "value": 1449509807657
+        },
+        "last-modified-date": {
+         "value": 1538492877417
+        },
+        "source": {
+         "source-orcid": {
+          "uri": "https://orcid.org/0000-0002-9729-9592",
+          "path": "0000-0002-9729-9592",
+          "host": "orcid.org"
+         },
+         "source-client-id": null,
+         "source-name": {
+          "value": "Cheng-Xiang Wang"
+         },
+         "assertion-origin-orcid": null,
+         "assertion-origin-client-id": null,
+         "assertion-origin-name": null
+        },
+        "put-code": 1393310,
+        "department-name": "School of Engineering and Physical Sciences",
+        "role-title": "Professor",
+        "start-date": {
+         "year": {
+          "value": "2011"
+         },
+         "month": {
+          "value": "08"
+         },
+         "day": {
+          "value": "01"
+         }
+        },
+        "end-date": {
+         "year": {
+          "value": "2018"
+         },
+         "month": {
+          "value": "09"
+         },
+         "day": {
+          "value": "30"
+         }
+        },
+        "organization": {
+         "name": "Heriot-Watt University",
+         "address": {
+          "city": "Edinburgh",
+          "region": "Edinburgh",
+          "country": "GB"
+         },
+         "disambiguated-organization": {
+          "disambiguated-organization-identifier": "3120",
+          "disambiguation-source": "RINGGOLD"
+         }
+        },
+        "url": null,
+        "external-ids": null,
+        "display-index": "1",
+        "visibility": "public",
+        "path": "/0000-0002-9729-9592/employment/1393310"
+       }
+      }
+     ]
+    },
+    {
+     "last-modified-date": {
+      "value": 1449509870042
+     },
+     "external-ids": {
+      "external-id": []
+     },
+     "summaries": [
+      {
+       "employment-summary": {
+        "created-date": {
+         "value": 1449509870042
+        },
+        "last-modified-date": {
+         "value": 1449509870042
+        },
+        "source": {
+         "source-orcid": {
+          "uri": "https://orcid.org/0000-0002-9729-9592",
+          "path": "0000-0002-9729-9592",
+          "host": "orcid.org"
+         },
+         "source-client-id": null,
+         "source-name": {
+          "value": "Cheng-Xiang Wang"
+         },
+         "assertion-origin-orcid": null,
+         "assertion-origin-client-id": null,
+         "assertion-origin-name": null
+        },
+        "put-code": 1393314,
+        "department-name": "School of Engineering and Physical Sciences",
+        "role-title": "Reader",
+        "start-date": {
+         "year": {
+          "value": "2009"
+         },
+         "month": {
+          "value": "08"
+         },
+         "day": {
+          "value": "01"
+         }
+        },
+        "end-date": {
+         "year": {
+          "value": "2011"
+         },
+         "month": {
+          "value": "07"
+         },
+         "day": {
+          "value": "31"
+         }
+        },
+        "organization": {
+         "name": "Heriot-Watt University",
+         "address": {
+          "city": "Edinburgh",
+          "region": "Edinburgh",
+          "country": "GB"
+         },
+         "disambiguated-organization": {
+          "disambiguated-organization-identifier": "3120",
+          "disambiguation-source": "RINGGOLD"
+         }
+        },
+        "url": null,
+        "external-ids": null,
+        "display-index": "0",
+        "visibility": "public",
+        "path": "/0000-0002-9729-9592/employment/1393314"
+       }
+      }
+     ]
+    },
+    {
+     "last-modified-date": {
+      "value": 1449509963034
+     },
+     "external-ids": {
+      "external-id": []
+     },
+     "summaries": [
+      {
+       "employment-summary": {
+        "created-date": {
+         "value": 1449509963034
+        },
+        "last-modified-date": {
+         "value": 1449509963034
+        },
+        "source": {
+         "source-orcid": {
+          "uri": "https://orcid.org/0000-0002-9729-9592",
+          "path": "0000-0002-9729-9592",
+          "host": "orcid.org"
+         },
+         "source-client-id": null,
+         "source-name": {
+          "value": "Cheng-Xiang Wang"
+         },
+         "assertion-origin-orcid": null,
+         "assertion-origin-client-id": null,
+         "assertion-origin-name": null
+        },
+        "put-code": 1393318,
+        "department-name": "School of Engineering and Physical Sciences",
+        "role-title": "Lecturer",
+        "start-date": {
+         "year": {
+          "value": "2005"
+         },
+         "month": {
+          "value": "06"
+         },
+         "day": {
+          "value": "01"
+         }
+        },
+        "end-date": {
+         "year": {
+          "value": "2009"
+         },
+         "month": {
+          "value": "07"
+         },
+         "day": {
+          "value": "31"
+         }
+        },
+        "organization": {
+         "name": "Heriot-Watt University",
+         "address": {
+          "city": "Edinburgh",
+          "region": "Edinburgh",
+          "country": "GB"
+         },
+         "disambiguated-organization": {
+          "disambiguated-organization-identifier": "3120",
+          "disambiguation-source": "RINGGOLD"
+         }
+        },
+        "url": null,
+        "external-ids": null,
+        "display-index": "0",
+        "visibility": "public",
+        "path": "/0000-0002-9729-9592/employment/1393318"
+       }
+      }
+     ]
+    },
+    {
+     "last-modified-date": {
+      "value": 1449510078139
+     },
+     "external-ids": {
+      "external-id": []
+     },
+     "summaries": [
+      {
+       "employment-summary": {
+        "created-date": {
+         "value": 1449510078139
+        },
+        "last-modified-date": {
+         "value": 1449510078139
+        },
+        "source": {
+         "source-orcid": {
+          "uri": "https://orcid.org/0000-0002-9729-9592",
+          "path": "0000-0002-9729-9592",
+          "host": "orcid.org"
+         },
+         "source-client-id": null,
+         "source-name": {
+          "value": "Cheng-Xiang Wang"
+         },
+         "assertion-origin-orcid": null,
+         "assertion-origin-client-id": null,
+         "assertion-origin-name": null
+        },
+        "put-code": 1393324,
+        "department-name": "ICT",
+        "role-title": "Research Fellow",
+        "start-date": {
+         "year": {
+          "value": "2001"
+         },
+         "month": {
+          "value": "10"
+         },
+         "day": {
+          "value": "01"
+         }
+        },
+        "end-date": {
+         "year": {
+          "value": "2005"
+         },
+         "month": {
+          "value": "05"
+         },
+         "day": {
+          "value": "31"
+         }
+        },
+        "organization": {
+         "name": "University of Agder",
+         "address": {
+          "city": "Grimstad",
+          "region": null,
+          "country": "NO"
+         },
+         "disambiguated-organization": {
+          "disambiguated-organization-identifier": "4343",
+          "disambiguation-source": "RINGGOLD"
+         }
+        },
+        "url": null,
+        "external-ids": null,
+        "display-index": "0",
+        "visibility": "public",
+        "path": "/0000-0002-9729-9592/employment/1393324"
+       }
+      }
+     ]
+    },
+    {
+     "last-modified-date": {
+      "value": 1449510185585
+     },
+     "external-ids": {
+      "external-id": []
+     },
+     "summaries": [
+      {
+       "employment-summary": {
+        "created-date": {
+         "value": 1449510185585
+        },
+        "last-modified-date": {
+         "value": 1449510185585
+        },
+        "source": {
+         "source-orcid": {
+          "uri": "https://orcid.org/0000-0002-9729-9592",
+          "path": "0000-0002-9729-9592",
+          "host": "orcid.org"
+         },
+         "source-client-id": null,
+         "source-name": {
+          "value": "Cheng-Xiang Wang"
+         },
+         "assertion-origin-orcid": null,
+         "assertion-origin-client-id": null,
+         "assertion-origin-name": null
+        },
+        "put-code": 1393328,
+        "department-name": "Mobile Phones",
+        "role-title": "Visiting Researcher",
+        "start-date": {
+         "year": {
+          "value": "2004"
+         },
+         "month": {
+          "value": "01"
+         },
+         "day": {
+          "value": "04"
+         }
+        },
+        "end-date": {
+         "year": {
+          "value": "2004"
+         },
+         "month": {
+          "value": "04"
+         },
+         "day": {
+          "value": "04"
+         }
+        },
+        "organization": {
+         "name": "Siemens AG",
+         "address": {
+          "city": "Munchen",
+          "region": "Bayern",
+          "country": "DE"
+         },
+         "disambiguated-organization": {
+          "disambiguated-organization-identifier": "1671",
+          "disambiguation-source": "RINGGOLD"
+         }
+        },
+        "url": null,
+        "external-ids": null,
+        "display-index": "0",
+        "visibility": "public",
+        "path": "/0000-0002-9729-9592/employment/1393328"
+       }
+      }
+     ]
+    }
+   ],
+   "path": "/0000-0002-9729-9592/employments"
+  },
+  "fundings": null,
+  "invited-positions": null,
+  "memberships": null,
+  "peer-reviews": null,
+  "qualifications": null,
+  "research-resources": null,
+  "services": null,
+  "works": {
+   "last-modified-date": {
+    "value": 1796681136185
+   },
+   "group": [
+    {
+     "last-modified-date": {
+      "value": 1795121086838
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.1109/JIOT.2026.3733711",
+        "external-id-normalized": {
+         "value": "10.1109/jiot.2026.3733711",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "https://doi.org/10.1109/JIOT.2026.3733711"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "work-summary": [
+      {
+       "put-code": 227723089,
+       "created-date": {
+        "value": 1790271040111
+       },
+       "last-modified-date": {
+        "value": 1795121086838
+       },
+       "source": {
+        "source-orcid": null,
+        "source-client-id": {
+         "uri": "https://orcid.org/client/0000-0001-9884-1913",
+         "path": "0000-0001-9884-1913",
+         "host": "orcid.org"
+        },
+        "source-name": {
+         "value": "Crossref"
+        },
+        "assertion-origin-orcid": null,
+        "assertion-origin-client-id": null,
+        "assertion-origin-name": null
+       },
+       "title": {
+        "title": {
+         "value": "A Novel 6G Pervasive Large-Scale Fading Channel Model for All Frequency Bands and All Scenarios"
+        },
+        "subtitle": null,
+        "translated-title": null
+       },
+       "external-ids": {
+        "external-id": [
+         {
+          "external-id-type": "doi",
+          "external-id-value": "10.1109/JIOT.2026.3733711",
+          "external-id-normalized": {
+           "value": "10.1109/jiot.2026.3733711",
+           "transient": true
+          },
+          "external-id-normalized-error": null,
+          "external-id-url": {
+           "value": "https://doi.org/10.1109/JIOT.2026.3733711"
+          },
+          "external-id-relationship": "self"
+         }
+        ]
+       },
+       "url": {
+        "value": "https://doi.org/10.1109/JIOT.2026.3733711"
+       },
+       "type": "journal-article",
+       "publication-date": {
+        "year": {
+         "value": "2026"
+        },
+        "month": {
+         "value": "12"
+        },
+        "day": null
+       },
+       "journal-title": {
+        "value": "IEEE Internet of Things Journal"
+       },
+       "visibility": "public",
+       "path": "/0000-0002-9729-9592/work/227723089",
+       "display-index": "1"
+      }
+     ]
+    },
+    {
+     "last-modified-date": {
+      "value": 1795063705847
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.1002/advs.78856",
+        "external-id-normalized": {
+         "value": "10.1002/advs.78856",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "https://doi.org/10.1002/advs.78856"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "work-summary": [
+      {
+       "put-code": 233922588,
+       "created-date": {
+        "value": 1795063705847
+       },
+       "last-modified-date": {
+        "value": 1795063705847
+       },
+       "source": {
+        "source-orcid": null,
+        "source-client-id": {
+         "uri": "https://orcid.org/client/0000-0001-9884-1913",
+         "path": "0000-0001-9884-1913",
+         "host": "orcid.org"
+        },
+        "source-name": {
+         "value": "Crossref"
+        },
+        "assertion-origin-orcid": null,
+        "assertion-origin-client-id": null,
+        "assertion-origin-name": null
+       },
+       "title": {
+        "title": {
+         "value": "Human Activity Sensing and Sensing‐Assisted Adaptive Communication Based on an RIS‐Aided Single‐Channel System"
+        },
+        "subtitle": null,
+        "translated-title": null
+       },
+       "external-ids": {
+        "external-id": [
+         {
+          "external-id-type": "doi",
+          "external-id-value": "10.1002/advs.78856",
+          "external-id-normalized": {
+           "value": "10.1002/advs.78856",
+           "transient": true
+          },
+          "external-id-normalized-error": null,
+          "external-id-url": {
+           "value": "https://doi.org/10.1002/advs.78856"
+          },
+          "external-id-relationship": "self"
+         }
+        ]
+       },
+       "url": {
+        "value": "https://doi.org/10.1002/advs.78856"
+       },
+       "type": "journal-article",
+       "publication-date": {
+        "year": {
+         "value": "2026"
+        },
+        "month": {
+         "value": "11"
+        },
+        "day": {
+         "value": "18"
+        }
+       },
+       "journal-title": {
+        "value": "Advanced Science"
+       },
+       "visibility": "public",
+       "path": "/0000-0002-9729-9592/work/233922588",
+       "display-index": "1"
+      }
+     ]
+    },
+    {
+     "last-modified-date": {
+      "value": 1790116118832
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.1109/TVT.2026.3683916",
+        "external-id-normalized": {
+         "value": "10.1109/tvt.2026.3683916",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "https://doi.org/10.1109/TVT.2026.3683916"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "work-summary": [
+      {
+       "put-code": 227506874,
+       "created-date": {
+        "value": 1790116118832
+       },
+       "last-modified-date": {
+        "value": 1790116118832
+       },
+       "source": {
+        "source-orcid": null,
+        "source-client-id": {
+         "uri": "https://orcid.org/client/0000-0001-9884-1913",
+         "path": "0000-0001-9884-1913",
+         "host": "orcid.org"
+        },
+        "source-name": {
+         "value": "Crossref"
+        },
+        "assertion-origin-orcid": null,
+        "assertion-origin-client-id": null,
+        "assertion-origin-name": null
+       },
+       "title": {
+        "title": {
+         "value": "6G Cross-Band Wireless Channel Measurements and Similarity Metrics in Six Domains"
+        },
+        "subtitle": null,
+        "translated-title": null
+       },
+       "external-ids": {
+        "external-id": [
+         {
+          "external-id-type": "doi",
+          "external-id-value": "10.1109/TVT.2026.3683916",
+          "external-id-normalized": {
+           "value": "10.1109/tvt.2026.3683916",
+           "transient": true
+          },
+          "external-id-normalized-error": null,
+          "external-id-url": {
+           "value": "https://doi.org/10.1109/TVT.2026.3683916"
+          },
+          "external-id-relationship": "self"
+         }
+        ]
+       },
+       "url": {
+        "value": "https://doi.org/10.1109/TVT.2026.3683916"
+       },
+       "type": "journal-article",
+       "publication-date": {
+        "year": {
+         "value": "2026"
+        },
+        "month": {
+         "value": "09"
+        },
+        "day": null
+       },
+       "journal-title": {
+        "value": "IEEE Transactions on Vehicular Technology"
+       },
+       "visibility": "public",
+       "path": "/0000-0002-9729-9592/work/227506874",
+       "display-index": "1"
+      }
+     ]
+    }
+   ],
+   "path": "/0000-0002-9729-9592/works"
+  },
+  "path": "/0000-0002-9729-9592/activities"
+ },
+ "path": "/0000-0002-9729-9592"
+}

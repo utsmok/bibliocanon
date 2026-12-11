@@ -1,0 +1,29 @@
+{
+ "id": "100010269",
+ "name": "Wellcome Trust",
+ "tokens": [
+  "wellcome",
+  "trust",
+  "wt",
+  "wellcome"
+ ],
+ "uri": "https://doi.org/10.13039/100010269",
+ "location": "United Kingdom",
+ "alt-names": [
+  "WT",
+  "Wellcome"
+ ],
+ "replaces": [
+  "100004440"
+ ],
+ "replaced-by": [],
+ "work-count": 41311,
+ "descendant-work-count": 41311,
+ "hierarchy": {
+  "100010269": {}
+ },
+ "hierarchy-names": {
+  "100010269": "Wellcome Trust"
+ },
+ "descendants": []
+}

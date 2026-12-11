@@ -1,0 +1,2386 @@
+{
+ "head": {
+  "vars": [
+   "orcid",
+   "item",
+   "itemLabel",
+   "givenLabel",
+   "familyLabel",
+   "isni",
+   "viaf",
+   "gnd",
+   "scopus",
+   "employer",
+   "employerLabel",
+   "ror"
+  ]
+ },
+ "results": {
+  "bindings": [
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q57413388"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q24911975"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Hamad Bin Khalifa University"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "03eyq4y97"
+    },
+    "familyLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Zaidan"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0001-7813-3362"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "56462752500"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Esmat Zaidan"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q57413388"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1574578"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Qatar University"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "00yhnba62"
+    },
+    "familyLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Zaidan"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0001-7813-3362"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "56462752500"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Esmat Zaidan"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q88450523"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1610024"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Heriot-Watt University"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "04mghma93"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-9729-9592"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "9941461600"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Cheng-Xiang Wang"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000381667781"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "1078149108661368780003"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1194705014"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q88450523"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1610024"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Heriot-Watt University"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "04mghma93"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-9729-9592"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "57204828317"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Cheng-Xiang Wang"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000381667781"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "1078149108661368780003"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1194705014"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q88450523"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1610024"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Heriot-Watt University"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "04mghma93"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-9729-9592"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "57204076196"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Cheng-Xiang Wang"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000381667781"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "1078149108661368780003"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1194705014"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q88450523"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1610024"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Heriot-Watt University"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "04mghma93"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-9729-9592"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "57202131298"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Cheng-Xiang Wang"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000381667781"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "1078149108661368780003"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1194705014"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q88450523"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1610024"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Heriot-Watt University"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "04mghma93"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-9729-9592"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "57196394199"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Cheng-Xiang Wang"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000381667781"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "1078149108661368780003"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1194705014"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q88450523"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1610024"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Heriot-Watt University"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "04mghma93"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-9729-9592"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "57192997502"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Cheng-Xiang Wang"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000381667781"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "1078149108661368780003"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1194705014"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q88450523"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1610024"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Heriot-Watt University"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "04mghma93"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-9729-9592"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "57192920821"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Cheng-Xiang Wang"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000381667781"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "1078149108661368780003"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1194705014"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q88450523"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1610024"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Heriot-Watt University"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "04mghma93"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-9729-9592"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "57192114344"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Cheng-Xiang Wang"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000381667781"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "1078149108661368780003"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1194705014"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q88450523"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1610024"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Heriot-Watt University"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "04mghma93"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-9729-9592"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "57192112943"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Cheng-Xiang Wang"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000381667781"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "1078149108661368780003"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1194705014"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q88450523"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1610024"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Heriot-Watt University"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "04mghma93"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-9729-9592"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "57188720006"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Cheng-Xiang Wang"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000381667781"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "1078149108661368780003"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1194705014"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q88450523"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1610024"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Heriot-Watt University"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "04mghma93"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-9729-9592"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "57077404900"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Cheng-Xiang Wang"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000381667781"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "1078149108661368780003"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1194705014"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q88450523"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1610024"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Heriot-Watt University"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "04mghma93"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-9729-9592"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "56542171100"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Cheng-Xiang Wang"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000381667781"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "1078149108661368780003"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1194705014"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q88450523"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1610024"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Heriot-Watt University"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "04mghma93"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-9729-9592"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "55827957600"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Cheng-Xiang Wang"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000381667781"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "1078149108661368780003"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1194705014"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q88450523"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1610024"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Heriot-Watt University"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "04mghma93"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-9729-9592"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "55766575300"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Cheng-Xiang Wang"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000381667781"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "1078149108661368780003"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1194705014"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q88450523"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1610024"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Heriot-Watt University"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "04mghma93"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-9729-9592"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "35148803800"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Cheng-Xiang Wang"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000381667781"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "1078149108661368780003"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1194705014"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q87722142"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q161976"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "University of Würzburg"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "00fbnyb24"
+    },
+    "familyLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Schuberth"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-2110-9086"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "57190884819"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Florian Schuberth"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "3375157282926803640002"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1198236841"
+    },
+    "givenLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Florian"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q88450523"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q81230"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Siemens"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "059mq0909"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-9729-9592"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "9941461600"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Cheng-Xiang Wang"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000381667781"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "1078149108661368780003"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1194705014"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q88450523"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q81230"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Siemens"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "059mq0909"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-9729-9592"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "57204828317"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Cheng-Xiang Wang"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000381667781"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "1078149108661368780003"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1194705014"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q88450523"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q81230"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Siemens"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "059mq0909"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-9729-9592"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "57204076196"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Cheng-Xiang Wang"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000381667781"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "1078149108661368780003"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1194705014"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q88450523"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q81230"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Siemens"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "059mq0909"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-9729-9592"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "57202131298"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Cheng-Xiang Wang"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000381667781"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "1078149108661368780003"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1194705014"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q88450523"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q81230"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Siemens"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "059mq0909"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-9729-9592"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "57196394199"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Cheng-Xiang Wang"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000381667781"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "1078149108661368780003"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1194705014"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q88450523"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q81230"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Siemens"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "059mq0909"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-9729-9592"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "57192997502"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Cheng-Xiang Wang"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000381667781"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "1078149108661368780003"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1194705014"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q88450523"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q81230"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Siemens"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "059mq0909"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-9729-9592"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "57192920821"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Cheng-Xiang Wang"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000381667781"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "1078149108661368780003"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1194705014"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q88450523"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q81230"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Siemens"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "059mq0909"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-9729-9592"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "57192114344"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Cheng-Xiang Wang"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000381667781"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "1078149108661368780003"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1194705014"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q88450523"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q81230"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Siemens"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "059mq0909"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-9729-9592"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "57192112943"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Cheng-Xiang Wang"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000381667781"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "1078149108661368780003"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1194705014"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q88450523"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q81230"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Siemens"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "059mq0909"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-9729-9592"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "57188720006"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Cheng-Xiang Wang"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000381667781"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "1078149108661368780003"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1194705014"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q88450523"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q81230"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Siemens"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "059mq0909"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-9729-9592"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "57077404900"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Cheng-Xiang Wang"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000381667781"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "1078149108661368780003"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1194705014"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q88450523"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q81230"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Siemens"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "059mq0909"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-9729-9592"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "56542171100"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Cheng-Xiang Wang"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000381667781"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "1078149108661368780003"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1194705014"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q88450523"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q81230"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Siemens"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "059mq0909"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-9729-9592"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "55827957600"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Cheng-Xiang Wang"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000381667781"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "1078149108661368780003"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1194705014"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q88450523"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q81230"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Siemens"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "059mq0909"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-9729-9592"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "55766575300"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Cheng-Xiang Wang"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000381667781"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "1078149108661368780003"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1194705014"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q88450523"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q81230"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Siemens"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "059mq0909"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-9729-9592"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "35148803800"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Cheng-Xiang Wang"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000381667781"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "1078149108661368780003"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1194705014"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q57413388"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1544739"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "United Arab Emirates University"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "01km6p862"
+    },
+    "familyLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Zaidan"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0001-7813-3362"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "56462752500"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Esmat Zaidan"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q88450523"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1470769"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "University of Agder"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "03x297z98"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-9729-9592"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "9941461600"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Cheng-Xiang Wang"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000381667781"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "1078149108661368780003"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1194705014"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q88450523"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1470769"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "University of Agder"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "03x297z98"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-9729-9592"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "57204828317"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Cheng-Xiang Wang"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000381667781"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "1078149108661368780003"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1194705014"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q88450523"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1470769"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "University of Agder"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "03x297z98"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-9729-9592"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "57204076196"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Cheng-Xiang Wang"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000381667781"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "1078149108661368780003"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1194705014"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q88450523"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1470769"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "University of Agder"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "03x297z98"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-9729-9592"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "57202131298"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Cheng-Xiang Wang"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000381667781"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "1078149108661368780003"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1194705014"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q88450523"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1470769"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "University of Agder"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "03x297z98"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-9729-9592"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "57196394199"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Cheng-Xiang Wang"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000381667781"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "1078149108661368780003"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1194705014"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q88450523"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1470769"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "University of Agder"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "03x297z98"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-9729-9592"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "57192997502"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Cheng-Xiang Wang"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000381667781"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "1078149108661368780003"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1194705014"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q88450523"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1470769"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "University of Agder"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "03x297z98"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-9729-9592"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "57192920821"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Cheng-Xiang Wang"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000381667781"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "1078149108661368780003"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1194705014"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q88450523"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1470769"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "University of Agder"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "03x297z98"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-9729-9592"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "57192114344"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Cheng-Xiang Wang"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000381667781"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "1078149108661368780003"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1194705014"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q88450523"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1470769"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "University of Agder"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "03x297z98"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-9729-9592"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "57192112943"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Cheng-Xiang Wang"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000381667781"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "1078149108661368780003"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1194705014"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q88450523"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1470769"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "University of Agder"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "03x297z98"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-9729-9592"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "57188720006"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Cheng-Xiang Wang"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000381667781"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "1078149108661368780003"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1194705014"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q88450523"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1470769"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "University of Agder"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "03x297z98"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-9729-9592"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "57077404900"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Cheng-Xiang Wang"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000381667781"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "1078149108661368780003"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1194705014"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q88450523"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1470769"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "University of Agder"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "03x297z98"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-9729-9592"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "56542171100"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Cheng-Xiang Wang"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000381667781"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "1078149108661368780003"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1194705014"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q88450523"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1470769"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "University of Agder"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "03x297z98"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-9729-9592"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "55827957600"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Cheng-Xiang Wang"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000381667781"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "1078149108661368780003"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1194705014"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q88450523"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1470769"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "University of Agder"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "03x297z98"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-9729-9592"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "55766575300"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Cheng-Xiang Wang"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000381667781"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "1078149108661368780003"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1194705014"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q88450523"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1470769"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "University of Agder"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "03x297z98"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-9729-9592"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "35148803800"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Cheng-Xiang Wang"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000381667781"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "1078149108661368780003"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1194705014"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q57413388"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1049470"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "University of Waterloo"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "01aff2v68"
+    },
+    "familyLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Zaidan"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0001-7813-3362"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "56462752500"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Esmat Zaidan"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1201308"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1547084"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "University of Twente"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "006hf6230"
+    },
+    "familyLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Lohse"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0003-4138-2255"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "7005589198"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Detlef Lohse"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000395693534"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "290423020"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1209065398"
+    },
+    "givenLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Detlef"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q87722142"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1547084"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "University of Twente"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "006hf6230"
+    },
+    "familyLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Schuberth"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-2110-9086"
+    },
+    "scopus": {
+     "type": "literal",
+     "value": "57190884819"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Florian Schuberth"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "3375157282926803640002"
+    },
+    "gnd": {
+     "type": "literal",
+     "value": "1198236841"
+    },
+    "givenLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Florian"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q102273038"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1547084"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "University of Twente"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "006hf6230"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-8921-2960"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Rolf A. de By"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000117428394"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "11597753"
+    },
+    "givenLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Rudolphus"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q102273038"
+    },
+    "employer": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1547084"
+    },
+    "employerLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "University of Twente"
+    },
+    "ror": {
+     "type": "literal",
+     "value": "006hf6230"
+    },
+    "orcid": {
+     "type": "literal",
+     "value": "0000-0002-8921-2960"
+    },
+    "itemLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Rolf A. de By"
+    },
+    "isni": {
+     "type": "literal",
+     "value": "0000000117428394"
+    },
+    "viaf": {
+     "type": "literal",
+     "value": "11597753"
+    },
+    "givenLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Antonius"
+    }
+   }
+  ]
+ }
+}

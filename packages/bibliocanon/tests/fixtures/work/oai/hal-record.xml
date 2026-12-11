@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd">
+  <responseDate>2026-12-11T10:43:14Z</responseDate>
+  <request verb="ListRecords" metadataPrefix="oai_dc">https://api.archives-ouvertes.fr/oai/hal/</request>
+  <ListRecords>
+<record><header>
+   <identifier>oai:HAL:hal-02280747v1</identifier>
+   <datestamp>2026-11-27</datestamp><setSpec>type:ART</setSpec>
+</header>
+<metadata xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:dc="http://purl.org/dc/elements/1.1/"><oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:tei="http://www.tei-c.org/ns/1.0" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/  http://www.openarchives.org/OAI/2.0/oai_dc.xsd http://purl.org/dc/elements/1.1/  http://dublincore.org/schemas/xmls/qdc/2008/02/11/dc.xsd">
+  <dc:publisher>CCSD</dc:publisher>
+  <dc:title xml:lang="en">Twenty-three unsolved problems in hydrology (UPH) – a community perspective</dc:title>
+  <dc:creator>Blöschl, Günter</dc:creator>
+  <dc:creator>Bierkens, Marc, F P</dc:creator>
+  <dc:creator>Chambel, Antonio</dc:creator>
+  <dc:creator>Cudennec, Christophe</dc:creator>
+  <dc:creator>Destouni, Georgia</dc:creator>
+  <dc:creator>Fiori, Aldo</dc:creator>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <dc:creator>Dudley Misstear, Bruce</dc:creator>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <dc:creator>van der Ent, Ruud, J.</dc:creator>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <dc:contributor>Vienna University of Technology = Technische Universität Wien (TU Wien)</dc:contributor>
+  <dc:contributor>Universiteit Utrecht = Utrecht University</dc:contributor>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <dc:description>[Departement_IRSTEA]Eaux [TR1_IRSTEA]ARCEAU [ADD1_IRSTEA]Hydrosystèmes et risques naturels</dc:description>
+  <dc:description>International audience</dc:description>
+  <dc:source>ISSN: 0262-6667</dc:source>
+  <dc:source>EISSN: 2150-3435</dc:source>
+  <dc:source>Hydrological Sciences Journal</dc:source>
+  <dc:publisher>Taylor &amp; Francis</dc:publisher>
+  <dc:identifier>hal-02280747</dc:identifier>
+  <dc:identifier>https://institut-agro-rennes-angers.hal.science/hal-02280747</dc:identifier>
+  <dc:identifier>https://institut-agro-rennes-angers.hal.science/hal-02280747v1/document</dc:identifier>
+  <dc:identifier>https://institut-agro-rennes-angers.hal.science/hal-02280747v1/file/Twenty%20three%20unsolved%20problems%20in%20hydrology%20UPH%20a%20community%20perspective.pdf</dc:identifier>
+  <dc:source>https://institut-agro-rennes-angers.hal.science/hal-02280747</dc:source>
+  <dc:source>Hydrological Sciences Journal, 2019, 64 (10), pp.1141-1158. &amp;#x27E8;10.1080/02626667.2019.1620507&amp;#x27E9;</dc:source>
+  <dc:identifier>DOI: 10.1080/02626667.2019.1620507</dc:identifier>
+  <dc:relation>info:eu-repo/semantics/altIdentifier/doi/10.1080/02626667.2019.1620507</dc:relation>
+  <dc:identifier>IRD: fdi:010076178</dc:identifier>
+  <dc:identifier>IRSTEA: PUB00061902</dc:identifier>
+  <dc:identifier>PRODINRA: 486102</dc:identifier>
+  <dc:identifier>WOS: 000474098900001</dc:identifier>
+  <dc:language>en</dc:language>
+  <dc:subject xml:lang="en">hydrology</dc:subject>
+  <dc:subject xml:lang="en">science questions</dc:subject>
+  <dc:subject xml:lang="en">knowledge gaps</dc:subject>
+  <dc:subject xml:lang="en">interdisciplinary</dc:subject>
+  <dc:subject xml:lang="en">research agenda</dc:subject>
+  <dc:subject>[SDU.STU.HY]Sciences of the Universe [physics]/Earth Sciences/Hydrology</dc:subject>
+  <dc:subject>[SDE.ES]Environmental Sciences/Environment and Society</dc:subject>
+  <dc:subject>[SHS.SOCIO]Humanities and Social Sciences/Sociology</dc:subject>
+  <dc:type>info:eu-repo/semantics/article</dc:type>
+  <dc:type>Journal articles</dc:type>
+  <dc:description xml:lang="en">
+              This paper is the outcome of a community initiative to identify major unsolved scientific problems in hydrology motivated by a need for stronger harmonisation of research efforts. The procedure involved a public consultation through online media, followed by two workshops through which a large number of potential science questions were collated, prioritised, and synthesised. In spite of the diversity of the participants (230 scientists in total), the process revealed much about community priorities and the state of our science: a preference for continuity in research questions rather than radical departures or redirections from past and current work. Questions remain focused on the process-based understanding of hydrological variability and causality at all space and time scales. Increased attention to environmental change drives a new emphasis on understanding how change propagates across interfaces within the hydrological system and across disciplinary boundaries. In particular, the expansion of the human footprint raises a new set of questions related to human interactions with nature and water cycle feedbacks in the context of complex water management problems. We hope that this reflection and synthesis of the 23 unsolved problems in hydrology will help guide research efforts for some years to come.
+            </dc:description>
+  <dc:rights>https://creativecommons.org/licenses/by-nc-nd/4.0/</dc:rights>
+  <dc:date>2019</dc:date>
+  <dc:rights>info:eu-repo/semantics/OpenAccess</dc:rights>
+</oai_dc:dc>
+</metadata></record>
+  </ListRecords>
+</OAI-PMH>

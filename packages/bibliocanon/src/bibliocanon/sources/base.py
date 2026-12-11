@@ -1,0 +1,112 @@
+"""The parts every source spec shares: the spec, fetch results, and fetch helpers."""
+
+from __future__ import annotations
+
+import asyncio
+from collections.abc import Awaitable, Callable
+from dataclasses import dataclass, field
+from datetime import datetime
+from typing import Any
+
+from bibliofabric import BaseApiClient, NotFoundError
+
+from ..model import EntityKind, Pid
+from ..record import SourceRecord
+
+
+@dataclass
+class Fetched:
+    """Models a source returned, keyed by the requested identifier, and per-identifier errors."""
+
+    found: dict[Pid, list[Any]] = field(default_factory=dict)
+    errors: dict[Pid, BaseException] = field(default_factory=dict)
+
+
+type Fetcher = Callable[[Any, list[Pid]], Awaitable[Fetched]]
+type Adapter = Callable[..., SourceRecord]
+
+
+def scheme_of(pid: Pid) -> str:
+    """The scheme a source looks a pid up by; Funder Registry DOIs are ``fundref``."""
+    return "fundref" if pid.is_fundref else pid.scheme
+
+
+@dataclass(frozen=True)
+class SourceSpec:
+    """One source the resolver can ask for one kind of entity."""
+
+    name: str
+    kind: EntityKind
+    accepts: frozenset[str]
+    """Schemes the source looks up (``fundref`` for Funder Registry DOIs)."""
+    client: Callable[[], BaseApiClient]
+    fetch: Fetcher
+    adapt: Adapter
+    agencies: frozenset[str] | None = None
+    """Works only: registration agencies whose DOIs the source holds; ``None`` for every DOI."""
+    default: bool = True
+    """Whether the resolver asks this source when the caller names none."""
+
+    def wants(self, pid: Pid) -> bool:
+        """Whether the source can look ``pid`` up."""
+        return scheme_of(pid) in self.accepts
+
+    def to_record(
+        self, model: Any, *, fetched_at: datetime, response_id: int | None = None
+    ) -> SourceRecord:
+        """Map one fetched model with the source's adapter."""
+        return self.adapt(model, fetched_at=fetched_at, response_id=response_id)
+
+
+async def batch(
+    call: Callable[[list[str]], Awaitable[dict[str, Any]]],
+    pids: list[Pid],
+    key: Callable[[str], Pid | None],
+) -> Fetched:
+    """Fetch ``pids`` with one batched ``call`` of their values.
+
+    ``key`` maps each key of the answer back to the requested pid.
+    """
+    result = Fetched()
+    try:
+        found = await call([pid.value for pid in pids])
+    except Exception as error:  # noqa: BLE001
+        result.errors = dict.fromkeys(pids, error)
+        return result
+    for raw, model in found.items():
+        pid = key(raw)
+        if pid is not None:
+            result.found.setdefault(pid, []).append(model)
+    return result
+
+
+async def per_pid(
+    call: Callable[[Pid], Awaitable[list[Any]]], pids: list[Pid]
+) -> Fetched:
+    """Fetch ``pids`` one request each, concurrently; "not found" is no answer, not an error."""
+    result = Fetched()
+
+    async def one(pid: Pid) -> None:
+        try:
+            models = await call(pid)
+        except NotFoundError:
+            return
+        except Exception as error:  # noqa: BLE001
+            result.errors[pid] = error
+            return
+        if models:
+            result.found[pid] = models
+
+    await asyncio.gather(*(one(pid) for pid in pids))
+    return result
+
+
+__all__ = [
+    "Adapter",
+    "Fetched",
+    "Fetcher",
+    "SourceSpec",
+    "batch",
+    "per_pid",
+    "scheme_of",
+]

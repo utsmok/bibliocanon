@@ -1,0 +1,126 @@
+{
+ "record": {
+  "@context": {
+   "@base": "http://issn.org/resource/ISSN/2041-1723",
+   "@import": "https://raw.githubusercontent.com/sparna-git/issn-jsonld-context/main/issn-jsonld-context.json"
+  },
+  "alternateName": [],
+  "format": "medium:Online",
+  "hasCancelledISSN-L": [],
+  "hasIncorrectISSN": [],
+  "id": "",
+  "identifiedBy": {
+   "#ISSN": {
+    "hasCancelledISSN": [],
+    "status": "idStatus:Valid",
+    "type": "bf:Issn",
+    "value": "2041-1723"
+   },
+   "#ISSN-L": {
+    "status": "idStatus:Valid",
+    "type": "bf:IssnL",
+    "value": "2041-1723"
+   },
+   "#KeyTitle": {
+    "mainTitle": {
+     "@language": "und-Latn",
+     "@value": "Nature communications"
+    },
+    "type": [
+     "bf:Identifier",
+     "bf:KeyTitle"
+    ],
+    "value": "Nature communications"
+   }
+  },
+  "identifier": "2041-1723",
+  "isPartOf": [
+   {
+    "id": "http://issn.org/resource/ISSN-L/2041-1723",
+    "identifiedBy": {
+     "#ISSN-L": {
+      "status": "idStatus:Valid",
+      "type": "bf:IssnL",
+      "value": "2041-1723"
+     }
+    }
+   }
+  ],
+  "issnBibo": "2041-1723",
+  "issnSchema": "2041-1723",
+  "mainEntityOf": {
+   "generatedBy": {
+    "created": "2010-05-28",
+    "generated": [
+     "#KeyTitle",
+     "#ISSN-L",
+     "#ISSN",
+     "#Record"
+    ],
+    "id": "#RecordCreation",
+    "type": "prov:Activity",
+    "wasAssociatedWith": "issnCenter:_2"
+   },
+   "id": "#Record",
+   "modified": "2023-05-19",
+   "status": "recordStatus:Register",
+   "type": "schema:CreativeWork",
+   "wasAttributedTo": {
+    "id": "issnCenter:_2",
+    "type": "schema:Organization"
+   }
+  },
+  "mainTitle": "Nature communications",
+  "name": [
+   "Nature communications",
+   "Nature communications"
+  ],
+  "spatial": [
+   "https://www.iso.org/obp/ui/#iso:code:3166:GB",
+   "https://id.loc.gov/vocabulary/countries/enk.html"
+  ],
+  "title": [
+   "#KeyTitle",
+   {
+    "mainTitle": {
+     "@language": "und-Latn",
+     "@value": "Nature communications"
+    },
+    "type": "bf:Title"
+   }
+  ],
+  "type": [
+   "bf:Work",
+   "bf:Instance",
+   "schema:Periodical"
+  ],
+  "typeDct": "formofmaterial:a",
+  "url": [
+   "http://www.nature.com/ncomms/index.html"
+  ]
+ },
+ "issn_l": {
+  "@context": {
+   "@base": "http://issn.org/resource/ISSN-L/2041-1723",
+   "@import": "https://raw.githubusercontent.com/sparna-git/issn-jsonld-context/main/issn-jsonld-context.json"
+  },
+  "hasPart": [
+   {
+    "format": "medium:Online",
+    "id": "resource:ISSN/2041-1723",
+    "identifier": "2041-1723"
+   }
+  ],
+  "id": "",
+  "identifiedBy": {
+   "id": "resource:ISSN/2041-1723#ISSN-L",
+   "status": "idStatus:Valid",
+   "type": "bf:IssnL",
+   "value": "2041-1723"
+  },
+  "type": [
+   "bf:Instance",
+   "bf:Work"
+  ]
+ }
+}

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="/oai/xsl"?>
+<OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd">
+  <responseDate>2026-12-11T10:40:19Z</responseDate>
+  <request verb="Identify">http://api.archives-ouvertes.fr/oai/hal/</request>
+  <Identify>
+    <repositoryName>HAL</repositoryName>
+    <baseURL>http://api.archives-ouvertes.fr/oai/hal/</baseURL>
+    <protocolVersion>2.0</protocolVersion>
+    <adminEmail>contact@archives-ouvertes.fr</adminEmail>
+    <earliestDatestamp>2002-09-23</earliestDatestamp>
+    <deletedRecord>no</deletedRecord>
+    <granularity>YYYY-MM-DD</granularity>
+    <description>
+      <oai-identifier xmlns="http://www.openarchives.org/OAI/2.0/oai-identifier" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai-identifier http://www.openarchives.org/OAI/2.0/oai-identifier.xsd">
+        <scheme>oai</scheme>
+        <repositoryIdentifier>hal.archives-ouvertes.fr</repositoryIdentifier>
+        <delimiter>:</delimiter>
+        <sampleIdentifier>oai:HAL:hal-00000001</sampleIdentifier>
+      </oai-identifier>
+    </description>
+    <description>
+      <eprints xmlns="http://www.openarchives.org/OAI/1.1/eprints" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/1.1/eprints http://www.openarchives.org/OAI/1.1/eprints.xsd">
+        <content>
+          <text>Author self-archived open archive</text>
+        </content>
+        <metadataPolicy>
+          <text>Metadata is licensed under CC0: https://creativecommons.org/publicdomain/zero/1.0/</text>
+        </metadataPolicy>
+        <dataPolicy>
+          <text/>
+        </dataPolicy>
+      </eprints>
+    </description>
+  </Identify>
+</OAI-PMH>

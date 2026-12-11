@@ -1,0 +1,1087 @@
+{
+ "id": "https://openalex.org/I94624287",
+ "display_name": "University of Twente",
+ "ids": {
+  "openalex": "https://openalex.org/I94624287",
+  "ror": "https://ror.org/006hf6230",
+  "grid": "grid.6214.1",
+  "mag": null,
+  "wikidata": "https://www.wikidata.org/wiki/Q1547084",
+  "wikipedia": "http://en.wikipedia.org/wiki/University_of_Twente"
+ },
+ "is_super_system": false,
+ "type": "education",
+ "associated_institutions": [
+  {
+   "id": "https://openalex.org/I4210122839",
+   "display_name": "Max Planck University of Twente Center for Complex Fluid Dynamics",
+   "country_code": "NL",
+   "ror": "https://ror.org/02n9d1732",
+   "type": "facility",
+   "lineage": [],
+   "relationship": "child"
+  },
+  {
+   "id": "https://openalex.org/I4388446384",
+   "display_name": "4TU",
+   "country_code": "NL",
+   "ror": "https://ror.org/03rsncr94",
+   "type": "education",
+   "lineage": [],
+   "relationship": "related"
+  },
+  {
+   "id": "https://openalex.org/I4405262751",
+   "display_name": "Thermoplastic Composites Research Center",
+   "country_code": "NL",
+   "ror": "https://ror.org/04zr1vg95",
+   "type": "nonprofit",
+   "lineage": [],
+   "relationship": "related"
+  }
+ ],
+ "country_code": "NL",
+ "counts_by_year": [
+  {
+   "year": 2026,
+   "cited_by_count": 329643,
+   "works_count": 4533,
+   "oa_works_count": 3812
+  },
+  {
+   "year": 2025,
+   "cited_by_count": 302358,
+   "works_count": 4920,
+   "oa_works_count": 4558
+  },
+  {
+   "year": 2024,
+   "cited_by_count": 272889,
+   "works_count": 4455,
+   "oa_works_count": 4121
+  },
+  {
+   "year": 2023,
+   "cited_by_count": 246273,
+   "works_count": 4406,
+   "oa_works_count": 4011
+  },
+  {
+   "year": 2022,
+   "cited_by_count": 230675,
+   "works_count": 4058,
+   "oa_works_count": 3676
+  },
+  {
+   "year": 2021,
+   "cited_by_count": 221458,
+   "works_count": 4127,
+   "oa_works_count": 3773
+  },
+  {
+   "year": 2020,
+   "cited_by_count": 193633,
+   "works_count": 3799,
+   "oa_works_count": 3364
+  },
+  {
+   "year": 2019,
+   "cited_by_count": 172029,
+   "works_count": 3576,
+   "oa_works_count": 2959
+  },
+  {
+   "year": 2018,
+   "cited_by_count": 154211,
+   "works_count": 3535,
+   "oa_works_count": 2873
+  },
+  {
+   "year": 2017,
+   "cited_by_count": 138939,
+   "works_count": 3111,
+   "oa_works_count": 2433
+  },
+  {
+   "year": 2016,
+   "cited_by_count": 128345,
+   "works_count": 3261,
+   "oa_works_count": 2568
+  },
+  {
+   "year": 2015,
+   "cited_by_count": 115929,
+   "works_count": 3045,
+   "oa_works_count": 2305
+  },
+  {
+   "year": 2014,
+   "cited_by_count": 105370,
+   "works_count": 3316,
+   "oa_works_count": 2062
+  },
+  {
+   "year": 2013,
+   "cited_by_count": 93986,
+   "works_count": 3091,
+   "oa_works_count": 1826
+  },
+  {
+   "year": 2012,
+   "cited_by_count": 82990,
+   "works_count": 3124,
+   "oa_works_count": 1770
+  },
+  {
+   "year": 2011,
+   "cited_by_count": 0,
+   "works_count": 2993,
+   "oa_works_count": 1634
+  },
+  {
+   "year": 2010,
+   "cited_by_count": 0,
+   "works_count": 2673,
+   "oa_works_count": 1553
+  }
+ ],
+ "display_name_acronyms": [],
+ "display_name_alternatives": [
+  "Universiteit Twente",
+  "University of Twente"
+ ],
+ "geo": {
+  "city": "Enschede",
+  "geonames_city_id": "2756071",
+  "region": "Overijssel",
+  "country_code": "NL",
+  "country": "The Netherlands",
+  "latitude": 52.21833,
+  "longitude": 6.89583
+ },
+ "homepage_url": "https://www.utwente.nl",
+ "image_thumbnail_url": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/UT%20Logo%20Black%20NL%20lustrum.png&width=300",
+ "image_url": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/UT%20Logo%20Black%20NL%20lustrum.png",
+ "international": {
+  "display_name": null,
+  "description": null
+ },
+ "lineage": [
+  "https://openalex.org/I94624287"
+ ],
+ "repositories": [],
+ "roles": [
+  {
+   "role": "funder",
+   "id": "https://openalex.org/F4320321015",
+   "works_count": 7898
+  },
+  {
+   "role": "institution",
+   "id": "https://openalex.org/I94624287",
+   "works_count": 89487
+  },
+  {
+   "role": "publisher",
+   "id": "https://openalex.org/P4363603077",
+   "works_count": 2042
+  }
+ ],
+ "ror": "https://ror.org/006hf6230",
+ "works_count": 89487,
+ "cited_by_count": 3291102,
+ "created_date": "2016-06-24T00:00:00",
+ "updated_date": "2026-12-10T18:21:39",
+ "works_api_url": "https://api.openalex.org/works?filter=institutions.id:I94624287",
+ "awards_api_url": "https://api.openalex.org/awards?filter=institution_awarded.id:I94624287",
+ "awards_count": 1814,
+ "works_count_with_children": 89501,
+ "works_count_with_children_and_predecessors": 90932,
+ "summary_stats": {
+  "2yr_mean_citedness": 4.891208667193319,
+  "h_index": 547,
+  "i10_index": 43245
+ },
+ "status": "active",
+ "x_concepts": [],
+ "topics": [
+  {
+   "id": "https://openalex.org/T10142",
+   "display_name": "Formal Methods in Verification",
+   "count": 1327,
+   "score": 1.0,
+   "subfield": {
+    "id": "https://openalex.org/subfields/1703",
+    "display_name": "Computational Theory and Mathematics"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/17",
+    "display_name": "Computer Science"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T11382",
+   "display_name": "Fluid Dynamics and Heat Transfer",
+   "count": 1231,
+   "score": 0.9994999766349792,
+   "subfield": {
+    "id": "https://openalex.org/subfields/2206",
+    "display_name": "Computational Mechanics"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/22",
+    "display_name": "Engineering"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T10126",
+   "display_name": "Logic, programming, and type systems",
+   "count": 1221,
+   "score": 1.0,
+   "subfield": {
+    "id": "https://openalex.org/subfields/1712",
+    "display_name": "Software"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/17",
+    "display_name": "Computer Science"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T10299",
+   "display_name": "Photonic and Optical Devices",
+   "count": 1196,
+   "score": 1.0,
+   "subfield": {
+    "id": "https://openalex.org/subfields/2208",
+    "display_name": "Electrical and Electronic Engineering"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/22",
+    "display_name": "Engineering"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T10360",
+   "display_name": "Fluid Dynamics and Turbulent Flows",
+   "count": 1189,
+   "score": 1.0,
+   "subfield": {
+    "id": "https://openalex.org/subfields/2206",
+    "display_name": "Computational Mechanics"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/22",
+    "display_name": "Engineering"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T10412",
+   "display_name": "Microfluidic and Capillary Electrophoresis Applications",
+   "count": 1153,
+   "score": 1.0,
+   "subfield": {
+    "id": "https://openalex.org/subfields/2204",
+    "display_name": "Biomedical Engineering"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/22",
+    "display_name": "Engineering"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T10639",
+   "display_name": "Advanced Software Engineering Methodologies",
+   "count": 1142,
+   "score": 1.0,
+   "subfield": {
+    "id": "https://openalex.org/subfields/1712",
+    "display_name": "Software"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/17",
+    "display_name": "Computer Science"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T10197",
+   "display_name": "Membrane Separation Technologies",
+   "count": 1136,
+   "score": 1.0,
+   "subfield": {
+    "id": "https://openalex.org/subfields/2312",
+    "display_name": "Water Science and Technology"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/23",
+    "display_name": "Environmental Science"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T10369",
+   "display_name": "Advanced MEMS and NEMS Technologies",
+   "count": 1101,
+   "score": 1.0,
+   "subfield": {
+    "id": "https://openalex.org/subfields/2208",
+    "display_name": "Electrical and Electronic Engineering"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/22",
+    "display_name": "Engineering"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T10111",
+   "display_name": "Remote Sensing in Agriculture",
+   "count": 1096,
+   "score": 1.0,
+   "subfield": {
+    "id": "https://openalex.org/subfields/2303",
+    "display_name": "Ecology"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/23",
+    "display_name": "Environmental Science"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T10803",
+   "display_name": "Innovative Human-Technology Interaction",
+   "count": 1087,
+   "score": 1.0,
+   "subfield": {
+    "id": "https://openalex.org/subfields/1709",
+    "display_name": "Human-Computer Interaction"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/17",
+    "display_name": "Computer Science"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T10037",
+   "display_name": "Physics of Superconductivity and Magnetism",
+   "count": 1075,
+   "score": 0.9994999766349792,
+   "subfield": {
+    "id": "https://openalex.org/subfields/3104",
+    "display_name": "Condensed Matter Physics"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/31",
+    "display_name": "Physics and Astronomy"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T11450",
+   "display_name": "Model-Driven Software Engineering Techniques",
+   "count": 1004,
+   "score": 1.0,
+   "subfield": {
+    "id": "https://openalex.org/subfields/1712",
+    "display_name": "Software"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/17",
+    "display_name": "Computer Science"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T11808",
+   "display_name": "Superconducting Materials and Applications",
+   "count": 1004,
+   "score": 1.0,
+   "subfield": {
+    "id": "https://openalex.org/subfields/2208",
+    "display_name": "Electrical and Electronic Engineering"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/22",
+    "display_name": "Engineering"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T11362",
+   "display_name": "Membrane Separation and Gas Transport",
+   "count": 994,
+   "score": 1.0,
+   "subfield": {
+    "id": "https://openalex.org/subfields/1506",
+    "display_name": "Filtration and Separation"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/15",
+    "display_name": "Chemical Engineering"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T10689",
+   "display_name": "Remote-Sensing Image Classification",
+   "count": 949,
+   "score": 1.0,
+   "subfield": {
+    "id": "https://openalex.org/subfields/1707",
+    "display_name": "Computer Vision and Pattern Recognition"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/17",
+    "display_name": "Computer Science"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T10647",
+   "display_name": "Coastal and Marine Dynamics",
+   "count": 901,
+   "score": 1.0,
+   "subfield": {
+    "id": "https://openalex.org/subfields/1904",
+    "display_name": "Earth-Surface Processes"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/19",
+    "display_name": "Earth and Planetary Sciences"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T10615",
+   "display_name": "Granular flow and fluidized beds",
+   "count": 824,
+   "score": 1.0,
+   "subfield": {
+    "id": "https://openalex.org/subfields/2206",
+    "display_name": "Computational Mechanics"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/22",
+    "display_name": "Engineering"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T10578",
+   "display_name": "Supramolecular Chemistry and Complexes",
+   "count": 821,
+   "score": 1.0,
+   "subfield": {
+    "id": "https://openalex.org/subfields/1605",
+    "display_name": "Organic Chemistry"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/16",
+    "display_name": "Chemistry"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T11023",
+   "display_name": "Prosthetics and Rehabilitation Robotics",
+   "count": 788,
+   "score": 1.0,
+   "subfield": {
+    "id": "https://openalex.org/subfields/2204",
+    "display_name": "Biomedical Engineering"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/22",
+    "display_name": "Engineering"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T10472",
+   "display_name": "Semiconductor materials and devices",
+   "count": 783,
+   "score": 0.9990000128746033,
+   "subfield": {
+    "id": "https://openalex.org/subfields/2208",
+    "display_name": "Electrical and Electronic Engineering"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/22",
+    "display_name": "Engineering"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T10709",
+   "display_name": "Social Robot Interaction and HRI",
+   "count": 783,
+   "score": 1.0,
+   "subfield": {
+    "id": "https://openalex.org/subfields/3207",
+    "display_name": "Social Psychology"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/32",
+    "display_name": "Psychology"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/2",
+    "display_name": "Social Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T12264",
+   "display_name": "Tissue Engineering and Regenerative Medicine",
+   "count": 757,
+   "score": 0.9994999766349792,
+   "subfield": {
+    "id": "https://openalex.org/subfields/2746",
+    "display_name": "Surgery"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/27",
+    "display_name": "Medicine"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/4",
+    "display_name": "Health Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T10430",
+   "display_name": "Software Engineering Techniques and Practices",
+   "count": 748,
+   "score": 1.0,
+   "subfield": {
+    "id": "https://openalex.org/subfields/1710",
+    "display_name": "Information Systems"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/17",
+    "display_name": "Computer Science"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T10467",
+   "display_name": "Psychometric Methodologies and Testing",
+   "count": 733,
+   "score": 1.0,
+   "subfield": {
+    "id": "https://openalex.org/subfields/1803",
+    "display_name": "Management Science and Operations Research"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/18",
+    "display_name": "Decision Sciences"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/2",
+    "display_name": "Social Sciences"
+   }
+  }
+ ],
+ "topic_share": [
+  {
+   "id": "https://openalex.org/T14401",
+   "display_name": "Technology, Environment, Urban Planning",
+   "value": 0.0195685,
+   "subfield": {
+    "id": "https://openalex.org/subfields/1211",
+    "display_name": "Philosophy"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/12",
+    "display_name": "Arts and Humanities"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/2",
+    "display_name": "Social Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T14236",
+   "display_name": "Educational Tools and Methods",
+   "value": 0.0142857,
+   "subfield": {
+    "id": "https://openalex.org/subfields/3304",
+    "display_name": "Education"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/33",
+    "display_name": "Social Sciences"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/2",
+    "display_name": "Social Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T12724",
+   "display_name": "Water-Energy-Food Nexus Studies",
+   "value": 0.009782,
+   "subfield": {
+    "id": "https://openalex.org/subfields/2312",
+    "display_name": "Water Science and Technology"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/23",
+    "display_name": "Environmental Science"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T12015",
+   "display_name": "Photoacoustic and Ultrasonic Imaging",
+   "value": 0.0092837,
+   "subfield": {
+    "id": "https://openalex.org/subfields/2204",
+    "display_name": "Biomedical Engineering"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/22",
+    "display_name": "Engineering"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T13282",
+   "display_name": "Automated Road and Building Extraction",
+   "value": 0.008712,
+   "subfield": {
+    "id": "https://openalex.org/subfields/1707",
+    "display_name": "Computer Vision and Pattern Recognition"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/17",
+    "display_name": "Computer Science"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T14341",
+   "display_name": "Education, Technology, and Ethics",
+   "value": 0.0082144,
+   "subfield": {
+    "id": "https://openalex.org/subfields/1207",
+    "display_name": "History and Philosophy of Science"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/12",
+    "display_name": "Arts and Humanities"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/2",
+    "display_name": "Social Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T12141",
+   "display_name": "Fluid Dynamics and Thin Films",
+   "value": 0.0080261,
+   "subfield": {
+    "id": "https://openalex.org/subfields/2206",
+    "display_name": "Computational Mechanics"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/22",
+    "display_name": "Engineering"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T12452",
+   "display_name": "Electrowetting and Microfluidic Technologies",
+   "value": 0.0079963,
+   "subfield": {
+    "id": "https://openalex.org/subfields/2208",
+    "display_name": "Electrical and Electronic Engineering"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/22",
+    "display_name": "Engineering"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T11362",
+   "display_name": "Membrane Separation and Gas Transport",
+   "value": 0.0079712,
+   "subfield": {
+    "id": "https://openalex.org/subfields/1506",
+    "display_name": "Filtration and Separation"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/15",
+    "display_name": "Chemical Engineering"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T11255",
+   "display_name": "Microfluidic and Bio-sensing Technologies",
+   "value": 0.0079146,
+   "subfield": {
+    "id": "https://openalex.org/subfields/2204",
+    "display_name": "Biomedical Engineering"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/22",
+    "display_name": "Engineering"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T11125",
+   "display_name": "Petri Nets in System Modeling",
+   "value": 0.0078769,
+   "subfield": {
+    "id": "https://openalex.org/subfields/1703",
+    "display_name": "Computational Theory and Mathematics"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/17",
+    "display_name": "Computer Science"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T12491",
+   "display_name": "Superconductivity in MgB2 and Alloys",
+   "value": 0.0074872,
+   "subfield": {
+    "id": "https://openalex.org/subfields/3104",
+    "display_name": "Condensed Matter Physics"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/31",
+    "display_name": "Physics and Astronomy"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T12772",
+   "display_name": "Control and Stability of Dynamical Systems",
+   "value": 0.007418,
+   "subfield": {
+    "id": "https://openalex.org/subfields/2207",
+    "display_name": "Control and Systems Engineering"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/22",
+    "display_name": "Engineering"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T10142",
+   "display_name": "Formal Methods in Verification",
+   "value": 0.0073614,
+   "subfield": {
+    "id": "https://openalex.org/subfields/1703",
+    "display_name": "Computational Theory and Mathematics"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/17",
+    "display_name": "Computer Science"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T11407",
+   "display_name": "Innovative Microfluidic and Catalytic Techniques Innovation",
+   "value": 0.007355,
+   "subfield": {
+    "id": "https://openalex.org/subfields/1507",
+    "display_name": "Fluid Flow and Transfer Processes"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/15",
+    "display_name": "Chemical Engineering"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T10709",
+   "display_name": "Social Robot Interaction and HRI",
+   "value": 0.0072601,
+   "subfield": {
+    "id": "https://openalex.org/subfields/3207",
+    "display_name": "Social Psychology"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/32",
+    "display_name": "Psychology"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/2",
+    "display_name": "Social Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T14389",
+   "display_name": "Innovation, Technology, and Society",
+   "value": 0.0072526,
+   "subfield": {
+    "id": "https://openalex.org/subfields/3312",
+    "display_name": "Sociology and Political Science"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/33",
+    "display_name": "Social Sciences"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/2",
+    "display_name": "Social Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T11842",
+   "display_name": "Ultrasound and Cavitation Phenomena",
+   "value": 0.0072005,
+   "subfield": {
+    "id": "https://openalex.org/subfields/3102",
+    "display_name": "Acoustics and Ultrasonics"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/31",
+    "display_name": "Physics and Astronomy"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T11190",
+   "display_name": "3D Printing in Biomedical Research",
+   "value": 0.0070492,
+   "subfield": {
+    "id": "https://openalex.org/subfields/2204",
+    "display_name": "Biomedical Engineering"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/22",
+    "display_name": "Engineering"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T11450",
+   "display_name": "Model-Driven Software Engineering Techniques",
+   "value": 0.0070274,
+   "subfield": {
+    "id": "https://openalex.org/subfields/1712",
+    "display_name": "Software"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/17",
+    "display_name": "Computer Science"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T11486",
+   "display_name": "Micro and Nano Robotics",
+   "value": 0.0068633,
+   "subfield": {
+    "id": "https://openalex.org/subfields/3104",
+    "display_name": "Condensed Matter Physics"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/31",
+    "display_name": "Physics and Astronomy"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T10119",
+   "display_name": "Sustainability and Climate Change Governance",
+   "value": 0.0066885,
+   "subfield": {
+    "id": "https://openalex.org/subfields/2306",
+    "display_name": "Global and Planetary Change"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/23",
+    "display_name": "Environmental Science"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T10369",
+   "display_name": "Advanced MEMS and NEMS Technologies",
+   "value": 0.0066367,
+   "subfield": {
+    "id": "https://openalex.org/subfields/2208",
+    "display_name": "Electrical and Electronic Engineering"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/22",
+    "display_name": "Engineering"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T11023",
+   "display_name": "Prosthetics and Rehabilitation Robotics",
+   "value": 0.0065611,
+   "subfield": {
+    "id": "https://openalex.org/subfields/2204",
+    "display_name": "Biomedical Engineering"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/22",
+    "display_name": "Engineering"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  },
+  {
+   "id": "https://openalex.org/T11799",
+   "display_name": "Adhesion, Friction, and Surface Interactions",
+   "value": 0.006542,
+   "subfield": {
+    "id": "https://openalex.org/subfields/2211",
+    "display_name": "Mechanics of Materials"
+   },
+   "field": {
+    "id": "https://openalex.org/fields/22",
+    "display_name": "Engineering"
+   },
+   "domain": {
+    "id": "https://openalex.org/domains/3",
+    "display_name": "Physical Sciences"
+   }
+  }
+ ],
+ "type_id": "https://openalex.org/institution-types/education"
+}

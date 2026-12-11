@@ -1,0 +1,1657 @@
+{
+ "orcid-identifier": {
+  "uri": "https://orcid.org/0000-0002-2110-9086",
+  "path": "0000-0002-2110-9086",
+  "host": "orcid.org"
+ },
+ "preferences": {
+  "locale": "en"
+ },
+ "history": {
+  "creation-method": "DIRECT",
+  "completion-date": null,
+  "submission-date": {
+   "value": 1454925128847
+  },
+  "last-modified-date": {
+   "value": 1796548079341
+  },
+  "claimed": true,
+  "source": null,
+  "deactivation-date": null,
+  "verified-email": true,
+  "verified-primary-email": true
+ },
+ "person": {
+  "last-modified-date": {
+   "value": 1764826008241
+  },
+  "name": {
+   "created-date": {
+    "value": 1460757799229
+   },
+   "last-modified-date": {
+    "value": 1460757799229
+   },
+   "given-names": {
+    "value": "Florian"
+   },
+   "family-name": {
+    "value": "Schuberth"
+   },
+   "credit-name": null,
+   "source": null,
+   "visibility": "public",
+   "path": "0000-0002-2110-9086"
+  },
+  "other-names": {
+   "last-modified-date": null,
+   "other-name": [],
+   "path": "/0000-0002-2110-9086/other-names"
+  },
+  "biography": null,
+  "researcher-urls": {
+   "last-modified-date": {
+    "value": 1764826008241
+   },
+   "researcher-url": [
+    {
+     "created-date": {
+      "value": 1521034962602
+     },
+     "last-modified-date": {
+      "value": 1656666300019
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-2110-9086",
+       "path": "0000-0002-2110-9086",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Florian Schuberth"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "url-name": "My website",
+     "url": {
+      "value": "http://www.florianschuberth.com"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-2110-9086/researcher-urls/1386998",
+     "put-code": 1386998,
+     "display-index": 3
+    },
+    {
+     "created-date": {
+      "value": 1656666300010
+     },
+     "last-modified-date": {
+      "value": 1656666300010
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-2110-9086",
+       "path": "0000-0002-2110-9086",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Florian Schuberth"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "url-name": "Confirmatory composite analysis",
+     "url": {
+      "value": "https://confirmatorycompositeanalysis.com/"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-2110-9086/researcher-urls/3221706",
+     "put-code": 3221706,
+     "display-index": 1
+    },
+    {
+     "created-date": {
+      "value": 1764826008241
+     },
+     "last-modified-date": {
+      "value": 1764826008241
+     },
+     "source": {
+      "source-orcid": null,
+      "source-client-id": {
+       "uri": "https://orcid.org/client/APP-LEDXGIRXOYGHYMVE",
+       "path": "APP-LEDXGIRXOYGHYMVE",
+       "host": "orcid.org"
+      },
+      "source-name": {
+       "value": "University of Twente Research Information (Pure Portal)"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "url-name": "University of Twente profile page",
+     "url": {
+      "value": "https://research.utwente.nl/en/persons/ffd495e2-f84b-4331-bce9-1c1de6c853f2"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-2110-9086/researcher-urls/5884367",
+     "put-code": 5884367,
+     "display-index": 1
+    }
+   ],
+   "path": "/0000-0002-2110-9086/researcher-urls"
+  },
+  "emails": {
+   "last-modified-date": null,
+   "email": [],
+   "path": "/0000-0002-2110-9086/email"
+  },
+  "addresses": {
+   "last-modified-date": {
+    "value": 1521034941979
+   },
+   "address": [
+    {
+     "created-date": {
+      "value": 1485331327785
+     },
+     "last-modified-date": {
+      "value": 1521034941979
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-2110-9086",
+       "path": "0000-0002-2110-9086",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Florian Schuberth"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "country": {
+      "value": "NL"
+     },
+     "visibility": "public",
+     "path": "/0000-0002-2110-9086/address/617906",
+     "put-code": 617906,
+     "display-index": 1
+    }
+   ],
+   "path": "/0000-0002-2110-9086/address"
+  },
+  "keywords": {
+   "last-modified-date": {
+    "value": 1642600942682
+   },
+   "keyword": [
+    {
+     "created-date": {
+      "value": 1642600942682
+     },
+     "last-modified-date": {
+      "value": 1642600942682
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-2110-9086",
+       "path": "0000-0002-2110-9086",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Florian Schuberth"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "content": "Confirmatory composite analysis",
+     "visibility": "public",
+     "path": "/0000-0002-2110-9086/keywords/2238445",
+     "put-code": 2238445,
+     "display-index": 4
+    },
+    {
+     "created-date": {
+      "value": 1642600942680
+     },
+     "last-modified-date": {
+      "value": 1642600942680
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-2110-9086",
+       "path": "0000-0002-2110-9086",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Florian Schuberth"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "content": "Structural equation modeling",
+     "visibility": "public",
+     "path": "/0000-0002-2110-9086/keywords/2238444",
+     "put-code": 2238444,
+     "display-index": 3
+    },
+    {
+     "created-date": {
+      "value": 1642600942678
+     },
+     "last-modified-date": {
+      "value": 1642600942678
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-2110-9086",
+       "path": "0000-0002-2110-9086",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Florian Schuberth"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "content": "Partial Least Squares Path Modeling",
+     "visibility": "public",
+     "path": "/0000-0002-2110-9086/keywords/2238443",
+     "put-code": 2238443,
+     "display-index": 2
+    },
+    {
+     "created-date": {
+      "value": 1642600942675
+     },
+     "last-modified-date": {
+      "value": 1642600942675
+     },
+     "source": {
+      "source-orcid": {
+       "uri": "https://orcid.org/0000-0002-2110-9086",
+       "path": "0000-0002-2110-9086",
+       "host": "orcid.org"
+      },
+      "source-client-id": null,
+      "source-name": {
+       "value": "Florian Schuberth"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "content": "Emergent Variable",
+     "visibility": "public",
+     "path": "/0000-0002-2110-9086/keywords/2238442",
+     "put-code": 2238442,
+     "display-index": 1
+    }
+   ],
+   "path": "/0000-0002-2110-9086/keywords"
+  },
+  "external-identifiers": {
+   "last-modified-date": {
+    "value": 1630466638962
+   },
+   "external-identifier": [
+    {
+     "created-date": {
+      "value": 1485267382089
+     },
+     "last-modified-date": {
+      "value": 1485267382089
+     },
+     "source": {
+      "source-orcid": null,
+      "source-client-id": {
+       "uri": "https://orcid.org/client/0000-0003-1377-5676",
+       "path": "0000-0003-1377-5676",
+       "host": "orcid.org"
+      },
+      "source-name": {
+       "value": "ResearcherID"
+      },
+      "assertion-origin-orcid": {
+       "uri": "https://orcid.org/0000-0002-2110-9086",
+       "path": "0000-0002-2110-9086",
+       "host": "orcid.org"
+      },
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": {
+       "value": "Florian Schuberth"
+      }
+     },
+     "external-id-type": "ResearcherID",
+     "external-id-value": "B-4606-2017",
+     "external-id-url": {
+      "value": "http://www.researcherid.com/rid/B-4606-2017"
+     },
+     "external-id-relationship": "self",
+     "visibility": "public",
+     "path": "/0000-0002-2110-9086/external-identifiers/632884",
+     "put-code": 632884,
+     "display-index": 0
+    },
+    {
+     "created-date": {
+      "value": 1532516509680
+     },
+     "last-modified-date": {
+      "value": 1532516509681
+     },
+     "source": {
+      "source-orcid": null,
+      "source-client-id": {
+       "uri": "https://orcid.org/client/APP-4DPEW6SVSNQHKC8G",
+       "path": "APP-4DPEW6SVSNQHKC8G",
+       "host": "orcid.org"
+      },
+      "source-name": {
+       "value": "Loop"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "external-id-type": "Loop profile",
+     "external-id-value": "576562",
+     "external-id-url": {
+      "value": "http://loop.frontiersin.org/people/576562/overview?referrer=orcid_profile"
+     },
+     "external-id-relationship": "self",
+     "visibility": "public",
+     "path": "/0000-0002-2110-9086/external-identifiers/1093022",
+     "put-code": 1093022,
+     "display-index": 0
+    },
+    {
+     "created-date": {
+      "value": 1551951406290
+     },
+     "last-modified-date": {
+      "value": 1551951406290
+     },
+     "source": {
+      "source-orcid": null,
+      "source-client-id": {
+       "uri": "https://orcid.org/client/0000-0002-5982-8983",
+       "path": "0000-0002-5982-8983",
+       "host": "orcid.org"
+      },
+      "source-name": {
+       "value": "Scopus - Elsevier"
+      },
+      "assertion-origin-orcid": {
+       "uri": "https://orcid.org/0000-0002-2110-9086",
+       "path": "0000-0002-2110-9086",
+       "host": "orcid.org"
+      },
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": {
+       "value": "Florian Schuberth"
+      }
+     },
+     "external-id-type": "Scopus Author ID",
+     "external-id-value": "57190884819",
+     "external-id-url": {
+      "value": "http://www.scopus.com/inward/authorDetails.url?authorID=57190884819&partnerID=MN8TOARS"
+     },
+     "external-id-relationship": "self",
+     "visibility": "public",
+     "path": "/0000-0002-2110-9086/external-identifiers/1330290",
+     "put-code": 1330290,
+     "display-index": 0
+    },
+    {
+     "created-date": {
+      "value": 1630466638962
+     },
+     "last-modified-date": {
+      "value": 1630466638962
+     },
+     "source": {
+      "source-orcid": null,
+      "source-client-id": {
+       "uri": "https://orcid.org/client/APP-LEDXGIRXOYGHYMVE",
+       "path": "APP-LEDXGIRXOYGHYMVE",
+       "host": "orcid.org"
+      },
+      "source-name": {
+       "value": "University of Twente Research Information (Pure Portal)"
+      },
+      "assertion-origin-orcid": null,
+      "assertion-origin-client-id": null,
+      "assertion-origin-name": null
+     },
+     "external-id-type": "Scopus Author ID",
+     "external-id-value": "57190884819",
+     "external-id-url": {
+      "value": "http://www.scopus.com/authid/detail.url?authorId=57190884819"
+     },
+     "external-id-relationship": "self",
+     "visibility": "public",
+     "path": "/0000-0002-2110-9086/external-identifiers/2175336",
+     "put-code": 2175336,
+     "display-index": 0
+    }
+   ],
+   "path": "/0000-0002-2110-9086/external-identifiers"
+  },
+  "path": "/0000-0002-2110-9086/person"
+ },
+ "activities-summary": {
+  "last-modified-date": {
+   "value": 1796548080668
+  },
+  "distinctions": null,
+  "educations": {
+   "last-modified-date": null,
+   "affiliation-group": [],
+   "path": "/0000-0002-2110-9086/educations"
+  },
+  "employments": {
+   "last-modified-date": {
+    "value": 1730712458239
+   },
+   "affiliation-group": [
+    {
+     "last-modified-date": {
+      "value": 1701408655616
+     },
+     "external-ids": {
+      "external-id": []
+     },
+     "summaries": [
+      {
+       "employment-summary": {
+        "created-date": {
+         "value": 1630466639458
+        },
+        "last-modified-date": {
+         "value": 1701408655616
+        },
+        "source": {
+         "source-orcid": null,
+         "source-client-id": {
+          "uri": "https://orcid.org/client/APP-LEDXGIRXOYGHYMVE",
+          "path": "APP-LEDXGIRXOYGHYMVE",
+          "host": "orcid.org"
+         },
+         "source-name": {
+          "value": "University of Twente Research Information (Pure Portal)"
+         },
+         "assertion-origin-orcid": null,
+         "assertion-origin-client-id": null,
+         "assertion-origin-name": null
+        },
+        "put-code": 15685257,
+        "department-name": null,
+        "role-title": null,
+        "start-date": null,
+        "end-date": null,
+        "organization": {
+         "name": "University of Twente",
+         "address": {
+          "city": "Enschede",
+          "region": null,
+          "country": "NL"
+         },
+         "disambiguated-organization": {
+          "disambiguated-organization-identifier": "https://ror.org/006hf6230",
+          "disambiguation-source": "ROR"
+         }
+        },
+        "url": null,
+        "external-ids": null,
+        "display-index": "0",
+        "visibility": "public",
+        "path": "/0000-0002-2110-9086/employment/15685257"
+       }
+      }
+     ]
+    },
+    {
+     "last-modified-date": {
+      "value": 1730712458239
+     },
+     "external-ids": {
+      "external-id": []
+     },
+     "summaries": [
+      {
+       "employment-summary": {
+        "created-date": {
+         "value": 1730712430959
+        },
+        "last-modified-date": {
+         "value": 1730712458239
+        },
+        "source": {
+         "source-orcid": {
+          "uri": "https://orcid.org/0000-0002-2110-9086",
+          "path": "0000-0002-2110-9086",
+          "host": "orcid.org"
+         },
+         "source-client-id": null,
+         "source-name": {
+          "value": "Florian Schuberth"
+         },
+         "assertion-origin-orcid": null,
+         "assertion-origin-client-id": null,
+         "assertion-origin-name": null
+        },
+        "put-code": 26189004,
+        "department-name": "Department of Design, Production and Management",
+        "role-title": "Associate Professor",
+        "start-date": {
+         "year": {
+          "value": "2024"
+         },
+         "month": {
+          "value": "11"
+         },
+         "day": null
+        },
+        "end-date": null,
+        "organization": {
+         "name": "University of Twente",
+         "address": {
+          "city": "Enschede",
+          "region": null,
+          "country": "NL"
+         },
+         "disambiguated-organization": {
+          "disambiguated-organization-identifier": "https://ror.org/006hf6230",
+          "disambiguation-source": "ROR"
+         }
+        },
+        "url": null,
+        "external-ids": null,
+        "display-index": "0",
+        "visibility": "public",
+        "path": "/0000-0002-2110-9086/employment/26189004"
+       }
+      }
+     ]
+    },
+    {
+     "last-modified-date": {
+      "value": 1730712386278
+     },
+     "external-ids": {
+      "external-id": []
+     },
+     "summaries": [
+      {
+       "employment-summary": {
+        "created-date": {
+         "value": 1510008540271
+        },
+        "last-modified-date": {
+         "value": 1730712386278
+        },
+        "source": {
+         "source-orcid": {
+          "uri": "https://orcid.org/0000-0002-2110-9086",
+          "path": "0000-0002-2110-9086",
+          "host": "orcid.org"
+         },
+         "source-client-id": null,
+         "source-name": {
+          "value": "Florian Schuberth"
+         },
+         "assertion-origin-orcid": null,
+         "assertion-origin-client-id": null,
+         "assertion-origin-name": null
+        },
+        "put-code": 4874815,
+        "department-name": "Department of Design, Production and Management",
+        "role-title": "Assistant Professor",
+        "start-date": {
+         "year": {
+          "value": "2017"
+         },
+         "month": {
+          "value": "11"
+         },
+         "day": {
+          "value": "01"
+         }
+        },
+        "end-date": {
+         "year": {
+          "value": "2024"
+         },
+         "month": {
+          "value": "10"
+         },
+         "day": null
+        },
+        "organization": {
+         "name": "University of Twente",
+         "address": {
+          "city": "Enschede",
+          "region": null,
+          "country": "NL"
+         },
+         "disambiguated-organization": null
+        },
+        "url": null,
+        "external-ids": null,
+        "display-index": "0",
+        "visibility": "public",
+        "path": "/0000-0002-2110-9086/employment/4874815"
+       }
+      }
+     ]
+    },
+    {
+     "last-modified-date": {
+      "value": 1712093916021
+     },
+     "external-ids": {
+      "external-id": []
+     },
+     "summaries": [
+      {
+       "employment-summary": {
+        "created-date": {
+         "value": 1597657966675
+        },
+        "last-modified-date": {
+         "value": 1712093916021
+        },
+        "source": {
+         "source-orcid": {
+          "uri": "https://orcid.org/0000-0002-2110-9086",
+          "path": "0000-0002-2110-9086",
+          "host": "orcid.org"
+         },
+         "source-client-id": null,
+         "source-name": {
+          "value": "Florian Schuberth"
+         },
+         "assertion-origin-orcid": null,
+         "assertion-origin-client-id": null,
+         "assertion-origin-name": null
+        },
+        "put-code": 12437781,
+        "department-name": null,
+        "role-title": "Instructor",
+        "start-date": {
+         "year": {
+          "value": "2019"
+         },
+         "month": {
+          "value": "12"
+         },
+         "day": null
+        },
+        "end-date": {
+         "year": {
+          "value": "2023"
+         },
+         "month": null,
+         "day": null
+        },
+        "organization": {
+         "name": "PLS School",
+         "address": {
+          "city": "Kleve",
+          "region": null,
+          "country": "DE"
+         },
+         "disambiguated-organization": null
+        },
+        "url": {
+         "value": "https://www.plsschool.com/"
+        },
+        "external-ids": null,
+        "display-index": "1",
+        "visibility": "public",
+        "path": "/0000-0002-2110-9086/employment/12437781"
+       }
+      }
+     ]
+    },
+    {
+     "last-modified-date": {
+      "value": 1510008491524
+     },
+     "external-ids": {
+      "external-id": []
+     },
+     "summaries": [
+      {
+       "employment-summary": {
+        "created-date": {
+         "value": 1485331545120
+        },
+        "last-modified-date": {
+         "value": 1510008491524
+        },
+        "source": {
+         "source-orcid": {
+          "uri": "https://orcid.org/0000-0002-2110-9086",
+          "path": "0000-0002-2110-9086",
+          "host": "orcid.org"
+         },
+         "source-client-id": null,
+         "source-name": {
+          "value": "Florian Schuberth"
+         },
+         "assertion-origin-orcid": null,
+         "assertion-origin-client-id": null,
+         "assertion-origin-name": null
+        },
+        "put-code": 3043054,
+        "department-name": null,
+        "role-title": "Doctoral Student",
+        "start-date": {
+         "year": {
+          "value": "2012"
+         },
+         "month": {
+          "value": "09"
+         },
+         "day": null
+        },
+        "end-date": {
+         "year": {
+          "value": "2017"
+         },
+         "month": {
+          "value": "10"
+         },
+         "day": {
+          "value": "31"
+         }
+        },
+        "organization": {
+         "name": "Julius-Maximilians-Universität Würzburg",
+         "address": {
+          "city": "Wurzburg",
+          "region": "Bayern",
+          "country": "DE"
+         },
+         "disambiguated-organization": {
+          "disambiguated-organization-identifier": "9190",
+          "disambiguation-source": "RINGGOLD"
+         }
+        },
+        "url": null,
+        "external-ids": null,
+        "display-index": "0",
+        "visibility": "public",
+        "path": "/0000-0002-2110-9086/employment/3043054"
+       }
+      }
+     ]
+    }
+   ],
+   "path": "/0000-0002-2110-9086/employments"
+  },
+  "fundings": null,
+  "invited-positions": null,
+  "memberships": null,
+  "peer-reviews": null,
+  "qualifications": null,
+  "research-resources": null,
+  "services": null,
+  "works": {
+   "last-modified-date": {
+    "value": 1796548080668
+   },
+   "group": [
+    {
+     "last-modified-date": {
+      "value": 1796548080664
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "eid",
+        "external-id-value": "2-s2.0-105029225307",
+        "external-id-normalized": {
+         "value": "2-s2.0-105029225307",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": null,
+        "external-id-relationship": "self"
+       },
+       {
+        "external-id-type": "source-work-id",
+        "external-id-value": "83c1691c-a1a7-4fd4-b29d-816f6fe9290c",
+        "external-id-normalized": {
+         "value": "83c1691c-a1a7-4fd4-b29d-816f6fe9290c",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": null,
+        "external-id-relationship": "self"
+       },
+       {
+        "external-id-type": "wosuid",
+        "external-id-value": "WOS:001684323200001",
+        "external-id-normalized": {
+         "value": "wos:001684323200001",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "https://www.webofscience.com/api/gateway?GWVersion=2&SrcApp=Publons&SrcAuth=Publons_CEL&KeyUT=WOS:001684323200001&DestLinkType=FullRecord&DestApp=WOS_CPL"
+        },
+        "external-id-relationship": "self"
+       },
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.1016/j.csda.2026.108348",
+        "external-id-normalized": {
+         "value": "10.1016/j.csda.2026.108348",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "https://doi.org/10.1016/j.csda.2026.108348"
+        },
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "work-summary": [
+      {
+       "put-code": 204051246,
+       "created-date": {
+        "value": 1769713485384
+       },
+       "last-modified-date": {
+        "value": 1770221908845
+       },
+       "source": {
+        "source-orcid": null,
+        "source-client-id": {
+         "uri": "https://orcid.org/client/0000-0001-9884-1913",
+         "path": "0000-0001-9884-1913",
+         "host": "orcid.org"
+        },
+        "source-name": {
+         "value": "Crossref"
+        },
+        "assertion-origin-orcid": null,
+        "assertion-origin-client-id": null,
+        "assertion-origin-name": null
+       },
+       "title": {
+        "title": {
+         "value": "Automated specification search for composite-based structural equation modeling: A genetic approach"
+        },
+        "subtitle": null,
+        "translated-title": null
+       },
+       "external-ids": {
+        "external-id": [
+         {
+          "external-id-type": "doi",
+          "external-id-value": "10.1016/j.csda.2026.108348",
+          "external-id-normalized": {
+           "value": "10.1016/j.csda.2026.108348",
+           "transient": true
+          },
+          "external-id-normalized-error": null,
+          "external-id-url": {
+           "value": "https://doi.org/10.1016/j.csda.2026.108348"
+          },
+          "external-id-relationship": "self"
+         }
+        ]
+       },
+       "url": {
+        "value": "https://doi.org/10.1016/j.csda.2026.108348"
+       },
+       "type": "journal-article",
+       "publication-date": {
+        "year": {
+         "value": "2026"
+        },
+        "month": {
+         "value": "07"
+        },
+        "day": null
+       },
+       "journal-title": {
+        "value": "Computational Statistics & Data Analysis"
+       },
+       "visibility": "public",
+       "path": "/0000-0002-2110-9086/work/204051246",
+       "display-index": "1"
+      },
+      {
+       "put-code": 204223666,
+       "created-date": {
+        "value": 1769836712552
+       },
+       "last-modified-date": {
+        "value": 1782877657772
+       },
+       "source": {
+        "source-orcid": null,
+        "source-client-id": {
+         "uri": "https://orcid.org/client/APP-LEDXGIRXOYGHYMVE",
+         "path": "APP-LEDXGIRXOYGHYMVE",
+         "host": "orcid.org"
+        },
+        "source-name": {
+         "value": "University of Twente Research Information (Pure Portal)"
+        },
+        "assertion-origin-orcid": null,
+        "assertion-origin-client-id": null,
+        "assertion-origin-name": null
+       },
+       "title": {
+        "title": {
+         "value": "Automated specification search for composite-based structural equation modeling"
+        },
+        "subtitle": {
+         "value": "A genetic approach"
+        },
+        "translated-title": null
+       },
+       "external-ids": {
+        "external-id": [
+         {
+          "external-id-type": "source-work-id",
+          "external-id-value": "83c1691c-a1a7-4fd4-b29d-816f6fe9290c",
+          "external-id-normalized": {
+           "value": "83c1691c-a1a7-4fd4-b29d-816f6fe9290c",
+           "transient": true
+          },
+          "external-id-normalized-error": null,
+          "external-id-url": null,
+          "external-id-relationship": "self"
+         },
+         {
+          "external-id-type": "eid",
+          "external-id-value": "2-s2.0-105029225307",
+          "external-id-normalized": {
+           "value": "2-s2.0-105029225307",
+           "transient": true
+          },
+          "external-id-normalized-error": null,
+          "external-id-url": null,
+          "external-id-relationship": "self"
+         },
+         {
+          "external-id-type": "doi",
+          "external-id-value": "10.1016/j.csda.2026.108348",
+          "external-id-normalized": {
+           "value": "10.1016/j.csda.2026.108348",
+           "transient": true
+          },
+          "external-id-normalized-error": null,
+          "external-id-url": null,
+          "external-id-relationship": "self"
+         }
+        ]
+       },
+       "url": {
+        "value": "https://research.utwente.nl/en/publications/83c1691c-a1a7-4fd4-b29d-816f6fe9290c"
+       },
+       "type": "journal-article",
+       "publication-date": {
+        "year": {
+         "value": "2026"
+        },
+        "month": {
+         "value": "07"
+        },
+        "day": null
+       },
+       "journal-title": {
+        "value": "Computational statistics & data analysis"
+       },
+       "visibility": "public",
+       "path": "/0000-0002-2110-9086/work/204223666",
+       "display-index": "1"
+      },
+      {
+       "put-code": 235738181,
+       "created-date": {
+        "value": 1796548080515
+       },
+       "last-modified-date": {
+        "value": 1796548080515
+       },
+       "source": {
+        "source-orcid": null,
+        "source-client-id": {
+         "uri": "https://orcid.org/client/APP-PIPD3W8Z8DY9GESR",
+         "path": "APP-PIPD3W8Z8DY9GESR",
+         "host": "orcid.org"
+        },
+        "source-name": {
+         "value": "Web of Science Researcher Profiles"
+        },
+        "assertion-origin-orcid": null,
+        "assertion-origin-client-id": null,
+        "assertion-origin-name": null
+       },
+       "title": {
+        "title": {
+         "value": "Automated specification search for composite-based structural equation modeling: A genetic approach"
+        },
+        "subtitle": null,
+        "translated-title": null
+       },
+       "external-ids": {
+        "external-id": [
+         {
+          "external-id-type": "doi",
+          "external-id-value": "10.1016/J.CSDA.2026.108348",
+          "external-id-normalized": {
+           "value": "10.1016/j.csda.2026.108348",
+           "transient": true
+          },
+          "external-id-normalized-error": null,
+          "external-id-url": {
+           "value": "https://doi.org/10.1016/J.CSDA.2026.108348"
+          },
+          "external-id-relationship": "self"
+         },
+         {
+          "external-id-type": "wosuid",
+          "external-id-value": "WOS:001684323200001",
+          "external-id-normalized": {
+           "value": "wos:001684323200001",
+           "transient": true
+          },
+          "external-id-normalized-error": null,
+          "external-id-url": {
+           "value": "https://www.webofscience.com/api/gateway?GWVersion=2&SrcApp=Publons&SrcAuth=Publons_CEL&KeyUT=WOS:001684323200001&DestLinkType=FullRecord&DestApp=WOS_CPL"
+          },
+          "external-id-relationship": "self"
+         }
+        ]
+       },
+       "url": {
+        "value": "https://publons.com/wos-op/publon/81883290/"
+       },
+       "type": "journal-article",
+       "publication-date": {
+        "year": {
+         "value": "2026"
+        },
+        "month": null,
+        "day": null
+       },
+       "journal-title": {
+        "value": "Computational Statistics & Data Analysis"
+       },
+       "visibility": "public",
+       "path": "/0000-0002-2110-9086/work/235738181",
+       "display-index": "1"
+      },
+      {
+       "put-code": 235738227,
+       "created-date": {
+        "value": 1796548080664
+       },
+       "last-modified-date": {
+        "value": 1796548080664
+       },
+       "source": {
+        "source-orcid": null,
+        "source-client-id": {
+         "uri": "https://orcid.org/client/APP-PIPD3W8Z8DY9GESR",
+         "path": "APP-PIPD3W8Z8DY9GESR",
+         "host": "orcid.org"
+        },
+        "source-name": {
+         "value": "Web of Science Researcher Profiles"
+        },
+        "assertion-origin-orcid": null,
+        "assertion-origin-client-id": null,
+        "assertion-origin-name": null
+       },
+       "title": {
+        "title": {
+         "value": "Automated specification search for composite-based structural equation modeling: A genetic approach"
+        },
+        "subtitle": null,
+        "translated-title": null
+       },
+       "external-ids": {
+        "external-id": [
+         {
+          "external-id-type": "doi",
+          "external-id-value": "10.1016/J.CSDA.2026.108348",
+          "external-id-normalized": {
+           "value": "10.1016/j.csda.2026.108348",
+           "transient": true
+          },
+          "external-id-normalized-error": null,
+          "external-id-url": {
+           "value": "https://doi.org/10.1016/J.CSDA.2026.108348"
+          },
+          "external-id-relationship": "self"
+         },
+         {
+          "external-id-type": "wosuid",
+          "external-id-value": "WOS:001684323200001",
+          "external-id-normalized": {
+           "value": "wos:001684323200001",
+           "transient": true
+          },
+          "external-id-normalized-error": null,
+          "external-id-url": {
+           "value": "https://www.webofscience.com/api/gateway?GWVersion=2&SrcApp=Publons&SrcAuth=Publons_CEL&KeyUT=WOS:001684323200001&DestLinkType=FullRecord&DestApp=WOS_CPL"
+          },
+          "external-id-relationship": "self"
+         }
+        ]
+       },
+       "url": {
+        "value": "https://publons.com/wos-op/publon/81883290/"
+       },
+       "type": "journal-article",
+       "publication-date": {
+        "year": {
+         "value": "2026"
+        },
+        "month": null,
+        "day": null
+       },
+       "journal-title": {
+        "value": "Computational Statistics & Data Analysis"
+       },
+       "visibility": "public",
+       "path": "/0000-0002-2110-9086/work/235738227",
+       "display-index": "1"
+      }
+     ]
+    },
+    {
+     "last-modified-date": {
+      "value": 1776829830278
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "source-work-id",
+        "external-id-value": "083e0ca1-81aa-4022-a8e8-cdde96484cf4",
+        "external-id-normalized": {
+         "value": "083e0ca1-81aa-4022-a8e8-cdde96484cf4",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": null,
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "work-summary": [
+      {
+       "put-code": 212502749,
+       "created-date": {
+        "value": 1776829830278
+       },
+       "last-modified-date": {
+        "value": 1776829830278
+       },
+       "source": {
+        "source-orcid": null,
+        "source-client-id": {
+         "uri": "https://orcid.org/client/APP-LEDXGIRXOYGHYMVE",
+         "path": "APP-LEDXGIRXOYGHYMVE",
+         "host": "orcid.org"
+        },
+        "source-name": {
+         "value": "University of Twente Research Information (Pure Portal)"
+        },
+        "assertion-origin-orcid": null,
+        "assertion-origin-client-id": null,
+        "assertion-origin-name": null
+       },
+       "title": {
+        "title": {
+         "value": "Evaluating Goodness-of-Fit Indices for Composite Models"
+        },
+        "subtitle": {
+         "value": "The Case of Differences"
+        },
+        "translated-title": null
+       },
+       "external-ids": {
+        "external-id": [
+         {
+          "external-id-type": "source-work-id",
+          "external-id-value": "083e0ca1-81aa-4022-a8e8-cdde96484cf4",
+          "external-id-normalized": {
+           "value": "083e0ca1-81aa-4022-a8e8-cdde96484cf4",
+           "transient": true
+          },
+          "external-id-normalized-error": null,
+          "external-id-url": null,
+          "external-id-relationship": "self"
+         }
+        ]
+       },
+       "url": {
+        "value": "https://research.utwente.nl/en/publications/083e0ca1-81aa-4022-a8e8-cdde96484cf4"
+       },
+       "type": "conference-output",
+       "publication-date": {
+        "year": {
+         "value": "2026"
+        },
+        "month": {
+         "value": "04"
+        },
+        "day": {
+         "value": "16"
+        }
+       },
+       "journal-title": {
+        "value": "Meeting of the Working Group Structural Equation Modeling, SEM WG 2026, Warsaw, Poland, 15/04/26"
+       },
+       "visibility": "public",
+       "path": "/0000-0002-2110-9086/work/212502749",
+       "display-index": "1"
+      }
+     ]
+    },
+    {
+     "last-modified-date": {
+      "value": 1796548080665
+     },
+     "external-ids": {
+      "external-id": [
+       {
+        "external-id-type": "source-work-id",
+        "external-id-value": "fc2d2a93-e5ea-497a-b96d-e54c7f521093",
+        "external-id-normalized": {
+         "value": "fc2d2a93-e5ea-497a-b96d-e54c7f521093",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": null,
+        "external-id-relationship": "self"
+       },
+       {
+        "external-id-type": "wosuid",
+        "external-id-value": "WOS:001733276900001",
+        "external-id-normalized": {
+         "value": "wos:001733276900001",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "https://www.webofscience.com/api/gateway?GWVersion=2&SrcApp=Publons&SrcAuth=Publons_CEL&KeyUT=WOS:001733276900001&DestLinkType=FullRecord&DestApp=WOS_CPL"
+        },
+        "external-id-relationship": "self"
+       },
+       {
+        "external-id-type": "doi",
+        "external-id-value": "10.3758/s13428-025-02930-w",
+        "external-id-normalized": {
+         "value": "10.3758/s13428-025-02930-w",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": {
+         "value": "https://doi.org/10.3758/s13428-025-02930-w"
+        },
+        "external-id-relationship": "self"
+       },
+       {
+        "external-id-type": "eid",
+        "external-id-value": "2-s2.0-105035036167",
+        "external-id-normalized": {
+         "value": "2-s2.0-105035036167",
+         "transient": true
+        },
+        "external-id-normalized-error": null,
+        "external-id-url": null,
+        "external-id-relationship": "self"
+       }
+      ]
+     },
+     "work-summary": [
+      {
+       "put-code": 210854434,
+       "created-date": {
+        "value": 1775502358649
+       },
+       "last-modified-date": {
+        "value": 1775502358649
+       },
+       "source": {
+        "source-orcid": null,
+        "source-client-id": {
+         "uri": "https://orcid.org/client/0000-0001-9884-1913",
+         "path": "0000-0001-9884-1913",
+         "host": "orcid.org"
+        },
+        "source-name": {
+         "value": "Crossref"
+        },
+        "assertion-origin-orcid": null,
+        "assertion-origin-client-id": null,
+        "assertion-origin-name": null
+       },
+       "title": {
+        "title": {
+         "value": "Moderated mediation with composites: The composite moderated structural equations approach"
+        },
+        "subtitle": null,
+        "translated-title": null
+       },
+       "external-ids": {
+        "external-id": [
+         {
+          "external-id-type": "doi",
+          "external-id-value": "10.3758/s13428-025-02930-w",
+          "external-id-normalized": {
+           "value": "10.3758/s13428-025-02930-w",
+           "transient": true
+          },
+          "external-id-normalized-error": null,
+          "external-id-url": {
+           "value": "https://doi.org/10.3758/s13428-025-02930-w"
+          },
+          "external-id-relationship": "self"
+         }
+        ]
+       },
+       "url": {
+        "value": "https://doi.org/10.3758/s13428-025-02930-w"
+       },
+       "type": "journal-article",
+       "publication-date": {
+        "year": {
+         "value": "2026"
+        },
+        "month": {
+         "value": "04"
+        },
+        "day": {
+         "value": "06"
+        }
+       },
+       "journal-title": {
+        "value": "Behavior Research Methods"
+       },
+       "visibility": "public",
+       "path": "/0000-0002-2110-9086/work/210854434",
+       "display-index": "1"
+      },
+      {
+       "put-code": 211014530,
+       "created-date": {
+        "value": 1775620293131
+       },
+       "last-modified-date": {
+        "value": 1786609782017
+       },
+       "source": {
+        "source-orcid": null,
+        "source-client-id": {
+         "uri": "https://orcid.org/client/APP-LEDXGIRXOYGHYMVE",
+         "path": "APP-LEDXGIRXOYGHYMVE",
+         "host": "orcid.org"
+        },
+        "source-name": {
+         "value": "University of Twente Research Information (Pure Portal)"
+        },
+        "assertion-origin-orcid": null,
+        "assertion-origin-client-id": null,
+        "assertion-origin-name": null
+       },
+       "title": {
+        "title": {
+         "value": "Moderated Mediation with Composites"
+        },
+        "subtitle": {
+         "value": "The Composite Moderated Structural Equations Approach"
+        },
+        "translated-title": null
+       },
+       "external-ids": {
+        "external-id": [
+         {
+          "external-id-type": "source-work-id",
+          "external-id-value": "fc2d2a93-e5ea-497a-b96d-e54c7f521093",
+          "external-id-normalized": {
+           "value": "fc2d2a93-e5ea-497a-b96d-e54c7f521093",
+           "transient": true
+          },
+          "external-id-normalized-error": null,
+          "external-id-url": null,
+          "external-id-relationship": "self"
+         },
+         {
+          "external-id-type": "eid",
+          "external-id-value": "2-s2.0-105035036167",
+          "external-id-normalized": {
+           "value": "2-s2.0-105035036167",
+           "transient": true
+          },
+          "external-id-normalized-error": null,
+          "external-id-url": null,
+          "external-id-relationship": "self"
+         },
+         {
+          "external-id-type": "doi",
+          "external-id-value": "10.3758/s13428-025-02930-w",
+          "external-id-normalized": {
+           "value": "10.3758/s13428-025-02930-w",
+           "transient": true
+          },
+          "external-id-normalized-error": null,
+          "external-id-url": null,
+          "external-id-relationship": "self"
+         }
+        ]
+       },
+       "url": {
+        "value": "https://research.utwente.nl/en/publications/fc2d2a93-e5ea-497a-b96d-e54c7f521093"
+       },
+       "type": "journal-article",
+       "publication-date": {
+        "year": {
+         "value": "2026"
+        },
+        "month": {
+         "value": "04"
+        },
+        "day": {
+         "value": "06"
+        }
+       },
+       "journal-title": {
+        "value": "Behavior research methods"
+       },
+       "visibility": "public",
+       "path": "/0000-0002-2110-9086/work/211014530",
+       "display-index": "1"
+      },
+      {
+       "put-code": 235738182,
+       "created-date": {
+        "value": 1796548080540
+       },
+       "last-modified-date": {
+        "value": 1796548080540
+       },
+       "source": {
+        "source-orcid": null,
+        "source-client-id": {
+         "uri": "https://orcid.org/client/APP-PIPD3W8Z8DY9GESR",
+         "path": "APP-PIPD3W8Z8DY9GESR",
+         "host": "orcid.org"
+        },
+        "source-name": {
+         "value": "Web of Science Researcher Profiles"
+        },
+        "assertion-origin-orcid": null,
+        "assertion-origin-client-id": null,
+        "assertion-origin-name": null
+       },
+       "title": {
+        "title": {
+         "value": "Moderated mediation with composites: The composite moderated structural equations approach"
+        },
+        "subtitle": null,
+        "translated-title": null
+       },
+       "external-ids": {
+        "external-id": [
+         {
+          "external-id-type": "doi",
+          "external-id-value": "10.3758/S13428-025-02930-W",
+          "external-id-normalized": {
+           "value": "10.3758/s13428-025-02930-w",
+           "transient": true
+          },
+          "external-id-normalized-error": null,
+          "external-id-url": {
+           "value": "https://doi.org/10.3758/S13428-025-02930-W"
+          },
+          "external-id-relationship": "self"
+         },
+         {
+          "external-id-type": "wosuid",
+          "external-id-value": "WOS:001733276900001",
+          "external-id-normalized": {
+           "value": "wos:001733276900001",
+           "transient": true
+          },
+          "external-id-normalized-error": null,
+          "external-id-url": {
+           "value": "https://www.webofscience.com/api/gateway?GWVersion=2&SrcApp=Publons&SrcAuth=Publons_CEL&KeyUT=WOS:001733276900001&DestLinkType=FullRecord&DestApp=WOS_CPL"
+          },
+          "external-id-relationship": "self"
+         }
+        ]
+       },
+       "url": {
+        "value": "https://publons.com/wos-op/publon/83049024/"
+       },
+       "type": "journal-article",
+       "publication-date": {
+        "year": {
+         "value": "2026"
+        },
+        "month": null,
+        "day": null
+       },
+       "journal-title": {
+        "value": "Behavior Research Methods"
+       },
+       "visibility": "public",
+       "path": "/0000-0002-2110-9086/work/235738182",
+       "display-index": "1"
+      },
+      {
+       "put-code": 235738228,
+       "created-date": {
+        "value": 1796548080665
+       },
+       "last-modified-date": {
+        "value": 1796548080665
+       },
+       "source": {
+        "source-orcid": null,
+        "source-client-id": {
+         "uri": "https://orcid.org/client/APP-PIPD3W8Z8DY9GESR",
+         "path": "APP-PIPD3W8Z8DY9GESR",
+         "host": "orcid.org"
+        },
+        "source-name": {
+         "value": "Web of Science Researcher Profiles"
+        },
+        "assertion-origin-orcid": null,
+        "assertion-origin-client-id": null,
+        "assertion-origin-name": null
+       },
+       "title": {
+        "title": {
+         "value": "Moderated mediation with composites: The composite moderated structural equations approach"
+        },
+        "subtitle": null,
+        "translated-title": null
+       },
+       "external-ids": {
+        "external-id": [
+         {
+          "external-id-type": "doi",
+          "external-id-value": "10.3758/S13428-025-02930-W",
+          "external-id-normalized": {
+           "value": "10.3758/s13428-025-02930-w",
+           "transient": true
+          },
+          "external-id-normalized-error": null,
+          "external-id-url": {
+           "value": "https://doi.org/10.3758/S13428-025-02930-W"
+          },
+          "external-id-relationship": "self"
+         },
+         {
+          "external-id-type": "wosuid",
+          "external-id-value": "WOS:001733276900001",
+          "external-id-normalized": {
+           "value": "wos:001733276900001",
+           "transient": true
+          },
+          "external-id-normalized-error": null,
+          "external-id-url": {
+           "value": "https://www.webofscience.com/api/gateway?GWVersion=2&SrcApp=Publons&SrcAuth=Publons_CEL&KeyUT=WOS:001733276900001&DestLinkType=FullRecord&DestApp=WOS_CPL"
+          },
+          "external-id-relationship": "self"
+         }
+        ]
+       },
+       "url": {
+        "value": "https://publons.com/wos-op/publon/83049024/"
+       },
+       "type": "journal-article",
+       "publication-date": {
+        "year": {
+         "value": "2026"
+        },
+        "month": null,
+        "day": null
+       },
+       "journal-title": {
+        "value": "Behavior Research Methods"
+       },
+       "visibility": "public",
+       "path": "/0000-0002-2110-9086/work/235738228",
+       "display-index": "1"
+      }
+     ]
+    }
+   ],
+   "path": "/0000-0002-2110-9086/works"
+  },
+  "path": "/0000-0002-2110-9086/activities"
+ },
+ "path": "/0000-0002-2110-9086"
+}

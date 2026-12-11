@@ -1,0 +1,16 @@
+
+    SELECT ?ror ?item ?itemLabel ?official ?short ?country ?isni ?grid ?fundref ?lei ?inception ?website WHERE {
+      VALUES ?ror { "006hf6230" "04jsz6e67" "038v7xb98" "00cvxb145" }
+      ?item wdt:P6782 ?ror .
+      OPTIONAL { ?item wdt:P1448 ?official }
+      OPTIONAL { ?item wdt:P1813 ?short }
+      OPTIONAL { ?item wdt:P213 ?isni }
+      OPTIONAL { ?item wdt:P2427 ?grid }
+      OPTIONAL { ?item wdt:P3153 ?fundref }
+      OPTIONAL { ?item wdt:P1278 ?lei }
+      OPTIONAL { ?item wdt:P571 ?inception }
+      OPTIONAL { ?item wdt:P856 ?website }
+      OPTIONAL { ?item wdt:P17 ?c . ?c wdt:P297 ?country }
+      SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+    }
+    

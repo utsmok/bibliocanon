@@ -1,0 +1,38 @@
+{
+ "id": "pending_org_::5bb14809570eb65cc10e5cc1b01afc04",
+ "legalShortName": "NWO",
+ "legalName": "Netherlands Organization for Scientific Research",
+ "alternativeNames": [
+  "NWO"
+ ],
+ "websiteUrl": "https://www.nwo.nl/en",
+ "country": {
+  "code": "NL",
+  "label": "Netherlands"
+ },
+ "pids": [
+  {
+   "scheme": "ROR",
+   "value": "https://ror.org/04jsz6e67"
+  },
+  {
+   "scheme": "RRID",
+   "value": "RRID:nlx_151487"
+  },
+  {
+   "scheme": "RRID",
+   "value": "RRID:SCR_000988"
+  }
+ ],
+ "originalIds": [
+  "pending_org_::92d3530feb7b71d203509cadf186fad5"
+ ],
+ "collectedFrom": [
+  {
+   "key": "openaire____::0362fcdb3076765d9c0041ad331553e8",
+   "value": "OpenOrgs Database"
+  }
+ ],
+ "fundings": [],
+ "links": []
+}

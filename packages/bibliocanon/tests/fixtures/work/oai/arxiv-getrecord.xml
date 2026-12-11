@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/" 
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd">
+    <responseDate>2026-12-11T10:19:49Z</responseDate>
+                <request verb="GetRecord" identifier="oai:arXiv.org:1903.05794" metadataPrefix="oai_dc">http://oaipmh.arxiv.org/oai</request>
+
+
+    <GetRecord>
+                <record>
+                <header>
+        <identifier>oai:arXiv.org:1903.05794</identifier>
+        <datestamp>2026-06-04</datestamp>
+            <setSpec>eess:eess:SY</setSpec>
+            <setSpec>cs:cs:SY</setSpec>
+            <setSpec>eess:eess:SP</setSpec>
+    </header>
+
+            <metadata>
+                        <oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ https://www.openarchives.org/OAI/2.0/oai_dc.xsd">
+        <dc:title>Delayed state synchronization of continuous-time multi-agent systems in the presence of unknown communication delays (including complete proofs)</dc:title>
+            <dc:creator>Liu, Zhenwei</dc:creator>
+            <dc:creator>Saberi, Ali</dc:creator>
+            <dc:creator>Stoorvogel, Anton A.</dc:creator>
+            <dc:creator>Li, Rong</dc:creator>
+            <dc:subject>Systems and Control</dc:subject>
+            <dc:subject>Signal Processing</dc:subject>
+            <dc:description>This paper studies delayed synchronization of continuous-time multi-agent systems (MAS) in the presence of unknown nonuniform communication delays. A delay-free transformation is developed based on a communication network which is a directed spanning tree, which can transform the original MAS to a new one without delays. By using this transformation, we design a static protocol for full-state coupling and a dynamic protocol for delayed state synchronization for homogeneous MAS via full- and partial-state coupling. Meanwhile, the delayed output synchronization is also studied for heterogeneous MAS, which is achieved by using a low-gain and output regulation based dynamic protocol design via the delay-free transformation. </dc:description>
+            <dc:description>Accepted by the 31th CCDC held by Nanchang, China, June 3rd-5th, 2019</dc:description>
+        <dc:date>2019-03-14</dc:date>
+            <dc:date>2019-03-19</dc:date>
+        <dc:type>text</dc:type>
+        <dc:identifier>https://arxiv.org/abs/1903.05794</dc:identifier>
+        <dc:identifier>http://arxiv.org/abs/1903.05794</dc:identifier>
+    </oai_dc:dc>
+
+            </metadata>
+        </record>
+
+    </GetRecord>
+</OAI-PMH>

@@ -1,0 +1,1134 @@
+{
+ "source": {
+  "id": "https://openalex.org/S4210224300",
+  "display_name": "Asset analytics",
+  "ids": {
+   "openalex": "https://openalex.org/S4210224300",
+   "issn": [
+    "2522-5162",
+    "2522-5170"
+   ],
+   "issn_l": "2522-5162",
+   "mag": "4210224300",
+   "wikidata": null,
+   "nlm": null
+  },
+  "is_core": true,
+  "is_in_doaj": false,
+  "is_oa": false,
+  "type": "book series",
+  "abbreviated_title": null,
+  "alternate_titles": [
+   "Performance and safety management"
+  ],
+  "apc_prices": [],
+  "apc_usd": null,
+  "apc_usd_by_year": [],
+  "country_code": "SG",
+  "counts_by_year": [
+   {
+    "year": 2026,
+    "cited_by_count": 182,
+    "works_count": 0,
+    "oa_works_count": 0
+   },
+   {
+    "year": 2025,
+    "cited_by_count": 341,
+    "works_count": 37,
+    "oa_works_count": 0
+   },
+   {
+    "year": 2024,
+    "cited_by_count": 294,
+    "works_count": 8,
+    "oa_works_count": 0
+   },
+   {
+    "year": 2023,
+    "cited_by_count": 285,
+    "works_count": 48,
+    "oa_works_count": 1
+   },
+   {
+    "year": 2022,
+    "cited_by_count": 259,
+    "works_count": 29,
+    "oa_works_count": 0
+   },
+   {
+    "year": 2021,
+    "cited_by_count": 215,
+    "works_count": 68,
+    "oa_works_count": 0
+   },
+   {
+    "year": 2020,
+    "cited_by_count": 150,
+    "works_count": 94,
+    "oa_works_count": 1
+   },
+   {
+    "year": 2019,
+    "cited_by_count": 71,
+    "works_count": 85,
+    "oa_works_count": 3
+   },
+   {
+    "year": 2018,
+    "cited_by_count": 11,
+    "works_count": 104,
+    "oa_works_count": 2
+   }
+  ],
+  "homepage_url": null,
+  "host_organization": "https://openalex.org/P4310319965",
+  "host_organization_lineage": [
+   "https://openalex.org/P4310319965"
+  ],
+  "host_organization_name": "Springer Nature",
+  "is_preprint_repository": false,
+  "issn": [
+   "2522-5162",
+   "2522-5170"
+  ],
+  "issn_l": "2522-5162",
+  "listed_in": [
+   "cwts-core",
+   "norway-1"
+  ],
+  "societies": [],
+  "works_count": 473,
+  "cited_by_count": 1811,
+  "works_api_url": "https://api.openalex.org/works?filter=primary_location.source.id:S4210224300",
+  "topics": [
+   {
+    "id": "https://openalex.org/T10328",
+    "display_name": "Supply Chain and Inventory Management",
+    "count": 58,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1803",
+     "display_name": "Management Science and Operations Research"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/18",
+     "display_name": "Decision Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10780",
+    "display_name": "Reliability and Maintenance Optimization",
+    "count": 50,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/2213",
+     "display_name": "Safety, Risk, Reliability and Quality"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/22",
+     "display_name": "Engineering"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10539",
+    "display_name": "Sustainable Supply Chain Management",
+    "count": 49,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1408",
+     "display_name": "Strategy and Management"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/14",
+     "display_name": "Business, Management and Accounting"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T11125",
+    "display_name": "Petri Nets in System Modeling",
+    "count": 39,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1703",
+     "display_name": "Computational Theory and Mathematics"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10703",
+    "display_name": "Business Process Modeling and Analysis",
+    "count": 34,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1404",
+     "display_name": "Management Information Systems"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/14",
+     "display_name": "Business, Management and Accounting"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T12709",
+    "display_name": "Optimization and Mathematical Programming",
+    "count": 33,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1803",
+     "display_name": "Management Science and Operations Research"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/18",
+     "display_name": "Decision Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10050",
+    "display_name": "Multi-Criteria Decision Making",
+    "count": 28,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1803",
+     "display_name": "Management Science and Operations Research"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/18",
+     "display_name": "Decision Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T11195",
+    "display_name": "Simulation Techniques and Applications",
+    "count": 24,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1803",
+     "display_name": "Management Science and Operations Research"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/18",
+     "display_name": "Decision Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T12423",
+    "display_name": "Software Reliability and Analysis Research",
+    "count": 24,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1712",
+     "display_name": "Software"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T13706",
+    "display_name": "Management and Optimization Techniques",
+    "count": 23,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1408",
+     "display_name": "Strategy and Management"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/14",
+     "display_name": "Business, Management and Accounting"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10164",
+    "display_name": "Quality and Supply Management",
+    "count": 20,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/2209",
+     "display_name": "Industrial and Manufacturing Engineering"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/22",
+     "display_name": "Engineering"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10100",
+    "display_name": "Metaheuristic Optimization Algorithms Research",
+    "count": 18,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1702",
+     "display_name": "Artificial Intelligence"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10260",
+    "display_name": "Software Engineering Research",
+    "count": 18,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1710",
+     "display_name": "Information Systems"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10430",
+    "display_name": "Software Engineering Techniques and Practices",
+    "count": 18,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1710",
+     "display_name": "Information Systems"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10974",
+    "display_name": "Advanced Queuing Theory Analysis",
+    "count": 17,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1803",
+     "display_name": "Management Science and Operations Research"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/18",
+     "display_name": "Decision Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10734",
+    "display_name": "Information and Cyber Security",
+    "count": 15,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1710",
+     "display_name": "Information Systems"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T11891",
+    "display_name": "Big Data and Business Intelligence",
+    "count": 14,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1404",
+     "display_name": "Management Information Systems"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/14",
+     "display_name": "Business, Management and Accounting"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10068",
+    "display_name": "Technology Adoption and User Behaviour",
+    "count": 13,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1802",
+     "display_name": "Information Systems and Management"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/18",
+     "display_name": "Decision Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T13373",
+    "display_name": "Data Mining and Machine Learning Applications",
+    "count": 12,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1710",
+     "display_name": "Information Systems"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T13553",
+    "display_name": "Age of Information Optimization",
+    "count": 12,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1705",
+     "display_name": "Computer Networks and Communications"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T11918",
+    "display_name": "Forecasting Techniques and Applications",
+    "count": 11,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1803",
+     "display_name": "Management Science and Operations Research"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/18",
+     "display_name": "Decision Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T14260",
+    "display_name": "Impact of AI and Big Data on Business and Society",
+    "count": 11,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1803",
+     "display_name": "Management Science and Operations Research"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/18",
+     "display_name": "Decision Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10772",
+    "display_name": "Distributed systems and fault tolerance",
+    "count": 10,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1705",
+     "display_name": "Computer Networks and Communications"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T12905",
+    "display_name": "Management Systems and Quality Improvement",
+    "count": 10,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1408",
+     "display_name": "Strategy and Management"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/14",
+     "display_name": "Business, Management and Accounting"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10270",
+    "display_name": "Blockchain Technology Applications and Security",
+    "count": 9,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1710",
+     "display_name": "Information Systems"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   }
+  ],
+  "topic_share": [
+   {
+    "id": "https://openalex.org/T11125",
+    "display_name": "Petri Nets in System Modeling",
+    "value": 0.0004175,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1703",
+     "display_name": "Computational Theory and Mathematics"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T12423",
+    "display_name": "Software Reliability and Analysis Research",
+    "value": 0.000308,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1712",
+     "display_name": "Software"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T13553",
+    "display_name": "Age of Information Optimization",
+    "value": 0.0002852,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1705",
+     "display_name": "Computer Networks and Communications"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T14347",
+    "display_name": "Big Data and Digital Economy",
+    "value": 0.0002727,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1710",
+     "display_name": "Information Systems"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10703",
+    "display_name": "Business Process Modeling and Analysis",
+    "value": 0.0001993,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1404",
+     "display_name": "Management Information Systems"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/14",
+     "display_name": "Business, Management and Accounting"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10974",
+    "display_name": "Advanced Queuing Theory Analysis",
+    "value": 0.0001811,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1803",
+     "display_name": "Management Science and Operations Research"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/18",
+     "display_name": "Decision Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T12709",
+    "display_name": "Optimization and Mathematical Programming",
+    "value": 0.0001717,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1803",
+     "display_name": "Management Science and Operations Research"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/18",
+     "display_name": "Decision Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10328",
+    "display_name": "Supply Chain and Inventory Management",
+    "value": 0.000165,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1803",
+     "display_name": "Management Science and Operations Research"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/18",
+     "display_name": "Decision Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T12945",
+    "display_name": "Quality Function Deployment in Product Design",
+    "value": 0.0001511,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1405",
+     "display_name": "Management of Technology and Innovation"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/14",
+     "display_name": "Business, Management and Accounting"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10539",
+    "display_name": "Sustainable Supply Chain Management",
+    "value": 0.0001464,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1408",
+     "display_name": "Strategy and Management"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/14",
+     "display_name": "Business, Management and Accounting"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T11195",
+    "display_name": "Simulation Techniques and Applications",
+    "value": 0.0001275,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1803",
+     "display_name": "Management Science and Operations Research"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/18",
+     "display_name": "Decision Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10780",
+    "display_name": "Reliability and Maintenance Optimization",
+    "value": 0.000124,
+    "subfield": {
+     "id": "https://openalex.org/subfields/2213",
+     "display_name": "Safety, Risk, Reliability and Quality"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/22",
+     "display_name": "Engineering"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T11891",
+    "display_name": "Big Data and Business Intelligence",
+    "value": 9.66e-05,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1404",
+     "display_name": "Management Information Systems"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/14",
+     "display_name": "Business, Management and Accounting"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T12479",
+    "display_name": "Web Application Security Vulnerabilities",
+    "value": 9.43e-05,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1710",
+     "display_name": "Information Systems"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T13295",
+    "display_name": "Safety Systems Engineering in Autonomy",
+    "value": 8.23e-05,
+    "subfield": {
+     "id": "https://openalex.org/subfields/2213",
+     "display_name": "Safety, Risk, Reliability and Quality"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/22",
+     "display_name": "Engineering"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T12135",
+    "display_name": "Fuzzy Systems and Optimization",
+    "value": 8.17e-05,
+    "subfield": {
+     "id": "https://openalex.org/subfields/2613",
+     "display_name": "Statistics and Probability"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/26",
+     "display_name": "Mathematics"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T14071",
+    "display_name": "Healthcare during COVID-19 Pandemic",
+    "value": 8.17e-05,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1710",
+     "display_name": "Information Systems"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T14280",
+    "display_name": "Big Data Technologies and Applications",
+    "value": 7.83e-05,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1802",
+     "display_name": "Information Systems and Management"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/18",
+     "display_name": "Decision Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T14260",
+    "display_name": "Impact of AI and Big Data on Business and Society",
+    "value": 7.76e-05,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1803",
+     "display_name": "Management Science and Operations Research"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/18",
+     "display_name": "Decision Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10050",
+    "display_name": "Multi-Criteria Decision Making",
+    "value": 7.27e-05,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1803",
+     "display_name": "Management Science and Operations Research"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/18",
+     "display_name": "Decision Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T13886",
+    "display_name": "Operations Management Techniques",
+    "value": 7.08e-05,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1803",
+     "display_name": "Management Science and Operations Research"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/18",
+     "display_name": "Decision Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T14250",
+    "display_name": "Energy and Environmental Systems",
+    "value": 6.84e-05,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1705",
+     "display_name": "Computer Networks and Communications"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T12486",
+    "display_name": "Food Supply Chain Traceability",
+    "value": 6.56e-05,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1106",
+     "display_name": "Food Science"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/11",
+     "display_name": "Agricultural and Biological Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/1",
+     "display_name": "Life Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10848",
+    "display_name": "Advanced Multi-Objective Optimization Algorithms",
+    "value": 6.35e-05,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1703",
+     "display_name": "Computational Theory and Mathematics"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T11864",
+    "display_name": "Supply Chain Resilience and Risk Management",
+    "value": 6.24e-05,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1408",
+     "display_name": "Strategy and Management"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/14",
+     "display_name": "Business, Management and Accounting"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   }
+  ],
+  "relevance_score": null,
+  "oa_flip_year": null,
+  "is_high_oa_rate": false,
+  "is_ojs": false,
+  "is_in_scielo": false,
+  "is_high_oa_rate_since_year": null,
+  "is_in_doaj_since_year": null,
+  "oa_works_count": 7,
+  "last_publication_year": 2025,
+  "first_publication_year": 2018,
+  "created_date": "2016-06-24T00:00:00",
+  "updated_date": "2026-12-10T14:59:42",
+  "summary_stats": {
+   "2yr_mean_citedness": 0.71,
+   "h_index": 18,
+   "i10_index": 56
+  },
+  "is_suspected_hijacked": false
+ },
+ "host": {
+  "id": "https://openalex.org/P4310319965",
+  "display_name": "Springer Nature",
+  "hierarchy_level": 0,
+  "ids": {
+   "openalex": "https://openalex.org/P4310319965",
+   "ror": "https://ror.org/0117jxy09",
+   "wikidata": "https://www.wikidata.org/entity/Q21096327"
+  },
+  "sources_api_url": "https://api.openalex.org/sources?filter=host_organization.id:P4310319965",
+  "alternate_titles": [
+   "エイプレス",
+   "Springer Nature Group",
+   "施普林格-自然出版集团"
+  ],
+  "country_codes": [
+   "DE"
+  ],
+  "counts_by_year": [
+   {
+    "year": 2026,
+    "cited_by_count": 4538184,
+    "works_count": 181209,
+    "oa_works_count": null
+   },
+   {
+    "year": 2025,
+    "cited_by_count": 4533911,
+    "works_count": 208844,
+    "oa_works_count": null
+   },
+   {
+    "year": 2024,
+    "cited_by_count": 4135762,
+    "works_count": 193393,
+    "oa_works_count": null
+   },
+   {
+    "year": 2023,
+    "cited_by_count": 3796865,
+    "works_count": 199212,
+    "oa_works_count": null
+   },
+   {
+    "year": 2022,
+    "cited_by_count": 3538228,
+    "works_count": 195803,
+    "oa_works_count": null
+   },
+   {
+    "year": 2021,
+    "cited_by_count": 3446153,
+    "works_count": 199386,
+    "oa_works_count": null
+   },
+   {
+    "year": 2020,
+    "cited_by_count": 3059449,
+    "works_count": 204087,
+    "oa_works_count": null
+   },
+   {
+    "year": 2019,
+    "cited_by_count": 2663931,
+    "works_count": 194718,
+    "oa_works_count": null
+   },
+   {
+    "year": 2018,
+    "cited_by_count": 2424705,
+    "works_count": 196449,
+    "oa_works_count": null
+   },
+   {
+    "year": 2017,
+    "cited_by_count": 2254341,
+    "works_count": 194832,
+    "oa_works_count": null
+   },
+   {
+    "year": 2016,
+    "cited_by_count": 2130910,
+    "works_count": 173270,
+    "oa_works_count": null
+   },
+   {
+    "year": 2015,
+    "cited_by_count": 1991173,
+    "works_count": 147245,
+    "oa_works_count": null
+   },
+   {
+    "year": 2014,
+    "cited_by_count": 1920729,
+    "works_count": 160620,
+    "oa_works_count": null
+   }
+  ],
+  "image_thumbnail_url": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Springer Nature Logo.svg&width=300",
+  "image_url": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Springer Nature Logo.svg",
+  "lineage": [
+   "https://openalex.org/P4310319965"
+  ],
+  "parent_publisher": null,
+  "roles": [
+   {
+    "role": "funder",
+    "id": "https://openalex.org/F4320330944",
+    "works_count": 6425
+   },
+   {
+    "role": "institution",
+    "id": "https://openalex.org/I1313014049",
+    "works_count": 1848
+   },
+   {
+    "role": "publisher",
+    "id": "https://openalex.org/P4310319965",
+    "works_count": 5775995
+   }
+  ],
+  "works_count": 5775995,
+  "cited_by_count": 62449940,
+  "created_date": "2023-01-01T00:00:00",
+  "updated_date": "2026-12-11T02:02:15",
+  "summary_stats": {
+   "2yr_mean_citedness": 1.9245219101180833,
+   "h_index": 1509,
+   "i10_index": 978920
+  },
+  "homepage_url": "https://www.springernature.com"
+ }
+}

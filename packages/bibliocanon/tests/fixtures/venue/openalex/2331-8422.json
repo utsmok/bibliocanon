@@ -1,0 +1,2320 @@
+{
+ "source": {
+  "id": "https://openalex.org/S4306400194",
+  "display_name": "arXiv",
+  "ids": {
+   "openalex": "https://openalex.org/S4306400194",
+   "issn": [
+    "2331-8422"
+   ],
+   "issn_l": "2331-8422",
+   "mag": "4306400194",
+   "wikidata": "https://www.wikidata.org/wiki/Q118398",
+   "nlm": null
+  },
+  "is_core": false,
+  "is_in_doaj": false,
+  "is_oa": true,
+  "type": "repository",
+  "abbreviated_title": null,
+  "alternate_titles": [
+   "ArXiv.org",
+   "arXiv (Cornell University)"
+  ],
+  "apc_prices": [],
+  "apc_usd": null,
+  "apc_usd_by_year": [],
+  "country_code": "US",
+  "counts_by_year": [
+   {
+    "year": 2026,
+    "cited_by_count": 2690500,
+    "works_count": 268588,
+    "oa_works_count": 268588
+   },
+   {
+    "year": 2025,
+    "cited_by_count": 1793977,
+    "works_count": 106826,
+    "oa_works_count": 106826
+   },
+   {
+    "year": 2024,
+    "cited_by_count": 1267590,
+    "works_count": 60098,
+    "oa_works_count": 60098
+   },
+   {
+    "year": 2023,
+    "cited_by_count": 971420,
+    "works_count": 45663,
+    "oa_works_count": 45663
+   },
+   {
+    "year": 2022,
+    "cited_by_count": 757806,
+    "works_count": 38252,
+    "oa_works_count": 38252
+   },
+   {
+    "year": 2021,
+    "cited_by_count": 673165,
+    "works_count": 38838,
+    "oa_works_count": 38838
+   },
+   {
+    "year": 2020,
+    "cited_by_count": 532994,
+    "works_count": 36563,
+    "oa_works_count": 36563
+   },
+   {
+    "year": 2019,
+    "cited_by_count": 401076,
+    "works_count": 33893,
+    "oa_works_count": 33893
+   },
+   {
+    "year": 2018,
+    "cited_by_count": 281773,
+    "works_count": 30386,
+    "oa_works_count": 30386
+   },
+   {
+    "year": 2017,
+    "cited_by_count": 195120,
+    "works_count": 26287,
+    "oa_works_count": 26287
+   },
+   {
+    "year": 2016,
+    "cited_by_count": 151803,
+    "works_count": 24074,
+    "oa_works_count": 24074
+   },
+   {
+    "year": 2015,
+    "cited_by_count": 121627,
+    "works_count": 22374,
+    "oa_works_count": 22374
+   },
+   {
+    "year": 2014,
+    "cited_by_count": 106780,
+    "works_count": 21485,
+    "oa_works_count": 21485
+   },
+   {
+    "year": 2013,
+    "cited_by_count": 93786,
+    "works_count": 21889,
+    "oa_works_count": 21889
+   },
+   {
+    "year": 2012,
+    "cited_by_count": 85091,
+    "works_count": 19043,
+    "oa_works_count": 19043
+   },
+   {
+    "year": 2011,
+    "cited_by_count": 0,
+    "works_count": 17226,
+    "oa_works_count": 17226
+   },
+   {
+    "year": 2010,
+    "cited_by_count": 0,
+    "works_count": 15826,
+    "oa_works_count": 15826
+   },
+   {
+    "year": 2009,
+    "cited_by_count": 0,
+    "works_count": 14429,
+    "oa_works_count": 14429
+   },
+   {
+    "year": 2008,
+    "cited_by_count": 0,
+    "works_count": 12835,
+    "oa_works_count": 12835
+   },
+   {
+    "year": 2007,
+    "cited_by_count": 0,
+    "works_count": 12846,
+    "oa_works_count": 12846
+   },
+   {
+    "year": 2006,
+    "cited_by_count": 0,
+    "works_count": 10697,
+    "oa_works_count": 10697
+   },
+   {
+    "year": 2005,
+    "cited_by_count": 0,
+    "works_count": 10171,
+    "oa_works_count": 10171
+   },
+   {
+    "year": 2004,
+    "cited_by_count": 0,
+    "works_count": 9770,
+    "oa_works_count": 9770
+   },
+   {
+    "year": 2003,
+    "cited_by_count": 0,
+    "works_count": 9089,
+    "oa_works_count": 9089
+   },
+   {
+    "year": 2002,
+    "cited_by_count": 0,
+    "works_count": 8246,
+    "oa_works_count": 8246
+   },
+   {
+    "year": 2001,
+    "cited_by_count": 0,
+    "works_count": 7664,
+    "oa_works_count": 7664
+   },
+   {
+    "year": 2000,
+    "cited_by_count": 0,
+    "works_count": 7654,
+    "oa_works_count": 7654
+   },
+   {
+    "year": 1999,
+    "cited_by_count": 0,
+    "works_count": 7341,
+    "oa_works_count": 7341
+   },
+   {
+    "year": 1998,
+    "cited_by_count": 0,
+    "works_count": 6590,
+    "oa_works_count": 6590
+   },
+   {
+    "year": 1997,
+    "cited_by_count": 0,
+    "works_count": 5024,
+    "oa_works_count": 5024
+   },
+   {
+    "year": 1996,
+    "cited_by_count": 0,
+    "works_count": 4109,
+    "oa_works_count": 4109
+   },
+   {
+    "year": 1995,
+    "cited_by_count": 0,
+    "works_count": 3357,
+    "oa_works_count": 3357
+   },
+   {
+    "year": 1994,
+    "cited_by_count": 0,
+    "works_count": 2529,
+    "oa_works_count": 2529
+   },
+   {
+    "year": 1993,
+    "cited_by_count": 0,
+    "works_count": 1514,
+    "oa_works_count": 1514
+   },
+   {
+    "year": 1992,
+    "cited_by_count": 0,
+    "works_count": 628,
+    "oa_works_count": 628
+   },
+   {
+    "year": 1991,
+    "cited_by_count": 0,
+    "works_count": 71,
+    "oa_works_count": 71
+   },
+   {
+    "year": 1990,
+    "cited_by_count": 0,
+    "works_count": 13,
+    "oa_works_count": 13
+   },
+   {
+    "year": 1989,
+    "cited_by_count": 0,
+    "works_count": 4,
+    "oa_works_count": 4
+   },
+   {
+    "year": 1988,
+    "cited_by_count": 0,
+    "works_count": 1,
+    "oa_works_count": 1
+   },
+   {
+    "year": 1987,
+    "cited_by_count": 0,
+    "works_count": 3,
+    "oa_works_count": 3
+   },
+   {
+    "year": 1986,
+    "cited_by_count": 0,
+    "works_count": 2,
+    "oa_works_count": 2
+   },
+   {
+    "year": 1985,
+    "cited_by_count": 0,
+    "works_count": 1,
+    "oa_works_count": 1
+   },
+   {
+    "year": 1984,
+    "cited_by_count": 0,
+    "works_count": 2,
+    "oa_works_count": 2
+   },
+   {
+    "year": 1983,
+    "cited_by_count": 0,
+    "works_count": 2,
+    "oa_works_count": 2
+   },
+   {
+    "year": 1980,
+    "cited_by_count": 0,
+    "works_count": 1,
+    "oa_works_count": 1
+   },
+   {
+    "year": 1978,
+    "cited_by_count": 0,
+    "works_count": 2,
+    "oa_works_count": 2
+   },
+   {
+    "year": 1977,
+    "cited_by_count": 0,
+    "works_count": 1,
+    "oa_works_count": 1
+   },
+   {
+    "year": 1974,
+    "cited_by_count": 0,
+    "works_count": 1,
+    "oa_works_count": 1
+   },
+   {
+    "year": 1973,
+    "cited_by_count": 0,
+    "works_count": 2,
+    "oa_works_count": 2
+   },
+   {
+    "year": 1972,
+    "cited_by_count": 0,
+    "works_count": 1,
+    "oa_works_count": 1
+   },
+   {
+    "year": 1971,
+    "cited_by_count": 0,
+    "works_count": 2,
+    "oa_works_count": 2
+   },
+   {
+    "year": 1969,
+    "cited_by_count": 0,
+    "works_count": 1,
+    "oa_works_count": 1
+   },
+   {
+    "year": 1967,
+    "cited_by_count": 0,
+    "works_count": 2,
+    "oa_works_count": 2
+   },
+   {
+    "year": 1962,
+    "cited_by_count": 0,
+    "works_count": 1,
+    "oa_works_count": 1
+   },
+   {
+    "year": 1916,
+    "cited_by_count": 0,
+    "works_count": 1,
+    "oa_works_count": 1
+   },
+   {
+    "year": 1915,
+    "cited_by_count": 0,
+    "works_count": 1,
+    "oa_works_count": 1
+   },
+   {
+    "year": 1912,
+    "cited_by_count": 0,
+    "works_count": 1,
+    "oa_works_count": 1
+   },
+   {
+    "year": 1911,
+    "cited_by_count": 0,
+    "works_count": 1,
+    "oa_works_count": 1
+   },
+   {
+    "year": 1862,
+    "cited_by_count": 0,
+    "works_count": 1,
+    "oa_works_count": 1
+   }
+  ],
+  "homepage_url": "https://arxiv.org",
+  "host_organization": "https://openalex.org/I4402554005",
+  "host_organization_lineage": [
+   "https://openalex.org/I4402554005"
+  ],
+  "host_organization_name": "arXiv",
+  "is_preprint_repository": true,
+  "issn": [
+   "2331-8422"
+  ],
+  "issn_l": "2331-8422",
+  "listed_in": [],
+  "societies": [],
+  "works_count": 961922,
+  "cited_by_count": 10879072,
+  "works_api_url": "https://api.openalex.org/works?filter=primary_location.source.id:S4306400194",
+  "topics": [
+   {
+    "id": "https://openalex.org/T10028",
+    "display_name": "Topic Modeling",
+    "count": 56016,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1702",
+     "display_name": "Artificial Intelligence"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10048",
+    "display_name": "Particle physics theoretical and experimental studies",
+    "count": 51907,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3106",
+     "display_name": "Nuclear and High Energy Physics"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/31",
+     "display_name": "Physics and Astronomy"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10036",
+    "display_name": "Advanced Neural Network Applications",
+    "count": 43232,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1707",
+     "display_name": "Computer Vision and Pattern Recognition"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10224",
+    "display_name": "Quantum Chromodynamics and Particle Interactions",
+    "count": 42012,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3106",
+     "display_name": "Nuclear and High Energy Physics"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/31",
+     "display_name": "Physics and Astronomy"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10061",
+    "display_name": "Algebraic Geometry and Number Theory",
+    "count": 39606,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/2608",
+     "display_name": "Geometry and Topology"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/26",
+     "display_name": "Mathematics"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T11307",
+    "display_name": "Domain Adaptation and Few-Shot Learning",
+    "count": 32655,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1702",
+     "display_name": "Artificial Intelligence"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10948",
+    "display_name": "Advanced Combinatorial Mathematics",
+    "count": 31112,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/2607",
+     "display_name": "Discrete Mathematics and Combinatorics"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/26",
+     "display_name": "Mathematics"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10181",
+    "display_name": "Natural Language Processing Techniques",
+    "count": 30968,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1702",
+     "display_name": "Artificial Intelligence"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10025",
+    "display_name": "Black Holes and Theoretical Physics",
+    "count": 28596,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3106",
+     "display_name": "Nuclear and High Energy Physics"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/31",
+     "display_name": "Physics and Astronomy"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10462",
+    "display_name": "Reinforcement Learning in Robotics",
+    "count": 28291,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1702",
+     "display_name": "Artificial Intelligence"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T11714",
+    "display_name": "Multimodal Machine Learning Applications",
+    "count": 28191,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1707",
+     "display_name": "Computer Vision and Pattern Recognition"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10020",
+    "display_name": "Quantum Information and Cryptography",
+    "count": 26177,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3107",
+     "display_name": "Atomic and Molecular Physics, and Optics"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/31",
+     "display_name": "Physics and Astronomy"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T11680",
+    "display_name": "Advanced Algebra and Geometry",
+    "count": 25454,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/2602",
+     "display_name": "Algebra and Number Theory"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/26",
+     "display_name": "Mathematics"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T11689",
+    "display_name": "Adversarial Robustness in Machine Learning",
+    "count": 23867,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1702",
+     "display_name": "Artificial Intelligence"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10229",
+    "display_name": "Geometric Analysis and Curvature Flows",
+    "count": 23846,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/2604",
+     "display_name": "Applied Mathematics"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/26",
+     "display_name": "Mathematics"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10304",
+    "display_name": "Geometric and Algebraic Topology",
+    "count": 23687,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/2608",
+     "display_name": "Geometry and Topology"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/26",
+     "display_name": "Mathematics"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10287",
+    "display_name": "Algebraic structures and combinatorial models",
+    "count": 23381,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/2608",
+     "display_name": "Geometry and Topology"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/26",
+     "display_name": "Mathematics"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10039",
+    "display_name": "Stellar, planetary, and galactic studies",
+    "count": 23220,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3103",
+     "display_name": "Astronomy and Astrophysics"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/31",
+     "display_name": "Physics and Astronomy"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10095",
+    "display_name": "Cosmology and Gravitation Theories",
+    "count": 23104,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3103",
+     "display_name": "Astronomy and Astrophysics"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/31",
+     "display_name": "Physics and Astronomy"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10622",
+    "display_name": "Quantum Mechanics and Applications",
+    "count": 22483,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3107",
+     "display_name": "Atomic and Molecular Physics, and Optics"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/31",
+     "display_name": "Physics and Astronomy"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10527",
+    "display_name": "High-Energy Particle Collisions Research",
+    "count": 22307,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3106",
+     "display_name": "Nuclear and High Energy Physics"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/31",
+     "display_name": "Physics and Astronomy"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10682",
+    "display_name": "Quantum Computing Algorithms and Architecture",
+    "count": 22106,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3107",
+     "display_name": "Atomic and Molecular Physics, and Optics"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/31",
+     "display_name": "Physics and Astronomy"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10026",
+    "display_name": "Galaxies: Formation, Evolution, Phenomena",
+    "count": 22020,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3103",
+     "display_name": "Astronomy and Astrophysics"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/31",
+     "display_name": "Physics and Astronomy"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T11960",
+    "display_name": "Relativity and Gravitational Theory",
+    "count": 21857,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3103",
+     "display_name": "Astronomy and Astrophysics"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/31",
+     "display_name": "Physics and Astronomy"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10896",
+    "display_name": "Homotopy and Cohomology in Algebraic Topology",
+    "count": 21843,
+    "score": null,
+    "subfield": {
+     "id": "https://openalex.org/subfields/2610",
+     "display_name": "Mathematical Physics"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/26",
+     "display_name": "Mathematics"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   }
+  ],
+  "topic_share": [
+   {
+    "id": "https://openalex.org/T11714",
+    "display_name": "Multimodal Machine Learning Applications",
+    "value": 0.184279,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1707",
+     "display_name": "Computer Vision and Pattern Recognition"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T11612",
+    "display_name": "Stochastic Gradient Optimization Techniques",
+    "value": 0.181593,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1702",
+     "display_name": "Artificial Intelligence"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T11689",
+    "display_name": "Adversarial Robustness in Machine Learning",
+    "value": 0.1572929,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1702",
+     "display_name": "Artificial Intelligence"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10775",
+    "display_name": "Generative Adversarial Networks and Image Synthesis",
+    "value": 0.1450953,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1707",
+     "display_name": "Computer Vision and Pattern Recognition"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T12101",
+    "display_name": "Advanced Bandit Algorithms Research",
+    "value": 0.1337175,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1803",
+     "display_name": "Management Science and Operations Research"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/18",
+     "display_name": "Decision Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10462",
+    "display_name": "Reinforcement Learning in Robotics",
+    "value": 0.1327861,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1702",
+     "display_name": "Artificial Intelligence"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T12814",
+    "display_name": "Gaussian Processes and Bayesian Inference",
+    "value": 0.1315503,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1702",
+     "display_name": "Artificial Intelligence"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T11716",
+    "display_name": "Random Matrices and Applications",
+    "value": 0.1304074,
+    "subfield": {
+     "id": "https://openalex.org/subfields/2613",
+     "display_name": "Statistics and Probability"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/26",
+     "display_name": "Mathematics"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10896",
+    "display_name": "Homotopy and Cohomology in Algebraic Topology",
+    "value": 0.1300953,
+    "subfield": {
+     "id": "https://openalex.org/subfields/2610",
+     "display_name": "Mathematical Physics"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/26",
+     "display_name": "Mathematics"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T11307",
+    "display_name": "Domain Adaptation and Few-Shot Learning",
+    "value": 0.1284012,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1702",
+     "display_name": "Artificial Intelligence"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10682",
+    "display_name": "Quantum Computing Algorithms and Architecture",
+    "value": 0.1191024,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3107",
+     "display_name": "Atomic and Molecular Physics, and Optics"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/31",
+     "display_name": "Physics and Astronomy"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T12026",
+    "display_name": "Explainable Artificial Intelligence (XAI)",
+    "value": 0.1166515,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1702",
+     "display_name": "Artificial Intelligence"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10287",
+    "display_name": "Algebraic structures and combinatorial models",
+    "value": 0.1157922,
+    "subfield": {
+     "id": "https://openalex.org/subfields/2608",
+     "display_name": "Geometry and Topology"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/26",
+     "display_name": "Mathematics"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T11329",
+    "display_name": "Limits and Structures in Graph Theory",
+    "value": 0.112197,
+    "subfield": {
+     "id": "https://openalex.org/subfields/2607",
+     "display_name": "Discrete Mathematics and Combinatorics"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/26",
+     "display_name": "Mathematics"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T12351",
+    "display_name": "Geometry and complex manifolds",
+    "value": 0.108966,
+    "subfield": {
+     "id": "https://openalex.org/subfields/2608",
+     "display_name": "Geometry and Topology"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/26",
+     "display_name": "Mathematics"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10028",
+    "display_name": "Topic Modeling",
+    "value": 0.1073459,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1702",
+     "display_name": "Artificial Intelligence"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T12536",
+    "display_name": "Topological and Geometric Data Analysis",
+    "value": 0.0983934,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1703",
+     "display_name": "Computational Theory and Mathematics"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T12072",
+    "display_name": "Machine Learning and Algorithms",
+    "value": 0.0975856,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1702",
+     "display_name": "Artificial Intelligence"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10229",
+    "display_name": "Geometric Analysis and Curvature Flows",
+    "value": 0.0971644,
+    "subfield": {
+     "id": "https://openalex.org/subfields/2604",
+     "display_name": "Applied Mathematics"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/26",
+     "display_name": "Mathematics"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10304",
+    "display_name": "Geometric and Algebraic Topology",
+    "value": 0.0956683,
+    "subfield": {
+     "id": "https://openalex.org/subfields/2608",
+     "display_name": "Geometry and Topology"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/26",
+     "display_name": "Mathematics"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T11804",
+    "display_name": "Quantum many-body systems",
+    "value": 0.0931492,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3104",
+     "display_name": "Condensed Matter Physics"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/31",
+     "display_name": "Physics and Astronomy"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T12535",
+    "display_name": "Machine Learning and Data Classification",
+    "value": 0.0910847,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1702",
+     "display_name": "Artificial Intelligence"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T12056",
+    "display_name": "Markov Chains and Monte Carlo Methods",
+    "value": 0.0908725,
+    "subfield": {
+     "id": "https://openalex.org/subfields/2613",
+     "display_name": "Statistics and Probability"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/26",
+     "display_name": "Mathematics"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T12794",
+    "display_name": "Adaptive Dynamic Programming Control",
+    "value": 0.0890357,
+    "subfield": {
+     "id": "https://openalex.org/subfields/2207",
+     "display_name": "Control and Systems Engineering"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/22",
+     "display_name": "Engineering"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T12069",
+    "display_name": "Commutative Algebra and Its Applications",
+    "value": 0.0880154,
+    "subfield": {
+     "id": "https://openalex.org/subfields/2602",
+     "display_name": "Algebra and Number Theory"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/26",
+     "display_name": "Mathematics"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   }
+  ],
+  "relevance_score": null,
+  "oa_flip_year": null,
+  "is_high_oa_rate": true,
+  "is_ojs": false,
+  "is_in_scielo": false,
+  "is_high_oa_rate_since_year": null,
+  "is_in_doaj_since_year": null,
+  "oa_works_count": 961922,
+  "last_publication_year": 2026,
+  "first_publication_year": 1862,
+  "created_date": "2016-06-24T00:00:00",
+  "updated_date": "2026-12-10T14:59:42",
+  "summary_stats": {
+   "2yr_mean_citedness": 5.79,
+   "h_index": 961,
+   "i10_index": 138449
+  },
+  "is_suspected_hijacked": false
+ },
+ "host": {
+  "id": "https://openalex.org/I4402554005",
+  "display_name": "arXiv",
+  "ids": {
+   "openalex": "https://openalex.org/I4402554005",
+   "ror": "https://ror.org/00m2zh467",
+   "grid": null,
+   "mag": null,
+   "wikidata": "Q118398",
+   "wikipedia": "https://en.wikipedia.org/wiki/ArXiv"
+  },
+  "is_super_system": false,
+  "type": "nonprofit",
+  "associated_institutions": [],
+  "country_code": "US",
+  "counts_by_year": [
+   {
+    "year": 2026,
+    "cited_by_count": 29,
+    "works_count": 11,
+    "oa_works_count": 11
+   },
+   {
+    "year": 2025,
+    "cited_by_count": 19,
+    "works_count": 1,
+    "oa_works_count": 1
+   },
+   {
+    "year": 2024,
+    "cited_by_count": 18,
+    "works_count": 3,
+    "oa_works_count": 3
+   },
+   {
+    "year": 2023,
+    "cited_by_count": 8,
+    "works_count": 0,
+    "oa_works_count": 0
+   },
+   {
+    "year": 2022,
+    "cited_by_count": 1,
+    "works_count": 2,
+    "oa_works_count": 2
+   },
+   {
+    "year": 2021,
+    "cited_by_count": 3,
+    "works_count": 3,
+    "oa_works_count": 3
+   },
+   {
+    "year": 2020,
+    "cited_by_count": 7,
+    "works_count": 0,
+    "oa_works_count": 0
+   },
+   {
+    "year": 2019,
+    "cited_by_count": 7,
+    "works_count": 6,
+    "oa_works_count": 6
+   },
+   {
+    "year": 2018,
+    "cited_by_count": 3,
+    "works_count": 0,
+    "oa_works_count": 0
+   },
+   {
+    "year": 2017,
+    "cited_by_count": 0,
+    "works_count": 1,
+    "oa_works_count": 1
+   },
+   {
+    "year": 2016,
+    "cited_by_count": 0,
+    "works_count": 1,
+    "oa_works_count": 1
+   }
+  ],
+  "display_name_acronyms": [],
+  "display_name_alternatives": [
+   "arXiv"
+  ],
+  "geo": {
+   "city": "New York",
+   "geonames_city_id": "5128581",
+   "region": "New York",
+   "country_code": "US",
+   "country": "United States",
+   "latitude": 40.71427,
+   "longitude": -74.00597
+  },
+  "homepage_url": "https://arxiv.org",
+  "image_thumbnail_url": null,
+  "image_url": null,
+  "international": {
+   "display_name": null,
+   "description": null
+  },
+  "lineage": [
+   "https://openalex.org/I4402554005"
+  ],
+  "repositories": [
+   {
+    "id": "https://openalex.org/S4306400194",
+    "display_name": "arXiv",
+    "host_organization": "https://openalex.org/I4402554005",
+    "host_organization_lineage": [
+     "https://openalex.org/I4402554005"
+    ],
+    "host_organization_name": "arXiv"
+   }
+  ],
+  "roles": [
+   {
+    "role": "institution",
+    "id": "https://openalex.org/I4402554005",
+    "works_count": 28
+   }
+  ],
+  "ror": "https://ror.org/00m2zh467",
+  "works_count": 28,
+  "cited_by_count": 95,
+  "created_date": "2024-09-17T02:14:37",
+  "updated_date": "2026-12-10T18:21:39",
+  "works_api_url": "https://api.openalex.org/works?filter=institutions.id:I4402554005",
+  "awards_api_url": "https://api.openalex.org/awards?filter=institution_awarded.id:I4402554005",
+  "awards_count": 0,
+  "works_count_with_children": 28,
+  "works_count_with_children_and_predecessors": 28,
+  "summary_stats": {
+   "2yr_mean_citedness": 5.0,
+   "h_index": 5,
+   "i10_index": 5
+  },
+  "status": "active",
+  "x_concepts": [],
+  "topics": [
+   {
+    "id": "https://openalex.org/T13607",
+    "display_name": "Academic Publishing and Open Access",
+    "count": 11,
+    "score": 0.9291999936103821,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3309",
+     "display_name": "Library and Information Sciences"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/33",
+     "display_name": "Social Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T13516",
+    "display_name": "Publishing and Scholarly Communication",
+    "count": 7,
+    "score": 0.9746000170707703,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3309",
+     "display_name": "Library and Information Sciences"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/33",
+     "display_name": "Social Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T13673",
+    "display_name": "Library Services and Librarianship",
+    "count": 5,
+    "score": 0.4957999885082245,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3309",
+     "display_name": "Library and Information Sciences"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/33",
+     "display_name": "Social Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T13523",
+    "display_name": "Mathematics, Computing, and Information Processing",
+    "count": 4,
+    "score": 0.9878000020980835,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1703",
+     "display_name": "Computational Theory and Mathematics"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T12481",
+    "display_name": "Digital Accessibility for Disabilities",
+    "count": 3,
+    "score": 0.9976000189781189,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3307",
+     "display_name": "Human Factors and Ergonomics"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/33",
+     "display_name": "Social Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10059",
+    "display_name": "Bone Tissue Engineering Materials",
+    "count": 2,
+    "score": 0.2506999969482422,
+    "subfield": {
+     "id": "https://openalex.org/subfields/2204",
+     "display_name": "Biomedical Engineering"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/22",
+     "display_name": "Engineering"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10102",
+    "display_name": "scientometrics and bibliometrics research",
+    "count": 2,
+    "score": 0.9369999766349792,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3309",
+     "display_name": "Library and Information Sciences"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/33",
+     "display_name": "Social Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T11937",
+    "display_name": "Research Data Management Practices",
+    "count": 2,
+    "score": 0.9434000253677368,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1710",
+     "display_name": "Information Systems"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T11986",
+    "display_name": "Scientific Computing and Data Management",
+    "count": 2,
+    "score": 0.3034999966621399,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1802",
+     "display_name": "Information Systems and Management"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/18",
+     "display_name": "Decision Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T12377",
+    "display_name": "Digital Humanities and Scholarship",
+    "count": 2,
+    "score": 0.07620000094175339,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1208",
+     "display_name": "Literature and Literary Theory"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/12",
+     "display_name": "Arts and Humanities"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T13681",
+    "display_name": "Engineering and Information Technology",
+    "count": 2,
+    "score": 0.08429999649524689,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1712",
+     "display_name": "Software"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T14185",
+    "display_name": "Research, Science, and Academia",
+    "count": 2,
+    "score": 0.18369999527931213,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1405",
+     "display_name": "Management of Technology and Innovation"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/14",
+     "display_name": "Business, Management and Accounting"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10061",
+    "display_name": "Algebraic Geometry and Number Theory",
+    "count": 1,
+    "score": 0.0,
+    "subfield": {
+     "id": "https://openalex.org/subfields/2608",
+     "display_name": "Geometry and Topology"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/26",
+     "display_name": "Mathematics"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10132",
+    "display_name": "Advanced ceramic materials synthesis",
+    "count": 1,
+    "score": 0.6205999851226807,
+    "subfield": {
+     "id": "https://openalex.org/subfields/2503",
+     "display_name": "Ceramics and Composites"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/25",
+     "display_name": "Materials Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10223",
+    "display_name": "Microgrid Control and Optimization",
+    "count": 1,
+    "score": 0.14869999885559082,
+    "subfield": {
+     "id": "https://openalex.org/subfields/2207",
+     "display_name": "Control and Systems Engineering"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/22",
+     "display_name": "Engineering"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10304",
+    "display_name": "Geometric and Algebraic Topology",
+    "count": 1,
+    "score": 0.9994999766349792,
+    "subfield": {
+     "id": "https://openalex.org/subfields/2608",
+     "display_name": "Geometry and Topology"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/26",
+     "display_name": "Mathematics"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10305",
+    "display_name": "Power System Optimization and Stability",
+    "count": 1,
+    "score": 0.28369998931884766,
+    "subfield": {
+     "id": "https://openalex.org/subfields/2208",
+     "display_name": "Electrical and Electronic Engineering"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/22",
+     "display_name": "Engineering"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10338",
+    "display_name": "Advanced Sensor and Energy Harvesting Materials",
+    "count": 1,
+    "score": 0.10019999742507935,
+    "subfield": {
+     "id": "https://openalex.org/subfields/2204",
+     "display_name": "Biomedical Engineering"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/22",
+     "display_name": "Engineering"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10343",
+    "display_name": "Hydrogels: synthesis, properties, applications",
+    "count": 1,
+    "score": 0.1193000003695488,
+    "subfield": {
+     "id": "https://openalex.org/subfields/2502",
+     "display_name": "Biomaterials"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/25",
+     "display_name": "Materials Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10378",
+    "display_name": "Advanced MRI Techniques and Applications",
+    "count": 1,
+    "score": 0.005499999970197678,
+    "subfield": {
+     "id": "https://openalex.org/subfields/2741",
+     "display_name": "Radiology, Nuclear Medicine and Imaging"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/27",
+     "display_name": "Medicine"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/4",
+     "display_name": "Health Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10384",
+    "display_name": "Laser-Plasma Interactions and Diagnostics",
+    "count": 1,
+    "score": 0.2289000004529953,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3106",
+     "display_name": "Nuclear and High Energy Physics"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/31",
+     "display_name": "Physics and Astronomy"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10413",
+    "display_name": "High-pressure geophysics and materials",
+    "count": 1,
+    "score": 0.6338000297546387,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1908",
+     "display_name": "Geophysics"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/19",
+     "display_name": "Earth and Planetary Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10462",
+    "display_name": "Reinforcement Learning in Robotics",
+    "count": 1,
+    "score": 0.1453000009059906,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1702",
+     "display_name": "Artificial Intelligence"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10661",
+    "display_name": "biodegradable polymer synthesis and properties",
+    "count": 1,
+    "score": 0.8798999786376953,
+    "subfield": {
+     "id": "https://openalex.org/subfields/2502",
+     "display_name": "Biomaterials"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/25",
+     "display_name": "Materials Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10689",
+    "display_name": "Remote-Sensing Image Classification",
+    "count": 1,
+    "score": 0.37059998512268066,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1707",
+     "display_name": "Computer Vision and Pattern Recognition"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   }
+  ],
+  "topic_share": [
+   {
+    "id": "https://openalex.org/T13523",
+    "display_name": "Mathematics, Computing, and Information Processing",
+    "value": 0.0004374,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1703",
+     "display_name": "Computational Theory and Mathematics"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T13607",
+    "display_name": "Academic Publishing and Open Access",
+    "value": 8.2e-05,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3309",
+     "display_name": "Library and Information Sciences"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/33",
+     "display_name": "Social Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T12481",
+    "display_name": "Digital Accessibility for Disabilities",
+    "value": 5.61e-05,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3307",
+     "display_name": "Human Factors and Ergonomics"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/33",
+     "display_name": "Social Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T14372",
+    "display_name": "Environmental and Biological Research in Conflict Zones",
+    "value": 5.16e-05,
+    "subfield": {
+     "id": "https://openalex.org/subfields/2308",
+     "display_name": "Management, Monitoring, Policy and Law"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/23",
+     "display_name": "Environmental Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T13126",
+    "display_name": "Scientific Research and Discoveries",
+    "value": 4.08e-05,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3107",
+     "display_name": "Atomic and Molecular Physics, and Optics"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/31",
+     "display_name": "Physics and Astronomy"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T13516",
+    "display_name": "Publishing and Scholarly Communication",
+    "value": 3.92e-05,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3309",
+     "display_name": "Library and Information Sciences"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/33",
+     "display_name": "Social Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T12012",
+    "display_name": "Diatoms and Algae Research",
+    "value": 2.79e-05,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1105",
+     "display_name": "Ecology, Evolution, Behavior and Systematics"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/11",
+     "display_name": "Agricultural and Biological Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/1",
+     "display_name": "Life Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T12479",
+    "display_name": "Web Application Security Vulnerabilities",
+    "value": 2.29e-05,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1710",
+     "display_name": "Information Systems"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T12377",
+    "display_name": "Digital Humanities and Scholarship",
+    "value": 1.79e-05,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1208",
+     "display_name": "Literature and Literary Theory"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/12",
+     "display_name": "Arts and Humanities"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T13673",
+    "display_name": "Library Services and Librarianship",
+    "value": 1.69e-05,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3309",
+     "display_name": "Library and Information Sciences"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/33",
+     "display_name": "Social Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T13477",
+    "display_name": "Sustainable Design and Development",
+    "value": 1.49e-05,
+    "subfield": {
+     "id": "https://openalex.org/subfields/2215",
+     "display_name": "Building and Construction"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/22",
+     "display_name": "Engineering"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T11278",
+    "display_name": "Calcium Carbonate Crystallization and Inhibition",
+    "value": 1.48e-05,
+    "subfield": {
+     "id": "https://openalex.org/subfields/2502",
+     "display_name": "Biomaterials"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/25",
+     "display_name": "Materials Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T11492",
+    "display_name": "Academic integrity and plagiarism",
+    "value": 1.48e-05,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3304",
+     "display_name": "Education"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/33",
+     "display_name": "Social Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T11986",
+    "display_name": "Scientific Computing and Data Management",
+    "value": 1.46e-05,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1802",
+     "display_name": "Information Systems and Management"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/18",
+     "display_name": "Decision Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T14330",
+    "display_name": "Library Science and Information Systems",
+    "value": 1.29e-05,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1710",
+     "display_name": "Information Systems"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T11603",
+    "display_name": "Dust and Plasma Wave Phenomena",
+    "value": 1.09e-05,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3107",
+     "display_name": "Atomic and Molecular Physics, and Optics"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/31",
+     "display_name": "Physics and Astronomy"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10927",
+    "display_name": "Access Control and Trust",
+    "value": 1.07e-05,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1705",
+     "display_name": "Computer Networks and Communications"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T12381",
+    "display_name": "Electron Spin Resonance Studies",
+    "value": 1.07e-05,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1607",
+     "display_name": "Spectroscopy"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/16",
+     "display_name": "Chemistry"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T12601",
+    "display_name": "Web Applications and Data Management",
+    "value": 1.03e-05,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1710",
+     "display_name": "Information Systems"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T11279",
+    "display_name": "Lanthanide and Transition Metal Complexes",
+    "value": 1.02e-05,
+    "subfield": {
+     "id": "https://openalex.org/subfields/2505",
+     "display_name": "Materials Chemistry"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/25",
+     "display_name": "Materials Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10896",
+    "display_name": "Homotopy and Cohomology in Algebraic Topology",
+    "value": 1.01e-05,
+    "subfield": {
+     "id": "https://openalex.org/subfields/2610",
+     "display_name": "Mathematical Physics"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/26",
+     "display_name": "Mathematics"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T11800",
+    "display_name": "User Authentication and Security Systems",
+    "value": 1e-05,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1710",
+     "display_name": "Information Systems"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/17",
+     "display_name": "Computer Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T10384",
+    "display_name": "Laser-Plasma Interactions and Diagnostics",
+    "value": 9.7e-06,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3106",
+     "display_name": "Nuclear and High Energy Physics"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/31",
+     "display_name": "Physics and Astronomy"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T14185",
+    "display_name": "Research, Science, and Academia",
+    "value": 9.3e-06,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1405",
+     "display_name": "Management of Technology and Innovation"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/14",
+     "display_name": "Business, Management and Accounting"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/2",
+     "display_name": "Social Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T11206",
+    "display_name": "Model Reduction and Neural Networks",
+    "value": 9.2e-06,
+    "subfield": {
+     "id": "https://openalex.org/subfields/3109",
+     "display_name": "Statistical and Nonlinear Physics"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/31",
+     "display_name": "Physics and Astronomy"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   }
+  ],
+  "type_id": "https://openalex.org/institution-types/nonprofit"
+ }
+}

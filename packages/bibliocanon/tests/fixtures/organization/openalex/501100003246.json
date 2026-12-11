@@ -1,0 +1,520 @@
+{
+ "id": "https://openalex.org/F4320321800",
+ "display_name": "Nederlandse Organisatie voor Wetenschappelijk Onderzoek",
+ "ids": {
+  "openalex": "https://openalex.org/F4320321800",
+  "doi": "https://doi.org/10.13039/501100003246",
+  "crossref": "501100003246",
+  "ror": "https://ror.org/04jsz6e67",
+  "wikidata": "https://www.wikidata.org/entity/Q129724"
+ },
+ "awards_count": 46860,
+ "alternate_titles": [
+  "Dutch Research Council",
+  "Dutch National Scientific Foundation",
+  "Dutch National Science Foundation",
+  "NWO",
+  "Netherlands Organisation for Scientific Research",
+  "Dutch Research Council (NWO)",
+  "Netherlands Organisation for Scientific Research (NWO)"
+ ],
+ "country_code": "NL",
+ "counts_by_year": [
+  {
+   "year": 2026,
+   "cited_by_count": 1367283,
+   "works_count": 12698,
+   "oa_works_count": 12176
+  },
+  {
+   "year": 2025,
+   "cited_by_count": 1236470,
+   "works_count": 13209,
+   "oa_works_count": 12727
+  },
+  {
+   "year": 2024,
+   "cited_by_count": 1136750,
+   "works_count": 12481,
+   "oa_works_count": 12034
+  },
+  {
+   "year": 2023,
+   "cited_by_count": 1054605,
+   "works_count": 12362,
+   "oa_works_count": 11908
+  },
+  {
+   "year": 2022,
+   "cited_by_count": 993856,
+   "works_count": 11934,
+   "oa_works_count": 11470
+  },
+  {
+   "year": 2021,
+   "cited_by_count": 986561,
+   "works_count": 12482,
+   "oa_works_count": 11920
+  },
+  {
+   "year": 2020,
+   "cited_by_count": 878737,
+   "works_count": 12119,
+   "oa_works_count": 11503
+  },
+  {
+   "year": 2019,
+   "cited_by_count": 767420,
+   "works_count": 11384,
+   "oa_works_count": 10603
+  },
+  {
+   "year": 2018,
+   "cited_by_count": 678387,
+   "works_count": 10666,
+   "oa_works_count": 9693
+  },
+  {
+   "year": 2017,
+   "cited_by_count": 606719,
+   "works_count": 10129,
+   "oa_works_count": 9055
+  },
+  {
+   "year": 2016,
+   "cited_by_count": 553541,
+   "works_count": 9631,
+   "oa_works_count": 8257
+  },
+  {
+   "year": 2015,
+   "cited_by_count": 492619,
+   "works_count": 9058,
+   "oa_works_count": 7388
+  },
+  {
+   "year": 2014,
+   "cited_by_count": 449679,
+   "works_count": 9162,
+   "oa_works_count": 6661
+  },
+  {
+   "year": 2013,
+   "cited_by_count": 396382,
+   "works_count": 8967,
+   "oa_works_count": 6229
+  },
+  {
+   "year": 2012,
+   "cited_by_count": 341796,
+   "works_count": 9029,
+   "oa_works_count": 6172
+  },
+  {
+   "year": 2011,
+   "cited_by_count": 0,
+   "works_count": 8567,
+   "oa_works_count": 5795
+  },
+  {
+   "year": 2010,
+   "cited_by_count": 0,
+   "works_count": 7866,
+   "oa_works_count": 5079
+  },
+  {
+   "year": 2009,
+   "cited_by_count": 0,
+   "works_count": 7134,
+   "oa_works_count": 4511
+  },
+  {
+   "year": 2008,
+   "cited_by_count": 0,
+   "works_count": 6512,
+   "oa_works_count": 4137
+  },
+  {
+   "year": 2007,
+   "cited_by_count": 0,
+   "works_count": 6219,
+   "oa_works_count": 3928
+  },
+  {
+   "year": 2006,
+   "cited_by_count": 0,
+   "works_count": 5131,
+   "oa_works_count": 3141
+  },
+  {
+   "year": 2005,
+   "cited_by_count": 0,
+   "works_count": 4199,
+   "oa_works_count": 2691
+  },
+  {
+   "year": 2004,
+   "cited_by_count": 0,
+   "works_count": 3675,
+   "oa_works_count": 2307
+  },
+  {
+   "year": 2003,
+   "cited_by_count": 0,
+   "works_count": 2700,
+   "oa_works_count": 1694
+  },
+  {
+   "year": 2002,
+   "cited_by_count": 0,
+   "works_count": 2111,
+   "oa_works_count": 1413
+  },
+  {
+   "year": 2001,
+   "cited_by_count": 0,
+   "works_count": 1824,
+   "oa_works_count": 1212
+  },
+  {
+   "year": 2000,
+   "cited_by_count": 0,
+   "works_count": 1629,
+   "oa_works_count": 1113
+  },
+  {
+   "year": 1999,
+   "cited_by_count": 0,
+   "works_count": 1442,
+   "oa_works_count": 1005
+  },
+  {
+   "year": 1998,
+   "cited_by_count": 0,
+   "works_count": 1339,
+   "oa_works_count": 919
+  },
+  {
+   "year": 1997,
+   "cited_by_count": 0,
+   "works_count": 1320,
+   "oa_works_count": 978
+  },
+  {
+   "year": 1996,
+   "cited_by_count": 0,
+   "works_count": 1109,
+   "oa_works_count": 873
+  },
+  {
+   "year": 1995,
+   "cited_by_count": 0,
+   "works_count": 866,
+   "oa_works_count": 681
+  },
+  {
+   "year": 1994,
+   "cited_by_count": 0,
+   "works_count": 700,
+   "oa_works_count": 506
+  },
+  {
+   "year": 1993,
+   "cited_by_count": 0,
+   "works_count": 565,
+   "oa_works_count": 350
+  },
+  {
+   "year": 1992,
+   "cited_by_count": 0,
+   "works_count": 505,
+   "oa_works_count": 320
+  },
+  {
+   "year": 1991,
+   "cited_by_count": 0,
+   "works_count": 466,
+   "oa_works_count": 275
+  },
+  {
+   "year": 1990,
+   "cited_by_count": 0,
+   "works_count": 402,
+   "oa_works_count": 241
+  },
+  {
+   "year": 1989,
+   "cited_by_count": 0,
+   "works_count": 335,
+   "oa_works_count": 187
+  },
+  {
+   "year": 1988,
+   "cited_by_count": 0,
+   "works_count": 129,
+   "oa_works_count": 79
+  },
+  {
+   "year": 1987,
+   "cited_by_count": 0,
+   "works_count": 49,
+   "oa_works_count": 35
+  },
+  {
+   "year": 1986,
+   "cited_by_count": 0,
+   "works_count": 51,
+   "oa_works_count": 31
+  },
+  {
+   "year": 1985,
+   "cited_by_count": 0,
+   "works_count": 52,
+   "oa_works_count": 35
+  },
+  {
+   "year": 1984,
+   "cited_by_count": 0,
+   "works_count": 42,
+   "oa_works_count": 30
+  },
+  {
+   "year": 1983,
+   "cited_by_count": 0,
+   "works_count": 45,
+   "oa_works_count": 31
+  },
+  {
+   "year": 1982,
+   "cited_by_count": 0,
+   "works_count": 45,
+   "oa_works_count": 25
+  },
+  {
+   "year": 1981,
+   "cited_by_count": 0,
+   "works_count": 35,
+   "oa_works_count": 26
+  },
+  {
+   "year": 1980,
+   "cited_by_count": 0,
+   "works_count": 35,
+   "oa_works_count": 18
+  },
+  {
+   "year": 1979,
+   "cited_by_count": 0,
+   "works_count": 28,
+   "oa_works_count": 20
+  },
+  {
+   "year": 1978,
+   "cited_by_count": 0,
+   "works_count": 33,
+   "oa_works_count": 21
+  },
+  {
+   "year": 1977,
+   "cited_by_count": 0,
+   "works_count": 29,
+   "oa_works_count": 17
+  },
+  {
+   "year": 1976,
+   "cited_by_count": 0,
+   "works_count": 22,
+   "oa_works_count": 17
+  },
+  {
+   "year": 1975,
+   "cited_by_count": 0,
+   "works_count": 23,
+   "oa_works_count": 18
+  },
+  {
+   "year": 1974,
+   "cited_by_count": 0,
+   "works_count": 19,
+   "oa_works_count": 14
+  },
+  {
+   "year": 1973,
+   "cited_by_count": 0,
+   "works_count": 11,
+   "oa_works_count": 4
+  },
+  {
+   "year": 1972,
+   "cited_by_count": 0,
+   "works_count": 12,
+   "oa_works_count": 9
+  },
+  {
+   "year": 1971,
+   "cited_by_count": 0,
+   "works_count": 7,
+   "oa_works_count": 6
+  },
+  {
+   "year": 1970,
+   "cited_by_count": 0,
+   "works_count": 8,
+   "oa_works_count": 6
+  },
+  {
+   "year": 1969,
+   "cited_by_count": 0,
+   "works_count": 14,
+   "oa_works_count": 7
+  },
+  {
+   "year": 1968,
+   "cited_by_count": 0,
+   "works_count": 4,
+   "oa_works_count": 1
+  },
+  {
+   "year": 1967,
+   "cited_by_count": 0,
+   "works_count": 7,
+   "oa_works_count": 2
+  },
+  {
+   "year": 1966,
+   "cited_by_count": 0,
+   "works_count": 5,
+   "oa_works_count": 5
+  },
+  {
+   "year": 1965,
+   "cited_by_count": 0,
+   "works_count": 5,
+   "oa_works_count": 2
+  },
+  {
+   "year": 1964,
+   "cited_by_count": 0,
+   "works_count": 3,
+   "oa_works_count": 0
+  },
+  {
+   "year": 1963,
+   "cited_by_count": 0,
+   "works_count": 4,
+   "oa_works_count": 2
+  },
+  {
+   "year": 1962,
+   "cited_by_count": 0,
+   "works_count": 1,
+   "oa_works_count": 1
+  },
+  {
+   "year": 1961,
+   "cited_by_count": 0,
+   "works_count": 2,
+   "oa_works_count": 1
+  },
+  {
+   "year": 1959,
+   "cited_by_count": 0,
+   "works_count": 3,
+   "oa_works_count": 1
+  },
+  {
+   "year": 1958,
+   "cited_by_count": 0,
+   "works_count": 3,
+   "oa_works_count": 1
+  },
+  {
+   "year": 1957,
+   "cited_by_count": 0,
+   "works_count": 2,
+   "oa_works_count": 2
+  },
+  {
+   "year": 1955,
+   "cited_by_count": 0,
+   "works_count": 2,
+   "oa_works_count": 2
+  },
+  {
+   "year": 1954,
+   "cited_by_count": 0,
+   "works_count": 2,
+   "oa_works_count": 2
+  },
+  {
+   "year": 1952,
+   "cited_by_count": 0,
+   "works_count": 1,
+   "oa_works_count": 0
+  },
+  {
+   "year": 1950,
+   "cited_by_count": 0,
+   "works_count": 1,
+   "oa_works_count": 0
+  },
+  {
+   "year": 1939,
+   "cited_by_count": 0,
+   "works_count": 1,
+   "oa_works_count": 1
+  },
+  {
+   "year": 1923,
+   "cited_by_count": 0,
+   "works_count": 1,
+   "oa_works_count": 1
+  },
+  {
+   "year": 1912,
+   "cited_by_count": 0,
+   "works_count": 1,
+   "oa_works_count": 1
+  },
+  {
+   "year": 1910,
+   "cited_by_count": 0,
+   "works_count": 1,
+   "oa_works_count": 1
+  },
+  {
+   "year": 1870,
+   "cited_by_count": 0,
+   "works_count": 2,
+   "oa_works_count": 2
+  }
+ ],
+ "description": "national research council of the Netherlands",
+ "homepage_url": "https://www.nwo.nl",
+ "image_thumbnail_url": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/NWO logo - RGB.jpg&width=300",
+ "image_url": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/NWO logo - RGB.jpg",
+ "roles": [
+  {
+   "role": "funder",
+   "id": "https://openalex.org/F4320321800",
+   "works_count": 232779
+  },
+  {
+   "role": "institution",
+   "id": "https://openalex.org/I2800991832",
+   "works_count": 1008
+  }
+ ],
+ "works_count": 232779,
+ "cited_by_count": 13453331,
+ "created_date": "2023-02-13T20:32:25",
+ "updated_date": "2026-12-11T02:01:30",
+ "works_api_url": "https://api.openalex.org/works?filter=funders.id:F4320321800",
+ "awards_api_url": "https://api.openalex.org/awards?filter=funder.id:F4320321800",
+ "is_global_south": null,
+ "summary_stats": {
+  "2yr_mean_citedness": 7.12,
+  "h_index": 1011,
+  "i10_index": 142286
+ }
+}

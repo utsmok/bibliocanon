@@ -4,97 +4,201 @@ title: "bibliocanon"
 
 # bibliocanon
 
-bibliocanon asks several bibliofabric clients for the same works and fuses
-their records into one typed `Work` per work. Each field of a `Work` names the
-source that supplied it, the values of the other sources, and whether they
-disagree. The package lives in this repository as a second workspace member
-and is not published to PyPI.
+bibliocanon asks several bibliofabric clients about the same entity and
+fuses their records into one canonical record. It handles five kinds of
+entity: works, persons, organizations (funders included), venues, and
+projects. Each field of a canonical record names the source that supplied
+it, the values of the other sources, and whether they disagree. The package
+lives in this repository as a second workspace member and is not published
+to PyPI.
 
 This page shows how to use it. The [design page](design.md) explains the
 rules and the trial data behind them, and the [API reference](reference.md)
 lists every class.
 
-## Resolve DOIs
+## Resolve one entity
 
-`WorkResolver.resolve` takes DOIs in any common spelling and returns one
-`FusionResult` per distinct DOI, in input order:
+`Canon` has one method per kind. Each takes an identifier the way you would
+paste it, a resolver URL, a `scheme:value` string, or a bare value whose
+shape names its scheme:
 
 ```python
 import asyncio
 
-from bibliocanon import WorkResolver
+from bibliocanon import Canon
 
 
 async def main() -> None:
-    results = await WorkResolver().resolve(["10.1002/adma.201806590"])
-    work = results[0].work
-    print(work.title, work.issued, work.venue)
-    print(sorted(work.records))
+    async with Canon() as canon:
+        work = await canon.work("https://doi.org/10.1002/adma.201806590")
+        person = await canon.person("0000-0002-1825-0097")
+        university = await canon.organization("https://ror.org/006hf6230")
+        funder = await canon.organization("10.13039/501100003246")
+        journal = await canon.venue("0028-0836")
+        grant = await canon.project("award:EC/101057699")
+    print(work.title, person.name, university.name, journal.title)
 
 
 asyncio.run(main())
 ```
 
-By default the resolver asks OpenAlex, Crossref, DataCite, OpenAIRE, and
-OpenCitations Meta. It looks up the registration agency of each DOI first,
-so Crossref is asked only for Crossref DOIs and DataCite only for DataCite
-DOIs. Pass `sources=` to choose others; `bibliocanon.SOURCES` lists every
-source it knows, including Europe PMC. Each client reads its usual
-settings, so the `OPENALEX_API_KEY` and `CROSSREF_MAILTO` variables from
-your `.env` apply.
+Each method returns `None` when no source knows the identifier.
 
-A source that fails does not fail the call. `FusionResult.failures` lists
-one `SourceFailure` per failed source, and `retryable` tells you whether
-asking again later may help (rate limits, timeouts, server errors).
+| Kind | Method | Identifiers | Key of the canonical record |
+|---|---|---|---|
+| Work | `work`, `works` | DOI, PMID, PMCID, arXiv id, OpenAlex W-id | DOI when there is one |
+| Person | `person`, `persons` | ORCID iD, OpenAlex A-id, Wikidata item | ORCID iD |
+| Organization | `organization`, `organizations` | ROR id, Funder Registry DOI, Wikidata item | ROR id |
+| Venue | `venue`, `venues` | ISSN, ISSN-L, OpenAlex S-id, Wikidata item | ISSN-L |
+| Project | `project`, `projects` | `award:<FUNDER>/<CODE>`, grant DOI, OpenAlex id | funder and award code |
+
+An award code is unique only within one funder, so a project identifier
+always names the funder: `award:EC/101057699`, `award:NIH/R01CA258298`.
+`bibliocanon.FUNDERS` lists the funder codes and the ROR ids that the
+adapters map to them. NIH codes drop the application type and the support
+year, so every year of one NIH grant is one project.
+
+## Resolve many identifiers
+
+The plural methods take many identifiers of one kind and return one
+`Resolution` per distinct identifier, in input order:
+
+```python
+async with Canon() as canon:
+    results = await canon.persons(["0000-0002-1825-0097", "0000-0001-5109-3700"])
+for result in results:
+    print(result.query, result.entity, result.sources_answered)
+    for failure in result.failures:
+        print("  ", failure.source, failure.error_type, failure.retryable)
+```
+
+A source that fails does not fail the call. `Resolution.failures` lists one
+`SourceFailure` per failed source, and `retryable` tells you whether asking
+again later may help (rate limits, timeouts, server errors).
+
+After the first answers, the resolver asks the sources again for the
+identifiers that other sources added to the entity. A person found by ORCID
+in OpenAlex brings an OpenAlex id, and a Wikidata item brings an ISNI. Pass
+`rounds=1` to `Canon` to skip this second round.
+
+## Choose the sources
+
+`bibliocanon.SOURCES` lists every source per kind. Without `sources=`,
+`Canon` asks the default sources of each kind:
+
+```python
+from bibliocanon import Canon, EntityKind
+
+canon = Canon(
+    sources={
+        EntityKind.WORK: ["crossref", "openalex"],
+        EntityKind.PERSON: ["orcid", "openalex"],
+    }
+)
+```
+
+For works, the resolver looks up the registration agency of each DOI first,
+so Crossref is asked only for Crossref DOIs and DataCite only for DataCite
+DOIs. Each client reads its usual settings, so the `OPENALEX_API_KEY`,
+`CROSSREF_MAILTO`, and ORCID credentials from your `.env` apply.
 
 ## Find disagreements
 
-`Work.conflicts()` returns the fields where sources disagree, and
-`Work.provenance` holds the entry for every field:
+`Canon.discrepancies` lists every field on which the sources of an entity
+disagree. It takes entities or resolutions of any kind:
 
 ```python
-for name, entry in work.conflicts().items():
-    print(name, entry.chosen, entry.values)
+from bibliocanon import Canon, to_csv, to_markdown
+
+found = Canon.discrepancies(results)
+for item in found:
+    print(item.canonical_id, item.field, item.values, item.dissent)
+print(to_markdown(found))
 ```
 
-Pass `include_minor=True` to see minor differences as well, such as an
-online date and a print date one year apart, or a review that Crossref types
-as an article. Citation counts and open-access status are never combined;
-`work.metrics` keeps one `SourceMetrics` per source.
+Each `Discrepancy` holds each source's value, the source whose value the
+canonical record uses, the sources that disagree with it, and, for each of
+those, where to report a fix (`fix_at`). Three kinds of discrepancy appear:
+
+- A field conflict: two sources give different values for one field.
+- `identity.<scheme>`: a record carries two values of a scheme that names
+  one entity only, such as an OpenAlex author with two ORCID iDs. The
+  records are not merged, and the discrepancy names the record that
+  carried both.
+- `possible_duplicate`: two works with no shared identifier have the same
+  title, first author, and year. Pass `include_minor=True` to list these.
+
+Pass `include_minor=True` also to see minor differences, such as an online
+date and a print date one year apart. Filter with `fields=["title"]` or
+with `sources=["openalex"]`, which keeps the discrepancies in which OpenAlex
+disagrees.
+
+`agreement(entities)` counts, for each pair of sources and each field, how
+often their values agree. A low rate points at a field that one source maps
+or curates differently:
+
+```python
+from bibliocanon import agreement
+
+for row in agreement(entities):
+    print(row.kind, row.field, row.left, row.right, row.agreed, row.compared)
+```
+
+Counts such as citations and works, and open-access status, are never
+combined; `entity.metrics` keeps one value per source.
+
+## Harvest a repository
+
+`Canon.harvest` reads records from an OAI-PMH endpoint and fuses them with
+what the other sources say about the same works:
+
+```python
+async with Canon() as canon:
+    works = await canon.harvest(
+        "https://api.archives-ouvertes.fr/oai/hal/", from_date="2026-12-01", limit=100
+    )
+```
+
+Repository records rank last for bibliographic fields, because their Dublin
+Core is checked loosely, and first for what only they hold, such as
+full-text locations. A repository record without a DOI stays its own work.
+Pass `enrich=False` to fuse the harvested records without asking other
+sources.
 
 ## Keep the raw data and re-fuse offline
 
-With a `Store`, the resolver saves every HTTP response body and every source
-record in one SQLite file:
+With a store, `Canon` saves every HTTP response body and every source record
+in one SQLite file:
 
 ```python
-from bibliocanon import FusionPolicy, Store, WorkResolver
+from bibliocanon import Canon, EntityKind, FusionPolicy, Store
+
+async with Canon(store="canon.sqlite") as canon:
+    await canon.works(dois)
 
 with Store("canon.sqlite") as store:
-    results = await WorkResolver(store=store).resolve(dois)
-
-with Store("canon.sqlite") as store:
-    works = store.fuse(FusionPolicy(fields={"venue": ("openalex", "crossref")}))
+    policy = FusionPolicy(fields={"work.venue": ("openalex", "crossref")})
+    works = store.fuse(policy, kind=EntityKind.WORK)
 ```
 
-`Store.fuse` rebuilds the works from the stored records without network
+`Store.fuse` rebuilds the entities from the stored records without network
 access, so you can try another `FusionPolicy` on the same data.
 `Store.response_body(record.response_id)` returns the bytes the source sent
 for a record.
 
 ## Change which source wins
 
-A `FusionPolicy` holds the order of sources for each field. Fields without
-an entry use `DEFAULT_AUTHORITY` (Crossref, DataCite, OpenAlex, OpenAIRE,
-Europe PMC, OpenCitations Meta). Author ORCIDs use the `orcid` entry, which
-defaults to `DEFAULT_ORCID_AUTHORITY`. Setting `fields` replaces the default
-entries, so keep `orcid` when you add others:
+A `FusionPolicy` holds the order of sources per kind and per field. Kinds
+without an entry in `kinds` use `DEFAULT_ORDER`, and fields without an
+entry in `fields` use their kind's order or `DEFAULT_FIELD_ORDER`. Field
+keys are `<kind>.<field>`:
 
 ```python
-from bibliocanon import DEFAULT_ORCID_AUTHORITY, FusionPolicy
+from bibliocanon import EntityKind, FusionPolicy
 
 policy = FusionPolicy(
-    fields={"orcid": DEFAULT_ORCID_AUTHORITY, "abstract": ("openalex", "crossref")}
+    kinds={EntityKind.PERSON: ("openalex", "orcid", "openaire", "wikidata")},
+    fields={"work.abstract": ("openalex", "crossref")},
 )
 ```
 
@@ -105,21 +209,13 @@ CSL-JSON item. Both drop provenance, funding, and conflicts.
 
 ## Fuse records you fetched yourself
 
-The adapters in `bibliocanon.adapters` map one typed client model to a
-`SourceRecord`. `fuse(records)` clusters the records on shared identifiers
-and returns one `Work` per cluster:
-
-```python
-from datetime import UTC, datetime
-
-from bibliocanon import fuse
-from bibliocanon.adapters import crossref, openalex
-
-now = datetime.now(UTC)
-records = [openalex.to_record(oa_work, fetched_at=now)]
-records += [crossref.to_record(cr_work, fetched_at=now)]
-works = fuse(records)
-```
+The adapters in `bibliocanon.adapters.<kind>` map one typed client model to
+a `SourceRecord`. `fuse(records)` clusters the records on shared
+identifiers, kind by kind, and returns one canonical entity per cluster.
+`Canon.enrich(records)` does the same after asking the sources about the
+records' identifiers.
 
 The script `packages/bibliocanon/examples/resolve_dois.py` resolves a few
-DOIs against the live APIs and prints their conflicts and BibTeX.
+DOIs and prints their discrepancies and BibTeX.
+`packages/bibliocanon/examples/resolve_entities.py` resolves one entity of
+each kind and writes a discrepancy report as Markdown and CSV.

@@ -1,0 +1,6064 @@
+{
+ "meta": {
+  "count": 9,
+  "db_response_time_ms": 15,
+  "page": 1,
+  "per_page": 25,
+  "groups_count": null,
+  "x_query": {
+   "oql": "get authors where ORCID is 0000-0002-9729-9592",
+   "x_new_oql": "get authors where ORCID is 0000-0002-9729-9592",
+   "oqo": {
+    "get_rows": "authors",
+    "filter_rows": [
+     {
+      "column_id": "orcid",
+      "value": "0000-0002-9729-9592"
+     }
+    ]
+   },
+   "url": "/authors?filter=orcid:0000-0002-9729-9592&per_page=25&page=1",
+   "order": "most works first",
+   "order_default": true
+  },
+  "cost_usd": 0.0001
+ },
+ "results": [
+  {
+   "id": "https://openalex.org/A5100779393",
+   "orcid": "https://orcid.org/0000-0002-9729-9592",
+   "observed_orcids": [
+    "https://orcid.org/0000-0002-9729-9592"
+   ],
+   "display_name": "Cheng‐Xiang Wang",
+   "type": null,
+   "is_claimed": false,
+   "works_count": 846,
+   "cited_by_count": 42545,
+   "ids": {
+    "openalex": "https://openalex.org/A5100779393",
+    "orcid": "https://orcid.org/0000-0002-9729-9592",
+    "observed_orcids": [
+     "https://orcid.org/0000-0002-9729-9592"
+    ]
+   },
+   "affiliations": [
+    {
+     "institution": {
+      "id": "https://openalex.org/I103635307",
+      "ror": "https://ror.org/03nawhv43",
+      "display_name": "University of California, Riverside",
+      "country_code": "US",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I103635307"
+      ]
+     },
+     "years": [
+      2006
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I116953780",
+      "ror": "https://ror.org/03rc6as71",
+      "display_name": "Tongji University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I116953780"
+      ]
+     },
+     "years": [
+      2005
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I149594827",
+      "ror": "https://ror.org/05s92vm98",
+      "display_name": "Xidian University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I149594827"
+      ]
+     },
+     "years": [
+      2009
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I154099455",
+      "ror": "https://ror.org/0207yh398",
+      "display_name": "Shandong University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I154099455"
+      ]
+     },
+     "years": [
+      2025,
+      2024,
+      2023,
+      2022,
+      2021,
+      2020,
+      2019,
+      2018,
+      2017,
+      2016,
+      2015,
+      2014,
+      2013,
+      2012,
+      2010,
+      2008,
+      2003,
+      2002,
+      1999
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I170215575",
+      "ror": "https://ror.org/05d2yfz11",
+      "display_name": "National University of Defense Technology",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I170215575"
+      ]
+     },
+     "years": [
+      2024,
+      2023,
+      2022,
+      2021
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I17747738",
+      "ror": "https://ror.org/05damtm70",
+      "display_name": "Beijing University of Chinese Medicine",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I17747738"
+      ]
+     },
+     "years": [
+      2023
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I183067930",
+      "ror": "https://ror.org/0220qvk04",
+      "display_name": "Shanghai Jiao Tong University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I183067930"
+      ]
+     },
+     "years": [
+      2025
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I190082696",
+      "ror": "https://ror.org/01v29qb04",
+      "display_name": "Durham University",
+      "country_code": "GB",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I190082696"
+      ]
+     },
+     "years": [
+      2024
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I191208505",
+      "ror": "https://ror.org/00mcjh785",
+      "display_name": "Xiamen University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I191208505"
+      ]
+     },
+     "years": [
+      2014
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I19820366",
+      "ror": "https://ror.org/034t30j35",
+      "display_name": "Chinese Academy of Sciences",
+      "country_code": "CN",
+      "type": "government",
+      "lineage": [
+       "https://openalex.org/I19820366"
+      ]
+     },
+     "years": [
+      2007
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I200650556",
+      "ror": "https://ror.org/03x297z98",
+      "display_name": "University of Agder",
+      "country_code": "NO",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I200650556"
+      ]
+     },
+     "years": [
+      2005,
+      2004,
+      2003
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I204553293",
+      "ror": "https://ror.org/041qf4r12",
+      "display_name": "China University of Petroleum, Beijing",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I204553293"
+      ]
+     },
+     "years": [
+      2014
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I204983213",
+      "ror": "https://ror.org/01yqg2h08",
+      "display_name": "Harbin Institute of Technology",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I204983213"
+      ]
+     },
+     "years": [
+      2023
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I205401836",
+      "ror": "https://ror.org/026v1ze26",
+      "display_name": "National Institute for Materials Science",
+      "country_code": "JP",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I205401836"
+      ]
+     },
+     "years": [
+      2014
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I20616075",
+      "ror": "https://ror.org/03az1t892",
+      "display_name": "Qinghai Normal University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I20616075"
+      ]
+     },
+     "years": [
+      2024
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I23632641",
+      "ror": "https://ror.org/02w4tny03",
+      "display_name": "Shanghai University of Electric Power",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I23632641"
+      ]
+     },
+     "years": [
+      2015
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I3133134087",
+      "ror": "https://ror.org/03144pv92",
+      "display_name": "Lanzhou Jiaotong University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I3133134087"
+      ]
+     },
+     "years": [
+      2024
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I32062511",
+      "ror": "https://ror.org/04mghma93",
+      "display_name": "Heriot-Watt University",
+      "country_code": "GB",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I32062511"
+      ]
+     },
+     "years": [
+      2021,
+      2020,
+      2019,
+      2018,
+      2017,
+      2016,
+      2015,
+      2014,
+      2013,
+      2012,
+      2011,
+      2010,
+      2009,
+      2008,
+      2007,
+      2006
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I38877650",
+      "ror": "https://ror.org/04ypx8c21",
+      "display_name": "Zhengzhou University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I38877650"
+      ]
+     },
+     "years": [
+      2024
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210090971",
+      "ror": "https://ror.org/00cf0ab87",
+      "display_name": "Southeast University",
+      "country_code": "BD",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I4210090971"
+      ]
+     },
+     "years": [
+      2022,
+      2019
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210112150",
+      "ror": "https://ror.org/022c3hy66",
+      "display_name": "Institute of Automation",
+      "country_code": "CN",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I19820366",
+       "https://openalex.org/I4210112150"
+      ]
+     },
+     "years": [
+      2007
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210121002",
+      "ror": "https://ror.org/02g4n2f85",
+      "display_name": "Shanxi Academy of Building Research",
+      "country_code": "CN",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I4210121002"
+      ]
+     },
+     "years": [
+      2012
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210125346",
+      "ror": "https://ror.org/025km4h87",
+      "display_name": "Gansu Institute of Political Science and Law",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I4210125346"
+      ]
+     },
+     "years": [
+      2022,
+      2021,
+      2020
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210127875",
+      "ror": "https://ror.org/03jdj4y14",
+      "display_name": "Nvidia (United States)",
+      "country_code": "US",
+      "type": "company",
+      "lineage": [
+       "https://openalex.org/I4210127875"
+      ]
+     },
+     "years": [
+      2006
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210130071",
+      "ror": "https://ror.org/037z0v527",
+      "display_name": "Institute of Oceanographic Instrumentation",
+      "country_code": "CN",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I4210130071"
+      ]
+     },
+     "years": [
+      2013
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210134288",
+      "ror": "https://ror.org/03t65z939",
+      "display_name": "Sanya Central Hospital",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I4210134288"
+      ]
+     },
+     "years": [
+      2023
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210134672",
+      "ror": "https://ror.org/03j8e1479",
+      "display_name": "Gansu Provincial Hospital of TCM",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I4210134672"
+      ]
+     },
+     "years": [
+      2019
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210142748",
+      "ror": "https://ror.org/04y8d6y55",
+      "display_name": "Shandong Academy of Sciences",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I4210142748"
+      ]
+     },
+     "years": [
+      2013
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210155350",
+      "ror": "https://ror.org/04zcbk583",
+      "display_name": "Purple Mountain Laboratories",
+      "country_code": "CN",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I4210155350"
+      ]
+     },
+     "years": [
+      2026,
+      2025,
+      2024,
+      2023,
+      2022,
+      2021,
+      2020,
+      2019,
+      2018
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210163834",
+      "ror": "https://ror.org/05kc6dc21",
+      "display_name": "Tianshui Normal University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I4210163834"
+      ]
+     },
+     "years": [
+      2004
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4387155657",
+      "ror": "https://ror.org/03shhrx95",
+      "display_name": "Daqing Oilfield of CNPC",
+      "country_code": "CN",
+      "type": "company",
+      "lineage": [
+       "https://openalex.org/I4387155657",
+       "https://openalex.org/I98227222"
+      ]
+     },
+     "years": [
+      2025,
+      2024
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4391768199",
+      "ror": "https://ror.org/00wrec671",
+      "display_name": "State Key Laboratory of Mobile Communications",
+      "country_code": "CN",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I4391768199",
+       "https://openalex.org/I76569877"
+      ]
+     },
+     "years": [
+      2018
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4391768253",
+      "ror": "https://ror.org/02q1v5910",
+      "display_name": "State Key Laboratory of Millimeter Waves",
+      "country_code": "CN",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I4391768253",
+       "https://openalex.org/I76569877"
+      ]
+     },
+     "years": [
+      2023,
+      2020
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4405272762",
+      "ror": "https://ror.org/04p8atc80",
+      "display_name": "Guangdong Power Grid Company (China)",
+      "country_code": "CN",
+      "type": "company",
+      "lineage": [
+       "https://openalex.org/I4405272762"
+      ]
+     },
+     "years": [
+      2024
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4405281303",
+      "ror": "https://ror.org/045q9he82",
+      "display_name": "Center for Environmental Research and Technology",
+      "country_code": "US",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I103635307",
+       "https://openalex.org/I4405281303"
+      ]
+     },
+     "years": [
+      2006
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4405281920",
+      "ror": "https://ror.org/05355jx47",
+      "display_name": "The 28th Research Institute of China Electronics Technology Group Corporation",
+      "country_code": "CN",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I2800372957",
+       "https://openalex.org/I4405281920"
+      ]
+     },
+     "years": [
+      2024
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4405286814",
+      "ror": "https://ror.org/03614j208",
+      "display_name": "Research Center for Materials Nanoarchitectonics",
+      "country_code": "JP",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I205401836",
+       "https://openalex.org/I4405286814"
+      ]
+     },
+     "years": [
+      2014
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I5343935",
+      "ror": "https://ror.org/05arjae42",
+      "display_name": "Guilin University of Electronic Technology",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I5343935"
+      ]
+     },
+     "years": [
+      2009
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I59028903",
+      "ror": "https://ror.org/04rdtx186",
+      "display_name": "Ocean University of China",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I59028903"
+      ]
+     },
+     "years": [
+      2023
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I68288478",
+      "ror": "https://ror.org/03e5jvk98",
+      "display_name": "Sukkur IBA University",
+      "country_code": "PK",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I68288478"
+      ]
+     },
+     "years": [
+      2024
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I68986083",
+      "ror": "https://ror.org/00gx3j908",
+      "display_name": "Northwest Normal University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I68986083"
+      ]
+     },
+     "years": [
+      2003
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I72264486",
+      "ror": "https://ror.org/04yej8x59",
+      "display_name": "University of Tabuk",
+      "country_code": "SA",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I72264486"
+      ]
+     },
+     "years": [
+      2016,
+      2015,
+      2014
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I74872605",
+      "ror": "https://ror.org/03hkh9419",
+      "display_name": "China Southern Power Grid (China)",
+      "country_code": "CN",
+      "type": "company",
+      "lineage": [
+       "https://openalex.org/I74872605"
+      ]
+     },
+     "years": [
+      2009
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I76130692",
+      "ror": "https://ror.org/00a2xv884",
+      "display_name": "Zhejiang University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I76130692"
+      ]
+     },
+     "years": [
+      2020
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I76569877",
+      "ror": "https://ror.org/04ct4d772",
+      "display_name": "Southeast University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I76569877"
+      ]
+     },
+     "years": [
+      2026,
+      2025,
+      2024,
+      2023,
+      2022,
+      2021,
+      2020,
+      2019,
+      2018,
+      2015
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I77396741",
+      "ror": "https://ror.org/057cydn08",
+      "display_name": "Hunan University of Technology and Business",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I77396741"
+      ]
+     },
+     "years": [
+      2010,
+      2008
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I82880672",
+      "ror": "https://ror.org/00wk2mp56",
+      "display_name": "Beihang University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I82880672"
+      ]
+     },
+     "years": [
+      2022,
+      2017
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I891191580",
+      "ror": "https://ror.org/04m5j1k67",
+      "display_name": "Aalborg University",
+      "country_code": "DK",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I891191580"
+      ]
+     },
+     "years": [
+      2022,
+      2009
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I90610280",
+      "ror": "https://ror.org/0530pts50",
+      "display_name": "South China University of Technology",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I90610280"
+      ]
+     },
+     "years": [
+      2022
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I96733725",
+      "ror": "https://ror.org/04z7qrj66",
+      "display_name": "Shanghai Maritime University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I96733725"
+      ]
+     },
+     "years": [
+      2024
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I98227222",
+      "ror": "https://ror.org/05269d038",
+      "display_name": "China National Petroleum Corporation (China)",
+      "country_code": "CN",
+      "type": "company",
+      "lineage": [
+       "https://openalex.org/I98227222"
+      ]
+     },
+     "years": [
+      2024,
+      2021,
+      2019,
+      2017,
+      2016,
+      2001
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I98381234",
+      "ror": "https://ror.org/03yj89h83",
+      "display_name": "University of Oulu",
+      "country_code": "FI",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I98381234"
+      ]
+     },
+     "years": [
+      2023
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I9842412",
+      "ror": "https://ror.org/01scyh794",
+      "display_name": "Nanjing University of Aeronautics and Astronautics",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I9842412"
+      ]
+     },
+     "years": [
+      2025
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I98677209",
+      "ror": "https://ror.org/01nrxwf90",
+      "display_name": "University of Edinburgh",
+      "country_code": "GB",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I98677209"
+      ]
+     },
+     "years": [
+      2009
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I99065089",
+      "ror": "https://ror.org/03cve4549",
+      "display_name": "Tsinghua University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I99065089"
+      ]
+     },
+     "years": [
+      2021
+     ]
+    }
+   ],
+   "last_known_institutions": [
+    {
+     "id": "https://openalex.org/I4210155350",
+     "ror": "https://ror.org/04zcbk583",
+     "display_name": "Purple Mountain Laboratories",
+     "country_code": "CN",
+     "type": "facility",
+     "lineage": [
+      "https://openalex.org/I4210155350"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I76569877",
+     "ror": "https://ror.org/04ct4d772",
+     "display_name": "Southeast University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I76569877"
+     ]
+    }
+   ],
+   "display_name_alternatives": [
+    "C-X. Wang",
+    "C. Wang",
+    "C.-X. Wang",
+    "Chen Wang",
+    "Cheng Xiang Wang",
+    "Cheng-Xiang Wang",
+    "Cheng-xiang Wang",
+    "Chengxiang WANG",
+    "Chengxiang Wang",
+    "Chengxiang-Wang",
+    "Cheng‐Xiang Wang",
+    "Wang Cheng-Xiang"
+   ],
+   "awards_count": 1
+  },
+  {
+   "id": "https://openalex.org/A5006478489",
+   "orcid": "https://orcid.org/0000-0002-9729-9592",
+   "observed_orcids": [
+    "https://orcid.org/0000-0002-9729-9592",
+    "https://orcid.org/0009-0006-3935-9231",
+    "https://orcid.org/0000-0002-4777-5917",
+    "https://orcid.org/0000-0003-4753-8361",
+    "https://orcid.org/0009-0001-5782-4778",
+    "https://orcid.org/0009-0002-6439-1023",
+    "https://orcid.org/0009-0002-6627-3063",
+    "https://orcid.org/0009-0002-8041-7203",
+    "https://orcid.org/0009-0004-3967-8799",
+    "https://orcid.org/0009-0005-3455-3898",
+    "https://orcid.org/0009-0007-1638-4087",
+    "https://orcid.org/0009-0007-2770-8446",
+    "https://orcid.org/0009-0008-5866-2169"
+   ],
+   "display_name": "Ce Wang",
+   "type": null,
+   "is_claimed": false,
+   "works_count": 381,
+   "cited_by_count": 2222,
+   "ids": {
+    "openalex": "https://openalex.org/A5006478489",
+    "orcid": "https://orcid.org/0000-0002-9729-9592",
+    "observed_orcids": [
+     "https://orcid.org/0000-0002-9729-9592",
+     "https://orcid.org/0009-0006-3935-9231",
+     "https://orcid.org/0000-0002-4777-5917",
+     "https://orcid.org/0000-0003-4753-8361",
+     "https://orcid.org/0009-0001-5782-4778",
+     "https://orcid.org/0009-0002-6439-1023",
+     "https://orcid.org/0009-0002-6627-3063",
+     "https://orcid.org/0009-0002-8041-7203",
+     "https://orcid.org/0009-0004-3967-8799",
+     "https://orcid.org/0009-0005-3455-3898",
+     "https://orcid.org/0009-0007-1638-4087",
+     "https://orcid.org/0009-0007-2770-8446",
+     "https://orcid.org/0009-0008-5866-2169"
+    ]
+   },
+   "affiliations": [
+    {
+     "institution": {
+      "id": "https://openalex.org/I100357981",
+      "ror": "https://ror.org/037ejjy86",
+      "display_name": "Wannan Medical College",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I100357981"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I110262843",
+      "ror": "https://ror.org/03qt1g669",
+      "display_name": "Yuncheng University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I110262843"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I111381250",
+      "ror": "https://ror.org/04eymdx19",
+      "display_name": "Hebei Medical University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I111381250"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I115228651",
+      "ror": "https://ror.org/036wvzt09",
+      "display_name": "Agency for Science, Technology and Research",
+      "country_code": "SG",
+      "type": "government",
+      "lineage": [
+       "https://openalex.org/I115228651"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I116953780",
+      "ror": "https://ror.org/03rc6as71",
+      "display_name": "Tongji University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I116953780"
+      ]
+     },
+     "years": [
+      2026,
+      2022
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I125839683",
+      "ror": "https://ror.org/01skt4w74",
+      "display_name": "Beijing Institute of Technology",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I125839683",
+       "https://openalex.org/I890469752"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I126520041",
+      "ror": "https://ror.org/04c4dkn09",
+      "display_name": "University of Science and Technology of China",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I126520041",
+       "https://openalex.org/I19820366"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I1294606314",
+      "ror": "https://ror.org/013e4n276",
+      "display_name": "Beijing Tongren Hospital",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I1294606314"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I1294671590",
+      "ror": "https://ror.org/02feahw73",
+      "display_name": "Centre National de la Recherche Scientifique",
+      "country_code": "FR",
+      "type": "government",
+      "lineage": [
+       "https://openalex.org/I1294671590"
+      ]
+     },
+     "years": [
+      2017
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I130541836",
+      "ror": "https://ror.org/025s55q11",
+      "display_name": "Beijing Institute of Petrochemical Technology",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I130541836"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I132369690",
+      "ror": "https://ror.org/018rbtf37",
+      "display_name": "Tianjin University of Science and Technology",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I132369690"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I135237710",
+      "ror": "https://ror.org/01vevwk45",
+      "display_name": "Zhejiang Normal University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I135237710"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I135310074",
+      "ror": "https://ror.org/01y2jtd41",
+      "display_name": "University of Wisconsin–Madison",
+      "country_code": "US",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I135310074"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I139024713",
+      "ror": "https://ror.org/04azbjn80",
+      "display_name": "Guangdong University of Technology",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I139024713"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I139660479",
+      "ror": "https://ror.org/00f1zfq44",
+      "display_name": "Central South University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I139660479"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I143868143",
+      "ror": "https://ror.org/05th6yx34",
+      "display_name": "Anhui University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I143868143"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I148366613",
+      "ror": "https://ror.org/00se2k293",
+      "display_name": "National Yang Ming Chiao Tung University",
+      "country_code": "TW",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I148366613"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I150229711",
+      "ror": "https://ror.org/04qr3zq92",
+      "display_name": "University of Electronic Science and Technology of China",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I150229711"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I151075929",
+      "ror": "https://ror.org/05w21nn13",
+      "display_name": "Army Medical University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I151075929"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I153473198",
+      "ror": "https://ror.org/04qr5t414",
+      "display_name": "North China Electric Power University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I153473198"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I154099455",
+      "ror": "https://ror.org/0207yh398",
+      "display_name": "Shandong University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I154099455"
+      ]
+     },
+     "years": [
+      2026,
+      2017
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I161716053",
+      "ror": "https://ror.org/01sfm2718",
+      "display_name": "China Pharmaceutical University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I161716053"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I162868743",
+      "ror": "https://ror.org/012tb2g32",
+      "display_name": "Tianjin University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I162868743"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I165932596",
+      "ror": "https://ror.org/01tgyzw49",
+      "display_name": "National University of Singapore",
+      "country_code": "SG",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I165932596"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I166427055",
+      "ror": "https://ror.org/04qjh2h11",
+      "display_name": "Xinjiang Agricultural University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I166427055"
+      ]
+     },
+     "years": [
+      2026,
+      2007
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I167274908",
+      "ror": "https://ror.org/0495efn48",
+      "display_name": "Guangxi Minzu University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I167274908"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I168719708",
+      "ror": "https://ror.org/03q8dnn23",
+      "display_name": "City University of Hong Kong",
+      "country_code": "HK",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I168719708"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I173899330",
+      "ror": "https://ror.org/003xyzq10",
+      "display_name": "Henan University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I173899330"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I177388780",
+      "ror": "https://ror.org/04fe7hy80",
+      "display_name": "Xuzhou Medical College",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I177388780"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I177725633",
+      "ror": "https://ror.org/00t33hh48",
+      "display_name": "Chinese University of Hong Kong",
+      "country_code": "HK",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I177725633"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I177933477",
+      "ror": "https://ror.org/04tavpn47",
+      "display_name": "Second Military Medical University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I177933477"
+      ]
+     },
+     "years": [
+      2026,
+      2021,
+      2013
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I180585399",
+      "ror": "https://ror.org/00prkya54",
+      "display_name": "Dalian Institute of Chemical Physics",
+      "country_code": "CN",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I180585399",
+       "https://openalex.org/I19820366"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I183067930",
+      "ror": "https://ror.org/0220qvk04",
+      "display_name": "Shanghai Jiao Tong University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I183067930"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I183519381",
+      "ror": "https://ror.org/013xs5b60",
+      "display_name": "Capital Medical University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I183519381"
+      ]
+     },
+     "years": [
+      2026,
+      2023,
+      2015
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I184843921",
+      "ror": "https://ror.org/018hded08",
+      "display_name": "Hebei University of Technology",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I184843921"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I191208505",
+      "ror": "https://ror.org/00mcjh785",
+      "display_name": "Xiamen University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I191208505"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I197869895",
+      "ror": "https://ror.org/03xb04968",
+      "display_name": "Anhui Medical University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I197869895"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I19820366",
+      "ror": "https://ror.org/034t30j35",
+      "display_name": "Chinese Academy of Sciences",
+      "country_code": "CN",
+      "type": "government",
+      "lineage": [
+       "https://openalex.org/I19820366"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I199305430",
+      "ror": "https://ror.org/02afcvw97",
+      "display_name": "Nantong University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I199305430"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I200296433",
+      "ror": "https://ror.org/02drdmm93",
+      "display_name": "Chinese Academy of Medical Sciences & Peking Union Medical College",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I200296433"
+      ]
+     },
+     "years": [
+      2026,
+      2014
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I20231570",
+      "ror": "https://ror.org/02v51f717",
+      "display_name": "Peking University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I20231570"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I204983213",
+      "ror": "https://ror.org/01yqg2h08",
+      "display_name": "Harbin Institute of Technology",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I204983213"
+      ]
+     },
+     "years": [
+      2026,
+      2025,
+      2012,
+      2010
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I205237279",
+      "ror": "https://ror.org/01y1kjr75",
+      "display_name": "Nankai University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I205237279"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I20616075",
+      "ror": "https://ror.org/03az1t892",
+      "display_name": "Qinghai Normal University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I20616075"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I207528943",
+      "ror": "https://ror.org/01c4jmp52",
+      "display_name": "Chengdu Medical College",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I207528943"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I21491767",
+      "ror": "https://ror.org/035xkbk20",
+      "display_name": "Aix-Marseille Université",
+      "country_code": "FR",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I21491767"
+      ]
+     },
+     "years": [
+      2017
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I24943067",
+      "ror": "https://ror.org/013q1eq08",
+      "display_name": "Fudan University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I24943067"
+      ]
+     },
+     "years": [
+      2026,
+      2024,
+      2023,
+      2022
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I25846049",
+      "ror": "https://ror.org/00zdnkx70",
+      "display_name": "National Tsing Hua University",
+      "country_code": "TW",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I25846049"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I2801228662",
+      "ror": "https://ror.org/04jztag35",
+      "display_name": "Peking Union Medical College Hospital",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I2801228662"
+      ]
+     },
+     "years": [
+      2026,
+      2014
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I2802148028",
+      "ror": "https://ror.org/02c31t502",
+      "display_name": "Guangzhou Institutes of Biomedicine and Health",
+      "country_code": "CN",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I19820366",
+       "https://openalex.org/I2802148028"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I2802584641",
+      "ror": "https://ror.org/036cvz290",
+      "display_name": "Leshan Normal University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I2802584641"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I2802624667",
+      "ror": "https://ror.org/046n57345",
+      "display_name": "Hefei Institutes of Physical Science",
+      "country_code": "CN",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I19820366",
+       "https://openalex.org/I2802624667"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I2802734952",
+      "ror": "https://ror.org/02qx1ae98",
+      "display_name": "First Affiliated Hospital of Xinjiang Medical University",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I2802734952"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I2802957242",
+      "ror": "https://ror.org/035t17984",
+      "display_name": "Beijing Jishuitan Hospital",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I2802957242"
+      ]
+     },
+     "years": [
+      2013
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I3045169105",
+      "ror": "https://ror.org/049tv2d57",
+      "display_name": "Southern University of Science and Technology",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I3045169105"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I3124059619",
+      "ror": "https://ror.org/04gcegc37",
+      "display_name": "China University of Geosciences",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I3124059619"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I3129293551",
+      "ror": "https://ror.org/05202v862",
+      "display_name": "Tarim University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I3129293551"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I37796252",
+      "ror": "https://ror.org/037b1pp87",
+      "display_name": "Beijing University of Technology",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I37796252"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I40246663",
+      "ror": "https://ror.org/00z3yke57",
+      "display_name": "Chinese Academy of Engineering",
+      "country_code": "CN",
+      "type": "other",
+      "lineage": [
+       "https://openalex.org/I40246663"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210086096",
+      "ror": "https://ror.org/00ha5jx35",
+      "display_name": "Haikou City People's Hospital",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I4210086096"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210086801",
+      "ror": "https://ror.org/001rahr89",
+      "display_name": "Affiliated Hospital of Nantong University",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I4210086801"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210087691",
+      "ror": "https://ror.org/003regz62",
+      "display_name": "Beijing Tian Tan Hospital",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I4210087691"
+      ]
+     },
+     "years": [
+      2026,
+      2023,
+      2015
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210088244",
+      "ror": "https://ror.org/003cp7918",
+      "display_name": "Shanghai Micro Satellite Engineering Center",
+      "country_code": "CN",
+      "type": "nonprofit",
+      "lineage": [
+       "https://openalex.org/I4210088244"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210088328",
+      "ror": "https://ror.org/004eknx63",
+      "display_name": "Third Hospital of Hebei Medical University",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I4210088328"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210090489",
+      "ror": "https://ror.org/00073tb80",
+      "display_name": "State Key Laboratory of Pollution Control and Resource Reuse",
+      "country_code": "CN",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I116953780",
+       "https://openalex.org/I4210090489",
+       "https://openalex.org/I881766915"
+      ]
+     },
+     "years": [
+      2024,
+      2018,
+      2017,
+      2015
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210090615",
+      "ror": "https://ror.org/0000yrh61",
+      "display_name": "Hospital of Hebei Province",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I4210090615"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210090625",
+      "ror": "https://ror.org/000xvke80",
+      "display_name": "Nanjing Children's Hospital",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I4210090625"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210093936",
+      "ror": "https://ror.org/00fw8bp86",
+      "display_name": "Centre de physique des particules de Marseille",
+      "country_code": "FR",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I1294671590",
+       "https://openalex.org/I21491767",
+       "https://openalex.org/I4210093936",
+       "https://openalex.org/I4210133362"
+      ]
+     },
+     "years": [
+      2017
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210097726",
+      "ror": "https://ror.org/00xpfw690",
+      "display_name": "Huaian First People’s Hospital",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I4210097726"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210099373",
+      "ror": "https://ror.org/015ycqv20",
+      "display_name": "Second Hospital of Hebei Medical University",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I4210099373"
+      ]
+     },
+     "years": [
+      2026,
+      2022
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210099558",
+      "ror": "https://ror.org/0103dxn66",
+      "display_name": "Shanghai Changzheng Hospital",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I4210099558"
+      ]
+     },
+     "years": [
+      2021,
+      2013
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210100830",
+      "ror": "https://ror.org/01413r497",
+      "display_name": "Shandong Tumor Hospital",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I4210100830"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210101555",
+      "ror": "https://ror.org/018wg9441",
+      "display_name": "Hubei University of Science and Technology",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I4210101555"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210102600",
+      "ror": "https://ror.org/01gh88804",
+      "display_name": "High Magnetic Field Laboratory",
+      "country_code": "CN",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I19820366",
+       "https://openalex.org/I2802624667",
+       "https://openalex.org/I4210102600"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210104954",
+      "ror": "https://ror.org/01jbc0c43",
+      "display_name": "Shenzhen Center for Disease Control and Prevention",
+      "country_code": "CN",
+      "type": "government",
+      "lineage": [
+       "https://openalex.org/I4210104954"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210105785",
+      "ror": "https://ror.org/01reevc91",
+      "display_name": "Intelligent Systems Research (United States)",
+      "country_code": "US",
+      "type": "company",
+      "lineage": [
+       "https://openalex.org/I4210105785"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210105806",
+      "ror": "https://ror.org/01k3hq685",
+      "display_name": "Zhongda Hospital Southeast University",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I4210105806"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210106405",
+      "ror": "https://ror.org/01mdjbm03",
+      "display_name": "Fourth Hospital of Hebei Medical University",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I4210106405"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210106614",
+      "ror": "https://ror.org/011xhcs96",
+      "display_name": "Affiliated Hospital of Xuzhou Medical College",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I4210106614"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210106882",
+      "ror": "https://ror.org/01jxjav08",
+      "display_name": "Wuhan Institute of Virology",
+      "country_code": "CN",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I19820366",
+       "https://openalex.org/I4210106882"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210107879",
+      "ror": "https://ror.org/01r8rcr36",
+      "display_name": "Tongren Hospital",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I4210107879"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210108204",
+      "ror": "https://ror.org/01mbbxx50",
+      "display_name": "China Electronic Information Industry Development",
+      "country_code": "CN",
+      "type": "other",
+      "lineage": [
+       "https://openalex.org/I4210108204",
+       "https://openalex.org/I890469752"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210112448",
+      "ror": "https://ror.org/021ky1s64",
+      "display_name": "Beijing Anding Hospital",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I4210112448"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210114914",
+      "ror": "https://ror.org/02827ca86",
+      "display_name": "Prince of Wales Hospital",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I1294586568",
+       "https://openalex.org/I4210114914"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210115020",
+      "ror": "https://ror.org/0284jzx23",
+      "display_name": "Xingtai People's Hospital",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I4210115020"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210115570",
+      "ror": "https://ror.org/02nnjtm50",
+      "display_name": "National Space Science Center",
+      "country_code": "CN",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I19820366",
+       "https://openalex.org/I4210115570"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210119028",
+      "ror": "https://ror.org/02h2j1586",
+      "display_name": "Beijing Anzhen Hospital",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I4210119028"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210120929",
+      "ror": "https://ror.org/02mhxa927",
+      "display_name": "Zhujiang Hospital",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I4210120929"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210121532",
+      "ror": "https://ror.org/024w0ge69",
+      "display_name": "Ministry of Health and Welfare",
+      "country_code": "TW",
+      "type": "government",
+      "lineage": [
+       "https://openalex.org/I4210121532",
+       "https://openalex.org/I4405257903"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210121948",
+      "ror": "https://ror.org/02w1tnr53",
+      "display_name": "Scientific Institute of Pearl River Water Resources Protection",
+      "country_code": "CN",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I4210121948"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210122705",
+      "ror": "https://ror.org/02qxkhm81",
+      "display_name": "Hebei University of Chinese Medicine",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I4210122705"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210123095",
+      "ror": "https://ror.org/02sepg748",
+      "display_name": "Institute of Materials Research and Engineering",
+      "country_code": "SG",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I115228651",
+       "https://openalex.org/I4210123095",
+       "https://openalex.org/I91275662"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210124531",
+      "ror": "https://ror.org/02erhaz63",
+      "display_name": "Lanzhou University Second Hospital",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I4210124531"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210124748",
+      "ror": "https://ror.org/02z0nsb22",
+      "display_name": "Institute of Mountain Hazards and Environment",
+      "country_code": "CN",
+      "type": "nonprofit",
+      "lineage": [
+       "https://openalex.org/I19820366",
+       "https://openalex.org/I4210124748"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210124809",
+      "ror": "https://ror.org/035adwg89",
+      "display_name": "Peking University People's Hospital",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I4210124809"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210126304",
+      "ror": "https://ror.org/03pa1rf77",
+      "display_name": "Institute of Metal Research",
+      "country_code": "CN",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I19820366",
+       "https://openalex.org/I4210126304"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210127126",
+      "ror": "https://ror.org/033nbnf69",
+      "display_name": "Shanghai Pulmonary Hospital",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I4210127126"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210128175",
+      "ror": "https://ror.org/038xmzj21",
+      "display_name": "Shanghai East Hospital",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I4210128175"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210128529",
+      "ror": "https://ror.org/03c1fxf30",
+      "display_name": "Taipei Hospital",
+      "country_code": "TW",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I4210128529"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210130930",
+      "ror": "https://ror.org/02z1vqm45",
+      "display_name": "Peking University First Hospital",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I4210130930"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210131174",
+      "ror": "https://ror.org/02jn36537",
+      "display_name": "Southwest Hospital",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I4210131174"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210132741",
+      "ror": "https://ror.org/03vjkf643",
+      "display_name": "Shanghai Tenth People's Hospital",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I4210132741"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210132813",
+      "ror": "https://ror.org/03s8txj32",
+      "display_name": "Second Affiliated Hospital of Harbin Medical University",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I4210132813"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210133362",
+      "ror": "https://ror.org/03fd77x13",
+      "display_name": "Institut National de Physique Nucléaire et de Physique des Particules",
+      "country_code": "FR",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I1294671590",
+       "https://openalex.org/I4210133362"
+      ]
+     },
+     "years": [
+      2017
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210134982",
+      "ror": "https://ror.org/047yhep71",
+      "display_name": "Institute of Microbiology",
+      "country_code": "CN",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I19820366",
+       "https://openalex.org/I4210134982"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210136859",
+      "ror": "https://ror.org/04jn0td46",
+      "display_name": "Xi’an University of Posts and Telecommunications",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I4210136859"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210137199",
+      "ror": "https://ror.org/0419fj215",
+      "display_name": "Aerospace Information Research Institute",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I19820366",
+       "https://openalex.org/I4210137199"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210138078",
+      "ror": "https://ror.org/04pge2a40",
+      "display_name": "Second Affiliated Hospital of Nanjing Medical University",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I4210138078"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210139732",
+      "ror": "https://ror.org/04ejmmq75",
+      "display_name": "Shanghai Academy of Agricultural Sciences",
+      "country_code": "CN",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I4210139732"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210140336",
+      "ror": "https://ror.org/03cd4ja39",
+      "display_name": "Lanzhou City University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I4210140336"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210141458",
+      "ror": "https://ror.org/03x937183",
+      "display_name": "Cancer Hospital of Chinese Academy of Medical Sciences",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I4210141458"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210141683",
+      "ror": "https://ror.org/042pgcv68",
+      "display_name": "China Academy of Chinese Medical Sciences",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I4210141683"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210141942",
+      "ror": "https://ror.org/04wwqze12",
+      "display_name": "Peking University Third Hospital",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I4210141942"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210143430",
+      "ror": "https://ror.org/037c01n91",
+      "display_name": "Southern Medical University Shenzhen Hospital",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I4210143430"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210144662",
+      "ror": "https://ror.org/0444j5556",
+      "display_name": "Xi'an Institute of Optics and Precision Mechanics",
+      "country_code": "CN",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I19820366",
+       "https://openalex.org/I4210144662"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210145478",
+      "ror": "https://ror.org/04bpn6s66",
+      "display_name": "Beijing Municipal Education Commission",
+      "country_code": "CN",
+      "type": "government",
+      "lineage": [
+       "https://openalex.org/I4210145478"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210146008",
+      "ror": "https://ror.org/051c4bd82",
+      "display_name": "First Bethune Hospital of Jilin University",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I4210146008"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210146387",
+      "ror": "https://ror.org/04gjmb875",
+      "display_name": "Guang’anmen Hospital",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I4210146387"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210149193",
+      "ror": "https://ror.org/05wzb4s27",
+      "display_name": "Zhengzhou Institute of Emerging Industrial Technology",
+      "country_code": "CN",
+      "type": "other",
+      "lineage": [
+       "https://openalex.org/I4210149193"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210152119",
+      "ror": "https://ror.org/04py1g812",
+      "display_name": "Jiangsu Province Hospital",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I4210152119"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210155350",
+      "ror": "https://ror.org/04zcbk583",
+      "display_name": "Purple Mountain Laboratories",
+      "country_code": "CN",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I4210155350"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210156501",
+      "ror": "https://ror.org/05vy2sc54",
+      "display_name": "First Affiliated Hospital of Harbin Medical University",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I4210156501"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210157653",
+      "ror": "https://ror.org/057jnjd73",
+      "display_name": "Institute of Mechanics",
+      "country_code": "CN",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I19820366",
+       "https://openalex.org/I4210157653"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210157729",
+      "ror": "https://ror.org/04z3aby64",
+      "display_name": "First Affiliated Hospital of Hebei Medical University",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I4210157729"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210159865",
+      "ror": "https://ror.org/05c1yfj14",
+      "display_name": "Xiangya Hospital Central South University",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I4210159865"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210159876",
+      "ror": "https://ror.org/05cvf7v30",
+      "display_name": "Institute of Physics",
+      "country_code": "CN",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I19820366",
+       "https://openalex.org/I4210159876"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210160507",
+      "ror": "https://ror.org/05kje8j93",
+      "display_name": "Center for Life Sciences",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I20231570",
+       "https://openalex.org/I4210160507",
+       "https://openalex.org/I99065089"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210160531",
+      "ror": "https://ror.org/05tf9r976",
+      "display_name": "Chinese People's Liberation Army",
+      "country_code": "CN",
+      "type": "government",
+      "lineage": [
+       "https://openalex.org/I4210160531"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210160793",
+      "ror": "https://ror.org/04t1cdb72",
+      "display_name": "Institute of Geographic Sciences and Natural Resources Research",
+      "country_code": "CN",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I19820366",
+       "https://openalex.org/I4210160793"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210162424",
+      "ror": "https://ror.org/05s1c4z27",
+      "display_name": "Sichuan Provincial Department of Education",
+      "country_code": "CN",
+      "type": "government",
+      "lineage": [
+       "https://openalex.org/I4210162424"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210163399",
+      "ror": "https://ror.org/05jb9pq57",
+      "display_name": "Shandong First Medical University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I4210163399"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210165038",
+      "ror": "https://ror.org/05qbk4x57",
+      "display_name": "University of Chinese Academy of Sciences",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I19820366",
+       "https://openalex.org/I4210165038"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I43337087",
+      "ror": "https://ror.org/01p884a79",
+      "display_name": "Hebei University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I43337087"
+      ]
+     },
+     "years": [
+      2026,
+      2025,
+      2024
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4391767639",
+      "ror": "https://ror.org/015m77g16",
+      "display_name": "State Key Laboratory of Robotics and Systems",
+      "country_code": "CN",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I204983213",
+       "https://openalex.org/I4391767639"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4391767646",
+      "ror": "https://ror.org/032p70522",
+      "display_name": "State Key Laboratory of Medicinal Chemical Biology",
+      "country_code": "CN",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I205237279",
+       "https://openalex.org/I4391767646"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4391767648",
+      "ror": "https://ror.org/051yfbn24",
+      "display_name": "State Key Laboratory of Geodesy and Earth's Dynamics",
+      "country_code": "CN",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I19820366",
+       "https://openalex.org/I4391767648",
+       "https://openalex.org/I4405261497"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4391767653",
+      "ror": "https://ror.org/055qbch41",
+      "display_name": "Institute of Basic Medical Sciences of the Chinese Academy of Medical Sciences",
+      "country_code": "CN",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I200296433",
+       "https://openalex.org/I4391767653"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4391767684",
+      "ror": "https://ror.org/00xrp2v42",
+      "display_name": "State Key Laboratory of Nonlinear Mechanics",
+      "country_code": "CN",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I19820366",
+       "https://openalex.org/I4210157653",
+       "https://openalex.org/I4391767684"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4391767770",
+      "ror": "https://ror.org/05s6mpv98",
+      "display_name": "State Key Laboratory of Urban Water Resources and Water Environment",
+      "country_code": "CN",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I204983213",
+       "https://openalex.org/I4391767770"
+      ]
+     },
+     "years": [
+      2025,
+      2012,
+      2010
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4391767778",
+      "ror": "https://ror.org/04km98768",
+      "display_name": "State Key Laboratory of Turbulence and Complex Systems",
+      "country_code": "CN",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I20231570",
+       "https://openalex.org/I4391767778"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4391767883",
+      "ror": "https://ror.org/04em2sh18",
+      "display_name": "State Key Laboratory of Marine Environmental Science",
+      "country_code": "CN",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I191208505",
+       "https://openalex.org/I4391767883"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4391767909",
+      "ror": "https://ror.org/01as92r37",
+      "display_name": "State Key Laboratory of Natural Medicine",
+      "country_code": "CN",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I161716053",
+       "https://openalex.org/I4391767909"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4391768066",
+      "ror": "https://ror.org/02xbz6x26",
+      "display_name": "State Key Laboratory of Space Weather",
+      "country_code": "CN",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I19820366",
+       "https://openalex.org/I4210115570",
+       "https://openalex.org/I4391768066"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4391768268",
+      "ror": "https://ror.org/05sqd2v93",
+      "display_name": "State Key Laboratory of Virology",
+      "country_code": "CN",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I19820366",
+       "https://openalex.org/I37461747",
+       "https://openalex.org/I4210106882",
+       "https://openalex.org/I4391768268"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4392021092",
+      "ror": "https://ror.org/03a1zvg88",
+      "display_name": "State Key Laboratory of Tree Genetics and Breeding",
+      "country_code": "CN",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I4210128615",
+       "https://openalex.org/I4210134523",
+       "https://openalex.org/I4392021092",
+       "https://openalex.org/I47689461"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4392738276",
+      "ror": "https://ror.org/0009eea46",
+      "display_name": "State Key Laboratory of Virtual Reality Technology and Systems",
+      "country_code": "CN",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I4392738276",
+       "https://openalex.org/I82880672"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4396570571",
+      "ror": "https://ror.org/01ndzg854",
+      "display_name": "Xinjiang University of Science and Technology",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I4396570571"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4399598474",
+      "ror": "https://ror.org/003ncxf91",
+      "display_name": "China University of Mining and Technology - Beijing",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I4399598474"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4401726949",
+      "ror": "https://ror.org/05pdn2z45",
+      "display_name": "Second Affiliated Hospital of Nantong University",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I4401726949"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4405254154",
+      "ror": "https://ror.org/01fxcka27",
+      "display_name": "The No. 2 People's Hospital of Lanzhou",
+      "country_code": "CN",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I4405254154"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4405255904",
+      "ror": "https://ror.org/03hz5th67",
+      "display_name": "Shenzhen University of Advanced Technology",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I4405255904"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4405261497",
+      "ror": "https://ror.org/05cy2r844",
+      "display_name": "Innovation Academy for Precision Measurement Science and Technology, CAS",
+      "country_code": "CN",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I19820366",
+       "https://openalex.org/I4405261497"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4405270397",
+      "ror": "https://ror.org/00m0cqn82",
+      "display_name": "Beijing Institute for Brain Disorders",
+      "country_code": "CN",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I4405270397"
+      ]
+     },
+     "years": [
+      2015
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4405279267",
+      "ror": "https://ror.org/017h0sc12",
+      "display_name": "Guangdong Jiangmen Vocational College of Traditional Chinese Medicine",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I4405279267"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4405279300",
+      "ror": "https://ror.org/0196mg146",
+      "display_name": "Nantong University Xinglin College",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I199305430",
+       "https://openalex.org/I4405279300"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4405280912",
+      "ror": "https://ror.org/03kn80e55",
+      "display_name": "Jiujiang Polytechnic University of Science and Technology",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I4405280912"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I44675526",
+      "ror": "https://ror.org/04n40zv07",
+      "display_name": "Shanghai Ocean University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I44675526"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I47689461",
+      "ror": "https://ror.org/02yxnh564",
+      "display_name": "Northeast Forestry University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I47689461"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I55712492",
+      "ror": "https://ror.org/02djqfd08",
+      "display_name": "Zhejiang University of Technology",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I55712492"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I58200834",
+      "ror": "https://ror.org/01vjw4z39",
+      "display_name": "Southern Medical University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I58200834"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I59130452",
+      "ror": "https://ror.org/00thqtb16",
+      "display_name": "University of Nebraska Medical Center",
+      "country_code": "US",
+      "type": "healthcare",
+      "lineage": [
+       "https://openalex.org/I59130452"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I62853816",
+      "ror": "https://ror.org/02yj0p855",
+      "display_name": "Beijing University of Civil Engineering and Architecture",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I62853816"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I75390827",
+      "ror": "https://ror.org/00df5yc52",
+      "display_name": "Beijing University of Chemical Technology",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I75390827"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I76130692",
+      "ror": "https://ror.org/00a2xv884",
+      "display_name": "Zhejiang University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I76130692"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I76214153",
+      "ror": "https://ror.org/01mkqqe32",
+      "display_name": "Lanzhou University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I76214153"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I76569877",
+      "ror": "https://ror.org/04ct4d772",
+      "display_name": "Southeast University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I76569877"
+      ]
+     },
+     "years": [
+      2026,
+      2025,
+      2024,
+      2023,
+      2022,
+      2021,
+      2020,
+      2019
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I78675632",
+      "ror": "https://ror.org/04xnqep60",
+      "display_name": "Beijing Information Science & Technology University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I78675632"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I78978612",
+      "ror": "https://ror.org/03tqb8s11",
+      "display_name": "Yangzhou University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I78978612"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I78988378",
+      "ror": "https://ror.org/041pakw92",
+      "display_name": "Renmin University of China",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I78988378"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I82880672",
+      "ror": "https://ror.org/00wk2mp56",
+      "display_name": "Beihang University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I82880672"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I83519826",
+      "ror": "https://ror.org/059gcgy73",
+      "display_name": "Nanjing Medical University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I83519826"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I881766915",
+      "ror": "https://ror.org/01rxvg760",
+      "display_name": "Nanjing University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I881766915"
+      ]
+     },
+     "years": [
+      2026,
+      2024,
+      2019,
+      2018,
+      2017,
+      2015
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I890469752",
+      "ror": "https://ror.org/0385nmy68",
+      "display_name": "Ministry of Industry and Information Technology",
+      "country_code": "CN",
+      "type": "government",
+      "lineage": [
+       "https://openalex.org/I890469752"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I90727586",
+      "ror": "https://ror.org/055vj5234",
+      "display_name": "Zhejiang University of Finance and Economics",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I90727586"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I91807558",
+      "ror": "https://ror.org/01b8kcc49",
+      "display_name": "National Cheng Kung University",
+      "country_code": "TW",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I91807558"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I96733725",
+      "ror": "https://ror.org/04z7qrj66",
+      "display_name": "Shanghai Maritime University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I96733725"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I9842412",
+      "ror": "https://ror.org/01scyh794",
+      "display_name": "Nanjing University of Aeronautics and Astronautics",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I9842412"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I99065089",
+      "ror": "https://ror.org/03cve4549",
+      "display_name": "Tsinghua University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I99065089"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    }
+   ],
+   "last_known_institutions": [
+    {
+     "id": "https://openalex.org/I100357981",
+     "ror": "https://ror.org/037ejjy86",
+     "display_name": "Wannan Medical College",
+     "country_code": "CN",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I100357981"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I110262843",
+     "ror": "https://ror.org/03qt1g669",
+     "display_name": "Yuncheng University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I110262843"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I111381250",
+     "ror": "https://ror.org/04eymdx19",
+     "display_name": "Hebei Medical University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I111381250"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I115228651",
+     "ror": "https://ror.org/036wvzt09",
+     "display_name": "Agency for Science, Technology and Research",
+     "country_code": "SG",
+     "type": "government",
+     "lineage": [
+      "https://openalex.org/I115228651"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I116953780",
+     "ror": "https://ror.org/03rc6as71",
+     "display_name": "Tongji University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I116953780"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I125839683",
+     "ror": "https://ror.org/01skt4w74",
+     "display_name": "Beijing Institute of Technology",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I125839683",
+      "https://openalex.org/I890469752"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I126520041",
+     "ror": "https://ror.org/04c4dkn09",
+     "display_name": "University of Science and Technology of China",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I126520041",
+      "https://openalex.org/I19820366"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I1294606314",
+     "ror": "https://ror.org/013e4n276",
+     "display_name": "Beijing Tongren Hospital",
+     "country_code": "CN",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I1294606314"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I130541836",
+     "ror": "https://ror.org/025s55q11",
+     "display_name": "Beijing Institute of Petrochemical Technology",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I130541836"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I132369690",
+     "ror": "https://ror.org/018rbtf37",
+     "display_name": "Tianjin University of Science and Technology",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I132369690"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I135237710",
+     "ror": "https://ror.org/01vevwk45",
+     "display_name": "Zhejiang Normal University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I135237710"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I135310074",
+     "ror": "https://ror.org/01y2jtd41",
+     "display_name": "University of Wisconsin–Madison",
+     "country_code": "US",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I135310074"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I139024713",
+     "ror": "https://ror.org/04azbjn80",
+     "display_name": "Guangdong University of Technology",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I139024713"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I139660479",
+     "ror": "https://ror.org/00f1zfq44",
+     "display_name": "Central South University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I139660479"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I143868143",
+     "ror": "https://ror.org/05th6yx34",
+     "display_name": "Anhui University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I143868143"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I148366613",
+     "ror": "https://ror.org/00se2k293",
+     "display_name": "National Yang Ming Chiao Tung University",
+     "country_code": "TW",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I148366613"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I150229711",
+     "ror": "https://ror.org/04qr3zq92",
+     "display_name": "University of Electronic Science and Technology of China",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I150229711"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I151075929",
+     "ror": "https://ror.org/05w21nn13",
+     "display_name": "Army Medical University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I151075929"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I153473198",
+     "ror": "https://ror.org/04qr5t414",
+     "display_name": "North China Electric Power University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I153473198"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I154099455",
+     "ror": "https://ror.org/0207yh398",
+     "display_name": "Shandong University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I154099455"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I161716053",
+     "ror": "https://ror.org/01sfm2718",
+     "display_name": "China Pharmaceutical University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I161716053"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I162868743",
+     "ror": "https://ror.org/012tb2g32",
+     "display_name": "Tianjin University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I162868743"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I165932596",
+     "ror": "https://ror.org/01tgyzw49",
+     "display_name": "National University of Singapore",
+     "country_code": "SG",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I165932596"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I166427055",
+     "ror": "https://ror.org/04qjh2h11",
+     "display_name": "Xinjiang Agricultural University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I166427055"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I167274908",
+     "ror": "https://ror.org/0495efn48",
+     "display_name": "Guangxi Minzu University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I167274908"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I168719708",
+     "ror": "https://ror.org/03q8dnn23",
+     "display_name": "City University of Hong Kong",
+     "country_code": "HK",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I168719708"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I173899330",
+     "ror": "https://ror.org/003xyzq10",
+     "display_name": "Henan University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I173899330"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I177388780",
+     "ror": "https://ror.org/04fe7hy80",
+     "display_name": "Xuzhou Medical College",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I177388780"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I177725633",
+     "ror": "https://ror.org/00t33hh48",
+     "display_name": "Chinese University of Hong Kong",
+     "country_code": "HK",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I177725633"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I177933477",
+     "ror": "https://ror.org/04tavpn47",
+     "display_name": "Second Military Medical University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I177933477"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I180585399",
+     "ror": "https://ror.org/00prkya54",
+     "display_name": "Dalian Institute of Chemical Physics",
+     "country_code": "CN",
+     "type": "facility",
+     "lineage": [
+      "https://openalex.org/I180585399",
+      "https://openalex.org/I19820366"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I183067930",
+     "ror": "https://ror.org/0220qvk04",
+     "display_name": "Shanghai Jiao Tong University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I183067930"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I183519381",
+     "ror": "https://ror.org/013xs5b60",
+     "display_name": "Capital Medical University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I183519381"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I184843921",
+     "ror": "https://ror.org/018hded08",
+     "display_name": "Hebei University of Technology",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I184843921"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I191208505",
+     "ror": "https://ror.org/00mcjh785",
+     "display_name": "Xiamen University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I191208505"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I197869895",
+     "ror": "https://ror.org/03xb04968",
+     "display_name": "Anhui Medical University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I197869895"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I19820366",
+     "ror": "https://ror.org/034t30j35",
+     "display_name": "Chinese Academy of Sciences",
+     "country_code": "CN",
+     "type": "government",
+     "lineage": [
+      "https://openalex.org/I19820366"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I199305430",
+     "ror": "https://ror.org/02afcvw97",
+     "display_name": "Nantong University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I199305430"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I200296433",
+     "ror": "https://ror.org/02drdmm93",
+     "display_name": "Chinese Academy of Medical Sciences & Peking Union Medical College",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I200296433"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I20231570",
+     "ror": "https://ror.org/02v51f717",
+     "display_name": "Peking University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I20231570"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I204983213",
+     "ror": "https://ror.org/01yqg2h08",
+     "display_name": "Harbin Institute of Technology",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I204983213"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I205237279",
+     "ror": "https://ror.org/01y1kjr75",
+     "display_name": "Nankai University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I205237279"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I20616075",
+     "ror": "https://ror.org/03az1t892",
+     "display_name": "Qinghai Normal University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I20616075"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I207528943",
+     "ror": "https://ror.org/01c4jmp52",
+     "display_name": "Chengdu Medical College",
+     "country_code": "CN",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I207528943"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I24943067",
+     "ror": "https://ror.org/013q1eq08",
+     "display_name": "Fudan University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I24943067"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I25846049",
+     "ror": "https://ror.org/00zdnkx70",
+     "display_name": "National Tsing Hua University",
+     "country_code": "TW",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I25846049"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I2801228662",
+     "ror": "https://ror.org/04jztag35",
+     "display_name": "Peking Union Medical College Hospital",
+     "country_code": "CN",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I2801228662"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I2802148028",
+     "ror": "https://ror.org/02c31t502",
+     "display_name": "Guangzhou Institutes of Biomedicine and Health",
+     "country_code": "CN",
+     "type": "facility",
+     "lineage": [
+      "https://openalex.org/I19820366",
+      "https://openalex.org/I2802148028"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I2802584641",
+     "ror": "https://ror.org/036cvz290",
+     "display_name": "Leshan Normal University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I2802584641"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I2802624667",
+     "ror": "https://ror.org/046n57345",
+     "display_name": "Hefei Institutes of Physical Science",
+     "country_code": "CN",
+     "type": "facility",
+     "lineage": [
+      "https://openalex.org/I19820366",
+      "https://openalex.org/I2802624667"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I2802734952",
+     "ror": "https://ror.org/02qx1ae98",
+     "display_name": "First Affiliated Hospital of Xinjiang Medical University",
+     "country_code": "CN",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I2802734952"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I3045169105",
+     "ror": "https://ror.org/049tv2d57",
+     "display_name": "Southern University of Science and Technology",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I3045169105"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I3124059619",
+     "ror": "https://ror.org/04gcegc37",
+     "display_name": "China University of Geosciences",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I3124059619"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I3129293551",
+     "ror": "https://ror.org/05202v862",
+     "display_name": "Tarim University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I3129293551"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I37796252",
+     "ror": "https://ror.org/037b1pp87",
+     "display_name": "Beijing University of Technology",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I37796252"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I40246663",
+     "ror": "https://ror.org/00z3yke57",
+     "display_name": "Chinese Academy of Engineering",
+     "country_code": "CN",
+     "type": "other",
+     "lineage": [
+      "https://openalex.org/I40246663"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210086096",
+     "ror": "https://ror.org/00ha5jx35",
+     "display_name": "Haikou City People's Hospital",
+     "country_code": "CN",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I4210086096"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210086801",
+     "ror": "https://ror.org/001rahr89",
+     "display_name": "Affiliated Hospital of Nantong University",
+     "country_code": "CN",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I4210086801"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210087691",
+     "ror": "https://ror.org/003regz62",
+     "display_name": "Beijing Tian Tan Hospital",
+     "country_code": "CN",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I4210087691"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210088244",
+     "ror": "https://ror.org/003cp7918",
+     "display_name": "Shanghai Micro Satellite Engineering Center",
+     "country_code": "CN",
+     "type": "nonprofit",
+     "lineage": [
+      "https://openalex.org/I4210088244"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210088328",
+     "ror": "https://ror.org/004eknx63",
+     "display_name": "Third Hospital of Hebei Medical University",
+     "country_code": "CN",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I4210088328"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210090615",
+     "ror": "https://ror.org/0000yrh61",
+     "display_name": "Hospital of Hebei Province",
+     "country_code": "CN",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I4210090615"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210090625",
+     "ror": "https://ror.org/000xvke80",
+     "display_name": "Nanjing Children's Hospital",
+     "country_code": "CN",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I4210090625"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210097726",
+     "ror": "https://ror.org/00xpfw690",
+     "display_name": "Huaian First People’s Hospital",
+     "country_code": "CN",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I4210097726"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210099373",
+     "ror": "https://ror.org/015ycqv20",
+     "display_name": "Second Hospital of Hebei Medical University",
+     "country_code": "CN",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I4210099373"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210100830",
+     "ror": "https://ror.org/01413r497",
+     "display_name": "Shandong Tumor Hospital",
+     "country_code": "CN",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I4210100830"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210101555",
+     "ror": "https://ror.org/018wg9441",
+     "display_name": "Hubei University of Science and Technology",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I4210101555"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210102600",
+     "ror": "https://ror.org/01gh88804",
+     "display_name": "High Magnetic Field Laboratory",
+     "country_code": "CN",
+     "type": "facility",
+     "lineage": [
+      "https://openalex.org/I19820366",
+      "https://openalex.org/I2802624667",
+      "https://openalex.org/I4210102600"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210104954",
+     "ror": "https://ror.org/01jbc0c43",
+     "display_name": "Shenzhen Center for Disease Control and Prevention",
+     "country_code": "CN",
+     "type": "government",
+     "lineage": [
+      "https://openalex.org/I4210104954"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210105785",
+     "ror": "https://ror.org/01reevc91",
+     "display_name": "Intelligent Systems Research (United States)",
+     "country_code": "US",
+     "type": "company",
+     "lineage": [
+      "https://openalex.org/I4210105785"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210105806",
+     "ror": "https://ror.org/01k3hq685",
+     "display_name": "Zhongda Hospital Southeast University",
+     "country_code": "CN",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I4210105806"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210106405",
+     "ror": "https://ror.org/01mdjbm03",
+     "display_name": "Fourth Hospital of Hebei Medical University",
+     "country_code": "CN",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I4210106405"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210106614",
+     "ror": "https://ror.org/011xhcs96",
+     "display_name": "Affiliated Hospital of Xuzhou Medical College",
+     "country_code": "CN",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I4210106614"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210106882",
+     "ror": "https://ror.org/01jxjav08",
+     "display_name": "Wuhan Institute of Virology",
+     "country_code": "CN",
+     "type": "facility",
+     "lineage": [
+      "https://openalex.org/I19820366",
+      "https://openalex.org/I4210106882"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210107879",
+     "ror": "https://ror.org/01r8rcr36",
+     "display_name": "Tongren Hospital",
+     "country_code": "CN",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I4210107879"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210108204",
+     "ror": "https://ror.org/01mbbxx50",
+     "display_name": "China Electronic Information Industry Development",
+     "country_code": "CN",
+     "type": "other",
+     "lineage": [
+      "https://openalex.org/I4210108204",
+      "https://openalex.org/I890469752"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210112448",
+     "ror": "https://ror.org/021ky1s64",
+     "display_name": "Beijing Anding Hospital",
+     "country_code": "CN",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I4210112448"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210114914",
+     "ror": "https://ror.org/02827ca86",
+     "display_name": "Prince of Wales Hospital",
+     "country_code": "CN",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I1294586568",
+      "https://openalex.org/I4210114914"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210115020",
+     "ror": "https://ror.org/0284jzx23",
+     "display_name": "Xingtai People's Hospital",
+     "country_code": "CN",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I4210115020"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210115570",
+     "ror": "https://ror.org/02nnjtm50",
+     "display_name": "National Space Science Center",
+     "country_code": "CN",
+     "type": "facility",
+     "lineage": [
+      "https://openalex.org/I19820366",
+      "https://openalex.org/I4210115570"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210119028",
+     "ror": "https://ror.org/02h2j1586",
+     "display_name": "Beijing Anzhen Hospital",
+     "country_code": "CN",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I4210119028"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210120929",
+     "ror": "https://ror.org/02mhxa927",
+     "display_name": "Zhujiang Hospital",
+     "country_code": "CN",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I4210120929"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210121532",
+     "ror": "https://ror.org/024w0ge69",
+     "display_name": "Ministry of Health and Welfare",
+     "country_code": "TW",
+     "type": "government",
+     "lineage": [
+      "https://openalex.org/I4210121532",
+      "https://openalex.org/I4405257903"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210121948",
+     "ror": "https://ror.org/02w1tnr53",
+     "display_name": "Scientific Institute of Pearl River Water Resources Protection",
+     "country_code": "CN",
+     "type": "facility",
+     "lineage": [
+      "https://openalex.org/I4210121948"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210122705",
+     "ror": "https://ror.org/02qxkhm81",
+     "display_name": "Hebei University of Chinese Medicine",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I4210122705"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210123095",
+     "ror": "https://ror.org/02sepg748",
+     "display_name": "Institute of Materials Research and Engineering",
+     "country_code": "SG",
+     "type": "facility",
+     "lineage": [
+      "https://openalex.org/I115228651",
+      "https://openalex.org/I4210123095",
+      "https://openalex.org/I91275662"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210124531",
+     "ror": "https://ror.org/02erhaz63",
+     "display_name": "Lanzhou University Second Hospital",
+     "country_code": "CN",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I4210124531"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210124748",
+     "ror": "https://ror.org/02z0nsb22",
+     "display_name": "Institute of Mountain Hazards and Environment",
+     "country_code": "CN",
+     "type": "nonprofit",
+     "lineage": [
+      "https://openalex.org/I19820366",
+      "https://openalex.org/I4210124748"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210124809",
+     "ror": "https://ror.org/035adwg89",
+     "display_name": "Peking University People's Hospital",
+     "country_code": "CN",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I4210124809"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210126304",
+     "ror": "https://ror.org/03pa1rf77",
+     "display_name": "Institute of Metal Research",
+     "country_code": "CN",
+     "type": "facility",
+     "lineage": [
+      "https://openalex.org/I19820366",
+      "https://openalex.org/I4210126304"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210127126",
+     "ror": "https://ror.org/033nbnf69",
+     "display_name": "Shanghai Pulmonary Hospital",
+     "country_code": "CN",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I4210127126"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210128175",
+     "ror": "https://ror.org/038xmzj21",
+     "display_name": "Shanghai East Hospital",
+     "country_code": "CN",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I4210128175"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210128529",
+     "ror": "https://ror.org/03c1fxf30",
+     "display_name": "Taipei Hospital",
+     "country_code": "TW",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I4210128529"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210130930",
+     "ror": "https://ror.org/02z1vqm45",
+     "display_name": "Peking University First Hospital",
+     "country_code": "CN",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I4210130930"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210131174",
+     "ror": "https://ror.org/02jn36537",
+     "display_name": "Southwest Hospital",
+     "country_code": "CN",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I4210131174"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210132741",
+     "ror": "https://ror.org/03vjkf643",
+     "display_name": "Shanghai Tenth People's Hospital",
+     "country_code": "CN",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I4210132741"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210132813",
+     "ror": "https://ror.org/03s8txj32",
+     "display_name": "Second Affiliated Hospital of Harbin Medical University",
+     "country_code": "CN",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I4210132813"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210134982",
+     "ror": "https://ror.org/047yhep71",
+     "display_name": "Institute of Microbiology",
+     "country_code": "CN",
+     "type": "facility",
+     "lineage": [
+      "https://openalex.org/I19820366",
+      "https://openalex.org/I4210134982"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210136859",
+     "ror": "https://ror.org/04jn0td46",
+     "display_name": "Xi’an University of Posts and Telecommunications",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I4210136859"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210137199",
+     "ror": "https://ror.org/0419fj215",
+     "display_name": "Aerospace Information Research Institute",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I19820366",
+      "https://openalex.org/I4210137199"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210138078",
+     "ror": "https://ror.org/04pge2a40",
+     "display_name": "Second Affiliated Hospital of Nanjing Medical University",
+     "country_code": "CN",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I4210138078"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210139732",
+     "ror": "https://ror.org/04ejmmq75",
+     "display_name": "Shanghai Academy of Agricultural Sciences",
+     "country_code": "CN",
+     "type": "facility",
+     "lineage": [
+      "https://openalex.org/I4210139732"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210140336",
+     "ror": "https://ror.org/03cd4ja39",
+     "display_name": "Lanzhou City University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I4210140336"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210141458",
+     "ror": "https://ror.org/03x937183",
+     "display_name": "Cancer Hospital of Chinese Academy of Medical Sciences",
+     "country_code": "CN",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I4210141458"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210141683",
+     "ror": "https://ror.org/042pgcv68",
+     "display_name": "China Academy of Chinese Medical Sciences",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I4210141683"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210141942",
+     "ror": "https://ror.org/04wwqze12",
+     "display_name": "Peking University Third Hospital",
+     "country_code": "CN",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I4210141942"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210143430",
+     "ror": "https://ror.org/037c01n91",
+     "display_name": "Southern Medical University Shenzhen Hospital",
+     "country_code": "CN",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I4210143430"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210144662",
+     "ror": "https://ror.org/0444j5556",
+     "display_name": "Xi'an Institute of Optics and Precision Mechanics",
+     "country_code": "CN",
+     "type": "facility",
+     "lineage": [
+      "https://openalex.org/I19820366",
+      "https://openalex.org/I4210144662"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210145478",
+     "ror": "https://ror.org/04bpn6s66",
+     "display_name": "Beijing Municipal Education Commission",
+     "country_code": "CN",
+     "type": "government",
+     "lineage": [
+      "https://openalex.org/I4210145478"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210146008",
+     "ror": "https://ror.org/051c4bd82",
+     "display_name": "First Bethune Hospital of Jilin University",
+     "country_code": "CN",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I4210146008"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210146387",
+     "ror": "https://ror.org/04gjmb875",
+     "display_name": "Guang’anmen Hospital",
+     "country_code": "CN",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I4210146387"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210149193",
+     "ror": "https://ror.org/05wzb4s27",
+     "display_name": "Zhengzhou Institute of Emerging Industrial Technology",
+     "country_code": "CN",
+     "type": "other",
+     "lineage": [
+      "https://openalex.org/I4210149193"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210152119",
+     "ror": "https://ror.org/04py1g812",
+     "display_name": "Jiangsu Province Hospital",
+     "country_code": "CN",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I4210152119"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210155350",
+     "ror": "https://ror.org/04zcbk583",
+     "display_name": "Purple Mountain Laboratories",
+     "country_code": "CN",
+     "type": "facility",
+     "lineage": [
+      "https://openalex.org/I4210155350"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210156501",
+     "ror": "https://ror.org/05vy2sc54",
+     "display_name": "First Affiliated Hospital of Harbin Medical University",
+     "country_code": "CN",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I4210156501"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210157653",
+     "ror": "https://ror.org/057jnjd73",
+     "display_name": "Institute of Mechanics",
+     "country_code": "CN",
+     "type": "facility",
+     "lineage": [
+      "https://openalex.org/I19820366",
+      "https://openalex.org/I4210157653"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210157729",
+     "ror": "https://ror.org/04z3aby64",
+     "display_name": "First Affiliated Hospital of Hebei Medical University",
+     "country_code": "CN",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I4210157729"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210159865",
+     "ror": "https://ror.org/05c1yfj14",
+     "display_name": "Xiangya Hospital Central South University",
+     "country_code": "CN",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I4210159865"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210159876",
+     "ror": "https://ror.org/05cvf7v30",
+     "display_name": "Institute of Physics",
+     "country_code": "CN",
+     "type": "facility",
+     "lineage": [
+      "https://openalex.org/I19820366",
+      "https://openalex.org/I4210159876"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210160507",
+     "ror": "https://ror.org/05kje8j93",
+     "display_name": "Center for Life Sciences",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I20231570",
+      "https://openalex.org/I4210160507",
+      "https://openalex.org/I99065089"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210160531",
+     "ror": "https://ror.org/05tf9r976",
+     "display_name": "Chinese People's Liberation Army",
+     "country_code": "CN",
+     "type": "government",
+     "lineage": [
+      "https://openalex.org/I4210160531"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210160793",
+     "ror": "https://ror.org/04t1cdb72",
+     "display_name": "Institute of Geographic Sciences and Natural Resources Research",
+     "country_code": "CN",
+     "type": "facility",
+     "lineage": [
+      "https://openalex.org/I19820366",
+      "https://openalex.org/I4210160793"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210162424",
+     "ror": "https://ror.org/05s1c4z27",
+     "display_name": "Sichuan Provincial Department of Education",
+     "country_code": "CN",
+     "type": "government",
+     "lineage": [
+      "https://openalex.org/I4210162424"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210163399",
+     "ror": "https://ror.org/05jb9pq57",
+     "display_name": "Shandong First Medical University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I4210163399"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210165038",
+     "ror": "https://ror.org/05qbk4x57",
+     "display_name": "University of Chinese Academy of Sciences",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I19820366",
+      "https://openalex.org/I4210165038"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I43337087",
+     "ror": "https://ror.org/01p884a79",
+     "display_name": "Hebei University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I43337087"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4391767639",
+     "ror": "https://ror.org/015m77g16",
+     "display_name": "State Key Laboratory of Robotics and Systems",
+     "country_code": "CN",
+     "type": "facility",
+     "lineage": [
+      "https://openalex.org/I204983213",
+      "https://openalex.org/I4391767639"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4391767646",
+     "ror": "https://ror.org/032p70522",
+     "display_name": "State Key Laboratory of Medicinal Chemical Biology",
+     "country_code": "CN",
+     "type": "facility",
+     "lineage": [
+      "https://openalex.org/I205237279",
+      "https://openalex.org/I4391767646"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4391767648",
+     "ror": "https://ror.org/051yfbn24",
+     "display_name": "State Key Laboratory of Geodesy and Earth's Dynamics",
+     "country_code": "CN",
+     "type": "facility",
+     "lineage": [
+      "https://openalex.org/I19820366",
+      "https://openalex.org/I4391767648",
+      "https://openalex.org/I4405261497"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4391767653",
+     "ror": "https://ror.org/055qbch41",
+     "display_name": "Institute of Basic Medical Sciences of the Chinese Academy of Medical Sciences",
+     "country_code": "CN",
+     "type": "facility",
+     "lineage": [
+      "https://openalex.org/I200296433",
+      "https://openalex.org/I4391767653"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4391767684",
+     "ror": "https://ror.org/00xrp2v42",
+     "display_name": "State Key Laboratory of Nonlinear Mechanics",
+     "country_code": "CN",
+     "type": "facility",
+     "lineage": [
+      "https://openalex.org/I19820366",
+      "https://openalex.org/I4210157653",
+      "https://openalex.org/I4391767684"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4391767778",
+     "ror": "https://ror.org/04km98768",
+     "display_name": "State Key Laboratory of Turbulence and Complex Systems",
+     "country_code": "CN",
+     "type": "facility",
+     "lineage": [
+      "https://openalex.org/I20231570",
+      "https://openalex.org/I4391767778"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4391767883",
+     "ror": "https://ror.org/04em2sh18",
+     "display_name": "State Key Laboratory of Marine Environmental Science",
+     "country_code": "CN",
+     "type": "facility",
+     "lineage": [
+      "https://openalex.org/I191208505",
+      "https://openalex.org/I4391767883"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4391767909",
+     "ror": "https://ror.org/01as92r37",
+     "display_name": "State Key Laboratory of Natural Medicine",
+     "country_code": "CN",
+     "type": "facility",
+     "lineage": [
+      "https://openalex.org/I161716053",
+      "https://openalex.org/I4391767909"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4391768066",
+     "ror": "https://ror.org/02xbz6x26",
+     "display_name": "State Key Laboratory of Space Weather",
+     "country_code": "CN",
+     "type": "facility",
+     "lineage": [
+      "https://openalex.org/I19820366",
+      "https://openalex.org/I4210115570",
+      "https://openalex.org/I4391768066"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4391768268",
+     "ror": "https://ror.org/05sqd2v93",
+     "display_name": "State Key Laboratory of Virology",
+     "country_code": "CN",
+     "type": "facility",
+     "lineage": [
+      "https://openalex.org/I19820366",
+      "https://openalex.org/I37461747",
+      "https://openalex.org/I4210106882",
+      "https://openalex.org/I4391768268"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4392021092",
+     "ror": "https://ror.org/03a1zvg88",
+     "display_name": "State Key Laboratory of Tree Genetics and Breeding",
+     "country_code": "CN",
+     "type": "facility",
+     "lineage": [
+      "https://openalex.org/I4210128615",
+      "https://openalex.org/I4210134523",
+      "https://openalex.org/I4392021092",
+      "https://openalex.org/I47689461"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4392738276",
+     "ror": "https://ror.org/0009eea46",
+     "display_name": "State Key Laboratory of Virtual Reality Technology and Systems",
+     "country_code": "CN",
+     "type": "facility",
+     "lineage": [
+      "https://openalex.org/I4392738276",
+      "https://openalex.org/I82880672"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4396570571",
+     "ror": "https://ror.org/01ndzg854",
+     "display_name": "Xinjiang University of Science and Technology",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I4396570571"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4399598474",
+     "ror": "https://ror.org/003ncxf91",
+     "display_name": "China University of Mining and Technology - Beijing",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I4399598474"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4401726949",
+     "ror": "https://ror.org/05pdn2z45",
+     "display_name": "Second Affiliated Hospital of Nantong University",
+     "country_code": "CN",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I4401726949"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4405254154",
+     "ror": "https://ror.org/01fxcka27",
+     "display_name": "The No. 2 People's Hospital of Lanzhou",
+     "country_code": "CN",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I4405254154"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4405255904",
+     "ror": "https://ror.org/03hz5th67",
+     "display_name": "Shenzhen University of Advanced Technology",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I4405255904"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4405261497",
+     "ror": "https://ror.org/05cy2r844",
+     "display_name": "Innovation Academy for Precision Measurement Science and Technology, CAS",
+     "country_code": "CN",
+     "type": "facility",
+     "lineage": [
+      "https://openalex.org/I19820366",
+      "https://openalex.org/I4405261497"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4405279267",
+     "ror": "https://ror.org/017h0sc12",
+     "display_name": "Guangdong Jiangmen Vocational College of Traditional Chinese Medicine",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I4405279267"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4405279300",
+     "ror": "https://ror.org/0196mg146",
+     "display_name": "Nantong University Xinglin College",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I199305430",
+      "https://openalex.org/I4405279300"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4405280912",
+     "ror": "https://ror.org/03kn80e55",
+     "display_name": "Jiujiang Polytechnic University of Science and Technology",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I4405280912"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I44675526",
+     "ror": "https://ror.org/04n40zv07",
+     "display_name": "Shanghai Ocean University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I44675526"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I47689461",
+     "ror": "https://ror.org/02yxnh564",
+     "display_name": "Northeast Forestry University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I47689461"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I55712492",
+     "ror": "https://ror.org/02djqfd08",
+     "display_name": "Zhejiang University of Technology",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I55712492"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I58200834",
+     "ror": "https://ror.org/01vjw4z39",
+     "display_name": "Southern Medical University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I58200834"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I59130452",
+     "ror": "https://ror.org/00thqtb16",
+     "display_name": "University of Nebraska Medical Center",
+     "country_code": "US",
+     "type": "healthcare",
+     "lineage": [
+      "https://openalex.org/I59130452"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I62853816",
+     "ror": "https://ror.org/02yj0p855",
+     "display_name": "Beijing University of Civil Engineering and Architecture",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I62853816"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I75390827",
+     "ror": "https://ror.org/00df5yc52",
+     "display_name": "Beijing University of Chemical Technology",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I75390827"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I76130692",
+     "ror": "https://ror.org/00a2xv884",
+     "display_name": "Zhejiang University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I76130692"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I76214153",
+     "ror": "https://ror.org/01mkqqe32",
+     "display_name": "Lanzhou University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I76214153"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I76569877",
+     "ror": "https://ror.org/04ct4d772",
+     "display_name": "Southeast University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I76569877"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I78675632",
+     "ror": "https://ror.org/04xnqep60",
+     "display_name": "Beijing Information Science & Technology University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I78675632"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I78978612",
+     "ror": "https://ror.org/03tqb8s11",
+     "display_name": "Yangzhou University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I78978612"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I78988378",
+     "ror": "https://ror.org/041pakw92",
+     "display_name": "Renmin University of China",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I78988378"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I82880672",
+     "ror": "https://ror.org/00wk2mp56",
+     "display_name": "Beihang University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I82880672"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I83519826",
+     "ror": "https://ror.org/059gcgy73",
+     "display_name": "Nanjing Medical University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I83519826"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I881766915",
+     "ror": "https://ror.org/01rxvg760",
+     "display_name": "Nanjing University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I881766915"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I890469752",
+     "ror": "https://ror.org/0385nmy68",
+     "display_name": "Ministry of Industry and Information Technology",
+     "country_code": "CN",
+     "type": "government",
+     "lineage": [
+      "https://openalex.org/I890469752"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I90727586",
+     "ror": "https://ror.org/055vj5234",
+     "display_name": "Zhejiang University of Finance and Economics",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I90727586"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I91807558",
+     "ror": "https://ror.org/01b8kcc49",
+     "display_name": "National Cheng Kung University",
+     "country_code": "TW",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I91807558"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I96733725",
+     "ror": "https://ror.org/04z7qrj66",
+     "display_name": "Shanghai Maritime University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I96733725"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I9842412",
+     "ror": "https://ror.org/01scyh794",
+     "display_name": "Nanjing University of Aeronautics and Astronautics",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I9842412"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I99065089",
+     "ror": "https://ror.org/03cve4549",
+     "display_name": "Tsinghua University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I99065089"
+     ]
+    }
+   ],
+   "display_name_alternatives": [
+    "C E Wang",
+    "C. W. Wang",
+    "C. Wang",
+    "C.C. Wang",
+    "Cai-Mu Wang",
+    "Caichuang Wang",
+    "Caidie Wang",
+    "Caihui Wang",
+    "Caixia Wang",
+    "Caixian Wang",
+    "Can Wang",
+    "Can-Mao Wang"
+   ],
+   "awards_count": 0
+  },
+  {
+   "id": "https://openalex.org/A5124449496",
+   "orcid": "https://orcid.org/0000-0002-9729-9592",
+   "observed_orcids": [
+    "https://orcid.org/0000-0002-9729-9592"
+   ],
+   "display_name": "Cheng-Xiang Wang",
+   "type": null,
+   "is_claimed": false,
+   "works_count": 10,
+   "cited_by_count": 11,
+   "ids": {
+    "openalex": "https://openalex.org/A5124449496",
+    "orcid": "https://orcid.org/0000-0002-9729-9592",
+    "observed_orcids": [
+     "https://orcid.org/0000-0002-9729-9592"
+    ]
+   },
+   "affiliations": [
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210155350",
+      "ror": "https://ror.org/04zcbk583",
+      "display_name": "Purple Mountain Laboratories",
+      "country_code": "CN",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I4210155350"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I76569877",
+      "ror": "https://ror.org/04ct4d772",
+      "display_name": "Southeast University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I76569877"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    }
+   ],
+   "last_known_institutions": [
+    {
+     "id": "https://openalex.org/I4210155350",
+     "ror": "https://ror.org/04zcbk583",
+     "display_name": "Purple Mountain Laboratories",
+     "country_code": "CN",
+     "type": "facility",
+     "lineage": [
+      "https://openalex.org/I4210155350"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I76569877",
+     "ror": "https://ror.org/04ct4d772",
+     "display_name": "Southeast University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I76569877"
+     ]
+    }
+   ],
+   "display_name_alternatives": [
+    "Cheng-Xiang Wang",
+    "Wang, Cheng-Xiang"
+   ],
+   "awards_count": 0
+  },
+  {
+   "id": "https://openalex.org/A5124870781",
+   "orcid": "https://orcid.org/0000-0002-9729-9592",
+   "observed_orcids": [
+    "https://orcid.org/0000-0002-9729-9592"
+   ],
+   "display_name": "Chengxiang Wang",
+   "type": null,
+   "is_claimed": false,
+   "works_count": 5,
+   "cited_by_count": 8,
+   "ids": {
+    "openalex": "https://openalex.org/A5124870781",
+    "orcid": "https://orcid.org/0000-0002-9729-9592",
+    "observed_orcids": [
+     "https://orcid.org/0000-0002-9729-9592"
+    ]
+   },
+   "affiliations": [
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210155350",
+      "ror": "https://ror.org/04zcbk583",
+      "display_name": "Purple Mountain Laboratories",
+      "country_code": "CN",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I4210155350"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    }
+   ],
+   "last_known_institutions": [
+    {
+     "id": "https://openalex.org/I4210155350",
+     "ror": "https://ror.org/04zcbk583",
+     "display_name": "Purple Mountain Laboratories",
+     "country_code": "CN",
+     "type": "facility",
+     "lineage": [
+      "https://openalex.org/I4210155350"
+     ]
+    }
+   ],
+   "display_name_alternatives": [
+    "Cheng-Xiang Wang",
+    "Chengxiang Wang"
+   ],
+   "awards_count": 0
+  },
+  {
+   "id": "https://openalex.org/A5129487720",
+   "orcid": "https://orcid.org/0000-0002-9729-9592",
+   "observed_orcids": [
+    "https://orcid.org/0000-0002-9729-9592"
+   ],
+   "display_name": "Cheng-Xiang Wang",
+   "type": null,
+   "is_claimed": false,
+   "works_count": 3,
+   "cited_by_count": 0,
+   "ids": {
+    "openalex": "https://openalex.org/A5129487720",
+    "orcid": "https://orcid.org/0000-0002-9729-9592",
+    "observed_orcids": [
+     "https://orcid.org/0000-0002-9729-9592"
+    ]
+   },
+   "affiliations": [
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210155350",
+      "ror": "https://ror.org/04zcbk583",
+      "display_name": "Purple Mountain Laboratories",
+      "country_code": "CN",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I4210155350"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I76569877",
+      "ror": "https://ror.org/04ct4d772",
+      "display_name": "Southeast University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I76569877"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    }
+   ],
+   "last_known_institutions": [
+    {
+     "id": "https://openalex.org/I4210155350",
+     "ror": "https://ror.org/04zcbk583",
+     "display_name": "Purple Mountain Laboratories",
+     "country_code": "CN",
+     "type": "facility",
+     "lineage": [
+      "https://openalex.org/I4210155350"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I76569877",
+     "ror": "https://ror.org/04ct4d772",
+     "display_name": "Southeast University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I76569877"
+     ]
+    }
+   ],
+   "display_name_alternatives": [
+    "Cheng-Xiang Wang"
+   ],
+   "awards_count": 0
+  },
+  {
+   "id": "https://openalex.org/A5135462654",
+   "orcid": "https://orcid.org/0000-0002-9729-9592",
+   "observed_orcids": [
+    "https://orcid.org/0000-0002-9729-9592"
+   ],
+   "display_name": "Cheng-Xiang Wang",
+   "type": null,
+   "is_claimed": false,
+   "works_count": 2,
+   "cited_by_count": 0,
+   "ids": {
+    "openalex": "https://openalex.org/A5135462654",
+    "orcid": "https://orcid.org/0000-0002-9729-9592",
+    "observed_orcids": [
+     "https://orcid.org/0000-0002-9729-9592"
+    ]
+   },
+   "affiliations": [
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210155350",
+      "ror": "https://ror.org/04zcbk583",
+      "display_name": "Purple Mountain Laboratories",
+      "country_code": "CN",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I4210155350"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I76569877",
+      "ror": "https://ror.org/04ct4d772",
+      "display_name": "Southeast University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I76569877"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    }
+   ],
+   "last_known_institutions": [
+    {
+     "id": "https://openalex.org/I4210155350",
+     "ror": "https://ror.org/04zcbk583",
+     "display_name": "Purple Mountain Laboratories",
+     "country_code": "CN",
+     "type": "facility",
+     "lineage": [
+      "https://openalex.org/I4210155350"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I76569877",
+     "ror": "https://ror.org/04ct4d772",
+     "display_name": "Southeast University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I76569877"
+     ]
+    }
+   ],
+   "display_name_alternatives": [
+    "Cheng-Xiang Wang"
+   ],
+   "awards_count": 0
+  },
+  {
+   "id": "https://openalex.org/A5136546867",
+   "orcid": "https://orcid.org/0000-0002-9729-9592",
+   "observed_orcids": [
+    "https://orcid.org/0000-0002-9729-9592"
+   ],
+   "display_name": "Chengxiang Wang",
+   "type": null,
+   "is_claimed": false,
+   "works_count": 2,
+   "cited_by_count": 0,
+   "ids": {
+    "openalex": "https://openalex.org/A5136546867",
+    "orcid": "https://orcid.org/0000-0002-9729-9592",
+    "observed_orcids": [
+     "https://orcid.org/0000-0002-9729-9592"
+    ]
+   },
+   "affiliations": [
+    {
+     "institution": {
+      "id": "https://openalex.org/I126924076",
+      "ror": "https://ror.org/01dcw5w74",
+      "display_name": "Chongqing Normal University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I126924076"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I76569877",
+      "ror": "https://ror.org/04ct4d772",
+      "display_name": "Southeast University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I76569877"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    }
+   ],
+   "last_known_institutions": [
+    {
+     "id": "https://openalex.org/I126924076",
+     "ror": "https://ror.org/01dcw5w74",
+     "display_name": "Chongqing Normal University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I126924076"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I76569877",
+     "ror": "https://ror.org/04ct4d772",
+     "display_name": "Southeast University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I76569877"
+     ]
+    }
+   ],
+   "display_name_alternatives": [
+    "Chengxiang Wang"
+   ],
+   "awards_count": 0
+  },
+  {
+   "id": "https://openalex.org/A5129740712",
+   "orcid": "https://orcid.org/0000-0002-9729-9592",
+   "observed_orcids": [
+    "https://orcid.org/0000-0002-9729-9592"
+   ],
+   "display_name": "Cheng-Xiang Wang",
+   "type": null,
+   "is_claimed": false,
+   "works_count": 1,
+   "cited_by_count": 1,
+   "ids": {
+    "openalex": "https://openalex.org/A5129740712",
+    "orcid": "https://orcid.org/0000-0002-9729-9592",
+    "observed_orcids": [
+     "https://orcid.org/0000-0002-9729-9592"
+    ]
+   },
+   "affiliations": [
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210155350",
+      "ror": "https://ror.org/04zcbk583",
+      "display_name": "Purple Mountain Laboratories",
+      "country_code": "CN",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I4210155350"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I76569877",
+      "ror": "https://ror.org/04ct4d772",
+      "display_name": "Southeast University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I76569877"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    }
+   ],
+   "last_known_institutions": [
+    {
+     "id": "https://openalex.org/I4210155350",
+     "ror": "https://ror.org/04zcbk583",
+     "display_name": "Purple Mountain Laboratories",
+     "country_code": "CN",
+     "type": "facility",
+     "lineage": [
+      "https://openalex.org/I4210155350"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I76569877",
+     "ror": "https://ror.org/04ct4d772",
+     "display_name": "Southeast University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I76569877"
+     ]
+    }
+   ],
+   "display_name_alternatives": [
+    "Cheng-Xiang Wang"
+   ],
+   "awards_count": 0
+  },
+  {
+   "id": "https://openalex.org/A5147532400",
+   "orcid": "https://orcid.org/0000-0002-9729-9592",
+   "observed_orcids": [
+    "https://orcid.org/0000-0002-9729-9592"
+   ],
+   "display_name": "Cheng-Xiang Wang",
+   "type": null,
+   "is_claimed": false,
+   "works_count": 1,
+   "cited_by_count": 0,
+   "ids": {
+    "openalex": "https://openalex.org/A5147532400",
+    "orcid": "https://orcid.org/0000-0002-9729-9592",
+    "observed_orcids": [
+     "https://orcid.org/0000-0002-9729-9592"
+    ]
+   },
+   "affiliations": [
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210155350",
+      "ror": "https://ror.org/04zcbk583",
+      "display_name": "Purple Mountain Laboratories",
+      "country_code": "CN",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I4210155350"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I76569877",
+      "ror": "https://ror.org/04ct4d772",
+      "display_name": "Southeast University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I76569877"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    }
+   ],
+   "last_known_institutions": [
+    {
+     "id": "https://openalex.org/I4210155350",
+     "ror": "https://ror.org/04zcbk583",
+     "display_name": "Purple Mountain Laboratories",
+     "country_code": "CN",
+     "type": "facility",
+     "lineage": [
+      "https://openalex.org/I4210155350"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I76569877",
+     "ror": "https://ror.org/04ct4d772",
+     "display_name": "Southeast University",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I76569877"
+     ]
+    }
+   ],
+   "display_name_alternatives": [
+    "Cheng-Xiang Wang"
+   ],
+   "awards_count": 0
+  }
+ ],
+ "group_by": []
+}

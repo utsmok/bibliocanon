@@ -7,6 +7,7 @@ from bibliocanon import (
     Pid,
     SourceMetrics,
     VenueRef,
+    Work,
     WorkType,
     fuse,
 )
@@ -40,6 +41,7 @@ def test_registration_agency_wins_and_subtitle_join_is_not_a_conflict(make_recor
             ),
         ]
     )
+    assert isinstance(work, Work)
 
     assert work.title == "Handboek <i>pijnrevalidatie</i>"
     assert work.subtitle == "Voor de praktijk"
@@ -73,6 +75,7 @@ def test_venue_conflict_is_detected_on_issns_and_authority_keeps_crossref(make_r
             ),
         ]
     )
+    assert isinstance(work, Work)
 
     assert work.venue is not None
     assert work.venue.name == "Advanced Materials"
@@ -96,6 +99,7 @@ def test_online_and_print_year_differ_by_one_is_minor(make_record):
             ),
         ]
     )
+    assert isinstance(work, Work)
 
     assert work.year == 2020
     assert work.provenance["issued"].conflict is ConflictLevel.MINOR
@@ -137,6 +141,7 @@ def test_orcids_union_by_family_name_not_position(make_record):
             ),
         ]
     )
+    assert isinstance(work, Work)
 
     assert work.authors is not None
     assert [
@@ -165,6 +170,7 @@ def test_different_orcids_for_one_author_is_a_conflict(make_record):
             ),
         ]
     )
+    assert isinstance(work, Work)
 
     assert work.authors is not None
     assert work.authors[0].orcid == "0000-0001-5109-3700"
@@ -198,6 +204,7 @@ def test_confirmed_openaire_orcid_beats_openalex_and_pending_loses(make_record):
                 ),
             ]
         )
+        assert isinstance(work, Work)
         assert work.authors is not None
         assert work.provenance["authors"].conflict is ConflictLevel.CONFLICT
         return work.authors[0]
@@ -244,6 +251,7 @@ def test_funding_merges_award_spellings_and_keeps_funders_apart(make_record):
             ),
         ]
     )
+    assert isinstance(work, Work)
 
     assert work.funding is not None
     assert [(f.funder_name, f.funder_ids, f.sources) for f in work.funding] == [
@@ -271,6 +279,7 @@ def test_metrics_stay_per_source_and_retraction_from_any_source(make_record):
             ),
         ]
     )
+    assert isinstance(work, Work)
 
     assert {source: m.cited_by_count for source, m in work.metrics.items()} == {
         "crossref": 229,
@@ -295,7 +304,11 @@ def test_policy_changes_the_winner_per_field(make_record):
     ]
 
     (default,) = fuse(records)
-    (reviewed,) = fuse(records, FusionPolicy(fields={"type": ("openalex", "crossref")}))
+    assert isinstance(default, Work)
+    (reviewed,) = fuse(
+        records, FusionPolicy(fields={"work.type": ("openalex", "crossref")})
+    )
+    assert isinstance(reviewed, Work)
 
     assert (default.type, default.source_type) == (WorkType.ARTICLE, "journal-article")
     assert (reviewed.type, reviewed.source_type) == (WorkType.REVIEW, "review")

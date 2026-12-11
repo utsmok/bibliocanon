@@ -1,0 +1,72 @@
+"""Wikidata SPARQL rows as :class:`~bibliocanon.record.SourceRecord`.
+
+One SPARQL query with a ``VALUES`` clause over the queried ISSNs answers
+rows that bind ``?issn`` (P236), ``?item``, ``?itemLabel``, ``?issnl``
+(P7363), ``?publisherLabel`` (P123), and ``?cc`` (the ISO 3166-1 alpha-2
+code of P495). Several items can carry one ISSN; every row becomes its own
+record and clustering joins them over the shared ISSN.
+"""
+
+from __future__ import annotations
+
+import re
+from datetime import datetime
+
+from bibliocanon.model import Link, LinkKind, Pid
+from bibliocanon.record import SourceRecord
+from bibliocanon.venue import VenueFacts
+from bibliofabric.sparql import SparqlBinding, SparqlBindingValue
+
+SOURCE = "wikidata"
+
+_ENTITY = re.compile(r"(Q\d+)$")
+_ISO_CODE = re.compile(r"^[A-Za-z]{2}$")
+
+
+def _value(row: SparqlBinding, name: str) -> str | None:
+    """The value of one variable, or ``None`` when the row leaves it unbound."""
+    bound: SparqlBindingValue | None = row.get(name)
+    return bound.value if bound is not None else None
+
+
+def _qid(row: SparqlBinding) -> str | None:
+    """The QID of the row's item (``http://www.wikidata.org/entity/Q118398``)."""
+    item = _value(row, "item")
+    if item is None or (match := _ENTITY.search(item)) is None:
+        return None
+    return match[1]
+
+
+def wikidata_venue(
+    model: SparqlBinding, *, fetched_at: datetime, response_id: int | None = None
+) -> SourceRecord:
+    """Map one Wikidata result row to a record keyed by the item's QID."""
+    qid = Pid.of("wikidata", _qid(model))
+    links: list[Link] = []
+    if qid is not None:
+        links.append(Link(kind=LinkKind.SAME, pid=qid))
+    issn_l = Pid.of("issnl", _value(model, "issnl"))
+    if issn_l is not None:
+        links.append(Link(kind=LinkKind.SAME, pid=issn_l))
+    issn = Pid.of("issn", _value(model, "issn"))
+    if issn is not None:
+        links.append(Link(kind=LinkKind.SAME, pid=issn))
+    country = _value(model, "cc")
+    facts = VenueFacts(
+        name=_value(model, "itemLabel"),
+        issn_l=issn_l.value if issn_l is not None else None,
+        issns=[issn.value] if issn is not None else None,
+        publisher=_value(model, "publisherLabel"),
+        country=country if country is not None and _ISO_CODE.match(country) else None,
+    )
+    return SourceRecord(
+        source=SOURCE,
+        record_id=qid.value if qid is not None else (_qid(model) or ""),
+        fetched_at=fetched_at,
+        links=links,
+        facts=facts,
+        response_id=response_id,
+    )
+
+
+__all__ = ["SOURCE", "wikidata_venue"]

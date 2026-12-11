@@ -1,0 +1,290 @@
+{
+ "meta": {
+  "count": 2,
+  "db_response_time_ms": 15,
+  "page": 1,
+  "per_page": 25,
+  "groups_count": null,
+  "x_query": {
+   "oql": "get authors where ORCID is 0000-0001-6039-0520",
+   "x_new_oql": "get authors where ORCID is 0000-0001-6039-0520",
+   "oqo": {
+    "get_rows": "authors",
+    "filter_rows": [
+     {
+      "column_id": "orcid",
+      "value": "0000-0001-6039-0520"
+     }
+    ]
+   },
+   "url": "/authors?filter=orcid:0000-0001-6039-0520&per_page=25&page=1",
+   "order": "most works first",
+   "order_default": true
+  },
+  "cost_usd": 0.0001
+ },
+ "results": [
+  {
+   "id": "https://openalex.org/A5055895651",
+   "orcid": "https://orcid.org/0000-0001-6039-0520",
+   "observed_orcids": [
+    "https://orcid.org/0000-0001-6039-0520"
+   ],
+   "display_name": "Kai Mao",
+   "type": null,
+   "is_claimed": false,
+   "works_count": 94,
+   "cited_by_count": 1634,
+   "ids": {
+    "openalex": "https://openalex.org/A5055895651",
+    "orcid": "https://orcid.org/0000-0001-6039-0520",
+    "observed_orcids": [
+     "https://orcid.org/0000-0001-6039-0520"
+    ]
+   },
+   "affiliations": [
+    {
+     "institution": {
+      "id": "https://openalex.org/I126231945",
+      "ror": "https://ror.org/00hswnk62",
+      "display_name": "Queen's University Belfast",
+      "country_code": "GB",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I126231945"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I145581781",
+      "ror": "https://ror.org/05hqf1284",
+      "display_name": "Chongqing Technology and Business University",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I145581781"
+      ]
+     },
+     "years": [
+      2025,
+      2008
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I41198531",
+      "ror": "https://ror.org/043bpky34",
+      "display_name": "Nanjing University of Posts and Telecommunications",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I41198531"
+      ]
+     },
+     "years": [
+      2020
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210154111",
+      "ror": "https://ror.org/03x42jk29",
+      "display_name": "Université Gustave Eiffel",
+      "country_code": "FR",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I2800365227",
+       "https://openalex.org/I4210154111"
+      ]
+     },
+     "years": [
+      2026,
+      2025
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I4405271846",
+      "ror": "https://ror.org/035n1h433",
+      "display_name": "Key Laboratory of Dynamic Cognitive System of Electromagnetic Spectrum Space",
+      "country_code": "CN",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I4405271846"
+      ]
+     },
+     "years": [
+      2025,
+      2024,
+      2023,
+      2022,
+      2021,
+      2020
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I94624287",
+      "ror": "https://ror.org/006hf6230",
+      "display_name": "University of Twente",
+      "country_code": "NL",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I94624287"
+      ]
+     },
+     "years": [
+      2024,
+      2023,
+      2022
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I9842412",
+      "ror": "https://ror.org/01scyh794",
+      "display_name": "Nanjing University of Aeronautics and Astronautics",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I9842412"
+      ]
+     },
+     "years": [
+      2026,
+      2025,
+      2024,
+      2023,
+      2022,
+      2021,
+      2020,
+      2018
+     ]
+    }
+   ],
+   "last_known_institutions": [
+    {
+     "id": "https://openalex.org/I126231945",
+     "ror": "https://ror.org/00hswnk62",
+     "display_name": "Queen's University Belfast",
+     "country_code": "GB",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I126231945"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I4210154111",
+     "ror": "https://ror.org/03x42jk29",
+     "display_name": "Université Gustave Eiffel",
+     "country_code": "FR",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I2800365227",
+      "https://openalex.org/I4210154111"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I9842412",
+     "ror": "https://ror.org/01scyh794",
+     "display_name": "Nanjing University of Aeronautics and Astronautics",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I9842412"
+     ]
+    }
+   ],
+   "display_name_alternatives": [
+    "Kai Mao",
+    "Mao Kai"
+   ],
+   "awards_count": 0
+  },
+  {
+   "id": "https://openalex.org/A5122935407",
+   "orcid": "https://orcid.org/0000-0001-6039-0520",
+   "observed_orcids": [
+    "https://orcid.org/0000-0001-6039-0520"
+   ],
+   "display_name": "Kai MAO",
+   "type": null,
+   "is_claimed": false,
+   "works_count": 4,
+   "cited_by_count": 20,
+   "ids": {
+    "openalex": "https://openalex.org/A5122935407",
+    "orcid": "https://orcid.org/0000-0001-6039-0520",
+    "observed_orcids": [
+     "https://orcid.org/0000-0001-6039-0520"
+    ]
+   },
+   "affiliations": [
+    {
+     "institution": {
+      "id": "https://openalex.org/I4210154111",
+      "ror": "https://ror.org/03x42jk29",
+      "display_name": "Université Gustave Eiffel",
+      "country_code": "FR",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I2800365227",
+       "https://openalex.org/I4210154111"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    },
+    {
+     "institution": {
+      "id": "https://openalex.org/I9842412",
+      "ror": "https://ror.org/01scyh794",
+      "display_name": "Nanjing University of Aeronautics and Astronautics",
+      "country_code": "CN",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I9842412"
+      ]
+     },
+     "years": [
+      2026
+     ]
+    }
+   ],
+   "last_known_institutions": [
+    {
+     "id": "https://openalex.org/I4210154111",
+     "ror": "https://ror.org/03x42jk29",
+     "display_name": "Université Gustave Eiffel",
+     "country_code": "FR",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I2800365227",
+      "https://openalex.org/I4210154111"
+     ]
+    },
+    {
+     "id": "https://openalex.org/I9842412",
+     "ror": "https://ror.org/01scyh794",
+     "display_name": "Nanjing University of Aeronautics and Astronautics",
+     "country_code": "CN",
+     "type": "education",
+     "lineage": [
+      "https://openalex.org/I9842412"
+     ]
+    }
+   ],
+   "display_name_alternatives": [
+    "Kai MAO",
+    "Kai Mao"
+   ],
+   "awards_count": 0
+  }
+ ],
+ "group_by": []
+}

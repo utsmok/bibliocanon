@@ -1,0 +1,171 @@
+"""Adapter tests for OpenAIRE research products, against captured lab payloads."""
+
+import json
+from datetime import UTC, datetime
+from pathlib import Path
+
+from bibliocanon.adapters.work import openaire
+from bibliocanon.model import LinkKind, PartialDate, Pid
+from bibliocanon.record import SourceRecord
+from bibliocanon.work import SourceMetrics, WorkFacts, WorkType
+from bibliofabric.openaire import ResearchProduct
+from bibliofabric.openaire.unwrapper import OpenAireUnwrapper
+
+FETCHED_AT = datetime(2026, 12, 11, tzinfo=UTC)
+FIXTURES = Path(__file__).parent.parent / "fixtures" / "work" / "openaire"
+
+
+def facts_of(record: SourceRecord) -> WorkFacts:
+    """The work facts of ``record``; every fixture here describes a work."""
+    facts = record.facts
+    assert isinstance(facts, WorkFacts)
+    return facts
+
+
+def metrics_of(record: SourceRecord) -> SourceMetrics:
+    """The source metrics of ``record``; every fixture here describes a work."""
+    metrics = facts_of(record).metrics
+    assert isinstance(metrics, SourceMetrics)
+    return metrics
+
+
+def record_of(name: str) -> SourceRecord:
+    """Unwrap one captured OpenAIRE response body the way the client does."""
+    body = json.loads((FIXTURES / f"{name}.json").read_text())
+    results = OpenAireUnwrapper().results(body)
+    assert len(results) == 1
+    return openaire.to_record(
+        ResearchProduct.model_validate(results[0]), fetched_at=FETCHED_AT
+    )
+
+
+def pid_of(record: SourceRecord, scheme: str, value: str) -> Pid:
+    pid = Pid.of(scheme, value)
+    assert pid is not None
+    assert pid in record.same_pids()
+    return pid
+
+
+def version_links(record: SourceRecord) -> set[tuple[str, str]]:
+    return {
+        (link.pid.scheme, link.pid.value)
+        for link in record.links
+        if link.kind is LinkKind.VERSION
+    }
+
+
+def test_article_folds_the_arxiv_preprint_into_versions() -> None:
+    record = record_of("s41467-019-10468-7-folded")
+    facts = facts_of(record)
+    metrics = metrics_of(record)
+
+    assert record.source == "openaire"
+    assert record.record_id == "doi_dedup___::c4cf87eb7d8c0650001863f53dbea076"
+    pid_of(record, "openaire", "doi_dedup___::c4cf87eb7d8c0650001863f53dbea076")
+    pid_of(record, "doi", "10.1038/s41467-019-10468-7")
+
+    # Two top-level DOIs, so the primary comes from the first non-preprint
+    # instance; the arXiv DOI, the arXiv id, the PMID, the PMCID, and the
+    # two MAG ids all name other versions of the folded family.
+    assert version_links(record) == {
+        ("doi", "10.48550/arxiv.1902.06646"),
+        ("arxiv", "1902.06646"),
+        ("pmid", "31189871"),
+        ("pmcid", "PMC6561953"),
+        ("mag", "3099070741"),
+        ("mag", "2952776339"),
+    }
+
+    assert facts.title == (
+        "Absolute energy level positions in tin- and lead-based halide perovskites"
+    )
+    assert facts.type is WorkType.ARTICLE
+    assert facts.source_type == "Article"
+    assert facts.issued == PartialDate(year=2019, month=6, day=12)
+    assert facts.venue is not None
+    assert facts.venue.name == "Nature Communications"
+    assert facts.venue.issns == ["2041-1723"]
+    assert facts.venue.issn_l is None
+    assert facts.volume == "10"
+    assert facts.publisher == "Springer Science and Business Media LLC"
+    assert facts.language == "en"
+
+    abstract = facts.abstract
+    assert abstract is not None
+    assert abstract.startswith("Metal halide perovskites are promising")
+    assert "<jats:" not in abstract
+
+    assert facts.authors is not None
+    assert len(facts.authors) == 7
+    tao = facts.authors[0]
+    assert tao.name == "Shuxia Tao"
+    assert tao.orcid == "0000-0002-3658-8497"
+    assert tao.orcid_pending is False
+    schmidt = facts.authors[1]
+    assert schmidt.name == "Ines Schmidt"
+    assert schmidt.orcid == "0000-0003-0185-6890"
+    assert schmidt.orcid_pending is True
+    assert sum(author.orcid_pending for author in facts.authors) == 3
+
+    assert facts.licenses is not None
+    assert {(license.raw, license.family) for license in facts.licenses} == {
+        ("CC BY", "cc-by"),
+        ("http://arxiv.org/licenses/nonexclusive-distrib/1.0/", None),
+    }
+
+    # The only project's code is "unidentified", which is not an award.
+    assert facts.funding is not None
+    assert len(facts.funding) == 1
+    assert facts.funding[0].funder_name == "Deutsche Forschungsgemeinschaft"
+    assert facts.funding[0].award is None
+    assert facts.funding[0].funder_ids == []
+
+    assert metrics.cited_by_count == 724
+    assert metrics.oa_status == "open"
+
+
+def test_zenodo_concept_product_picks_the_first_instance_doi() -> None:
+    record = record_of("zenodo-concept-versions")
+    facts = facts_of(record)
+    metrics = metrics_of(record)
+
+    assert record.record_id == "doi_dedup___::3db75eec5db3ddafd8f1d8cf41a1669b"
+    pid_of(record, "openaire", "doi_dedup___::3db75eec5db3ddafd8f1d8cf41a1669b")
+    # Two top-level DOIs: the concept DOI on the first instance wins, the
+    # version DOI becomes a version link, and the ``oai`` identifier is
+    # not a scheme bibliocanon keeps.
+    pid_of(record, "doi", "10.5281/zenodo.10465265")
+    assert version_links(record) == {("doi", "10.5281/zenodo.10465264")}
+
+    assert facts.title == (
+        "Extending Refactoring Detection to Kotlin: A Dataset and Comparative Study"
+    )
+    assert facts.type is WorkType.DATASET
+    assert facts.source_type == "Dataset"
+    assert facts.issued == PartialDate(year=2024, month=1, day=6)
+    assert facts.publisher == "Zenodo"
+    assert facts.venue is None
+    assert facts.language is None
+
+    assert facts.authors is not None
+    assert len(facts.authors) == 4
+    hemati = facts.authors[0]
+    assert hemati.name == "Iman Hemati Moghadam"
+    assert hemati.given == "Iman"
+    assert hemati.family == "Hemati Moghadam"
+    assert hemati.orcid == "0000-0002-5478-9858"
+    assert hemati.orcid_pending is True
+    assert all(author.orcid_pending for author in facts.authors)
+    # OpenAIRE inverted this name's own given/family fields; the adapter
+    # reads the fields as the source states them.
+    assert facts.authors[3].name == "Zaytsev Vadim"
+
+    assert facts.licenses is not None
+    assert len(facts.licenses) == 1
+    assert facts.licenses[0].raw == "CC BY"
+    assert facts.licenses[0].family == "cc-by"
+    assert facts.licenses[0].spdx is None
+
+    assert facts.funding is None
+    assert metrics.cited_by_count == 0
+    assert metrics.oa_status == "open"

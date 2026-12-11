@@ -1,0 +1,44 @@
+{
+ "ext": null,
+ "fund": [
+  {
+   "category": "INCOME_ACTUAL",
+   "created": 1788431797000,
+   "end": 1672876800000,
+   "ext": null,
+   "href": "http://gtr.ukri.org/gtr/api/funds/220CCC9B-DCA4-4E55-B181-B4D01E23AF9A",
+   "id": "220CCC9B-DCA4-4E55-B181-B4D01E23AF9A",
+   "links": {
+    "link": [
+     {
+      "end": 1672876800000,
+      "href": "http://gtr.ukri.org/gtr/api/organisations/C008C651-F5B0-4859-A334-5F574AB6B57C",
+      "otherAttributes": {},
+      "rel": "FUNDER",
+      "start": 1504220400000
+     },
+     {
+      "end": 1672876800000,
+      "href": "http://gtr.ukri.org/gtr/api/projects/B32E79AA-FA7C-4BD9-8155-28B8DF4166FC",
+      "otherAttributes": {},
+      "rel": "FUNDED",
+      "start": 1504220400000
+     }
+    ]
+   },
+   "outcomeid": null,
+   "start": 1504220400000,
+   "type": null,
+   "updated": null,
+   "valuePounds": {
+    "amount": 287437,
+    "currencyCode": "GBP"
+   }
+  }
+ ],
+ "links": null,
+ "page": 1,
+ "size": 1,
+ "totalPages": 1,
+ "totalSize": 1
+}
