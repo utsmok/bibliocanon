@@ -74,24 +74,48 @@ export interface JobProgress {
   phase: string;
 }
 
-/** One field-level disagreement of a canon run; mirrors `DiscrepancyRow` in
- * schemas.py. The discrepancies endpoint also serves CSV and Markdown, so
- * the generated OpenAPI schema types its JSON only as `unknown`. */
-export interface DiscrepancyRow {
-  index: number;
-  label: string;
-  kind: string;
-  canonical_id: string;
-  field: string;
-  level: "minor" | "conflict";
-  chosen: string[];
-  chosen_value: unknown;
-  values: Record<string, unknown>;
-  dissent: string[];
-  fix_at: Record<string, { who: string; url?: string | null }>;
-}
+/** One field-level disagreement of a canon run. */
+export type DiscrepancyRow = Schemas["DiscrepancyRow"];
+
+/** JSON body of GET /api/canon/runs/{id}/discrepancies. */
+export type DiscrepanciesPage = Schemas["DiscrepancyList"];
 
 /** One accumulated job event. */
 export type JobEvent =
   | { type: "ask"; ask: AskView }
   | { type: "progress"; progress: JobProgress };
+
+/* ---- Curation (wave 2), over the generated schema ----------------------- */
+
+/** Why a curator dismissed a disagreement class. */
+export type DismissReason = Schemas["DismissReason"];
+
+/** One stored dismissal of a disagreement class. */
+export type DismissalView = Schemas["DismissalView"];
+
+/** Body of POST /api/canon/dismissals. */
+export type DismissalCreate = Schemas["DismissalCreate"];
+
+/** One stored pin: a curator's fixed choice for one field of one entity. */
+export type PinView = Schemas["PinView"];
+
+/** Body of POST /api/canon/pins. */
+export type PinCreate = Schemas["PinCreate"];
+
+/** A source that returned several records for one entity and how fusion used them. */
+export type CardinalityWarningView = Schemas["CardinalityWarningView"];
+
+/** One field difference a policy change would make. */
+export type FusionChangeView = Schemas["FusionChangeView"];
+
+/** Response of POST /api/canon/runs/{id}/what-if. */
+export type WhatIfResponse = Schemas["WhatIfResponse"];
+
+/** One source of a kind with its display name and documented data license. */
+export type PolicySourceView = Schemas["PolicySource"];
+
+/** The default fusion policy of one kind, from GET /api/canon/policy/{kind}. */
+export type PolicyView = Schemas["PolicyView"];
+
+/** The policy a what-if request sends, mirroring FusionPolicy.to_json(). */
+export type PolicyChange = Schemas["WhatIfPolicy"];

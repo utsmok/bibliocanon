@@ -17,6 +17,8 @@ import { TabPanel, Tabs } from "../../components/Tabs";
 import { formatDuration } from "../../lib/format";
 import { groupAsksByRound, stripOrderOfRun } from "../../lib/canon";
 import { DiscrepancyMenu } from "./components/DiscrepancyMenu";
+import { CanonDownloadMenu } from "./components/CanonDownloadMenu";
+import { PolicyTab } from "./components/PolicyTab";
 import { AgreementTab } from "./components/AgreementTab";
 import { CoverageTab } from "./components/CoverageTab";
 import { DiscrepanciesTab } from "./components/DiscrepanciesTab";
@@ -71,7 +73,7 @@ export default function CanonRun() {
   // Keys 1 to 5 switch the tabs; ignored while typing in a control and
   // whenever a modifier key is held, so Cmd/Ctrl+1..6 still switch browser tabs.
   useEffect(() => {
-    const ids = ["entities", "discrepancies", "agreement", "coverage", "trace"];
+    const ids = ["entities", "discrepancies", "agreement", "coverage", "policy", "trace"];
     function onKey(event: KeyboardEvent) {
       const target = event.target as HTMLElement | null;
       if (target !== null && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT")) return;
@@ -118,6 +120,7 @@ export default function CanonRun() {
     { id: "discrepancies", label: "Discrepancies", count: runData.conflict_count },
     { id: "agreement", label: "Agreement" },
     { id: "coverage", label: "Coverage" },
+    { id: "policy", label: "Policy" },
     { id: "trace", label: "Trace" },
   ];
 
@@ -148,6 +151,7 @@ export default function CanonRun() {
         </div>
         {!running && (
           <div className="flex items-center gap-2">
+            <CanonDownloadMenu runId={runData.id} kind={runData.kind} />
             <DiscrepancyMenu runId={runData.id} includeMinor />
             <ResolveAgain run={runData} />
           </div>
@@ -199,6 +203,11 @@ export default function CanonRun() {
               <CoverageTab run={runData} />
             </TabPanel>
           )}
+          {activeTab === "policy" && (
+            <TabPanel id="policy" active>
+              <PolicyTab run={runData} />
+            </TabPanel>
+          )}
           {activeTab === "trace" && (
             <TabPanel id="trace" active>
               <RunTraceTab runId={runId} entityCount={runData.entity_count} mode={runData.mode} onOpenRecord={inspector.openRecord} />
@@ -218,7 +227,7 @@ export default function CanonRun() {
 
 function tabFromUrl(search: string): string {
   const tab = new URLSearchParams(search).get("tab");
-  const known = ["entities", "discrepancies", "agreement", "coverage", "trace"];
+  const known = ["entities", "discrepancies", "agreement", "coverage", "policy", "trace"];
   return tab !== null && known.includes(tab) ? tab : "entities";
 }
 

@@ -19,7 +19,7 @@ import json
 import logging
 import sqlite3
 import zlib
-from collections.abc import Iterable
+from collections.abc import Collection, Iterable
 from contextlib import suppress
 from datetime import UTC, datetime, timedelta
 from functools import cache
@@ -40,16 +40,29 @@ from bibliocanon import (
     SourceRecord,
     Strategy,
     agreement,
+    apply_pins,
     discrepancies as find_discrepancies,
+    dismissed_by,
     explain_all,
     join_evidence,
     pid_for,
+    to_bibtex,
+    to_csl_json,
 )
+from bibliocanon.curation import Dismissal, Pin
 from bibliocanon.discrepancies import Discrepancy
+from bibliocanon.export import to_skg_if
 from bibliocanon.fusion import RuleInfo, rules_of
 from bibliocanon.model import Canonical
-from bibliocanon.rules import DEFAULT_ORDER, FusionPolicy
+from bibliocanon.record import AnyEntity
+from bibliocanon.rules import (
+    DEFAULT_ORDER,
+    SOURCE_LICENSES,
+    FusionPolicy,
+    display_name,
+)
 from bibliocanon.store import ResponseMeta, Store
+from bibliocanon.work import Work
 
 from .jobs import Job, JobRegistry
 from .pool import redact_url
@@ -61,23 +74,34 @@ from .schemas import (
     CanonRunDetail,
     CanonRunSummary,
     CanonSettings,
+    CardinalityWarningView,
     Correction,
+    DiscrepancyList,
     DiscrepancyRow,
+    DismissalCreate,
+    DismissalView,
     EntityRow,
     EntityView,
     FieldAgreement,
     FieldCoverage,
     FieldView,
+    FusionChangeView,
     HarvestRequest,
     HttpExchange,
     JobStarted,
     JoinEdgeView,
     KindSources,
     PairAgreement,
+    PinCreate,
+    PinView,
+    PolicySource,
+    PolicyView,
     RuleView,
     SourceRecordView,
     SourceView,
     UnionItem,
+    WhatIfPolicy,
+    WhatIfResponse,
 )
 
 logger = logging.getLogger(__name__)
@@ -233,12 +257,9 @@ def _source_order(kind: EntityKind, sources: Iterable[str]) -> list[str]:
 
 
 def _entity_label(entity: Canonical) -> str:
-    """Title or name of an entity, from the chosen provenance value."""
+    """Title or name of an entity, from its fused value (a pin included)."""
     for field_name in ("title", "name"):
-        entry = entity.provenance.get(field_name)
-        if entry is None or not entry.chosen:
-            continue
-        value = entry.values.get(entry.chosen[0])
+        value = getattr(entity, field_name, None)
         if isinstance(value, str) and value:
             return value
     return entity.canonical_id
@@ -377,13 +398,16 @@ def _field_view(
     entity: Canonical,
     dumped: dict[str, Any],
     info: RuleInfo,
+    pin_ids: dict[str, int],
 ) -> FieldView:
     """One canonical field with rule, provenance, dissent, and silence.
 
-    ``dumped`` is the entity's ``model_dump`` computed once for the view.
+    ``dumped`` is the entity's ``model_dump`` computed once for the view;
+    ``pin_ids`` maps each pinned field to its pin's id.
     """
     value = dumped.get(name)
     entry = entity.provenance.get(name)
+    pinned = entry is not None and entry.pinned
     values: dict[str, Any] = dict(entry.values) if entry is not None else {}
     chosen = list(entry.chosen) if entry is not None else []
     dissent = list(entry.dissent) if entry is not None else []
@@ -410,6 +434,8 @@ def _field_view(
         items=items,
         fix_at=fix_at,
         empty=value is None or value == [],
+        pinned=pinned,
+        pin_id=pin_ids.get(name) if pinned else None,
     )
 
 
@@ -485,12 +511,14 @@ def _discrepancy_rows(
     resolutions: list[dict[str, Any]],
     entities: list[Canonical],
     items: list[Discrepancy],
+    dismissals: Collection[Dismissal] = (),
 ) -> list[DiscrepancyRow]:
     """Discrepancies with the entity's index and label from the run.
 
     ``entities`` holds the validated entity of each resolution with one, in
     the same order; ``items`` is grouped by canonical id once, so no entity
-    scans every item.
+    scans every item. Each row carries the id of the dismissal that matches
+    it, so the route can hide dismissed rows and count them.
     """
     by_id: dict[str, list[Discrepancy]] = {}
     for item in items:
@@ -509,6 +537,7 @@ def _discrepancy_rows(
                 source: Correction(who=known.who, url=known.url)
                 for source, known in item.fix_at.items()
             }
+            match = dismissed_by(item, dismissals) if dismissals else None
             rows.append(
                 DiscrepancyRow(
                     index=index,
@@ -524,9 +553,90 @@ def _discrepancy_rows(
                     values=dict(item.values),
                     dissent=list(item.dissent),
                     fix_at=fix_at,
+                    dismissed_by=None if match is None else _stored_id(match),
                 )
             )
     return rows
+
+
+def _stored_id(item: Dismissal | Pin) -> int:
+    """The row id the store assigned; ``Store`` always sets it when it returns one."""
+    return item.id if item.id is not None else 0
+
+
+def _dismissal_view(item: Dismissal) -> DismissalView:
+    return DismissalView(
+        id=_stored_id(item),
+        kind=str(item.kind),
+        field=item.field,
+        sources=list(item.sources),
+        level=cast(Literal["minor", "conflict"], item.level.value),
+        reason=item.reason,
+        note=item.note,
+        created_at=item.created_at,
+    )
+
+
+def _pin_view(item: Pin) -> PinView:
+    return PinView(
+        id=_stored_id(item),
+        kind=str(item.kind),
+        canonical_id=item.canonical_id,
+        field=item.field,
+        source=item.source,
+        value=item.value,
+        note=item.note,
+        created_at=item.created_at,
+    )
+
+
+def _warning_views(entity: Canonical) -> list[CardinalityWarningView]:
+    """Each cardinality warning of an entity, as the entity view shows it."""
+    return [
+        CardinalityWarningView(
+            source=warning.source,
+            count=warning.count,
+            record_ids=list(warning.record_ids),
+            merged=warning.merged,
+        )
+        for warning in entity.warnings
+    ]
+
+
+_EXPORT_FORMATS = ("bibtex", "csl", "skg-if")
+
+_EXPORT_MEDIA_TYPES = {
+    "bibtex": "application/x-bibtex",
+    "csl": "application/vnd.citationstyles.csl+json",
+    "skg-if": "application/ld+json",
+}
+
+_EXPORT_EXTENSIONS = {"bibtex": "bib", "csl": "json", "skg-if": "jsonld"}
+
+
+def _export(fmt: str, entities: list[AnyEntity]) -> tuple[str, str, str]:
+    """Render entities as a download body with its media type and file extension."""
+    if fmt not in _EXPORT_FORMATS:
+        raise ValueError(f"format must be one of {', '.join(_EXPORT_FORMATS)}")
+    if fmt == "bibtex":
+        _require_works(fmt, entities)
+        body = "\n".join(to_bibtex(cast("Work", entity)) for entity in entities)
+    elif fmt == "csl":
+        _require_works(fmt, entities)
+        body = json.dumps(
+            [to_csl_json(cast("Work", entity)) for entity in entities],
+            ensure_ascii=False,
+            indent=2,
+        )
+    else:
+        body = json.dumps(to_skg_if(entities), ensure_ascii=False, indent=2)
+    return body, _EXPORT_MEDIA_TYPES[fmt], _EXPORT_EXTENSIONS[fmt]
+
+
+def _require_works(fmt: str, entities: list[AnyEntity]) -> None:
+    """Reject BibTeX and CSL-JSON exports of anything but works."""
+    if any(entity.KIND is not EntityKind.WORK for entity in entities):
+        raise ValueError(f"{fmt} exports hold works only")
 
 
 class CanonService:
@@ -866,13 +976,14 @@ class CanonService:
                 continue
             entity = _validate_entity(resolution["entity"])
             entities.append(entity)
+            pinned, _ = self._pinned(entity)
             answered += resolution.get("sources_answered", [])
             entity_rows.append(
                 EntityRow(
                     index=index,
                     kind=str(entity.KIND),
                     canonical_id=entity.canonical_id,
-                    label=_entity_label(entity),
+                    label=_entity_label(pinned),
                     query=query_str,
                     sources=_source_order(entity.KIND, entity.records),
                     conflicts=sum(
@@ -920,7 +1031,7 @@ class CanonService:
         resolution = resolutions[index]
         if resolution["entity"] is None:
             raise KeyError(f"run {run_id} entity {index} was not resolved")
-        entity = _validate_entity(resolution["entity"])
+        entity, pin_ids = self._pinned(_validate_entity(resolution["entity"]))
         kind = entity.KIND
         rules = {info.field: info for info in explain_all(kind, FusionPolicy())}
         keys = [
@@ -954,7 +1065,7 @@ class CanonService:
             ],
             sources=self._source_views(entity, ordered, asks),
             fields=[
-                _field_view(kind, name, entity, dumped, info)
+                _field_view(kind, name, entity, dumped, info, pin_ids)
                 for name, info in rules.items()
             ],
             links=dumped["links"],
@@ -973,8 +1084,22 @@ class CanonService:
             metrics=dumped.get("metrics", {}),
             asks=asks,
             failures=resolution.get("failures", []),
+            warnings=_warning_views(entity),
             entity=dumped,
         )
+
+    def _pinned(self, entity: Canonical) -> tuple[AnyEntity, dict[str, int]]:
+        """Apply the stored pins of one entity at read time.
+
+        The stored run result stays untouched; the returned entity carries
+        the pinned values, and the map gives each pinned field its pin id.
+        """
+        pins = self.store.pins(kind=entity.KIND, canonical_id=entity.canonical_id)
+        if not pins:
+            return cast(AnyEntity, entity), {}
+        return apply_pins(cast(AnyEntity, entity), pins), {
+            pin.field: _stored_id(pin) for pin in pins
+        }
 
     def _source_views(
         self, entity: Canonical, records: list[SourceRecord], asks: list[AskView]
@@ -1071,9 +1196,13 @@ class CanonService:
         return out
 
     def run_discrepancies(
-        self, run_id: int, *, include_minor: bool
-    ) -> list[DiscrepancyRow]:
-        """The disagreements of a run's entities, with index and label."""
+        self, run_id: int, *, include_minor: bool, include_dismissed: bool = False
+    ) -> DiscrepancyList:
+        """The disagreements of a run's entities, with index and label.
+
+        Dismissed items are hidden unless ``include_dismissed``; the response
+        counts them either way.
+        """
         row = self._run_row(run_id)
         resolutions = self._resolutions(row)
         entities = [
@@ -1082,10 +1211,14 @@ class CanonService:
             if resolution["entity"] is not None
         ]
         items = find_discrepancies(entities, include_minor=include_minor)
-        return _discrepancy_rows(resolutions, entities, items)
+        rows = _discrepancy_rows(resolutions, entities, items, self.store.dismissals())
+        dismissed = sum(1 for item in rows if item.dismissed_by is not None)
+        if not include_dismissed:
+            rows = [item for item in rows if item.dismissed_by is None]
+        return DiscrepancyList(items=rows, dismissed_count=dismissed)
 
     def discrepancy_exports(
-        self, run_id: int, *, include_minor: bool
+        self, run_id: int, *, include_minor: bool, include_dismissed: bool = False
     ) -> list[Discrepancy]:
         """The raw bibliocanon discrepancies, for the CSV and Markdown exports."""
         row = self._run_row(run_id)
@@ -1094,7 +1227,156 @@ class CanonService:
             for resolution in self._resolutions(row)
             if resolution["entity"] is not None
         ]
-        return list(find_discrepancies(entities, include_minor=include_minor))
+        items = list(find_discrepancies(entities, include_minor=include_minor))
+        if include_dismissed:
+            return items
+        dismissals = self.store.dismissals()
+        return [item for item in items if dismissed_by(item, dismissals) is None]
+
+    # -- curation: dismissals, pins, policy, what-if, exports ------------------
+
+    def dismissals(self, kind: EntityKind | None = None) -> list[DismissalView]:
+        """The stored dismissals of disagreement classes, newest last."""
+        return [_dismissal_view(item) for item in self.store.dismissals(kind)]
+
+    def add_dismissal(self, body: DismissalCreate) -> DismissalView:
+        """Store one dismissal of a disagreement class."""
+        dismissal = Dismissal(
+            kind=EntityKind(body.kind),
+            field=body.field,
+            sources=tuple(sorted(body.sources)),
+            level=ConflictLevel(body.level),
+            reason=body.reason,
+            note=body.note,
+        )
+        return _dismissal_view(self.store.add_dismissal(dismissal))
+
+    def remove_dismissal(self, dismissal_id: int) -> bool:
+        """Remove one dismissal; ``False`` when the id is unknown."""
+        return self.store.remove_dismissal(dismissal_id)
+
+    def pins(
+        self,
+        *,
+        kind: EntityKind | None = None,
+        canonical_id: str | None = None,
+    ) -> list[PinView]:
+        """The stored pins, optionally filtered by kind and canonical id."""
+        return [
+            _pin_view(item)
+            for item in self.store.pins(kind=kind, canonical_id=canonical_id)
+        ]
+
+    def add_pin(self, body: PinCreate) -> PinView:
+        """Store one pin; a pin for the same entity and field is replaced."""
+        kind = EntityKind(body.kind)
+        if body.field not in KINDS[kind].canonical.model_fields:
+            raise ValueError(f"{kind} has no field {body.field!r}")
+        if body.source is None:
+            self._check_pin_value(kind, body.field, body.value)
+        pin = Pin(
+            kind=kind,
+            canonical_id=body.canonical_id,
+            field=body.field,
+            source=body.source,
+            value=body.value,
+            note=body.note,
+        )
+        return _pin_view(self.store.add_pin(pin))
+
+    def _check_pin_value(self, kind: EntityKind, field: str, value: Any) -> None:
+        """Reject an explicit pin value that the canonical field cannot hold."""
+        annotation = KINDS[kind].canonical.model_fields[field].annotation
+        if annotation is None:
+            return
+        try:
+            _type_adapter(annotation).validate_python(value)
+        except ValueError as error:
+            raise ValueError(
+                f"{kind}.{field} rejects the pinned value: {error}"
+            ) from error
+
+    def remove_pin(self, pin_id: int) -> bool:
+        """Remove one pin; ``False`` when the id is unknown."""
+        return self.store.remove_pin(pin_id)
+
+    def policy(self, kind: EntityKind) -> PolicyView:
+        """The default fusion policy of one kind, with every source and its license."""
+        return PolicyView(
+            kind=str(kind),
+            order=list(DEFAULT_ORDER[kind]),
+            sources=[
+                PolicySource(
+                    name=source,
+                    title=display_name(source),
+                    license=SOURCE_LICENSES.get(source),
+                )
+                for source in _source_order(kind, SOURCES[kind])
+            ],
+            comparison_only=[],
+            allowed_licenses=[],
+        )
+
+    def what_if(self, run_id: int, policy: WhatIfPolicy) -> WhatIfResponse:
+        """Fuse the run's stored records again under a candidate policy.
+
+        The comparison covers the run's resolved entities and their kind;
+        nothing is written back.
+        """
+        row = self._run_row(run_id)
+        kind = None if row["kind"] == "harvest" else EntityKind(row["kind"])
+        ids = [
+            resolution["entity"]["canonical_id"]
+            for resolution in self._resolutions(row)
+            if resolution["entity"] is not None
+        ]
+        changes = self.store.what_if(
+            FusionPolicy.from_json(policy.model_dump()), kind, ids
+        )
+        return WhatIfResponse(
+            changes=[
+                FusionChangeView(
+                    canonical_id=change.canonical_id,
+                    field=change.field,
+                    before=change.before,
+                    after=change.after,
+                    before_sources=change.before_sources,
+                    after_sources=change.after_sources,
+                )
+                for change in changes
+            ],
+            entity_count=len(ids),
+            changed_entities=len({change.canonical_id for change in changes}),
+        )
+
+    def run_export(self, run_id: int, fmt: str) -> tuple[str, str, str]:
+        """Render a whole run as a download: body, media type, and file name.
+
+        BibTeX and CSL-JSON hold work runs only.
+        """
+        row = self._run_row(run_id)
+        if row["kind"] != "work" and fmt in {"bibtex", "csl"}:
+            raise ValueError("bibtex and csl exports hold work runs only")
+        entities = [
+            self._pinned(_validate_entity(resolution["entity"]))[0]
+            for resolution in self._resolutions(row)
+            if resolution["entity"] is not None
+        ]
+        body, media_type, extension = _export(fmt, entities)
+        return body, media_type, f"run-{run_id}.{extension}"
+
+    def entity_export(self, run_id: int, index: int, fmt: str) -> tuple[str, str, str]:
+        """Render one entity of a run as a download: body, media type, and file name."""
+        row = self._run_row(run_id)
+        resolutions = self._resolutions(row)
+        if index < 0 or index >= len(resolutions):
+            raise KeyError(f"run {run_id} has no entity {index}")
+        resolution = resolutions[index]
+        if resolution["entity"] is None:
+            raise KeyError(f"run {run_id} entity {index} was not resolved")
+        entity = self._pinned(_validate_entity(resolution["entity"]))[0]
+        body, media_type, extension = _export(fmt, [entity])
+        return body, media_type, f"run-{run_id}-entity-{index}.{extension}"
 
     # -- cache -----------------------------------------------------------------
 

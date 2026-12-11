@@ -86,7 +86,7 @@ export function ClientList({ clients, settings, selectedModule, onSelect }: Clie
             const note = statuses.get(client.module)?.note;
             return (
               <option key={client.module} value={client.module}>
-                {note === null || note === undefined ? client.title : `${client.title} — ${note}`}
+                {note === null || note === undefined ? client.title : `${client.title} (${note})`}
               </option>
             );
           })}

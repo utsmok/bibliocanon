@@ -144,7 +144,8 @@ def test_resolve_entity_view_and_cache_reuse(
     assert view["entity"]["provenance"]["title"]["chosen"] == ["crossref"]
 
     discrepancies = client.get(f"/api/canon/runs/{run_id}/discrepancies").json()
-    conflict = [row for row in discrepancies if row["field"] == "title"]
+    assert discrepancies["dismissed_count"] == 0
+    conflict = [row for row in discrepancies["items"] if row["field"] == "title"]
     assert conflict and conflict[0]["level"] == "conflict"
     assert conflict[0]["dissent"] == ["openalex"]
     assert conflict[0]["fix_at"]["openalex"]["who"]

@@ -7,6 +7,8 @@ import {
   useCacheClear,
   useCacheStats,
   useCatalog,
+  useDeleteDismissal,
+  useDismissals,
   useOaiTest,
   useSettings,
   useUpdateClientSettings,
@@ -15,11 +17,13 @@ import {
 import type {
   CanonSettings,
   DashboardSettings,
+  DismissalView,
   OaiRepository,
   SettingField,
   SettingValue,
   SettingsView,
 } from "../../api/types";
+import { DISMISS_REASON_LABELS } from "../../lib/curation";
 import { formatBytes, formatDateTime, formatNumber, humanize } from "../../lib/format";
 import { sourceInfo } from "../../lib/sources";
 import { Button } from "../../components/Button";
@@ -43,6 +47,7 @@ const SECTIONS = [
   { id: "clients", label: "Clients" },
   { id: "oai", label: "OAI-PMH" },
   { id: "canon", label: "Canon" },
+  { id: "curation", label: "Curation" },
   { id: "cache", label: "Cache" },
 ] as const;
 
@@ -107,6 +112,7 @@ export default function Settings() {
           {tab === "clients" && <ClientsSection settings={settings.data} />}
           {tab === "oai" && <OaiSection dashboard={settings.data.dashboard} />}
           {tab === "canon" && <CanonSection dashboard={settings.data.dashboard} />}
+          {tab === "curation" && <CurationSection />}
           {tab === "cache" && (
             <div id="cache" className="flex flex-col gap-8">
               <CacheSection />
@@ -609,6 +615,109 @@ function numberDrafts(canon: CanonSettings): NumberDrafts {
     rounds: String(canon.rounds),
     timeout: String(canon.timeout),
   };
+}
+
+/** Every stored dismissal of a disagreement class, with remove. */
+function CurationSection() {
+  const dismissals = useDismissals();
+  const remove = useDeleteDismissal();
+  const [kind, setKind] = useState<string>("");
+  const [pending, setPending] = useState<DismissalView | null>(null);
+
+  if (dismissals.isError) {
+    return (
+      <ErrorState
+        problem="The dismissals could not be loaded"
+        error={dismissals.error}
+        onRetry={() => void dismissals.refetch()}
+      />
+    );
+  }
+  if (dismissals.isPending) return <SkeletonRows rows={3} />;
+
+  const rows = dismissals.data.filter((dismissal) => kind === "" || dismissal.kind === kind);
+
+  return (
+    <section aria-labelledby="curation-heading" className="flex flex-col gap-3">
+      <h2 id="curation-heading" className="font-[family-name:var(--font-display)] text-title font-semibold tracking-[-0.025em]">
+        Curation
+      </h2>
+      <p className="max-w-prose text-label text-muted">
+        Disagreement classes you dismissed stay hidden in the discrepancy worklist of every run, until you remove them here.
+      </p>
+      <Select aria-label="Kind" value={kind} onChange={(event) => setKind(event.target.value)} className="max-w-48">
+        <option value="">All kinds</option>
+        {CANON_KINDS.map((value) => (
+          <option key={value} value={value}>
+            {humanize(value)}
+          </option>
+        ))}
+      </Select>
+      <TableWrap label="Dismissed disagreement classes">
+        <Table>
+          <Thead>
+            <Tr>
+              <Th>Kind</Th>
+              <Th>Field</Th>
+              <Th>Level</Th>
+              <Th>Scope</Th>
+              <Th>Reason</Th>
+              <Th>Note</Th>
+              <Th>Added</Th>
+              <Th />
+            </Tr>
+          </Thead>
+          <tbody>
+            {rows.map((dismissal) => (
+              <Tr key={dismissal.id}>
+                <Td>{humanize(dismissal.kind)}</Td>
+                <Td>{humanize(dismissal.field)}</Td>
+                <Td className={dismissal.level === "conflict" ? "text-conflict" : "text-minor"}>
+                  {dismissal.level === "conflict" ? "Conflict" : "Minor"}
+                </Td>
+                <Td className="text-muted">
+                  {dismissal.sources.length === 0
+                    ? "Any sources"
+                    : dismissal.sources.map((source) => sourceInfo(source).title).join(" + ")}
+                </Td>
+                <Td>{DISMISS_REASON_LABELS[dismissal.reason]}</Td>
+                <Td className="text-muted">{dismissal.note ?? ""}</Td>
+                <Td className="text-muted">
+                  {dismissal.created_at !== null ? formatDateTime(dismissal.created_at) : ""}
+                </Td>
+                <Td>
+                  <Button variant="ghost" size="sm" onClick={() => setPending(dismissal)}>
+                    Remove
+                  </Button>
+                </Td>
+              </Tr>
+            ))}
+            {rows.length === 0 && (
+              <tr>
+                <Td className="text-muted">No dismissals stored.</Td>
+              </tr>
+            )}
+          </tbody>
+        </Table>
+      </TableWrap>
+      {remove.isError && (
+        <p role="alert" className="text-micro text-conflict">
+          {errorMessage(remove.error)}
+        </p>
+      )}
+      <ConfirmDialog
+        open={pending !== null}
+        onCancel={() => setPending(null)}
+        onConfirm={() => {
+          if (pending !== null) remove.mutate(pending.id);
+          setPending(null);
+        }}
+        title={`Remove the dismissal of ${pending !== null ? humanize(pending.field) : ""}?`}
+        detail="Disagreements of this class show in the discrepancy worklist again."
+        confirmLabel="Remove"
+      />
+    </section>
+  );
 }
 
 function CanonSection({ dashboard }: { dashboard: DashboardSettings }) {

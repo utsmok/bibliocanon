@@ -3,6 +3,7 @@ import { markState } from "../lib/canon";
 import { humanize } from "../lib/format";
 import { safeUrl } from "../lib/safeUrl";
 import { sourceInfo } from "../lib/sources";
+import { Button } from "./Button";
 import { FieldValue } from "./FieldValue";
 import { SourceMark, type SourceState } from "./SourceMark";
 import { UnionMatrix } from "./UnionMatrix";
@@ -27,6 +28,12 @@ interface ComparisonPanelProps {
   onOpenRecord: (source: string, recordId: string, kind: string) => void;
   /** Jump to another field row ("Chosen together with Venue"). */
   onOpenField?: (name: string) => void;
+  /** Pins `field` to `source`'s value; absent when the page disables pinning. */
+  onPin?: (field: string, source: string) => void;
+  /** Removes the field's pin; absent when the page disables pinning. */
+  onUnpin?: (field: string, pinId: number) => void;
+  /** Cardinality warnings that keep unused records out of the comparison. */
+  recordLimits?: Map<string, number>;
 }
 
 /**
@@ -35,7 +42,17 @@ interface ComparisonPanelProps {
  * the record, the raw response, and the place to report a fix. Union
  * fields show the merge matrix instead of per-source rows.
  */
-export function ComparisonPanel({ field, sources, order, kind, onOpenRecord, onOpenField }: ComparisonPanelProps) {
+export function ComparisonPanel({
+  field,
+  sources,
+  order,
+  kind,
+  onOpenRecord,
+  onOpenField,
+  onPin,
+  onUnpin,
+  recordLimits,
+}: ComparisonPanelProps) {
   const bySource = new Map(sources.map((view) => [view.source, view]));
   const valueSources = Object.keys(field.values);
   const ruleOrder = field.rule.order.filter((source) => valueSources.includes(source));
@@ -78,6 +95,18 @@ export function ComparisonPanel({ field, sources, order, kind, onOpenRecord, onO
         <UnionMatrix items={field.items} sources={order} label={`Sources that listed each ${humanize(field.name)} item`} />
       ) : (
         <div role="table" aria-label={`Sources of ${field.label}`} className="flex flex-col">
+          {field.pinned === true && (
+            <div className="flex flex-wrap items-center gap-2 py-1.5 text-label">
+              <span className="rounded-[var(--radius-pill)] border border-accent px-2 py-0.5 font-medium text-accent-text">
+                Pinned
+              </span>
+              {onUnpin !== undefined && field.pin_id != null && (
+                <Button variant="ghost" size="sm" onClick={() => onUnpin(field.name, field.pin_id!)}>
+                  Remove pin
+                </Button>
+              )}
+            </div>
+          )}
           {[...ruleOrder, ...restOrder].map((source) => (
             <SourceRow
               key={source}
@@ -86,10 +115,21 @@ export function ComparisonPanel({ field, sources, order, kind, onOpenRecord, onO
               kind={kind}
               view={bySource.get(source)}
               onOpenRecord={onOpenRecord}
+              onPin={onPin}
+              recordLimit={recordLimits?.get(source)}
             />
           ))}
           {field.silent.map((source) => (
-            <SourceRow key={source} source={source} field={field} kind={kind} view={bySource.get(source)} onOpenRecord={onOpenRecord} />
+            <SourceRow
+              key={source}
+              source={source}
+              field={field}
+              kind={kind}
+              view={bySource.get(source)}
+              onOpenRecord={onOpenRecord}
+              onPin={onPin}
+              recordLimit={recordLimits?.get(source)}
+            />
           ))}
           {absent.length > 0 && (
             <div className="flex flex-wrap items-center gap-1 border-b border-border py-1.5 text-label text-muted">
@@ -115,24 +155,32 @@ function SourceRow({
   kind,
   view,
   onOpenRecord,
+  onPin,
+  recordLimit,
 }: {
   source: string;
   field: FieldView;
   kind: string;
   view: SourceView | undefined;
   onOpenRecord: (source: string, recordId: string, kind: string) => void;
+  onPin?: (field: string, source: string) => void;
+  /** Total records the source returned; 1 button renders plus a count of the unused rest. */
+  recordLimit?: number;
 }) {
   const state = markState(field, source);
   const info = sourceInfo(source);
   const recordIds = view?.record_ids ?? [];
+  const shownRecords = recordLimit !== undefined ? recordIds.slice(0, 1) : recordIds;
+  const unusedRecords = recordLimit !== undefined ? Math.max(0, recordLimit - 1) : 0;
   const fix = field.fix_at[source];
   const fixHref = fix !== undefined && fix.url !== undefined && fix.url !== null ? safeUrl(fix.url) : null;
   const fetched = view?.fetched_at;
+  const hasValue = field.values[source] !== undefined;
   return (
     <div
       role="row"
       data-source={source}
-      className="grid grid-cols-[1.5rem_9rem_minmax(14rem,1fr)_7rem_6rem_3.5rem] items-start gap-2 border-b border-border py-1.5 text-label"
+      className="grid grid-cols-[1.5rem_9rem_minmax(14rem,1fr)_7rem_6rem_3.5rem_auto] items-start gap-2 border-b border-border py-1.5 text-label"
     >
       <span className="pt-0.5">
         <SourceMark source={source} state={state} />
@@ -161,7 +209,7 @@ function SourceRow({
         )}
       </span>
       <span className="flex flex-col items-end">
-        {recordIds.map((recordId, index) => (
+        {shownRecords.map((recordId, index) => (
           <button
             key={recordId}
             type="button"
@@ -171,7 +219,15 @@ function SourceRow({
             {recordIds.length > 1 ? `Record ${index + 1}` : "Record"}
           </button>
         ))}
+        {unusedRecords > 0 && <span className="text-micro text-muted">{unusedRecords} more records not used</span>}
       </span>
+      {onPin !== undefined && state !== "chosen" && hasValue && (
+        <span className="justify-self-end">
+          <Button variant="ghost" size="sm" onClick={() => onPin(field.name, source)}>
+            Use this value
+          </Button>
+        </span>
+      )}
     </div>
   );
 }

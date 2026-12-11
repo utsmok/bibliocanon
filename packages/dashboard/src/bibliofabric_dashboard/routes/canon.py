@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import asyncio
+
 from fastapi import APIRouter, HTTPException, Query, Request, Response
 
 from bibliocanon import EntityKind, to_csv, to_markdown
@@ -12,13 +14,20 @@ from ..schemas import (
     CanonRunDetail,
     CanonRunSummary,
     CanonSettings,
-    DiscrepancyRow,
+    DiscrepancyList,
+    DismissalCreate,
+    DismissalView,
     EntityView,
     HarvestRequest,
     JobStarted,
     KindSources,
+    PinCreate,
+    PinView,
+    PolicyView,
     RuleView,
     SourceRecordView,
+    WhatIfRequest,
+    WhatIfResponse,
 )
 from . import services
 
@@ -106,21 +115,32 @@ async def get_entity(run_id: int, index: int, request: Request) -> EntityView:
         raise _not_found(error) from None
 
 
-@router.get("/runs/{run_id}/discrepancies", response_model=None)
+@router.get("/runs/{run_id}/discrepancies", response_model=DiscrepancyList)
 async def get_discrepancies(
     run_id: int,
     request: Request,
     format: str = "json",  # noqa: A002
     *,
     include_minor: bool = False,
-) -> Response | list[DiscrepancyRow]:
-    """The disagreements of a run, as JSON, CSV, or Markdown."""
+    include_dismissed: bool = False,
+) -> Response | DiscrepancyList:
+    """The disagreements of a run, as JSON, CSV, or Markdown.
+
+    Dismissed disagreements are hidden unless ``include_dismissed``; every
+    answer counts them in ``dismissed_count``.
+    """
     try:
         if format == "json":
             return _canon(request).run_discrepancies(
-                run_id, include_minor=include_minor
+                run_id,
+                include_minor=include_minor,
+                include_dismissed=include_dismissed,
             )
-        items = _canon(request).discrepancy_exports(run_id, include_minor=include_minor)
+        items = _canon(request).discrepancy_exports(
+            run_id,
+            include_minor=include_minor,
+            include_dismissed=include_dismissed,
+        )
     except KeyError as error:
         raise _not_found(error) from None
     if format == "csv":
@@ -181,3 +201,122 @@ async def get_response_body(response_id: int, request: Request) -> Response:
 async def get_sources(request: Request) -> dict[str, KindSources]:
     """Default and available sources per entity kind."""
     return _canon(request).sources_overview()
+
+
+@router.get("/dismissals")
+async def get_dismissals(
+    request: Request, kind: str | None = None
+) -> list[DismissalView]:
+    """The stored dismissals of disagreement classes, newest last."""
+    return _canon(request).dismissals(None if kind is None else _kind(kind))
+
+
+@router.post("/dismissals")
+async def post_dismissal(request: Request, body: DismissalCreate) -> DismissalView:
+    """Store one dismissal of a disagreement class."""
+    try:
+        return _canon(request).add_dismissal(body)
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from None
+
+
+@router.delete("/dismissals/{dismissal_id}", status_code=204)
+async def delete_dismissal(dismissal_id: int, request: Request) -> Response:
+    """Remove one dismissal."""
+    if not _canon(request).remove_dismissal(dismissal_id):
+        raise HTTPException(
+            status_code=404, detail=f"no dismissal with id {dismissal_id}"
+        )
+    return Response(status_code=204)
+
+
+@router.get("/pins")
+async def get_pins(
+    request: Request,
+    kind: str | None = None,
+    canonical_id: str | None = None,
+) -> list[PinView]:
+    """The stored pins, optionally filtered by kind and canonical id."""
+    return _canon(request).pins(
+        kind=None if kind is None else _kind(kind),
+        canonical_id=canonical_id,
+    )
+
+
+@router.post("/pins")
+async def post_pin(request: Request, body: PinCreate) -> PinView:
+    """Store one pin; a pin for the same entity and field is replaced."""
+    try:
+        return _canon(request).add_pin(body)
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from None
+
+
+@router.delete("/pins/{pin_id}", status_code=204)
+async def delete_pin(pin_id: int, request: Request) -> Response:
+    """Remove one pin."""
+    if not _canon(request).remove_pin(pin_id):
+        raise HTTPException(status_code=404, detail=f"no pin with id {pin_id}")
+    return Response(status_code=204)
+
+
+@router.get("/policy/{kind}")
+async def get_policy(kind: str, request: Request) -> PolicyView:
+    """The default fusion policy of one kind, with every source and its license."""
+    return _canon(request).policy(_kind(kind))
+
+
+@router.post("/runs/{run_id}/what-if")
+async def post_what_if(
+    run_id: int, request: Request, body: WhatIfRequest
+) -> WhatIfResponse:
+    """Fuse the run's stored records again under a candidate policy, without storing."""
+    try:
+        return await asyncio.to_thread(_canon(request).what_if, run_id, body.policy)
+    except KeyError as error:
+        raise _not_found(error) from None
+
+
+def _download(content: str, media_type: str, filename: str) -> Response:
+    return Response(
+        content=content,
+        media_type=media_type,
+        headers={"Content-Disposition": f"attachment; filename={filename}"},
+    )
+
+
+@router.get("/runs/{run_id}/export", response_class=Response)
+async def get_run_export(
+    run_id: int,
+    request: Request,
+    format: str = "skg-if",  # noqa: A002
+) -> Response:
+    """Download a whole run as BibTeX, CSL-JSON, or SKG-IF JSON-LD."""
+    try:
+        content, media_type, filename = await asyncio.to_thread(
+            _canon(request).run_export, run_id, format
+        )
+    except KeyError as error:
+        raise _not_found(error) from None
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from None
+    return _download(content, media_type, filename)
+
+
+@router.get("/runs/{run_id}/entities/{index}/export", response_class=Response)
+async def get_entity_export(
+    run_id: int,
+    index: int,
+    request: Request,
+    format: str = "skg-if",  # noqa: A002
+) -> Response:
+    """Download one entity of a run as BibTeX, CSL-JSON, or SKG-IF JSON-LD."""
+    try:
+        content, media_type, filename = await asyncio.to_thread(
+            _canon(request).entity_export, run_id, index, format
+        )
+    except KeyError as error:
+        raise _not_found(error) from None
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from None
+    return _download(content, media_type, filename)

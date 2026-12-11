@@ -29,7 +29,7 @@ export function DiscrepancyMenu({ runId, includeMinor }: DiscrepancyMenuProps) {
         className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[var(--radius-base)] border border-border bg-surface px-2.5 text-label font-medium hover:bg-surface-muted"
       >
         <Download size={14} aria-hidden />
-        Download
+        Discrepancies
       </button>
       <Popover open={open} onClose={() => setOpen(false)} anchor={anchor} align="end" className="w-44">
         <ul role="menu" aria-label="Discrepancy formats" className="flex flex-col">

@@ -1,5 +1,6 @@
-import { TriangleAlert } from "lucide-react";
+import { CircleAlert, TriangleAlert } from "lucide-react";
 import type { EntityView } from "../../../api/types";
+import { cardinalitySentence } from "../../../lib/curation";
 import { Button } from "../../../components/Button";
 import { EmptyState } from "../../../components/EmptyState";
 import { OrganizationOverview } from "./OrganizationOverview";
@@ -60,6 +61,16 @@ export function OverviewTab({ view, onOpenRecord, onReviewConflicts }: OverviewT
             </Button>
           )}
         </div>
+      )}
+      {(view.warnings?.length ?? 0) > 0 && (
+        <ul className="flex flex-col gap-1 rounded-[var(--radius-base)] border border-border px-3 py-2">
+          {view.warnings!.map((warning, position) => (
+            <li key={position} className="flex items-start gap-2 text-label">
+              <CircleAlert size={14} aria-hidden className="mt-0.5 shrink-0 text-minor" />
+              <span>{cardinalitySentence(warning, view.kind)}</span>
+            </li>
+          ))}
+        </ul>
       )}
       {empty ? <EmptyState message="This entity has no overview facts stored. The Fields and Sources tabs show what was recorded." /> : body}
     </div>

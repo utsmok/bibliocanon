@@ -426,6 +426,9 @@ export interface paths {
         /**
          * Get Discrepancies
          * @description The disagreements of a run, as JSON, CSV, or Markdown.
+         *
+         *     Dismissed disagreements are hidden unless ``include_dismissed``; every
+         *     answer counts them in ``dismissed_count``.
          */
         get: operations["get_discrepancies_api_canon_runs__run_id__discrepancies_get"];
         put?: never;
@@ -516,6 +519,174 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/canon/dismissals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Dismissals
+         * @description The stored dismissals of disagreement classes, newest last.
+         */
+        get: operations["get_dismissals_api_canon_dismissals_get"];
+        put?: never;
+        /**
+         * Post Dismissal
+         * @description Store one dismissal of a disagreement class.
+         */
+        post: operations["post_dismissal_api_canon_dismissals_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/canon/dismissals/{dismissal_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete Dismissal
+         * @description Remove one dismissal.
+         */
+        delete: operations["delete_dismissal_api_canon_dismissals__dismissal_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/canon/pins": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Pins
+         * @description The stored pins, optionally filtered by kind and canonical id.
+         */
+        get: operations["get_pins_api_canon_pins_get"];
+        put?: never;
+        /**
+         * Post Pin
+         * @description Store one pin; a pin for the same entity and field is replaced.
+         */
+        post: operations["post_pin_api_canon_pins_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/canon/pins/{pin_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete Pin
+         * @description Remove one pin.
+         */
+        delete: operations["delete_pin_api_canon_pins__pin_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/canon/policy/{kind}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Policy
+         * @description The default fusion policy of one kind, with every source and its license.
+         */
+        get: operations["get_policy_api_canon_policy__kind__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/canon/runs/{run_id}/what-if": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post What If
+         * @description Fuse the run's stored records again under a candidate policy, without storing.
+         */
+        post: operations["post_what_if_api_canon_runs__run_id__what_if_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/canon/runs/{run_id}/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Run Export
+         * @description Download a whole run as BibTeX, CSL-JSON, or SKG-IF JSON-LD.
+         */
+        get: operations["get_run_export_api_canon_runs__run_id__export_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/canon/runs/{run_id}/entities/{index}/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Entity Export
+         * @description Download one entity of a run as BibTeX, CSL-JSON, or SKG-IF JSON-LD.
+         */
+        get: operations["get_entity_export_api_canon_runs__run_id__entities__index__export_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/jobs/{job_id}/events": {
         parameters: {
             query?: never;
@@ -525,11 +696,34 @@ export interface paths {
         };
         /**
          * Job Events
-         * @description Every event of the job, replayed from the first, then the stream ends.
+         * @description Every event of the job, then the stream ends.
+         *
+         *     ``Last-Event-ID`` resumes after the last event the client received;
+         *     without it the stream replays from the first event.
          */
         get: operations["job_events_api_jobs__job_id__events_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/jobs/{job_id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Cancel Job
+         * @description Cancel a running job; its run row records ``error: cancelled``.
+         */
+        post: operations["cancel_job_api_jobs__job_id__cancel_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -779,6 +973,20 @@ export interface components {
             };
         };
         /**
+         * CardinalityWarningView
+         * @description One source gave several records for one entity; mirrors ``bibliocanon.CardinalityWarning``.
+         */
+        CardinalityWarningView: {
+            /** Source */
+            source: string;
+            /** Count */
+            count: number;
+            /** Record Ids */
+            record_ids: string[];
+            /** Merged */
+            merged: boolean;
+        };
+        /**
          * Catalog
          * @description Every client the dashboard can drive.
          */
@@ -875,6 +1083,114 @@ export interface components {
             cache: components["schemas"]["CacheSettings"];
         };
         /**
+         * DiscrepancyList
+         * @description The disagreements of a run, with the count of dismissed ones.
+         */
+        DiscrepancyList: {
+            /** Items */
+            items: components["schemas"]["DiscrepancyRow"][];
+            /** Dismissed Count */
+            dismissed_count: number;
+        };
+        /**
+         * DiscrepancyRow
+         * @description One field-level disagreement in a canon run; mirrors ``bibliocanon.Discrepancy``.
+         */
+        DiscrepancyRow: {
+            /** Index */
+            index: number;
+            /** Label */
+            label: string;
+            /** Kind */
+            kind: string;
+            /** Canonical Id */
+            canonical_id: string;
+            /** Field */
+            field: string;
+            /**
+             * Level
+             * @enum {string}
+             */
+            level: "minor" | "conflict";
+            /** Chosen */
+            chosen: string[];
+            /** Chosen Value */
+            chosen_value?: unknown;
+            /**
+             * Values
+             * @default {}
+             */
+            values: {
+                [key: string]: unknown;
+            };
+            /**
+             * Dissent
+             * @default []
+             */
+            dissent: string[];
+            /**
+             * Fix At
+             * @default {}
+             */
+            fix_at: {
+                [key: string]: components["schemas"]["Correction"];
+            };
+            /** Dismissed By */
+            dismissed_by?: number | null;
+        };
+        /** @enum {string} */
+        DismissReason: "source_error" | "known_difference" | "not_relevant" | "fixed_upstream";
+        /**
+         * DismissalCreate
+         * @description Create one dismissal of a disagreement class.
+         */
+        DismissalCreate: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "work" | "person" | "organization" | "venue" | "project";
+            /** Field */
+            field: string;
+            /**
+             * Sources
+             * @default []
+             */
+            sources: string[];
+            /**
+             * Level
+             * @enum {string}
+             */
+            level: "minor" | "conflict";
+            reason: components["schemas"]["DismissReason"];
+            /** Note */
+            note?: string | null;
+        };
+        /**
+         * DismissalView
+         * @description One stored dismissal of a disagreement class.
+         */
+        DismissalView: {
+            /** Id */
+            id: number;
+            /** Kind */
+            kind: string;
+            /** Field */
+            field: string;
+            /** Sources */
+            sources: string[];
+            /**
+             * Level
+             * @enum {string}
+             */
+            level: "minor" | "conflict";
+            reason: components["schemas"]["DismissReason"];
+            /** Note */
+            note: string | null;
+            /** Created At */
+            created_at: string | null;
+        };
+        /**
          * EntityRow
          * @description One fused entity in a canon run's list.
          */
@@ -945,6 +1261,8 @@ export interface components {
             failures: {
                 [key: string]: unknown;
             }[];
+            /** Warnings */
+            warnings: components["schemas"]["CardinalityWarningView"][];
             /** Entity */
             entity: {
                 [key: string]: unknown;
@@ -1032,6 +1350,31 @@ export interface components {
              * @default false
              */
             empty: boolean;
+            /**
+             * Pinned
+             * @default false
+             */
+            pinned: boolean;
+            /** Pin Id */
+            pin_id?: number | null;
+        };
+        /**
+         * FusionChangeView
+         * @description One field a what-if fusion would change; mirrors ``bibliocanon.FusionChange``.
+         */
+        FusionChangeView: {
+            /** Canonical Id */
+            canonical_id: string;
+            /** Field */
+            field: string;
+            /** Before */
+            before: unknown;
+            /** After */
+            after: unknown;
+            /** Before Sources */
+            before_sources: string[];
+            /** After Sources */
+            after_sources: string[];
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -1117,6 +1460,14 @@ export interface components {
             value: string | null;
             /** Suggestions */
             suggestions: components["schemas"]["Suggestion"][];
+        };
+        /**
+         * IdentifyRequest
+         * @description The text pasted into the identifier box.
+         */
+        IdentifyRequest: {
+            /** Text */
+            text: string;
         };
         /**
          * ItemsPage
@@ -1254,6 +1605,77 @@ export interface components {
         };
         /** @enum {string} */
         ParamType: "string" | "integer" | "number" | "boolean" | "string_list" | "enum" | "json" | "date";
+        /**
+         * PinCreate
+         * @description Create one pinned value for one field of one entity.
+         */
+        PinCreate: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "work" | "person" | "organization" | "venue" | "project";
+            /** Canonical Id */
+            canonical_id: string;
+            /** Field */
+            field: string;
+            /** Source */
+            source?: string | null;
+            /** Value */
+            value?: unknown;
+            /** Note */
+            note?: string | null;
+        };
+        /**
+         * PinView
+         * @description One stored pin.
+         */
+        PinView: {
+            /** Id */
+            id: number;
+            /** Kind */
+            kind: string;
+            /** Canonical Id */
+            canonical_id: string;
+            /** Field */
+            field: string;
+            /** Source */
+            source: string | null;
+            /** Value */
+            value: unknown;
+            /** Note */
+            note: string | null;
+            /** Created At */
+            created_at: string | null;
+        };
+        /**
+         * PolicySource
+         * @description One source that can answer for an entity kind, with its data license.
+         */
+        PolicySource: {
+            /** Name */
+            name: string;
+            /** Title */
+            title: string;
+            /** License */
+            license: string | null;
+        };
+        /**
+         * PolicyView
+         * @description The default fusion policy of one entity kind, as the policy editor shows it.
+         */
+        PolicyView: {
+            /** Kind */
+            kind: string;
+            /** Order */
+            order: string[];
+            /** Sources */
+            sources: components["schemas"]["PolicySource"][];
+            /** Comparison Only */
+            comparison_only: string[];
+            /** Allowed Licenses */
+            allowed_licenses: string[];
+        };
         /**
          * ResourceSpec
          * @description One resource of a client, such as ``OpenAlexClient.works``.
@@ -1626,6 +2048,55 @@ export interface components {
         };
         /** @enum {string} */
         ValueOrigin: "settings" | "environment" | "default";
+        /**
+         * WhatIfPolicy
+         * @description A candidate fusion policy for a what-if run; every part is optional.
+         */
+        WhatIfPolicy: {
+            /**
+             * Kinds
+             * @default {}
+             */
+            kinds: {
+                [key: string]: string[];
+            };
+            /**
+             * Fields
+             * @default {}
+             */
+            fields: {
+                [key: string]: string[];
+            };
+            /**
+             * Comparison Only
+             * @default []
+             */
+            comparison_only: string[];
+            /**
+             * Allowed Licenses
+             * @default []
+             */
+            allowed_licenses: string[];
+        };
+        /**
+         * WhatIfRequest
+         * @description Fuse the stored records again under a candidate policy, without storing.
+         */
+        WhatIfRequest: {
+            policy: components["schemas"]["WhatIfPolicy"];
+        };
+        /**
+         * WhatIfResponse
+         * @description The field changes a candidate policy would make.
+         */
+        WhatIfResponse: {
+            /** Changes */
+            changes: components["schemas"]["FusionChangeView"][];
+            /** Entity Count */
+            entity_count: number;
+            /** Changed Entities */
+            changed_entities: number;
+        };
     };
     responses: never;
     parameters: never;
@@ -2126,9 +2597,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": {
-                    [key: string]: unknown;
-                };
+                "application/json": components["schemas"]["IdentifyRequest"];
             };
         };
         responses: {
@@ -2347,6 +2816,7 @@ export interface operations {
             query?: {
                 format?: string;
                 include_minor?: boolean;
+                include_dismissed?: boolean;
             };
             header?: never;
             path: {
@@ -2362,7 +2832,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": unknown;
+                    "application/json": components["schemas"]["DiscrepancyList"];
                 };
             };
             /** @description Validation Error */
@@ -2491,7 +2961,356 @@ export interface operations {
             };
         };
     };
+    get_dismissals_api_canon_dismissals_get: {
+        parameters: {
+            query?: {
+                kind?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DismissalView"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_dismissal_api_canon_dismissals_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DismissalCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DismissalView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_dismissal_api_canon_dismissals__dismissal_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                dismissal_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_pins_api_canon_pins_get: {
+        parameters: {
+            query?: {
+                kind?: string | null;
+                canonical_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PinView"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_pin_api_canon_pins_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PinCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PinView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_pin_api_canon_pins__pin_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pin_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_policy_api_canon_policy__kind__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                kind: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PolicyView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_what_if_api_canon_runs__run_id__what_if_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WhatIfRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WhatIfResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_run_export_api_canon_runs__run_id__export_get: {
+        parameters: {
+            query?: {
+                format?: string;
+            };
+            header?: never;
+            path: {
+                run_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_entity_export_api_canon_runs__run_id__entities__index__export_get: {
+        parameters: {
+            query?: {
+                format?: string;
+            };
+            header?: never;
+            path: {
+                run_id: number;
+                index: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     job_events_api_jobs__job_id__events_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Last-Event-ID"?: string | null;
+            };
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cancel_job_api_jobs__job_id__cancel_post: {
         parameters: {
             query?: never;
             header?: never;
@@ -2508,7 +3327,9 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "text/event-stream": unknown;
+                    "application/json": {
+                        [key: string]: boolean;
+                    };
                 };
             };
             /** @description Validation Error */

@@ -29,6 +29,7 @@ function field(overrides: Partial<FieldView>): FieldView {
     label: "Title",
     description: null,
     value: "A title",
+    pinned: false,
     rule: {
       field: "title",
       strategy: "authority",
@@ -254,6 +255,17 @@ describe("entity warnings", () => {
   it("skips the many-records warning for kinds where several are expected", () => {
     const organization = { ...entity, kind: "organization", identity_conflicts: [], possible_duplicates: [], failures: [] } as unknown as EntityView;
     expect(entityWarnings(organization)).toHaveLength(0);
+  });
+
+  it("skips the many-records warning for a source the fusion cardinality warning covers", () => {
+    const fused = {
+      ...entity,
+      identity_conflicts: [],
+      possible_duplicates: [],
+      failures: [],
+      warnings: [{ source: "openalex", count: 3, record_ids: ["A1", "A2", "A3"], merged: true }],
+    } as unknown as EntityView;
+    expect(entityWarnings(fused)).toHaveLength(0);
   });
 });
 

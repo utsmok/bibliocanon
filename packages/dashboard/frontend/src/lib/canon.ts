@@ -281,8 +281,12 @@ export function entityWarnings(entity: EntityView): EntityWarning[] {
   }
 
   const oneExpected = entity.kind === "person" || entity.kind === "venue" || entity.kind === "work";
+  const cardinalitySources = new Set((entity.warnings ?? []).map((warning) => warning.source));
   if (oneExpected) {
     for (const view of entity.sources) {
+      // The fusion's own cardinality warning covers this source; the page
+      // shows its sentence instead of this one.
+      if (cardinalitySources.has(view.source)) continue;
       if (view.record_ids.length > 1) {
         const title = sourceInfo(view.source).title;
         warnings.push({

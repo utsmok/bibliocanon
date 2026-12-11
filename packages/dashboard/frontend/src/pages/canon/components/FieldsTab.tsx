@@ -7,6 +7,7 @@ import {
   type FieldFilter,
 } from "../../../lib/canon";
 import { humanize } from "../../../lib/format";
+import { Button } from "../../../components/Button";
 import { ComparisonPanel } from "../../../components/ComparisonPanel";
 import { AgreementStrip } from "../../../components/SourceMark";
 import { FieldValue } from "../../../components/FieldValue";
@@ -25,6 +26,12 @@ interface FieldsTabProps {
   initialFilter?: string | undefined;
   /** Opens the record inspector for one source value. */
   onOpenRecord: (record: { source: string; kind: string; recordId: string }) => void;
+  /** Pins a field to one source's value; absent when pinning is off. */
+  onPin?: (field: string, source: string) => void;
+  /** Removes a field's pin; absent when pinning is off. */
+  onUnpin?: (field: string, pinId: number) => void;
+  /** Records each source returned in total; unused ones stay out of the comparison. */
+  recordLimits?: Map<string, number>;
 }
 
 /**
@@ -32,7 +39,17 @@ interface FieldsTabProps {
  * rail order, and its state. A row toggles its comparison panel; `j`/`k`
  * move focus between rows, `o` toggles the open row.
  */
-export function FieldsTab({ entity, order, animate = false, openField, initialFilter, onOpenRecord }: FieldsTabProps) {
+export function FieldsTab({
+  entity,
+  order,
+  animate = false,
+  openField,
+  initialFilter,
+  onOpenRecord,
+  onPin,
+  onUnpin,
+  recordLimits,
+}: FieldsTabProps) {
   const [filter, setFilter] = useState<FieldFilter>(() =>
     initialFilter === "differs" || initialFilter === "conflicts" || initialFilter === "empty" ? initialFilter : "all",
   );
@@ -128,6 +145,9 @@ export function FieldsTab({ entity, order, animate = false, openField, initialFi
               setTimeout(() => document.getElementById(`field-row-${name}`)?.scrollIntoView({ block: "center" }), 50);
             }}
             onOpenRecord={(source, recordId, kind) => onOpenRecord({ source, kind, recordId })}
+            onPin={onPin}
+            onUnpin={onUnpin}
+            recordLimits={recordLimits}
           />
         ))}
         </div>
@@ -185,6 +205,9 @@ interface FieldRowProps {
   onKeyDown: (event: React.KeyboardEvent) => void;
   onOpenField: (name: string) => void;
   onOpenRecord: (source: string, recordId: string, kind: string) => void;
+  onPin?: (field: string, source: string) => void;
+  onUnpin?: (field: string, pinId: number) => void;
+  recordLimits?: Map<string, number>;
 }
 
 function FieldRow({
@@ -198,6 +221,9 @@ function FieldRow({
   onKeyDown,
   onOpenField,
   onOpenRecord,
+  onPin,
+  onUnpin,
+  recordLimits,
 }: FieldRowProps) {
   const strip = fieldStrip(field, order);
   const union = field.items.length > 0;
@@ -238,7 +264,7 @@ function FieldRow({
           )}
         />
       </span>
-      <span className="text-right">
+      <span className="flex flex-col items-end gap-1 text-right">
         {field.conflict === "conflict" ? (
           <span className="font-medium text-conflict">Conflict</span>
         ) : field.conflict === "minor" ? (
@@ -246,6 +272,18 @@ function FieldRow({
         ) : union && new Set(field.items.flatMap((item) => item.sources)).size > 1 ? (
           <span className="text-muted">Union of {new Set(field.items.flatMap((item) => item.sources)).size}</span>
         ) : null}
+        {field.pinned === true && (
+          <span className="inline-flex items-center gap-1">
+            <span className="rounded-[var(--radius-pill)] border border-accent px-2 py-0.5 text-micro font-medium text-accent-text">
+              Pinned
+            </span>
+            {onUnpin !== undefined && field.pin_id != null && (
+              <Button variant="ghost" size="sm" onClick={() => onUnpin(field.name, field.pin_id!)}>
+                Remove pin
+              </Button>
+            )}
+          </span>
+        )}
       </span>
       {open && (
         <div className="col-span-full">
@@ -263,6 +301,9 @@ function FieldRow({
                 kind={entity.kind}
                 onOpenRecord={onOpenRecord}
                 onOpenField={onOpenField}
+                onPin={onPin}
+                onUnpin={onUnpin}
+                recordLimits={recordLimits}
               />
             </div>
           </div>

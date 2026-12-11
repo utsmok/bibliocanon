@@ -1,7 +1,8 @@
 import { useEffect } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { ChevronLeft, ChevronRight, CircleAlert } from "lucide-react";
-import { useCanonEntity, useCanonRun } from "../../api/hooks";
+import { useCanonEntity, useCanonRun, useCreatePin, useDeletePin } from "../../api/hooks";
+import { errorMessage } from "../../api/client";
 import { ErrorState } from "../../components/ErrorState";
 import { Skeleton } from "../../components/Skeleton";
 import { SourceRail } from "../../components/SourceRail";
@@ -10,7 +11,9 @@ import { CopyButton } from "../../components/CopyButton";
 import { IdentifierLink } from "../../components/IdentifierLink";
 import { TraceWaterfall } from "../../components/TraceWaterfall";
 import { JsonView } from "../../components/JsonView";
+import type { CanonKind } from "../../api/types";
 import { entityWarnings, stripOrderOfEntity } from "../../lib/canon";
+import { CanonDownloadMenu } from "./components/CanonDownloadMenu";
 import { FieldsTab } from "./components/FieldsTab";
 import { OverviewTab } from "./overview/OverviewTab";
 import { IdentityTab } from "./components/IdentityTab";
@@ -29,6 +32,8 @@ export default function CanonEntity() {
   const navigate = useNavigate();
   const run = useCanonRun(runId);
   const entity = useCanonEntity(runId, entityIndex);
+  const createPin = useCreatePin();
+  const deletePin = useDeletePin();
   const inspector = useRecordInspector();
   const searchParams = new URLSearchParams(location.search);
 
@@ -105,6 +110,20 @@ export default function CanonEntity() {
   const warnings = entityWarnings(view);
   const entities = run.data?.entities ?? [];
 
+  // A source with a merged=false cardinality warning keeps its unused
+  // records out of the comparisons: one record button plus a count.
+  const recordLimits = new Map(
+    (view.warnings ?? []).filter((warning) => !warning.merged).map((warning) => [warning.source, warning.count]),
+  );
+
+  function pinField(field: string, source: string) {
+    createPin.mutate({ kind: view.kind as CanonKind, canonical_id: view.canonical_id, field, source });
+  }
+
+  function unpinField(_field: string, pinId: number) {
+    deletePin.mutate(pinId);
+  }
+
   return (
     <div className="flex flex-col gap-4">
       <nav aria-label="Breadcrumb" className="text-label text-muted">
@@ -130,39 +149,42 @@ export default function CanonEntity() {
             ))}
           </p>
         </div>
-        {entities.length > 1 && (
-          <div className="flex items-center gap-1">
-            {entityIndex > 0 ? (
-              <Link
-                to={`/canon/runs/${runId}/${entityIndex - 1}`}
-                aria-label="Previous entity"
-                className="flex h-8 w-8 items-center justify-center rounded-[var(--radius-base)] border border-border hover:bg-surface-muted"
-              >
-                <ChevronLeft size={15} aria-hidden />
-              </Link>
-            ) : (
-              <span className="flex h-8 w-8 items-center justify-center opacity-30">
-                <ChevronLeft size={15} aria-hidden />
+        <div className="flex items-center gap-3">
+          {entities.length > 1 && (
+            <div className="flex items-center gap-1">
+              {entityIndex > 0 ? (
+                <Link
+                  to={`/canon/runs/${runId}/${entityIndex - 1}`}
+                  aria-label="Previous entity"
+                  className="flex h-8 w-8 items-center justify-center rounded-[var(--radius-base)] border border-border hover:bg-surface-muted"
+                >
+                  <ChevronLeft size={15} aria-hidden />
+                </Link>
+              ) : (
+                <span className="flex h-8 w-8 items-center justify-center opacity-30">
+                  <ChevronLeft size={15} aria-hidden />
+                </span>
+              )}
+              <span className="text-label tabular-nums text-muted">
+                {entityIndex + 1} of {entities.length}
               </span>
-            )}
-            <span className="text-label tabular-nums text-muted">
-              {entityIndex + 1} of {entities.length}
-            </span>
-            {entityIndex < entities.length - 1 ? (
-              <Link
-                to={`/canon/runs/${runId}/${entityIndex + 1}`}
-                aria-label="Next entity"
-                className="flex h-8 w-8 items-center justify-center rounded-[var(--radius-base)] border border-border hover:bg-surface-muted"
-              >
-                <ChevronRight size={15} aria-hidden />
-              </Link>
-            ) : (
-              <span className="flex h-8 w-8 items-center justify-center opacity-30">
-                <ChevronRight size={15} aria-hidden />
-              </span>
-            )}
-          </div>
-        )}
+              {entityIndex < entities.length - 1 ? (
+                <Link
+                  to={`/canon/runs/${runId}/${entityIndex + 1}`}
+                  aria-label="Next entity"
+                  className="flex h-8 w-8 items-center justify-center rounded-[var(--radius-base)] border border-border hover:bg-surface-muted"
+                >
+                  <ChevronRight size={15} aria-hidden />
+                </Link>
+              ) : (
+                <span className="flex h-8 w-8 items-center justify-center opacity-30">
+                  <ChevronRight size={15} aria-hidden />
+                </span>
+              )}
+            </div>
+          )}
+          <CanonDownloadMenu runId={runId} kind={view.kind} entityIndex={entityIndex} />
+        </div>
       </header>
 
       {warnings.length > 0 && (
@@ -234,6 +256,9 @@ export default function CanonEntity() {
             openField={searchParams.get("field")}
             initialFilter={searchParams.get("filter") ?? undefined}
             onOpenRecord={inspector.openRecord}
+            onPin={pinField}
+            onUnpin={unpinField}
+            recordLimits={recordLimits}
           />
         )}
       </TabPanel>
@@ -267,6 +292,11 @@ export default function CanonEntity() {
         )}
       </TabPanel>
       {inspector.panel}
+      {(createPin.isError || deletePin.isError) && (
+        <p role="alert" className="text-micro text-conflict">
+          {errorMessage(createPin.error ?? deletePin.error)}
+        </p>
+      )}
       <footer className="mt-6 flex justify-end border-t border-border pt-3">
         <KeyboardHelp />
       </footer>

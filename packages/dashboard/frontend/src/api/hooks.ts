@@ -12,7 +12,10 @@ import type {
   Catalog,
   Cleared,
   DashboardSettings,
+  DiscrepanciesPage,
   DiscrepancyRow,
+  DismissalCreate,
+  DismissalView,
   EntityView,
   HarvestRequest,
   HttpExchange,
@@ -23,6 +26,10 @@ import type {
   JobProgress,
   JobStarted,
   OaiTestResult,
+  PinCreate,
+  PinView,
+  PolicyChange,
+  PolicyView,
   RunResult,
   RunSummary,
   RuleView,
@@ -30,6 +37,7 @@ import type {
   SettingsUpdate,
   SourceRecordView,
   StoragePaths,
+  WhatIfResponse,
 } from "./types";
 
 const PAGE = 50;
@@ -175,14 +183,96 @@ export function useCanonHarvest() {
   });
 }
 
-export function useCanonDiscrepancies(runId: number | string, includeMinor: boolean) {
+export function useCanonDiscrepancies(runId: number | string, includeMinor: boolean, includeDismissed = false) {
   return useQuery({
-    queryKey: ["canon", "runs", String(runId), "discrepancies", includeMinor],
+    queryKey: ["canon", "runs", String(runId), "discrepancies", includeMinor, includeDismissed],
     queryFn: ({ signal }) =>
-      api<DiscrepancyRow[]>(
-        `/api/canon/runs/${runId}/discrepancies?format=json&include_minor=${includeMinor}`,
+      api<DiscrepanciesPage | DiscrepancyRow[]>(
+        `/api/canon/runs/${runId}/discrepancies?format=json&include_minor=${includeMinor}&include_dismissed=${includeDismissed}`,
         { signal },
       ),
+    // The endpoint served a bare row list before the curation wave; accept
+    // both shapes so the tab renders while the service still runs old code.
+    select: (page): DiscrepanciesPage =>
+      Array.isArray(page) ? { items: page, dismissed_count: 0 } : page,
+  });
+}
+
+export function useDismissals(kind?: string) {
+  return useQuery({
+    queryKey: ["canon", "dismissals", kind ?? null],
+    queryFn: ({ signal }) =>
+      api<DismissalView[]>(`/api/canon/dismissals${kind ? `?kind=${encodeURIComponent(kind)}` : ""}`, { signal }),
+  });
+}
+
+export function useCreateDismissal() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (dismissal: DismissalCreate) => post<DismissalView>("/api/canon/dismissals", dismissal),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ["canon", "dismissals"] });
+      // The discrepancies list of every run is filtered by the dismissals.
+      void queryClient.invalidateQueries({ queryKey: ["canon", "runs"] });
+    },
+  });
+}
+
+export function useDeleteDismissal() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: number) => del<void>(`/api/canon/dismissals/${id}`),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ["canon", "dismissals"] });
+      void queryClient.invalidateQueries({ queryKey: ["canon", "runs"] });
+    },
+  });
+}
+
+export function usePins(filter: { canonical_id?: string; kind?: string } = {}) {
+  const params = new URLSearchParams();
+  if (filter.canonical_id !== undefined) params.set("canonical_id", filter.canonical_id);
+  if (filter.kind !== undefined) params.set("kind", filter.kind);
+  const query = params.toString();
+  return useQuery({
+    queryKey: ["canon", "pins", filter.canonical_id ?? null, filter.kind ?? null],
+    queryFn: ({ signal }) => api<PinView[]>(`/api/canon/pins${query ? `?${query}` : ""}`, { signal }),
+  });
+}
+
+export function useCreatePin() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (pin: PinCreate) => post<PinView>("/api/canon/pins", pin),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ["canon", "pins"] });
+      // Entity views apply pins at read time, so every view refetches.
+      void queryClient.invalidateQueries({ queryKey: ["canon", "runs"] });
+    },
+  });
+}
+
+export function useDeletePin() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: number) => del<void>(`/api/canon/pins/${id}`),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ["canon", "pins"] });
+      void queryClient.invalidateQueries({ queryKey: ["canon", "runs"] });
+    },
+  });
+}
+
+export function useCanonPolicy(kind: string) {
+  return useQuery({
+    queryKey: ["canon", "policy", kind],
+    queryFn: ({ signal }) => api<PolicyView>(`/api/canon/policy/${encodeURIComponent(kind)}`, { signal }),
+  });
+}
+
+export function useWhatIf(runId: number | string) {
+  return useMutation({
+    mutationFn: (policy: PolicyChange) => post<WhatIfResponse>(`/api/canon/runs/${runId}/what-if`, { policy }),
   });
 }
 

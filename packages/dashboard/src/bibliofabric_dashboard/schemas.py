@@ -513,6 +513,8 @@ class DiscrepancyRow(BaseModel):
     values: dict[str, Any] = {}
     dissent: list[str] = []
     fix_at: dict[str, Correction] = {}
+    dismissed_by: int | None = None
+    """The id of the dismissal that hides this item; ``None`` when not dismissed."""
 
 
 class CanonRunDetail(CanonRunSummary):
@@ -595,6 +597,10 @@ class FieldView(BaseModel):
     """For each dissenting source with a known channel, where to report the fix."""
     empty: bool = False
     """``True`` when no source had a value for this field."""
+    pinned: bool = False
+    """``True`` when a curator pin sets this field's value."""
+    pin_id: int | None = None
+    """The id of the pin that set this field; ``None`` when unpinned."""
 
 
 class JoinEdgeView(BaseModel):
@@ -639,6 +645,8 @@ class EntityView(BaseModel):
     metrics: dict[str, Any]
     asks: list[AskView]
     failures: list[dict[str, Any]]
+    warnings: list[CardinalityWarningView]
+    """One entry per source that gave several records for this entity."""
     entity: dict[str, Any]
     """The canonical model as JSON, for copying."""
 
@@ -655,3 +663,145 @@ class SourceRecordView(BaseModel):
     response: HttpExchange | None
     payload: Any = None
     """The raw HTTP body the record came from, as the client received it."""
+
+
+# --- canon curation: dismissals, pins, policy, what-if, exports -------------
+
+
+type DismissReason = Literal[
+    "source_error", "known_difference", "not_relevant", "fixed_upstream"
+]
+
+
+class DismissalCreate(BaseModel):
+    """Create one dismissal of a disagreement class."""
+
+    kind: Literal["work", "person", "organization", "venue", "project"]
+    field: str
+    """The fused field the disagreement is about."""
+    sources: list[str] = []
+    """The sources the disagreement is between; empty matches any sources."""
+    level: Literal["minor", "conflict"]
+    """A ``conflict`` dismissal also covers ``minor`` disagreements of the same field."""
+    reason: DismissReason
+    note: str | None = None
+
+
+class DismissalView(BaseModel):
+    """One stored dismissal of a disagreement class."""
+
+    id: int
+    kind: str
+    field: str
+    sources: list[str]
+    level: Literal["minor", "conflict"]
+    reason: DismissReason
+    note: str | None
+    created_at: datetime | None
+
+
+class PinCreate(BaseModel):
+    """Create one pinned value for one field of one entity."""
+
+    kind: Literal["work", "person", "organization", "venue", "project"]
+    canonical_id: str
+    field: str
+    source: str | None = None
+    """Take this source's value; when ``None``, ``value`` is used instead."""
+    value: Any = None
+    """The explicit value to set when ``source`` is ``None``."""
+    note: str | None = None
+
+
+class PinView(BaseModel):
+    """One stored pin."""
+
+    id: int
+    kind: str
+    canonical_id: str
+    field: str
+    source: str | None
+    value: Any
+    note: str | None
+    created_at: datetime | None
+
+
+class CardinalityWarningView(BaseModel):
+    """One source gave several records for one entity; mirrors ``bibliocanon.CardinalityWarning``."""
+
+    source: str
+    count: int
+    record_ids: list[str]
+    merged: bool
+    """``False`` when more than three records came in and only the first was used."""
+
+
+class PolicySource(BaseModel):
+    """One source that can answer for an entity kind, with its data license."""
+
+    name: str
+    title: str
+    """Display name, such as ``Crossref``."""
+    license: str | None
+    """The source's documented data license; ``None`` when it documents none."""
+
+
+class PolicyView(BaseModel):
+    """The default fusion policy of one entity kind, as the policy editor shows it."""
+
+    kind: str
+    order: list[str]
+    """The sources in fusion order: the first source with a value wins."""
+    sources: list[PolicySource]
+    comparison_only: list[str]
+    """Sources compared but never chosen, under the default policy (always empty)."""
+    allowed_licenses: list[str]
+    """When set, only sources documenting one of these licenses donate values."""
+
+
+class WhatIfPolicy(BaseModel):
+    """A candidate fusion policy for a what-if run; every part is optional."""
+
+    kinds: dict[str, list[str]] = {}
+    """Source order per entity kind, such as ``{"work": ["openalex", "crossref"]}``."""
+    fields: dict[str, list[str]] = {}
+    """Source order per field, keyed ``"<kind>.<field>"``."""
+    comparison_only: list[str] = []
+    """Sources to compare but never choose."""
+    allowed_licenses: list[str] = []
+    """Only sources documenting one of these licenses donate values."""
+
+
+class WhatIfRequest(BaseModel):
+    """Fuse the stored records again under a candidate policy, without storing."""
+
+    policy: WhatIfPolicy
+
+
+class FusionChangeView(BaseModel):
+    """One field a what-if fusion would change; mirrors ``bibliocanon.FusionChange``."""
+
+    canonical_id: str
+    field: str
+    before: Any
+    after: Any
+    before_sources: list[str]
+    after_sources: list[str]
+
+
+class WhatIfResponse(BaseModel):
+    """The field changes a candidate policy would make."""
+
+    changes: list[FusionChangeView]
+    entity_count: int
+    """How many entities of the run the what-if compared."""
+    changed_entities: int
+    """How many entities would change at least one field."""
+
+
+class DiscrepancyList(BaseModel):
+    """The disagreements of a run, with the count of dismissed ones."""
+
+    items: list[DiscrepancyRow]
+    dismissed_count: int
+    """How many disagreements of this run a stored dismissal hides."""
