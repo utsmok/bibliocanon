@@ -23,9 +23,10 @@ in `backend/src/journal_browser/services/search/classify.py`.
 We exported a stratified sample of 61 journals from the live database
 (`docker exec journal-browser-db-1 psql` on 2026-12-11), keeping the
 journal-browser's own field values beside each record. We then resolved
-every ISSN through `Canon.venue` with the published bibliocanon 0.16.0
-against the live APIs (ISSN Portal, DOAJ, Crossref, OpenAlex, Wikidata),
-with the raw HTTP bodies recorded in a throwaway SQLite store. Finally we
+every ISSN through `Canon.venue`, running on the published bibliofabric
+0.16.0 clients, against the live APIs (ISSN Portal, DOAJ, Crossref,
+OpenAlex, Wikidata), with the raw HTTP bodies recorded in a throwaway
+SQLite store. Finally we
 compared field by field and traced each disagreement back to the recorded
 payloads.
 

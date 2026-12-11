@@ -124,6 +124,8 @@ spotlight).
   | nihreporter | NI | `#334155` |
   | nsfawards | NS | `#0369a1` |
   | ukrigtr | UK | `#6d28d9` |
+  | arxiv | AX | `#b91c1c` |
+  | raid | RA | `#047857` |
   | oai | RP | `#57534e` |
 
   Unknown sources take the first two letters of the name and slate.

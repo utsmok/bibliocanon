@@ -51,3 +51,23 @@ after raising the bibliofabric bound.
 Tests must pass with and without the credentials of `.env` exported in the
 shell. Build settings in a test with every credential field explicit, for
 example `OrcidSettings(_env_file=None, access_token=None)`.
+
+## Release
+
+The `publish` job in `.github/workflows/ci.yml` releases
+`packages/bibliocanon` to PyPI from a tag. The dashboard is not published.
+
+To cut a release:
+
+1. Set `version` in `packages/bibliocanon/pyproject.toml`.
+2. Run `uv lock` so the lockfile carries the new version.
+3. Add a `## [X.Y.Z] - YYYY-MM-DD` section to
+   `packages/bibliocanon/CHANGELOG.md`. The release job uses it as the
+   GitHub Release notes.
+4. Push `main`.
+5. Push the tag `vX.Y.Z` that matches the version.
+6. The publish job validates the tag against the pyproject version, builds
+   the wheel and sdist, and uploads both with trusted publishing. A second
+   job creates the GitHub Release.
+7. Check the files on PyPI and their provenance at
+   `https://pypi.org/integrity/bibliocanon/<version>/<file>/provenance`.

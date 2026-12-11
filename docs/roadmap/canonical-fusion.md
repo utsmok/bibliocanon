@@ -4,9 +4,8 @@ title: "Canonical entity fusion architecture"
 
 # Canonical entity fusion architecture
 
-*(Working name: `bibliocanon`, an orchestration, entity-resolution, and fusion
-library layered above `bibliofabric` and the single-source sibling
-clients.)*
+*(`bibliocanon`: an entity-resolution and fusion library layered above
+`bibliofabric` and the single-source sibling clients.)*
 
 This page is the target architecture. The first version of `bibliocanon`
 lives in `packages/bibliocanon`; [its design page](../bibliocanon/design.md)
@@ -196,7 +195,8 @@ with three built-in profiles (`fast`, `standard`, `deep`):
      Person, ROR for Org, ISSN/DOAJ for Venue) to harvest secondary PIDs
      (`orcid`, `ror`, `issn`, `pmid`, `grant_id`).
 3. **Stage 2: bounded async scatter-gather (`run_bounded`).**
-   - Fan out in parallel across complementary sources unlocked by Stage 1 PIDs.
+   - Fan out in parallel across the complementary sources that the Stage 1
+     PIDs make reachable.
    - Apply **single-flight request coalescing** so a batch of 50 works sharing
      1 journal ISSN or 3 ROR IDs fires only 1 upstream fetch per unique anchor.
 4. **Stage 3: optional recursive graph expansion (`depth=1..N`).** Hydrate

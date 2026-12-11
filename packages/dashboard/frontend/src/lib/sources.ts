@@ -30,6 +30,8 @@ const KNOWN: Record<string, { code: string; hue: string; title: string }> = {
   nihreporter: { code: "NI", hue: "#334155", title: "NIH RePORTER" },
   nsfawards: { code: "NS", hue: "#0369a1", title: "NSF Awards" },
   ukrigtr: { code: "UK", hue: "#6d28d9", title: "UKRI Gateway" },
+  arxiv: { code: "AX", hue: "#b91c1c", title: "arXiv" },
+  raid: { code: "RA", hue: "#047857", title: "RAiD" },
   oai: { code: "RP", hue: "#57534e", title: "OAI repository" },
 };
 

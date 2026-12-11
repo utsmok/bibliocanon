@@ -11,7 +11,7 @@ Every field of a canonical record names the source that supplied it, the
 sources that disagreed, and why the winner won. This page explains the
 design and the measurements behind each rule. The
 [roadmap page](../roadmap/canonical-fusion.md) describes the target
-architecture; this page describes what version 0.2 builds and where it
+architecture; this page describes what version 0.1 builds and where it
 departs from the roadmap.
 
 ## The evidence base
@@ -671,7 +671,7 @@ are the online and print dates, the review and article types, and the label
 differences described above. Counted as conflicts, they would flag about two
 thirds of the works, which is why the minor level exists.
 
-## What version 0.2 leaves out
+## What version 0.1 leaves out
 
 - **Merges from title similarity.** Title, first author, and year produce
   duplicate candidates for review, never automatic merges, because that rule
@@ -689,7 +689,5 @@ thirds of the works, which is why the minor level exists.
   aggregation was not measured and is not a source yet.
 - **Funder search by name.** Each name search returns dozens or thousands of
   candidates; funders enter through a Funder Registry DOI or a ROR id.
-- **License governance.** Sources carry a license field, but filtering
-  sources by license is not implemented yet.
 - **A sync API.** The resolver is async only; the fusion, store, and exports
   do no I/O and work from sync code.
