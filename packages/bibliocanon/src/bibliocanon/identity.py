@@ -18,6 +18,9 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 from dataclasses import dataclass, field
+from itertools import combinations
+
+from pydantic import BaseModel
 
 from .model import (
     ClusterLink,
@@ -267,4 +270,39 @@ def cluster(records: Iterable[SourceRecord]) -> list[Cluster]:
     return clusters
 
 
-__all__ = ["Cluster", "canonical_id", "cluster"]
+class JoinEdge(BaseModel):
+    """Two records of one cluster joined by one shared ``same`` identifier."""
+
+    left: str
+    """Record key ``source:record_id`` of the first record."""
+    right: str
+    """Record key ``source:record_id`` of the second record."""
+    pid: Pid
+    """The identifier both records carry."""
+
+
+def join_evidence(records: Iterable[SourceRecord]) -> list[JoinEdge]:
+    """List which shared ``same`` identifier connects each pair of ``records``.
+
+    One edge per pair per shared identifier; duplicates are dropped.
+    """
+    same: dict[tuple[str, str], set[str]] = {}
+    for record in records:
+        for pid in record.same_pids():
+            same.setdefault((pid.scheme, pid.value), set()).add(record.key)
+    seen: set[tuple[str, str, str, str]] = set()
+    edges: list[JoinEdge] = []
+    for (scheme, value), keys in same.items():
+        for left, right in combinations(sorted(keys), 2):
+            mark = (left, right, scheme, value)
+            if mark not in seen:
+                seen.add(mark)
+                edges.append(
+                    JoinEdge(
+                        left=left, right=right, pid=Pid(scheme=scheme, value=value)
+                    )
+                )
+    return edges
+
+
+__all__ = ["Cluster", "JoinEdge", "canonical_id", "cluster", "join_evidence"]

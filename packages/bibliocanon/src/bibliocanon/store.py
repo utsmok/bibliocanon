@@ -9,6 +9,7 @@ renames aliased keys.
 
 from __future__ import annotations
 
+import json
 import sqlite3
 from collections.abc import Iterable
 from datetime import UTC, datetime
@@ -17,7 +18,7 @@ from types import TracebackType
 from typing import Self
 
 import httpx
-from pydantic import TypeAdapter
+from pydantic import BaseModel, TypeAdapter
 
 from .fusion import fuse
 from .model import EntityKind, Link, LinkKind, Pid
@@ -25,6 +26,34 @@ from .record import AnyEntity, AnyFacts, SourceRecord
 from .rules import FusionPolicy
 
 _FACTS: TypeAdapter[AnyFacts] = TypeAdapter(AnyFacts)
+
+
+class ResponseMeta(BaseModel):
+    """The HTTP metadata of one stored response, without its body."""
+
+    id: int
+    source: str
+    method: str
+    url: str
+    status: int
+    content_type: str | None
+    fetched_at: datetime
+    size: int
+
+
+class StoredAsk(BaseModel):
+    """One persisted ask of a source for one identifier."""
+
+    id: int
+    source: str
+    entity: str
+    scheme: str
+    value: str
+    outcome: str
+    record_keys: list[tuple[str, str, str]]
+    response_ids: list[int]
+    asked_at: datetime
+
 
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS responses (
@@ -60,6 +89,18 @@ CREATE TABLE IF NOT EXISTS links (
 );
 CREATE INDEX IF NOT EXISTS links_pid ON links (scheme, value);
 CREATE INDEX IF NOT EXISTS links_record ON links (source, entity, record_id);
+CREATE TABLE IF NOT EXISTS asks (
+    id INTEGER PRIMARY KEY,
+    source TEXT NOT NULL,
+    entity TEXT NOT NULL,
+    scheme TEXT NOT NULL,
+    value TEXT NOT NULL,
+    outcome TEXT NOT NULL CHECK (outcome IN ('found', 'not_found', 'failed')),
+    record_keys TEXT NOT NULL,
+    response_ids TEXT NOT NULL,
+    asked_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS asks_lookup ON asks (source, entity, scheme, value);
 """
 
 
@@ -121,6 +162,201 @@ class Store:
         ).fetchone()
         return bytes(row[0]) if row is not None else None
 
+    def response_meta(self, response_id: int) -> ResponseMeta:
+        """Return the HTTP metadata of response ``response_id``.
+
+        Raises ``ValueError`` when the id names no stored response.
+        """
+        row = self._db.execute(
+            "SELECT id, source, method, url, status, content_type, fetched_at, body"
+            " FROM responses WHERE id = ?",
+            (response_id,),
+        ).fetchone()
+        if row is None:
+            raise ValueError(f"no stored response with id {response_id}")
+        return ResponseMeta(
+            id=row[0],
+            source=row[1],
+            method=row[2],
+            url=row[3],
+            status=row[4],
+            content_type=row[5],
+            fetched_at=datetime.fromisoformat(row[6]),
+            size=len(row[7]),
+        )
+
+    def add_ask(
+        self,
+        *,
+        source: str,
+        entity: str,
+        scheme: str,
+        value: str,
+        outcome: str,
+        record_keys: list[tuple[str, str, str]],
+        response_ids: list[int],
+        asked_at: datetime,
+    ) -> int:
+        """Persist one ask of a source for one identifier; return its row id."""
+        cursor = self._db.execute(
+            "INSERT INTO asks (source, entity, scheme, value, outcome, record_keys,"
+            " response_ids, asked_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+            (
+                source,
+                entity,
+                scheme,
+                value,
+                outcome,
+                json.dumps([list(key) for key in record_keys]),
+                json.dumps(response_ids),
+                asked_at.isoformat(),
+            ),
+        )
+        self._db.commit()
+        row_id = cursor.lastrowid
+        if row_id is None:
+            raise RuntimeError("SQLite returned no row id for the inserted ask")
+        return row_id
+
+    def latest_ask(self, source: str, scheme: str, value: str) -> StoredAsk | None:
+        """Return the most recent stored ask of ``source`` for one pid."""
+        row = self._db.execute(
+            "SELECT id, source, entity, scheme, value, outcome, record_keys,"
+            " response_ids, asked_at FROM asks"
+            " WHERE source = ? AND scheme = ? AND value = ?"
+            " ORDER BY id DESC LIMIT 1",
+            (source, scheme, value),
+        ).fetchone()
+        if row is None:
+            return None
+        return StoredAsk(
+            id=row[0],
+            source=row[1],
+            entity=row[2],
+            scheme=row[3],
+            value=row[4],
+            outcome=row[5],
+            record_keys=[(key[0], key[1], key[2]) for key in json.loads(row[6])],
+            response_ids=json.loads(row[7]),
+            asked_at=datetime.fromisoformat(row[8]),
+        )
+
+    def records_by_keys(
+        self, keys: Iterable[tuple[str, EntityKind, str]]
+    ) -> list[SourceRecord]:
+        """Load the stored records named by ``(source, kind, record_id)`` keys.
+
+        Keys that name no stored record are skipped; the rest keep the key order.
+        """
+        links = self._links()
+        out: list[SourceRecord] = []
+        for source, kind, record_id in keys:
+            row = self._db.execute(
+                "SELECT response_id, fetched_at, facts FROM records"
+                " WHERE source = ? AND entity = ? AND record_id = ?",
+                (source, str(kind), record_id),
+            ).fetchone()
+            if row is None:
+                continue
+            out.append(
+                SourceRecord(
+                    source=source,
+                    record_id=record_id,
+                    response_id=row[0],
+                    fetched_at=datetime.fromisoformat(row[1]),
+                    facts=_FACTS.validate_json(row[2]),
+                    links=links.get((source, str(kind), record_id), []),
+                )
+            )
+        return out
+
+    def forget(
+        self,
+        source: str | None = None,
+        kind: EntityKind | None = None,
+        older_than: datetime | None = None,
+    ) -> int:
+        """Delete the stored asks, records, links, and orphaned responses that
+        match the filter; return the number of rows removed.
+
+        ``source`` filters by source, ``kind`` by entity kind, and ``older_than``
+        by fetch or ask time. Responses are removed only when no record refers
+        to them anymore.
+        """
+        entity = str(kind) if kind is not None else None
+        removed = 0
+
+        conds = ["TRUE"]
+        params: list[str] = []
+        if source is not None:
+            conds.append("source = ?")
+            params.append(source)
+        if entity is not None:
+            conds.append("entity = ?")
+            params.append(entity)
+        if older_than is not None:
+            conds.append("asked_at < ?")
+            params.append(older_than.isoformat())
+        cursor = self._db.execute(
+            "DELETE FROM asks WHERE " + " AND ".join(conds), params
+        )
+        removed += cursor.rowcount
+
+        conds = ["TRUE"]
+        params = []
+        if source is not None:
+            conds.append("source = ?")
+            params.append(source)
+        if entity is not None:
+            conds.append("entity = ?")
+            params.append(entity)
+        if older_than is not None:
+            conds.append("fetched_at < ?")
+            params.append(older_than.isoformat())
+        where = " AND ".join(conds)
+        cursor = self._db.execute(
+            "DELETE FROM links WHERE (source, entity, record_id) IN"
+            f" (SELECT source, entity, record_id FROM records WHERE {where})",
+            params,
+        )
+        removed += cursor.rowcount
+        cursor = self._db.execute(f"DELETE FROM records WHERE {where}", params)
+        removed += cursor.rowcount
+
+        conds = ["TRUE"]
+        params = []
+        if source is not None:
+            conds.append("source = ?")
+            params.append(source)
+        if older_than is not None:
+            conds.append("fetched_at < ?")
+            params.append(older_than.isoformat())
+        conds.append(
+            "id NOT IN (SELECT response_id FROM records WHERE response_id IS NOT NULL)"
+        )
+        cursor = self._db.execute(
+            "DELETE FROM responses WHERE " + " AND ".join(conds), params
+        )
+        removed += cursor.rowcount
+
+        self._db.commit()
+        return removed
+
+    def stats(self) -> dict[str, int | dict[str, dict[str, int]]]:
+        """Return row counts per table and per source."""
+        tables: dict[str, int] = {}
+        for table in ("responses", "records", "links", "asks"):
+            tables[table] = int(
+                self._db.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
+            )
+        sources: dict[str, dict[str, int]] = {}
+        for table in ("responses", "records", "asks"):
+            for src, count in self._db.execute(
+                f"SELECT source, COUNT(*) FROM {table} GROUP BY source"
+            ):
+                sources.setdefault(src, {})[table] = int(count)
+        return {**tables, "sources": sources}
+
     def add_records(self, records: Iterable[SourceRecord]) -> None:
         """Insert or replace records together with their links."""
         for record in records:
@@ -157,8 +393,8 @@ class Store:
             )
         self._db.commit()
 
-    def records(self, kind: EntityKind | None = None) -> list[SourceRecord]:
-        """Load the stored records of ``kind`` (every kind by default) with their links."""
+    def _links(self) -> dict[tuple[str, str, str], list[Link]]:
+        """Load every stored link, grouped by record key, in insertion order."""
         links: dict[tuple[str, str, str], list[Link]] = {}
         for (
             source,
@@ -179,6 +415,11 @@ class Store:
                     relation=relation,
                 )
             )
+        return links
+
+    def records(self, kind: EntityKind | None = None) -> list[SourceRecord]:
+        """Load the stored records of ``kind`` (every kind by default) with their links."""
+        links = self._links()
         query = "SELECT source, entity, record_id, response_id, fetched_at, facts FROM records"
         params: tuple[str, ...] = ()
         if kind is not None:

@@ -184,7 +184,65 @@ with Store("canon.sqlite") as store:
 `Store.fuse` rebuilds the entities from the stored records without network
 access, so you can try another `FusionPolicy` on the same data.
 `Store.response_body(record.response_id)` returns the bytes the source sent
-for a record.
+for a record. `Store.response_meta(id)` returns the method, URL, status,
+and fetch time of one stored response, and `Store.stats()` counts the rows
+per table and per source.
+
+## Reuse stored answers
+
+Every ask of a source is saved in the store with its outcome: which records
+it found, that the identifier was unknown, or that it failed. Pass
+`max_age` to `Canon` or `Resolver` to skip sources whose saved answer is
+still young enough:
+
+```python
+from datetime import timedelta
+
+async with Canon(store="canon.sqlite", max_age=timedelta(days=7)) as canon:
+    await canon.works(dois)
+```
+
+A source whose latest answer for an identifier is younger than `max_age`
+answers from the store, and its `Ask` carries `cached=True`. Failed asks
+are never reused: the source is asked again. Without `max_age`, every
+resolve fetches as before. `Store.forget()` deletes stored asks, records,
+and the responses that nothing refers to anymore, filtered by `source`,
+`kind`, or `older_than`, and returns how many rows it removed.
+
+## Follow the trace
+
+Each ask of one source in one round is an `Ask` with the identifiers it
+covered, what was found, what failed, how long it took, and the ids of the
+stored responses. Two ways to read them:
+
+```python
+from bibliocanon import Canon
+
+canon = Canon(on_ask=print)
+results = await canon.works(dois)
+results[0].asks  # the asks that involved this entity's identifiers
+```
+
+`on_ask` runs as each ask completes, so a dashboard can stream them as they
+happen. `Resolution.asks` holds the asks that involved the identifiers of
+the resolved entity, or of the query when no entity was found.
+
+## Explain the fusion rules
+
+`explain(kind, field)` returns a `RuleInfo` that says, in one sentence, how
+a field picks its value, with the source order, the comparison function,
+and its rule:
+
+```python
+from bibliocanon import EntityKind, explain
+
+info = explain(EntityKind.WORK, "title")
+info.description  # "Takes the value of the first source in the order ..."
+```
+
+`explain_all(kind)` lists every fused field in field order.
+`join_evidence(records)` lists, for the records of one cluster, which
+shared identifier joins each pair as a `JoinEdge`.
 
 ## Change which source wins
 

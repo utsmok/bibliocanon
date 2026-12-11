@@ -15,6 +15,8 @@ from collections.abc import Iterable, Sequence
 from functools import cache
 from typing import Any
 
+from pydantic import BaseModel
+
 from .identity import Cluster, cluster
 from .model import (
     Canonical,
@@ -56,6 +58,92 @@ def _sorted(
     records: Sequence[SourceRecord], policy: FusionPolicy, kind: EntityKind, name: str
 ) -> list[SourceRecord]:
     return sorted(records, key=lambda record: policy.rank(kind, name, record.source))
+
+
+class RuleInfo(BaseModel):
+    """How one fused field is chosen, in plain words."""
+
+    field: str
+    strategy: Strategy
+    comparator: str | None
+    """Name of the function that classifies how far the sources' values differ."""
+    comparator_doc: str | None
+    """First line of the comparator's docstring."""
+    order: list[str]
+    """Source order the field uses."""
+    follows: str | None
+    """Field whose winning record donates the value, when the field follows another."""
+    custom: bool
+    """Whether the field fuses with its own function."""
+    description: str
+    """One sentence on how the value is chosen."""
+
+
+def _describe(field: str, rule: Rule, order: list[str]) -> str:
+    if rule.fuser is not None:
+        return f"Fuses the {field} field with its own fusion function."
+    if rule.follows is not None:
+        return f"Takes the value of the {rule.follows} field of the record that won it."
+    if rule.strategy is Strategy.AUTHORITY:
+        if order:
+            return (
+                "Takes the value of the first source in the order "
+                f"{', '.join(order)} that has one."
+            )
+        return "Takes the value of the first source that has one."
+    if rule.strategy is Strategy.UNION:
+        if order:
+            return (
+                f"Merges the items of every source in the order {', '.join(order)}, "
+                "keeping the first occurrence of each."
+            )
+        return "Merges the items of every source, keeping the first occurrence of each."
+    return "Reports true when at least one source reports the field as true."
+
+
+def _explain(
+    kind: EntityKind, field: str, rule: Rule, policy: FusionPolicy
+) -> RuleInfo:
+    comparator: str | None = None
+    comparator_doc: str | None = None
+    if rule.compare is not None:
+        name = getattr(rule.compare, "__name__", None)
+        if isinstance(name, str):
+            comparator = name
+        doc = getattr(rule.compare, "__doc__", None)
+        if isinstance(doc, str):
+            comparator_doc = doc.splitlines()[0].strip()
+    return RuleInfo(
+        field=field,
+        strategy=rule.strategy,
+        comparator=comparator,
+        comparator_doc=comparator_doc,
+        order=list(policy.order(kind, field)),
+        follows=rule.follows,
+        custom=rule.fuser is not None,
+        description=_describe(field, rule, list(policy.order(kind, field))),
+    )
+
+
+def explain(
+    kind: EntityKind, field: str, policy: FusionPolicy | None = None
+) -> RuleInfo:
+    """Explain how the fusion of ``field`` of ``kind`` picks its value.
+
+    Raises:
+        ValueError: the field has no fusion rule.
+    """
+    rules = rules_of(KINDS[kind].facts)
+    if field not in rules:
+        raise ValueError(f"{kind}.{field} has no fusion rule")
+    return _explain(kind, field, rules[field], policy or FusionPolicy())
+
+
+def explain_all(kind: EntityKind, policy: FusionPolicy | None = None) -> list[RuleInfo]:
+    """Explain every fused field of ``kind``, in field order."""
+    rules = rules_of(KINDS[kind].facts)
+    policy = policy or FusionPolicy()
+    return [_explain(kind, field, rule, policy) for field, rule in rules.items()]
 
 
 def _authority(
@@ -218,4 +306,4 @@ def fuse(
     return [fuse_cluster(group, policy) for group in cluster(records)]
 
 
-__all__ = ["fuse", "fuse_cluster", "rules_of"]
+__all__ = ["RuleInfo", "explain", "explain_all", "fuse", "fuse_cluster", "rules_of"]

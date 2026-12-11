@@ -18,8 +18,7 @@ from bibliocanon.model import LinkKind, PartialDate, Pid, VenueRef
 from bibliocanon.record import SourceRecord
 from bibliocanon.venue import VenueFacts, VenueType
 from bibliocanon.work import Location, WorkFacts, WorkType
-from bibliofabric import BaseApiClient, BaseApiSettings
-from bibliofabric._async.oai import OaiPmhResource
+from bibliofabric import BaseApiClient, BaseApiSettings, OaiPmhResource
 from bibliofabric.oai import OaiIdentify, OaiIdentifyResponse, OaiRecord
 
 FETCHED_AT = datetime(2026, 12, 11, tzinfo=UTC)

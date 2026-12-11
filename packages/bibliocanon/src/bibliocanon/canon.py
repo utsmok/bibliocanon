@@ -18,7 +18,8 @@ that answered and the ones that failed.
 from __future__ import annotations
 
 import re
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
+from datetime import timedelta
 from pathlib import Path
 from types import TracebackType
 from typing import Self, TypeVar
@@ -31,7 +32,7 @@ from .organization import Organization
 from .person import Person
 from .project import Project, award_pid
 from .record import KINDS, AnyEntity, SourceRecord
-from .resolver import Resolution, Resolver
+from .resolver import Ask, Resolution, Resolver
 from .rules import FusionPolicy
 from .store import Store
 from .venue import Venue
@@ -132,6 +133,9 @@ class Canon:
         timeout: Seconds one source may take for one batch.
         rounds: Expansion rounds: after the first answers, sources are asked
             again for identifiers that other sources added to the entity.
+        on_ask: Called with each finished :class:`~bibliocanon.resolver.Ask`.
+        max_age: With a store, reuse a source's stored answer for an
+            identifier while it is younger than this; ``None`` always fetches.
     """
 
     def __init__(
@@ -142,6 +146,8 @@ class Canon:
         sources: Mapping[EntityKind, Sequence[str]] | None = None,
         timeout: float = 120.0,
         rounds: int = 2,
+        on_ask: Callable[[Ask], None] | None = None,
+        max_age: timedelta | None = None,
     ) -> None:
         self._owns_store = isinstance(store, str | Path)
         self.store = Store(store) if isinstance(store, str | Path) else store
@@ -149,6 +155,8 @@ class Canon:
         self._sources = dict(sources or {})
         self._timeout = timeout
         self._rounds = rounds
+        self._on_ask = on_ask
+        self._max_age = max_age
 
     async def __aenter__(self) -> Self:
         return self
@@ -175,6 +183,8 @@ class Canon:
             policy=self.policy,
             timeout=self._timeout,
             rounds=self._rounds,
+            on_ask=self._on_ask,
+            max_age=self._max_age,
         )
 
     async def resolve(
@@ -271,6 +281,7 @@ class Canon:
             from_date=from_date,
             until=until,
             limit=limit,
+            store=self.store,
         )
         if enrich:
             return await self.enrich(records)

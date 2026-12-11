@@ -24,8 +24,8 @@ from .discrepancies import (
     to_markdown,
 )
 from .export import to_bibtex, to_csl_json
-from .fusion import fuse, fuse_cluster
-from .identity import Cluster, canonical_id, cluster
+from .fusion import RuleInfo, explain, explain_all, fuse, fuse_cluster
+from .identity import Cluster, JoinEdge, canonical_id, cluster, join_evidence
 from .model import (
     Affiliation,
     Amount,
@@ -58,10 +58,10 @@ from .organization import (
 from .person import Person, PersonFacts
 from .project import FUNDERS, Funder, Project, ProjectFacts, award_pid
 from .record import KINDS, AnyEntity, AnyFacts, SourceRecord
-from .resolver import Resolution, Resolver, SourceFailure
+from .resolver import Ask, Resolution, Resolver, SourceFailure
 from .rules import DEFAULT_FIELD_ORDER, DEFAULT_ORDER, FusionPolicy
 from .sources import SOURCES, SourceSpec
-from .store import Store
+from .store import ResponseMeta, Store
 from .venue import Venue, VenueFacts, VenueType
 from .work import Location, SourceMetrics, Work, WorkFacts, WorkType
 
@@ -77,6 +77,7 @@ __all__ = [
     "Amount",
     "AnyEntity",
     "AnyFacts",
+    "Ask",
     "Canon",
     "Canonical",
     "Claim",
@@ -93,6 +94,7 @@ __all__ = [
     "Funding",
     "FusionPolicy",
     "IdentityConflict",
+    "JoinEdge",
     "License",
     "Link",
     "Location",
@@ -111,6 +113,8 @@ __all__ = [
     "ProjectFacts",
     "Resolution",
     "Resolver",
+    "ResponseMeta",
+    "RuleInfo",
     "SourceFailure",
     "SourceMetrics",
     "SourceRecord",
@@ -129,8 +133,11 @@ __all__ = [
     "canonical_id",
     "cluster",
     "discrepancies",
+    "explain",
+    "explain_all",
     "fuse",
     "fuse_cluster",
+    "join_evidence",
     "pid_for",
     "to_bibtex",
     "to_csl_json",

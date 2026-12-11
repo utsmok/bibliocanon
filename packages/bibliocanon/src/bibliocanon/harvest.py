@@ -5,15 +5,16 @@ from __future__ import annotations
 import logging
 from datetime import UTC, datetime
 
+import httpx
 from pydantic_settings import SettingsConfigDict
 
-from bibliofabric import BaseApiClient, BaseApiSettings
-from bibliofabric._async.oai import OaiPmhResource
+from bibliofabric import BaseApiClient, BaseApiSettings, OaiPmhResource
 from bibliofabric.oai import OaiRecord
 
 from .adapters.venue.oai import oai_venue
-from .adapters.work.oai import oai_work
+from .adapters.work.oai import SOURCE, oai_work
 from .record import SourceRecord
+from .store import Store
 
 logger = logging.getLogger(__name__)
 
@@ -27,6 +28,24 @@ class OaiSettings(BaseApiSettings):
     model_config = SettingsConfigDict(
         env_prefix="OAI_", env_file=".env", env_file_encoding="utf-8", extra="ignore"
     )
+
+
+class _StoreCapture:
+    """Stores every harvest response and matches records to the response that carried them."""
+
+    def __init__(self, store: Store) -> None:
+        self.store = store
+        self.bodies: list[tuple[int, str]] = []
+
+    def __call__(self, response: httpx.Response) -> None:
+        response_id = self.store.add_response(SOURCE, response)
+        if response.is_success:
+            self.bodies.append((response_id, response.text.lower()))
+
+    def response_for(self, record_id: str) -> int | None:
+        """The id of the first successful response whose body has ``record_id``."""
+        needle = record_id.lower()
+        return next((rid for rid, body in self.bodies if needle in body), None)
 
 
 def _client(endpoint: str) -> BaseApiClient:
@@ -62,6 +81,7 @@ async def harvest(
     from_date: str | None = None,
     until: str | None = None,
     limit: int | None = None,
+    store: Store | None = None,
 ) -> list[SourceRecord]:
     """Harvest one OAI-PMH repository into source records.
 
@@ -70,10 +90,22 @@ async def harvest(
     in dc:source. Deleted records are skipped, and a record whose adapter
     raises is logged and skipped rather than ending the walk. ``limit``
     caps the number of work records in the result; the venue record does
-    not count.
+    not count. With a ``store``, every HTTP response goes in and each
+    record keeps the id of the response that carried it.
     """
+    capture = _StoreCapture(store) if store is not None else None
+
+    def finish(built: list[SourceRecord]) -> list[SourceRecord]:
+        if capture is None:
+            return built
+        for record in built:
+            record.response_id = capture.response_for(record.record_id)
+        return built
+
     records: list[SourceRecord] = []
     async with _client(endpoint) as client:
+        if capture is not None:
+            client.add_response_listener(capture)
         resource = OaiPmhResource(client, endpoint=endpoint)
         fetched_at = datetime.now(UTC)
         identify = await resource.identify()
@@ -92,12 +124,12 @@ async def harvest(
         ):
             for item in page.records:
                 if limit is not None and taken >= limit:
-                    return records
+                    return finish(records)
                 work = _work_record(item, fetched_at, repository)
                 if work is not None:
                     records.append(work)
                     taken += 1
-    return records
+    return finish(records)
 
 
 async def get_records(endpoint: str, identifiers: list[str]) -> list[SourceRecord]:
