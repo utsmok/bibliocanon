@@ -1,5 +1,7 @@
 """Fusion of person records from several sources for one ORCID iD."""
 
+from bibliofabric.orcid.models import OrcidRecord
+
 from bibliocanon.adapters.person.openaire import to_record as openaire_to_record
 from bibliocanon.adapters.person.openalex import to_record as openalex_to_record
 from bibliocanon.adapters.person.orcid import to_record as orcid_to_record
@@ -17,7 +19,6 @@ from bibliocanon.model import (
 )
 from bibliocanon.person import Person, PersonFacts
 from bibliocanon.record import SourceRecord
-from bibliofabric.orcid.models import OrcidRecord
 
 from .conftest import (
     FETCHED_AT,

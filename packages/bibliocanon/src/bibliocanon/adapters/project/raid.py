@@ -10,11 +10,12 @@ from __future__ import annotations
 
 from datetime import datetime
 
+from bibliofabric.raid import Raid
+
 from bibliocanon.model import Link, LinkKind, OrgRef, PartialDate, Pid
 from bibliocanon.project import ProjectFacts
 from bibliocanon.record import SourceRecord
 from bibliocanon.vocab import clean_text
-from bibliofabric.raid import Raid
 
 SOURCE = "raid"
 

@@ -6,10 +6,11 @@ import re
 from datetime import datetime
 from typing import NamedTuple
 
+from bibliofabric.issn.models import IssnLRecord, IssnRecord, TitleValue
+
 from bibliocanon.model import Link, LinkKind, Pid
 from bibliocanon.record import SourceRecord
 from bibliocanon.venue import VenueFacts
-from bibliofabric.issn.models import IssnLRecord, IssnRecord, TitleValue
 
 SOURCE = "issn"
 

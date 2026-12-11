@@ -5,6 +5,9 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import UTC, datetime
 
+from bibliofabric.ukrigtr.models.common import TopicCategory
+from bibliofabric.ukrigtr.models.records import Fund, Organisation, Person, Project
+
 from bibliocanon.model import (
     Amount,
     Link,
@@ -18,8 +21,6 @@ from bibliocanon.model import (
 from bibliocanon.project import ProjectFacts, award_pid
 from bibliocanon.record import SourceRecord
 from bibliocanon.vocab import award_key, clean_text
-from bibliofabric.ukrigtr.models.common import TopicCategory
-from bibliofabric.ukrigtr.models.records import Fund, Organisation, Person, Project
 
 from ._shared import dates, person
 

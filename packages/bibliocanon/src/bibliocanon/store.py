@@ -20,9 +20,8 @@ from types import TracebackType
 from typing import Self
 
 import httpx
-from pydantic import BaseModel, TypeAdapter
-
 from bibliofabric.utils import sanitize_url
+from pydantic import BaseModel, TypeAdapter
 
 from .curation import (
     Dismissal,

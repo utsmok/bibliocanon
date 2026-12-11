@@ -7,7 +7,6 @@ with and without the repository's ``.env`` exported.
 from collections.abc import AsyncIterator
 
 import pytest
-
 from bibliofabric.crossref import CrossrefClient, CrossrefSettings
 from bibliofabric.nihreporter import NihReporterClient, NihReporterSettings
 from bibliofabric.nsfawards import NsfAwardsClient, NsfAwardsSettings

@@ -5,6 +5,15 @@ from __future__ import annotations
 import re
 from datetime import datetime
 
+from bibliofabric.crossref.models import Work
+from bibliofabric.crossref.models.base import (
+    Affiliation,
+    Contributor,
+    CrossrefDate,
+    FunderRef,
+    UpdateTo,
+)
+
 from bibliocanon.model import (
     Funding,
     License,
@@ -27,14 +36,6 @@ from bibliocanon.work import (
     WorkFacts,
     WorkRef,
     WorkType,
-)
-from bibliofabric.crossref.models import Work
-from bibliofabric.crossref.models.base import (
-    Affiliation,
-    Contributor,
-    CrossrefDate,
-    FunderRef,
-    UpdateTo,
 )
 
 SOURCE = "crossref"

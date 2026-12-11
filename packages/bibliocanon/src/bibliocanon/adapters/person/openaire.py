@@ -5,11 +5,12 @@ from __future__ import annotations
 import logging
 from datetime import datetime
 
+from bibliofabric.openaire.models import Person
+
 from bibliocanon.model import Link, LinkKind, Pid, Topic
 from bibliocanon.person import PersonFacts
 from bibliocanon.record import SourceRecord
 from bibliocanon.vocab import clean_text
-from bibliofabric.openaire.models import Person
 
 logger = logging.getLogger(__name__)
 

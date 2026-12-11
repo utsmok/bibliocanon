@@ -4,6 +4,14 @@ from __future__ import annotations
 
 from datetime import datetime
 
+from bibliofabric.openalex.models import Work
+from bibliofabric.openalex.models.common import (
+    DehydratedTopic,
+    Location as OpenAlexLocation,
+    YearCountBasic,
+)
+from bibliofabric.openalex.models.dehydrated import DehydratedSource
+
 from bibliocanon.model import (
     Funding,
     License,
@@ -35,13 +43,6 @@ from bibliocanon.work import (
     WorkRef,
     WorkType,
 )
-from bibliofabric.openalex.models import Work
-from bibliofabric.openalex.models.common import (
-    DehydratedTopic,
-    Location as OpenAlexLocation,
-    YearCountBasic,
-)
-from bibliofabric.openalex.models.dehydrated import DehydratedSource
 
 SOURCE = "openalex"
 

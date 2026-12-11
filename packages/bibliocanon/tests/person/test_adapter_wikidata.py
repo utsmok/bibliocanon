@@ -1,12 +1,12 @@
 """Wikidata person adapter tests against a captured SPARQL answer."""
 
 import pytest
+from bibliofabric.sparql import SparqlBindingValue
 
 from bibliocanon.adapters.person.wikidata import SOURCE, to_record
 from bibliocanon.model import LinkKind, Pid
 from bibliocanon.person import PersonFacts
 from bibliocanon.record import SourceRecord
-from bibliofabric.sparql import SparqlBindingValue
 
 from .conftest import (
     FETCHED_AT,

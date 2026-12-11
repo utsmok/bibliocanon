@@ -32,10 +32,9 @@ from typing import (
     get_type_hints,
 )
 
-from pydantic import BaseModel, SecretStr
-
 import bibliofabric
 from bibliofabric import BaseApiClient, Page, Resource
+from pydantic import BaseModel, SecretStr
 
 from .schemas import (
     Catalog,

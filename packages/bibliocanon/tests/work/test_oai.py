@@ -8,6 +8,8 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from bibliofabric import BaseApiClient, BaseApiSettings, OaiPmhResource
+from bibliofabric.oai import OaiIdentify, OaiIdentifyResponse, OaiRecord
 from pytest_httpx import HTTPXMock
 
 from bibliocanon.adapters.venue.oai import oai_venue
@@ -18,8 +20,6 @@ from bibliocanon.model import LinkKind, PartialDate, Pid, VenueRef
 from bibliocanon.record import SourceRecord
 from bibliocanon.venue import VenueFacts, VenueType
 from bibliocanon.work import Location, LocationKind, WorkFacts, WorkType
-from bibliofabric import BaseApiClient, BaseApiSettings, OaiPmhResource
-from bibliofabric.oai import OaiIdentify, OaiIdentifyResponse, OaiRecord
 
 FETCHED_AT = datetime(2026, 12, 11, tzinfo=UTC)
 ENDPOINT = "https://example.org/oai"

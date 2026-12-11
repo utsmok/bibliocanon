@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from datetime import datetime
 
+from bibliofabric.opencitations.ids import ParsedIdentifier
+from bibliofabric.opencitations.models import Citation, MetadataRecord
 from pydantic import BaseModel
 
 from bibliocanon.model import (
@@ -17,8 +19,6 @@ from bibliocanon.model import (
 from bibliocanon.record import SourceRecord
 from bibliocanon.vocab import clean_text, split_name
 from bibliocanon.work import SourceMetrics, WorkFacts, WorkRef, WorkType
-from bibliofabric.opencitations.ids import ParsedIdentifier
-from bibliofabric.opencitations.models import Citation, MetadataRecord
 
 SOURCE = "opencitations"
 

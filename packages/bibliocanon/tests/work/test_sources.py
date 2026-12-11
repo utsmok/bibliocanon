@@ -5,15 +5,16 @@ import re
 from pathlib import Path
 from typing import Any
 
+from bibliofabric.arxiv import ArxivClient, ArxivSettings
+from bibliofabric.openalex import OpenAlexClient, OpenAlexSettings
+from bibliofabric.opencitations import OpenCitationsClient, OpenCitationsSettings
+
 from bibliocanon.model import Pid
 from bibliocanon.sources.work import (
     _fetch_arxiv,
     _fetch_openalex,
     _fetch_opencitations,
 )
-from bibliofabric.arxiv import ArxivClient, ArxivSettings
-from bibliofabric.openalex import OpenAlexClient, OpenAlexSettings
-from bibliofabric.opencitations import OpenCitationsClient, OpenCitationsSettings
 
 FIXTURES = Path(__file__).parent.parent / "fixtures"
 

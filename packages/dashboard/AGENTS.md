@@ -1,6 +1,6 @@
 # AGENTS.md for packages/dashboard
 
-The local web dashboard (`uv run bibliofabric dashboard`). Same repo rules as
+The local web dashboard (`uv run bibliocanon dashboard`). Same repo rules as
 the root AGENTS.md: `uv run` only, stdlib logging, errors raise, `ty` gate
 zero diagnostics with no ignore comments, ruff config at the root.
 

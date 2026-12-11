@@ -4,18 +4,6 @@ import json
 from datetime import UTC, datetime
 from pathlib import Path
 
-from bibliocanon.adapters.project import (
-    crossref,
-    nihreporter,
-    nsfawards,
-    openaire,
-    openalex,
-    ukrigtr,
-)
-from bibliocanon.adapters.project._shared import dates
-from bibliocanon.model import LinkKind, PartialDate, Pid
-from bibliocanon.project import ProjectFacts
-from bibliocanon.record import SourceRecord
 from bibliofabric.crossref.models import Work
 from bibliofabric.nihreporter.models import Project as NihProject
 from bibliofabric.nsfawards.models import Award as NsfAward
@@ -28,6 +16,19 @@ from bibliofabric.ukrigtr.models.records import (
     Project as GtrProjectModel,
 )
 from bibliofabric.ukrigtr.unwrapper import GtrUnwrapper
+
+from bibliocanon.adapters.project import (
+    crossref,
+    nihreporter,
+    nsfawards,
+    openaire,
+    openalex,
+    ukrigtr,
+)
+from bibliocanon.adapters.project._shared import dates
+from bibliocanon.model import LinkKind, PartialDate, Pid
+from bibliocanon.project import ProjectFacts
+from bibliocanon.record import SourceRecord
 
 FIXTURES = Path(__file__).resolve().parent.parent / "fixtures" / "project"
 FETCHED_AT = datetime(2026, 12, 11, tzinfo=UTC)

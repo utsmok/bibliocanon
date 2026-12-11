@@ -5,11 +5,12 @@ from __future__ import annotations
 import re
 from datetime import datetime
 
+from bibliofabric.doaj.models import Journal
+
 from bibliocanon.model import Amount, License, Link, LinkKind, Pid, Topic
 from bibliocanon.record import SourceRecord
 from bibliocanon.venue import VenueFacts
 from bibliocanon.vocab import language_of, license_of
-from bibliofabric.doaj.models import Journal
 
 SOURCE = "doaj"
 

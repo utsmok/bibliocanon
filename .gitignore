@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv
+.env
+secrets.env
+.vscode/
+
+# Dashboard: built frontend and installed node modules
+/packages/dashboard/src/bibliofabric_dashboard/static/
+/packages/dashboard/frontend/node_modules/
+/site/

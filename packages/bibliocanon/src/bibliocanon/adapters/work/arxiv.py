@@ -10,11 +10,12 @@ from __future__ import annotations
 
 from datetime import datetime
 
+from bibliofabric.arxiv import ArxivEntry
+
 from bibliocanon.model import Link, LinkKind, PartialDate, PersonRef, Pid
 from bibliocanon.record import SourceRecord
 from bibliocanon.vocab import clean_text, split_name
 from bibliocanon.work import Location, LocationKind, WorkFacts, WorkType
-from bibliofabric.arxiv import ArxivEntry
 
 SOURCE = "arxiv"
 

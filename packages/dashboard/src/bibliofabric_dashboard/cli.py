@@ -25,7 +25,7 @@ _DEFAULT_PORT = 8765
 def main(argv: Sequence[str] | None = None) -> int:
     """Entry point of the ``bibliofabric`` command."""
     parser = argparse.ArgumentParser(
-        prog="bibliofabric",
+        prog="bibliocanon",
         description="The bibliofabric command line: the local dashboard and OpenAPI export.",
     )
     subparsers = parser.add_subparsers(dest="command", required=True)

@@ -5,6 +5,9 @@ from __future__ import annotations
 import logging
 from datetime import datetime
 
+from bibliofabric import SafeList
+from bibliofabric.openalex.models import Author, TopicCount
+
 from bibliocanon.model import (
     Affiliation,
     Link,
@@ -18,8 +21,6 @@ from bibliocanon.person import PersonFacts, PersonMetrics
 from bibliocanon.record import SourceRecord
 from bibliocanon.rules import org_key
 from bibliocanon.vocab import split_name
-from bibliofabric import SafeList
-from bibliofabric.openalex.models import Author, TopicCount
 
 logger = logging.getLogger(__name__)
 

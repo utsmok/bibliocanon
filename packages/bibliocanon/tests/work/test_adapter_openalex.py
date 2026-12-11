@@ -5,6 +5,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
+from bibliofabric.openalex.models import Work
 
 from bibliocanon.adapters.work.openalex import SOURCE, TYPES, to_record
 from bibliocanon.model import License, LinkKind, OrgRef, Pid, Topic
@@ -16,7 +17,6 @@ from bibliocanon.work import (
     WorkRef,
     WorkType,
 )
-from bibliofabric.openalex.models import Work
 
 FIXTURES = Path(__file__).parent.parent / "fixtures" / "work" / "openalex"
 FETCHED_AT = datetime(2026, 12, 11, tzinfo=UTC)

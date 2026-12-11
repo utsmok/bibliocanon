@@ -6,10 +6,9 @@ import logging
 from datetime import UTC, datetime
 
 import httpx
-from pydantic_settings import SettingsConfigDict
-
 from bibliofabric import BaseApiClient, BaseApiSettings, OaiPmhResource
 from bibliofabric.oai import OaiRecord
+from pydantic_settings import SettingsConfigDict
 
 from .adapters.venue.oai import oai_venue
 from .adapters.work.oai import SOURCE, oai_work

@@ -5,14 +5,15 @@ import json
 from datetime import UTC, datetime
 from pathlib import Path
 
+from bibliofabric.openaire.models.project import Project as OpenAireProject
+from bibliofabric.openalex.models.award import Award
+
 from bibliocanon.adapters.project import openaire, openalex
 from bibliocanon.fusion import fuse_cluster
 from bibliocanon.identity import cluster
 from bibliocanon.model import ConflictLevel
 from bibliocanon.project import Project
 from bibliocanon.record import SourceRecord
-from bibliofabric.openaire.models.project import Project as OpenAireProject
-from bibliofabric.openalex.models.award import Award
 
 FIXTURES = Path(__file__).resolve().parent.parent / "fixtures" / "project"
 FETCHED_AT = datetime(2026, 12, 11, tzinfo=UTC)

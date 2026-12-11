@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from datetime import datetime
 
+from bibliofabric.openalex.models.award import Award
+
 from bibliocanon.model import (
     Amount,
     Link,
@@ -16,7 +18,6 @@ from bibliocanon.model import (
 from bibliocanon.project import ProjectFacts, ProjectMetrics
 from bibliocanon.record import SourceRecord
 from bibliocanon.vocab import clean_text
-from bibliofabric.openalex.models.award import Award
 
 from ._shared import award_link, dates, org, person
 

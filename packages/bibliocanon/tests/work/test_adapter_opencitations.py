@@ -5,6 +5,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
+from bibliofabric.opencitations.models import Citation, MetadataRecord
 
 from bibliocanon import cluster
 from bibliocanon.adapters.work.opencitations import (
@@ -15,7 +16,6 @@ from bibliocanon.adapters.work.opencitations import (
 )
 from bibliocanon.model import LinkKind
 from bibliocanon.work import WorkType
-from bibliofabric.opencitations.models import Citation, MetadataRecord
 
 FIXTURES = Path(__file__).parent.parent / "fixtures" / "work" / "opencitations"
 FETCHED_AT = datetime(2026, 12, 11, tzinfo=UTC)

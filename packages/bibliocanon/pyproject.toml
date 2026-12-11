@@ -18,13 +18,12 @@ classifiers = [
 ]
 requires-python = ">=3.12"
 dependencies = [
-    "bibliofabric",
+    "bibliofabric>=0.16.0",
     "httpx>=0.27.0",
     "pydantic>=2.9.0",
 ]
 
 [tool.uv.sources]
-bibliofabric = { workspace = true }
 
 [build-system]
 requires = ["uv_build>=0.9.22,<0.14"]

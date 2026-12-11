@@ -7,6 +7,8 @@ import re
 from datetime import datetime
 from urllib.parse import urlsplit
 
+from bibliofabric.oai import OaiDublinCore, OaiRecord
+
 from bibliocanon.model import (
     License,
     Link,
@@ -32,7 +34,6 @@ from bibliocanon.work import (
     WorkFacts,
     WorkType,
 )
-from bibliofabric.oai import OaiDublinCore, OaiRecord
 
 SOURCE = "oai"
 

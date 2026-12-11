@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "check": "tsc -b",
     "test": "vitest run",
-    "generate": "uv run bibliofabric openapi > openapi.json && openapi-typescript openapi.json -o src/api/schema.d.ts"
+    "generate": "uv run bibliocanon openapi > openapi.json && openapi-typescript openapi.json -o src/api/schema.d.ts"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.1",

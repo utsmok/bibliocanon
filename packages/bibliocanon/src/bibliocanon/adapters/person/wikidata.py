@@ -11,6 +11,8 @@ from collections.abc import Sequence
 from dataclasses import dataclass, field
 from datetime import datetime
 
+from bibliofabric.sparql import SparqlBinding
+
 from bibliocanon.model import (
     Affiliation,
     Link,
@@ -21,7 +23,6 @@ from bibliocanon.model import (
 from bibliocanon.person import PersonFacts
 from bibliocanon.record import SourceRecord
 from bibliocanon.vocab import clean_text
-from bibliofabric.sparql import SparqlBinding
 
 SOURCE = "wikidata"
 

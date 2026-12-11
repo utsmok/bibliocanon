@@ -5,13 +5,13 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
+from bibliofabric.crossref import Work
+from bibliofabric.crossref.unwrapper import CrossrefUnwrapper
 
 from bibliocanon.adapters.work import crossref
 from bibliocanon.model import LinkKind, PartialDate, Pid
 from bibliocanon.record import SourceRecord
 from bibliocanon.work import LocationKind, SourceMetrics, WorkFacts, WorkType
-from bibliofabric.crossref import Work
-from bibliofabric.crossref.unwrapper import CrossrefUnwrapper
 
 FETCHED_AT = datetime(2026, 12, 11, tzinfo=UTC)
 FIXTURES = Path(__file__).parent.parent / "fixtures" / "work" / "crossref"

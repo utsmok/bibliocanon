@@ -2,10 +2,11 @@
 
 import json
 
+from bibliofabric.orcid.models import OrcidRecord
+
 from bibliocanon.adapters.person.orcid import SOURCE, to_record
 from bibliocanon.model import LinkKind
 from bibliocanon.person import PersonFacts
-from bibliofabric.orcid.models import OrcidRecord
 
 from .conftest import (
     DE_BY,

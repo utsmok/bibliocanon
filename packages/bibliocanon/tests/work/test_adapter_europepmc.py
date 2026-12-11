@@ -5,11 +5,11 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
+from bibliofabric.europepmc.models import Article
 
 from bibliocanon.adapters.work.europepmc import SOURCE, TYPES, to_record
 from bibliocanon.model import LinkKind
 from bibliocanon.work import LocationKind, WorkType
-from bibliofabric.europepmc.models import Article
 
 FIXTURES = Path(__file__).parent.parent / "fixtures" / "work" / "europepmc"
 FETCHED_AT = datetime(2026, 12, 11, tzinfo=UTC)

@@ -8,6 +8,9 @@ from collections.abc import Sequence
 from datetime import datetime
 from typing import Any
 
+from bibliofabric.orcid.models import OrcidRecord
+from bibliofabric.orcid.models.person import Person
+
 from bibliocanon.model import (
     Affiliation,
     Link,
@@ -20,8 +23,6 @@ from bibliocanon.person import PersonFacts, PersonMetrics
 from bibliocanon.record import SourceRecord
 from bibliocanon.vocab import clean_text
 from bibliocanon.work import WorkRef
-from bibliofabric.orcid.models import OrcidRecord
-from bibliofabric.orcid.models.person import Person
 
 logger = logging.getLogger(__name__)
 

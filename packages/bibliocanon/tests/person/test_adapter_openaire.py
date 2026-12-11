@@ -1,9 +1,10 @@
 """OpenAIRE person adapter tests against a captured batch response."""
 
+from bibliofabric.openaire.models import Person
+
 from bibliocanon.adapters.person.openaire import SOURCE, to_record
 from bibliocanon.model import LinkKind, Topic
 from bibliocanon.person import PersonFacts
-from bibliofabric.openaire.models import Person
 
 from .conftest import FETCHED_AT, MAO, SCHUBERTH, WANG, ZAIDAN, openaire_person
 

@@ -7,10 +7,9 @@ import re
 from pathlib import Path
 
 import duckdb
+from bibliofabric.openalex.models import Work
 from fastapi.testclient import TestClient
 from pytest_httpx import HTTPXMock
-
-from bibliofabric.openalex.models import Work
 
 from .conftest import openalex_results, openalex_work
 

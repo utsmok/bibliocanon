@@ -49,7 +49,7 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
     // Network failure: the backend is not running at all.
     throw new ApiError(
       0,
-      "The dashboard server is not reachable. Start it with `uv run bibliofabric dashboard`.",
+      "The dashboard server is not reachable. Start it with `uv run bibliocanon dashboard`.",
       url,
     );
   }

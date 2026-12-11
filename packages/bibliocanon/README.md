@@ -1,6 +1,6 @@
 # bibliocanon
 
-bibliocanon asks several [bibliofabric](../bibliofabric) clients about one
+bibliocanon asks several [bibliofabric](https://github.com/utsmok/bibliofabric) clients about one
 entity and fuses their records into one typed canonical record: a `Work`,
 `Person`, `Organization`, `Venue`, or `Project`. Each field records which
 source supplied it and which sources disagreed, and `Canon.discrepancies`

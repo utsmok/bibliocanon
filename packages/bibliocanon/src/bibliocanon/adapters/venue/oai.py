@@ -5,11 +5,12 @@ from __future__ import annotations
 import re
 from datetime import datetime
 
+from bibliofabric.oai import OaiIdentify, OaiIdentifyResponse
+
 from bibliocanon.model import Link, LinkKind, Pid
 from bibliocanon.record import SourceRecord
 from bibliocanon.venue import VenueFacts, VenueType
 from bibliocanon.vocab import clean_text
-from bibliofabric.oai import OaiIdentify, OaiIdentifyResponse
 
 SOURCE = "oai"
 

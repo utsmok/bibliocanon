@@ -5,10 +5,10 @@ import json
 from pathlib import Path
 
 import httpx
+from bibliofabric._async.client import BaseApiClient
 
 from bibliocanon.model import Pid
 from bibliocanon.sources.project import SPECS
-from bibliofabric._async.client import BaseApiClient
 
 FIXTURES = Path(__file__).resolve().parent.parent / "fixtures" / "project"
 

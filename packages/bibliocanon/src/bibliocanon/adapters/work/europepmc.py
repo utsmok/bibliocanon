@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from datetime import datetime
 
+from bibliofabric.europepmc.models import Article, Author
+
 from bibliocanon.model import (
     Funding,
     License,
@@ -32,7 +34,6 @@ from bibliocanon.work import (
     WorkFacts,
     WorkType,
 )
-from bibliofabric.europepmc.models import Article, Author
 
 SOURCE = "europepmc"
 

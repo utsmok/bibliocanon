@@ -4,10 +4,11 @@ from __future__ import annotations
 
 from datetime import datetime
 
+from bibliofabric.crossref.models import Journal
+
 from bibliocanon.model import Link, LinkKind, Pid
 from bibliocanon.record import SourceRecord
 from bibliocanon.venue import VenueFacts, VenueMetrics
-from bibliofabric.crossref.models import Journal
 
 SOURCE = "crossref"
 

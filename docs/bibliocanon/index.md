@@ -9,8 +9,7 @@ fuses their records into one canonical record. It handles five kinds of
 entity: works, persons, organizations (funders included), venues, and
 projects. Each field of a canonical record names the source that supplied
 it, the values of the other sources, and whether they disagree. The package
-lives in this repository as a second workspace member and is not published
-to PyPI.
+is not published to PyPI; it depends on the published bibliofabric package.
 
 This page shows how to use it. The [design page](design.md) explains the
 rules and the trial data behind them, and the [API reference](reference.md)

@@ -9,7 +9,7 @@ authors = [
 license = "MIT"
 requires-python = ">=3.12"
 dependencies = [
-    "bibliofabric",
+    "bibliofabric>=0.16.0",
     "bibliocanon",
     "fastapi>=0.167.0",
     "uvicorn>=0.56.0",
@@ -17,10 +17,9 @@ dependencies = [
 ]
 
 [project.scripts]
-bibliofabric = "bibliofabric_dashboard.cli:main"
+bibliocanon = "bibliofabric_dashboard.cli:main"
 
 [tool.uv.sources]
-bibliofabric = { workspace = true }
 bibliocanon = { workspace = true }
 
 [build-system]

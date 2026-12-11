@@ -8,8 +8,6 @@ from collections.abc import Callable
 from enum import StrEnum
 from typing import Any, ClassVar
 
-from pydantic import BaseModel, ConfigDict
-
 from bibliofabric.ids import (
     is_doi,
     normalize_arxiv,
@@ -27,6 +25,7 @@ from bibliofabric.ids import (
     normalize_viaf,
     normalize_wikidata_qid,
 )
+from pydantic import BaseModel, ConfigDict
 
 _ORCID_SHAPE = re.compile(r"^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$")
 _ISSN_SHAPE = re.compile(r"^\d{4}-\d{3}[\dX]$")

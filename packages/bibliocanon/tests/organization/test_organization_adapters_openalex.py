@@ -4,11 +4,12 @@ import json
 from datetime import UTC, datetime
 from pathlib import Path
 
+from bibliofabric.openalex.models import Funder as OpenAlexFunder, Institution
+
 from bibliocanon.adapters.organization import openalex
 from bibliocanon.model import LinkKind, Pid
 from bibliocanon.organization import OrganizationFacts, OrgStatus, OrgType
 from bibliocanon.record import SourceRecord
-from bibliofabric.openalex.models import Funder as OpenAlexFunder, Institution
 
 FETCHED_AT = datetime(2026, 12, 11, tzinfo=UTC)
 FIXTURES = Path(__file__).parent.parent / "fixtures" / "organization"

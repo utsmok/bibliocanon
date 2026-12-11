@@ -10,6 +10,9 @@ from __future__ import annotations
 
 from datetime import datetime
 
+from bibliofabric.crossref.models import Work
+from bibliofabric.crossref.models.base import Contributor, CrossrefDate
+
 from bibliocanon.model import (
     Link,
     LinkKind,
@@ -21,8 +24,6 @@ from bibliocanon.model import (
 from bibliocanon.project import ProjectFacts
 from bibliocanon.record import SourceRecord
 from bibliocanon.vocab import award_key, clean_text
-from bibliofabric.crossref.models import Work
-from bibliofabric.crossref.models.base import Contributor, CrossrefDate
 
 from ._shared import award_link
 

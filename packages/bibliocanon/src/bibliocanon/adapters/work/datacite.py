@@ -6,6 +6,14 @@ import re
 from collections.abc import Hashable
 from datetime import datetime
 
+from bibliofabric.datacite.models.doi import (
+    Affiliation,
+    Creator,
+    DataCiteDoi,
+    Publisher,
+    RelatedItem,
+)
+
 from bibliocanon.model import (
     Funding,
     License,
@@ -37,13 +45,6 @@ from bibliocanon.work import (
     WorkRef,
     WorkType,
     work_ref_key,
-)
-from bibliofabric.datacite.models.doi import (
-    Affiliation,
-    Creator,
-    DataCiteDoi,
-    Publisher,
-    RelatedItem,
 )
 
 SOURCE = "datacite"

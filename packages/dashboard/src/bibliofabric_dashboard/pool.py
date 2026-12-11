@@ -21,7 +21,6 @@ from typing import Any, cast
 from urllib.parse import urlsplit, urlunsplit
 
 import httpx
-
 from bibliofabric.utils import sanitize_url
 
 from .registry import find_client_class

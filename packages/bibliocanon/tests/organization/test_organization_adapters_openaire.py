@@ -4,11 +4,12 @@ import json
 from datetime import UTC, datetime
 from pathlib import Path
 
+from bibliofabric.openaire.models import Organization as OpenAireOrganization
+
 from bibliocanon.adapters.organization import openaire
 from bibliocanon.model import Pid
 from bibliocanon.organization import OrganizationFacts
 from bibliocanon.record import SourceRecord
-from bibliofabric.openaire.models import Organization as OpenAireOrganization
 
 FETCHED_AT = datetime(2026, 12, 11, tzinfo=UTC)
 FIXTURES = Path(__file__).parent.parent / "fixtures" / "organization"

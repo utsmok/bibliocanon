@@ -5,6 +5,14 @@ from __future__ import annotations
 import re
 from datetime import datetime
 
+from bibliofabric.openaire.models.base import Pid as OpenAirePid
+from bibliofabric.openaire.models.research_product import (
+    AccessRight,
+    BestAccessRight,
+    Instance,
+    ResearchProduct,
+)
+
 from bibliocanon.model import (
     Funding,
     License,
@@ -33,13 +41,6 @@ from bibliocanon.work import (
     SourceMetrics,
     WorkFacts,
     WorkType,
-)
-from bibliofabric.openaire.models.base import Pid as OpenAirePid
-from bibliofabric.openaire.models.research_product import (
-    AccessRight,
-    BestAccessRight,
-    Instance,
-    ResearchProduct,
 )
 
 SOURCE = "openaire"

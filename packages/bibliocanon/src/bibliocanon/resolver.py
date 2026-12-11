@@ -21,10 +21,9 @@ from datetime import UTC, datetime, timedelta
 from typing import Any
 
 import httpx
-from pydantic import BaseModel, Field
-
 from bibliofabric import APIError, BibliofabricError, NetworkError, RateLimitError
 from bibliofabric.doi import DoiClient
+from pydantic import BaseModel, Field
 
 from .fusion import fuse_cluster
 from .identity import cluster

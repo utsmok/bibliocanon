@@ -4,14 +4,15 @@ import json
 from datetime import UTC, datetime
 from pathlib import Path
 
-from bibliocanon.adapters.person.wikidata import (
-    WikidataPerson,
-    person_from_rows,
-)
 from bibliofabric.openaire.models import Person
 from bibliofabric.openalex.models import Author
 from bibliofabric.orcid.models import OrcidRecord
 from bibliofabric.sparql import SparqlBindingValue
+
+from bibliocanon.adapters.person.wikidata import (
+    WikidataPerson,
+    person_from_rows,
+)
 
 FIXTURES = Path(__file__).parent.parent / "fixtures" / "person"
 FETCHED_AT = datetime(2026, 12, 11, tzinfo=UTC)

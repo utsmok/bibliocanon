@@ -1,0 +1,37 @@
+site_name: bibliocanon
+repo_url: https://github.com/utsmok/bibliocanon/
+repo_name: utsmok/bibliocanon
+site_author: S. Mok
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - content.code.copy
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths:
+            - packages/bibliocanon/src
+          options:
+            filters:
+              - "!^_"
+            show_source: false
+            heading_level: 3
+            show_root_heading: true
+            show_bases: false
+            show_signature_annotations: true
+
+markdown_extensions:
+  - toc
+  - tables
+  - fenced_code
+
+nav:
+  - Overview: bibliocanon/index.md
+  - Design: bibliocanon/design.md
+  - API reference: bibliocanon/reference.md
+  - Roadmap: roadmap/canonical-fusion.md

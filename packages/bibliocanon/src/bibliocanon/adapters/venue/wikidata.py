@@ -14,10 +14,11 @@ from __future__ import annotations
 import re
 from datetime import datetime
 
+from bibliofabric.sparql import SparqlBinding, SparqlBindingValue
+
 from bibliocanon.model import Link, LinkKind, Pid
 from bibliocanon.record import SourceRecord
 from bibliocanon.venue import VenueFacts
-from bibliofabric.sparql import SparqlBinding, SparqlBindingValue
 
 SOURCE = "wikidata"
 

@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from datetime import datetime
 
+from bibliofabric.nihreporter.models import Project
+
 from bibliocanon.model import (
     Amount,
     Link,
@@ -15,7 +17,6 @@ from bibliocanon.model import (
 from bibliocanon.project import ProjectFacts, award_code, award_pid
 from bibliocanon.record import SourceRecord
 from bibliocanon.vocab import clean_text
-from bibliofabric.nihreporter.models import Project
 
 from ._shared import dates, person
 

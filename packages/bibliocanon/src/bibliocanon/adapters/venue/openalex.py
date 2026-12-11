@@ -5,10 +5,11 @@ from __future__ import annotations
 from datetime import datetime
 from typing import NamedTuple
 
+from bibliofabric.openalex.models import Source
+
 from bibliocanon.model import Amount, Link, LinkKind, OrgRef, Pid, Topic
 from bibliocanon.record import SourceRecord
 from bibliocanon.venue import VenueFacts, VenueMetrics, VenueType
-from bibliofabric.openalex.models import Source
 
 SOURCE = "openalex"
 

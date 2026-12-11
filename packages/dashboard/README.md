@@ -10,7 +10,7 @@ the sources disagree.
 
 ```bash
 uv sync --all-packages --all-groups
-uv run bibliofabric dashboard
+uv run bibliocanon dashboard
 ```
 
 The server binds to 127.0.0.1:8765 and opens a browser window. Flags:
@@ -27,7 +27,7 @@ first when `node_modules` is missing). When npm is missing and `static/` is
 absent it says so clearly and serves only the API. The API also works on its
 own: every endpoint lives under `/api`, and `/docs` shows the OpenAPI UI.
 
-`uv run bibliofabric openapi` prints the OpenAPI JSON of the API; the
+`uv run bibliocanon openapi` prints the OpenAPI JSON of the API; the
 frontend generates its TypeScript types from it.
 
 ## Where data lives

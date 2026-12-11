@@ -4,6 +4,9 @@ import json
 from datetime import UTC, datetime
 from pathlib import Path
 
+from bibliofabric.openaire import ResearchProduct
+from bibliofabric.openaire.unwrapper import OpenAireUnwrapper
+
 from bibliocanon.adapters.work import openaire
 from bibliocanon.model import LinkKind, PartialDate, Pid
 from bibliocanon.record import SourceRecord
@@ -14,8 +17,6 @@ from bibliocanon.work import (
     WorkFacts,
     WorkType,
 )
-from bibliofabric.openaire import ResearchProduct
-from bibliofabric.openaire.unwrapper import OpenAireUnwrapper
 
 FETCHED_AT = datetime(2026, 12, 11, tzinfo=UTC)
 FIXTURES = Path(__file__).parent.parent / "fixtures" / "work" / "openaire"

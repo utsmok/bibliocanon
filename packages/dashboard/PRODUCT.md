@@ -4,7 +4,7 @@
 
 ## Platform
 
-web (local tool: `uv run bibliofabric dashboard` serves it on 127.0.0.1)
+web (local tool: `uv run bibliocanon dashboard` serves it on 127.0.0.1)
 
 ## Users
 

@@ -6,6 +6,11 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from bibliofabric.crossref import CrossrefClient, CrossrefSettings
+from bibliofabric.doaj import DoajClient, DoajSettings
+from bibliofabric.issn import IssnClient, IssnLRecord, IssnRecord, IssnSettings
+from bibliofabric.openalex import OpenAlexClient, OpenAlexSettings
+from bibliofabric.wikidata import WikidataClient, WikidataSettings
 
 from bibliocanon.adapters.venue.doaj import doaj_venue
 from bibliocanon.model import Pid
@@ -17,11 +22,6 @@ from bibliocanon.sources.venue import (
     _fetch_wikidata,
 )
 from bibliocanon.venue import VenueFacts
-from bibliofabric.crossref import CrossrefClient, CrossrefSettings
-from bibliofabric.doaj import DoajClient, DoajSettings
-from bibliofabric.issn import IssnClient, IssnLRecord, IssnRecord, IssnSettings
-from bibliofabric.openalex import OpenAlexClient, OpenAlexSettings
-from bibliofabric.wikidata import WikidataClient, WikidataSettings
 
 FIXTURES = Path(__file__).parent.parent / "fixtures" / "venue"
 

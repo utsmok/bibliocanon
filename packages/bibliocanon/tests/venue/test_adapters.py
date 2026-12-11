@@ -5,6 +5,12 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from bibliofabric.crossref.models import Journal
+from bibliofabric.doaj.models import Journal as DoajJournal
+from bibliofabric.issn.models import IssnLRecord, IssnRecord
+from bibliofabric.openalex.models import Source
+from bibliofabric.sparql import SparqlBindingValue
+
 from bibliocanon.adapters.venue import (
     HostOrg,
     OpenAlexSource,
@@ -17,11 +23,6 @@ from bibliocanon.adapters.venue import (
 )
 from bibliocanon.model import Amount, LinkKind, Pid, Topic
 from bibliocanon.venue import VenueFacts, VenueType
-from bibliofabric.crossref.models import Journal
-from bibliofabric.doaj.models import Journal as DoajJournal
-from bibliofabric.issn.models import IssnLRecord, IssnRecord
-from bibliofabric.openalex.models import Source
-from bibliofabric.sparql import SparqlBindingValue
 
 FETCHED_AT = datetime(2026, 12, 11, tzinfo=UTC)
 FIXTURES = Path(__file__).parent.parent / "fixtures" / "venue"

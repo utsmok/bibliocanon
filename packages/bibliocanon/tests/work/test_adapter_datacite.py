@@ -4,12 +4,13 @@ import json
 from datetime import UTC, datetime
 from pathlib import Path
 
+from bibliofabric.datacite import DataCiteDoi
+from bibliofabric.unwrap import JsonApiUnwrapper
+
 from bibliocanon.adapters.work import datacite
 from bibliocanon.model import LinkKind, PartialDate
 from bibliocanon.record import SourceRecord
 from bibliocanon.work import Location, LocationKind, SourceMetrics, WorkFacts, WorkType
-from bibliofabric.datacite import DataCiteDoi
-from bibliofabric.unwrap import JsonApiUnwrapper
 
 FETCHED_AT = datetime(2026, 12, 11, tzinfo=UTC)
 FIXTURES = Path(__file__).parent.parent / "fixtures" / "work" / "datacite"

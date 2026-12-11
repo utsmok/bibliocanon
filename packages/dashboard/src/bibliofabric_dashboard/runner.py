@@ -17,9 +17,8 @@ from dataclasses import dataclass, field
 from datetime import UTC, date, datetime, timedelta
 from typing import Any, Literal
 
-from pydantic import BaseModel
-
 from bibliofabric import BibliofabricError
+from pydantic import BaseModel
 
 from . import registry
 from .cache import Cache, args_hash
