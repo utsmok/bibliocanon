@@ -26,7 +26,7 @@ repository.
 |---|---|
 |`packages/bibliocanon/`|the fusion layer: `canon.py` (`Canon`, one method per kind), `model.py` and `record.py` (shared types, `SourceRecord`), one module per kind (`work.py`, `person.py`, `organization.py`, `venue.py`, `project.py`: facts and canonical classes), `rules.py` (field rules, source orders, `FusionPolicy`), `adapters/<kind>/` (one client model to facts per source), `sources/<kind>.py` (how to fetch), `identity.py`, `fusion.py`, `discrepancies.py`, `curation.py` (dismissals, pins, what-if), `harvest.py` (OAI-PMH), `store.py` (SQLite), `resolver.py`, `export.py`|
 |`packages/dashboard/`|the local web dashboard: FastAPI app in `src/bibliofabric_dashboard/` (routers under `routes/`, SQLite cache, settings, runner, canon jobs), Vite SPA in `frontend/` built into `src/bibliofabric_dashboard/static/`; served by `uv run bibliocanon dashboard`|
-|`docs/bibliocanon/`|usage (`index.md`) and design (`design.md`)|
+|`docs/`|usage (`index.md`), design (`design.md`), API reference (`reference.md`), and changelog (`changelog.md`)|
 |`docs/roadmap/`|the fusion roadmap|
 
 ## Commands

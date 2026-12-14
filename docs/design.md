@@ -8,11 +8,11 @@ bibliocanon turns the records that several bibliofabric clients return for
 one entity into one canonical, typed record. It handles five kinds of entity:
 works, persons, organizations (funders included), venues, and projects.
 Every field of a canonical record names the source that supplied it, the
-sources that disagreed, and why the winner won. This page explains the
-design and the measurements behind each rule. The
-[roadmap page](../roadmap/canonical-fusion.md) describes the target
-architecture; this page describes what version 0.1 builds and where it
-departs from the roadmap.
+sources that disagreed, and why the winner won. The sections below explain
+the design and the measurements behind each rule. The
+[roadmap page](roadmap/canonical-fusion.md) describes the target
+architecture; bibliocanon departs from that roadmap in several places
+described here.
 
 ## The evidence base
 
@@ -31,7 +31,7 @@ The rules below come from four inputs.
 - **Seven earlier projects** that combined the same sources:
   ut-metadata, journal-browser, metamerger, data-retrieval, syntheca,
   ut-publication-dashboard, and the oa-paper monitor. Their lessons, and the
-  mistakes they had to undo, set several defaults.
+  mistakes that they had to undo, set several defaults.
 - **Published practice** on entity resolution for scholarly metadata:
   the matching rules of OpenAlex, OpenAIRE, and Crossref, ROR's affiliation
   matching, and the ISSN-L and Funder Registry documentation.
@@ -50,8 +50,8 @@ function from a typed bibliofabric model to a `SourceRecord` that holds one
 facts object. Fusion then works field by field over one schema per kind,
 instead of over the schema of each source.
 
-The adapter is the only place that knows a source's quirks, and `ty` checks
-it against the client model. The works trial showed why that check is
+The adapter is the only place that handles the quirks of a source, and `ty`
+checks it against the client model. The works trial showed why that check is
 needed. A first comparison script read dumped dictionaries and looked up
 Crossref author ORCIDs under the key `ORCID`. The Crossref model names the
 field `orcid`, so the script found 0 Crossref ORCIDs instead of 82, and
@@ -60,9 +60,9 @@ make that mistake silently.
 
 The fusion rule of each field sits on the field itself, as `Annotated`
 metadata from `bibliocanon.rules`. `authority(compare)` takes the value of
-the best-ranked source that has one, and `compare` decides whether the other
+the best-ranked source that has one, and `compare` checks whether the other
 values agree, differ in a minor way, or conflict. `union(key)` merges the
-items of every source, and `key` decides which items are one. Counts sit in
+items of every source, and `key` identifies items that match. Counts sit in
 a separate `metrics` field with one value per source. One generic
 `fuse_cluster` serves all five kinds; only work authors need their own
 merge, described below.
@@ -70,13 +70,13 @@ merge, described below.
 The roadmap describes per-field `Claim` rows as the storage unit. bibliocanon
 stores the facts of each record instead, and derives claims from them on
 demand (`facts.claims()`). The two hold the same information, but a facts
-object keeps the field types: a stored record loads back through the same
-pydantic model, so offline re-fusion needs no per-field type registry.
+object keeps the field types. A stored record loads back through the same
+Pydantic model, so offline re-fusion needs no per-field type registry.
 
 ## Identity: same, version, part, and related links
 
 The roadmap proposes to merge any two records that share a hard identifier.
-The trial shows that rule would merge different works.
+The trial shows that such a rule would merge different works.
 
 OpenAIRE folds a whole version family into one research product and lists
 every member's identifier on its instances:
@@ -86,8 +86,8 @@ every member's identifier on its instances:
 - a Zenodo concept DOI and its version DOIs;
 - arXiv `1907.11034` together with an LNCS chapter
   (`10.1007/978-3-030-40914-2_10`) and a 2021 journal article
-  (`10.1016/j.scico.2021.102678`): three publications with different dates
-  and venues.
+  (`10.1016/j.scico.2021.102678`), which are three publications with
+  different dates and venues.
 
 OpenAlex does the same in a smaller way. It puts `ids.arxiv` on the version
 of record of three sampled articles, while the arXiv-only records in the
@@ -105,21 +105,22 @@ So bibliocanon types every identifier link by what it asserts:
 
 Clustering runs union-find over `same` links only. The other kinds become
 edges between clusters, so a preprint and its version of record keep their
-own dates, licenses, and venues while staying connected. The adapter decides
-the kind, because the kind depends on both the source and the identifier
-scheme: an OpenAlex `pmid` is the same article, an OpenAlex `arxiv` is not.
+own dates, licenses, and venues while staying connected. The adapter sets
+the link kind because that kind depends on both the source and the
+identifier scheme. An OpenAlex `pmid` names the same article, whereas an
+OpenAlex `arxiv` link does not.
 
 Crossref relations need this care too. One sampled article
 (`10.1038/s41467-024-48145-z`) declares its Research Square preprint as
-`has-part`. bibliocanon records the link with the kind the source asserted
-and leaves the interpretation to the caller.
+`has-part`. bibliocanon records the link with the kind that the source
+asserted and leaves the interpretation to the caller.
 
 The canonical identifier of a cluster is
-`urn:biblio:<kind>:<scheme>:<value>`, built from the best identifier in the
-cluster by the scheme rank of its kind: for works `doi`, `pmid`, `pmcid`,
-`arxiv`, then source identifiers; for persons `orcid` first; for
-organizations `ror`; for venues `issnl`; for projects `award`. The
-identifier is deterministic, so a rebuild gives the same ids.
+`urn:biblio:<kind>:<scheme>:<value>`, built from the highest-ranked
+identifier in the cluster. Each kind has its own scheme rank: `doi`,
+`pmid`, `pmcid`, `arxiv`, and source identifiers for works; `orcid` first
+for persons; `ror` for organizations; `issnl` for venues; and `award` for
+projects. The identifier is deterministic, so a rebuild gives the same ids.
 journal-browser used a mutable upstream identifier as its primary key and
 needed re-key guards and orphan pruning; a cluster key rebuilt from links
 avoids that.
@@ -140,8 +141,8 @@ except organizations:
 So each kind names the schemes that hold one value per entity
 (`Canonical.UNIQUE`): ORCID for persons, ROR for organizations, ISSN-L for
 venues, DOI and PMID for works. Clustering never joins two values of such a
-scheme, and every record puts its own values on the table before any
-records join, so a shared scheme that ranks earlier cannot merge records
+scheme, and every record registers its own unique values before any records
+join, so a shared scheme that ranks earlier cannot merge records
 whose unique values conflict. The record that would join them stays with
 the cluster of its own value, and
 each cluster involved reports an `IdentityConflict` that names the record.
@@ -167,7 +168,7 @@ good enough to show a candidate and too weak to merge on.
 
 Every field has one strategy and, for `authority`, an ordered list of
 sources. The order is data in a `FusionPolicy`, per kind and per field, so
-you can change it and re-fuse stored records without new requests. The
+that you can change it and re-fuse stored records without new requests. The
 table lists the work fields; the other kinds use the same strategies.
 
 |Strategy|Fields|Rule|
@@ -177,17 +178,18 @@ table lists the work fields; the other kinds use the same strategies.
 |`per_source`|citation counts, reference counts, each source's own open-access label, FWCI|keep one value per source side by side and never combine them|
 |`any_true`|retracted, free to read|true when any source says true, with that source as evidence|
 
-A union item that several sources name is one item: a location is one URL,
-a topic is one name within one scheme (MeSH, OpenAlex topics, SDGs), and a
-reference is one DOI. The highest-ranked source's values for the item stay,
-and each later source fills the fields it left empty. A repository copy that
-OpenAlex lists without a license gets the license from OpenAIRE, and the
-item's `sources` lists both. Locations upgrade: when a later source serves
-the full text on a URL another source named as a landing page, the location
-becomes a PDF. References have one exception: OpenAlex names cited works by
-their OpenAlex id alone, which can never be matched to the DOIs other
-sources give, so its `referenced_works` entries drop out when a
-DOI-bearing source lists references, and stay when none does.
+When several sources name the same union item, fusion collapses them into
+one entry: a location is keyed by URL, a topic by name and scheme (MeSH,
+OpenAlex topics, SDGs), and a reference by DOI. The highest-ranked source's
+values for the item stay, and each later source fills the fields that the
+earlier source left empty. A repository copy that OpenAlex lists without a
+license gets the license from OpenAIRE, and the item's `sources` lists both.
+Locations can also upgrade. When a later source serves the full text on a
+URL that another source listed as a landing page, the location becomes a PDF.
+References have one exception. OpenAlex names cited works by their OpenAlex
+id alone, which cannot match the DOIs that other sources give, so its
+`referenced_works` entries drop out when a DOI-bearing source lists
+references and stay when none does.
 
 The default authority order for bibliographic fields is Crossref, DataCite,
 OpenAlex, OpenAIRE, then OpenCitations Meta. A DOI is registered with exactly
@@ -195,7 +197,7 @@ one agency, so for each work only one of Crossref and DataCite answers and
 the registration agency wins without a special case.
 
 OpenCitations Meta ranks last because the trial measured wrong values in it.
-Four of 33 venue comparisons disagreed on every ISSN: OpenCitations Meta
+Four of 33 venue comparisons disagreed on every ISSN. OpenCitations Meta
 gives the venue of an *Advanced Materials* article as *Movement Disorders*,
 of a *Nature Energy* article as *Dietetics*, and of a *Nature Communications*
 article as *Sociology of Islam*. For one thesis it gives only the subtitle as
@@ -206,22 +208,23 @@ the title.
 Citation counts differ by design. OpenAlex counted 1.0 to 1.6 times the
 Crossref count for every sampled article that has both (for example 362
 against 229 for `10.1002/adma.201806590`). Open-access status disagrees as
-often: OpenAlex and OpenAIRE use different definitions, and 8 works that
+often. OpenAlex and OpenAIRE use different definitions, and 8 works that
 OpenAlex calls `green` are `hybrid` in OpenAIRE. Counts therefore stay
 `per_source`, and so does each source's own open-access label in
 `metrics`. ut-publication-dashboard and journal-browser reached the same rule
 after merged counts produced wrong totals. The fused `oa_status` takes
 OpenAlex's value first, because OpenAlex derives it from Unpaywall, which
 checks every location; a source that disagrees shows up as a conflict on the
-field. One promotion overrides the chosen value: a work whose sources say
-`closed` while a repository serves a free copy is `green`, because the
+field. One promotion overrides the chosen value. A work whose sources say
+`closed` while a repository serves a free copy becomes `green`, because the
 status describes where the work is readable.
 
 ### Dates are several fields
 
-OpenAlex `publication_date` is the earliest date it knows, usually the online
-date. Crossref `issued` can be the print date. The trial's two year conflicts
-(`10.1016/j.memsci.2019.117761`: 2019-12-23 online, 2020-03 print) are both
+OpenAlex `publication_date` is the earliest date that OpenAlex holds,
+usually the online date. Crossref `issued` can be the print date. The
+trial's two year conflicts (`10.1016/j.memsci.2019.117761`: 2019-12-23
+online, 2020-03 print) are both
 this case. `Work` therefore has `published_online`, `published_print`, and
 `issued` as separate fields, and `year` follows `issued`. A year difference
 of one between sources is recorded as a minor conflict; a larger one is a
@@ -238,19 +241,22 @@ markup and treats a title that is a prefix of the other as agreement.
 ### Authors
 
 `authors` comes from the highest-ranked source, and every other source adds
-what it knows about the same person. Each author of another source is matched
-by family name; position alone is never enough, a lesson from metamerger and
+the details that it holds for the same person. Each author of another source
+is matched by family name; position alone is never enough, a lesson from
+metamerger and
 ut-metadata, where position-based pairing produced false matches. The match
 handles "Family, Given" (OpenAIRE, DataCite) and "Given Family" (OpenAlex,
 Crossref).
 
-ORCIDs are a union: the trial found 816 distinct ORCIDs over all sources,
-577 in OpenAlex, 475 in OpenAIRE, 325 in OpenCitations Meta, and 82 in
-Crossref. OpenAlex alone would miss 239 of them. OpenAIRE marks 157 of its
-ORCIDs `orcid_pending`, meaning the ORCID holder has not confirmed the claim.
+ORCID iDs are merged as a union. The trial found 816 distinct ORCID iDs over
+all sources: 577 in OpenAlex, 475 in OpenAIRE, 325 in OpenCitations Meta,
+and 82 in Crossref. OpenAlex alone would miss 239 of them. OpenAIRE marks
+157 of its ORCID iDs `orcid_pending`, meaning the ORCID holder has not
+confirmed the claim.
 
-When sources give one author different ORCIDs, the provenance records a
-conflict and the `work.author_orcid` source order picks the winner. That order differs
+When sources give one author different ORCID iDs, the provenance records a
+conflict and the `work.author_orcid` source order picks the winner. That
+order differs
 from the bibliographic one. The trial looked up the ORCID record of both
 candidates in 7 such disagreements between OpenAlex and OpenAIRE. The work
 was listed in the OpenAIRE candidate's record 4 times and in the OpenAlex
@@ -258,7 +264,7 @@ candidate's record never. In one case the OpenAIRE candidate was a different
 person with the same family name, and that claim was pending. The default
 order is therefore Crossref, DataCite, OpenAIRE, Europe PMC, OpenAlex, then
 OpenCitations Meta, and a pending claim loses to every confirmed one. With
-that rule, the 4 verified cases resolve to the ORCID that lists the work.
+that rule, the 4 verified cases resolve to the ORCID iD that lists the work.
 
 ### Funding
 
@@ -269,9 +275,9 @@ many-to-one (ROR lists 5 FundRef ids for the ERC and dozens for the NSFC), so
 bibliocanon keeps the source identifier and adds the ROR one beside it rather
 than replacing it.
 
-Award codes are dirty: `CRG /2022/006973` and `CRG/2022/006973` are the same
-award, and values such as `HORIZON2020` and OpenAIRE's `unidentified` are not
-awards. The award key strips spaces and case, and a short list of known
+Award codes are dirty. `CRG /2022/006973` and `CRG/2022/006973` are the same
+award, and values such as `HORIZON2020` and OpenAIRE's `unidentified` are
+not awards. The award key strips spaces and case, and a short list of known
 non-award values is dropped. OpenAlex also attaches one award to every funder
 of a work (`15204` appears under both KWF and STW), so funding is matched on
 the award code first and the funder second.
@@ -285,8 +291,8 @@ Publisher text-and-data-mining licenses have no SPDX id and stay raw.
 
 ### Types
 
-Each source has its own type vocabulary, and the mapping is a table, not
-code: Crossref `posted-content` and DataCite `Preprint` are preprints;
+Each source has its own type vocabulary, and the mapping is a table rather
+than code. Crossref `posted-content` and DataCite `Preprint` are preprints;
 OpenAIRE `Part of book or chapter of book` is a chapter. Crossref calls
 reviews `journal-article`, and OpenAIRE leaves the instance type empty for
 11 of 26 sampled articles, so the source type is kept next to the canonical
@@ -318,8 +324,8 @@ eBooks" or "Wiley eBooks" where Crossref gives the book title, OpenAlex says
 
 Published studies of source coverage agree with this shape. Aggregators
 (OpenAlex, OpenAIRE) find the most entities, and registries hold the most
-reliable values for the entities they register, so the aggregators decide
-coverage and the registries decide values.
+reliable values for the entities that they register, so the aggregators
+supply coverage and the registries supply values.
 
 A `FusionPolicy` can restrict who donates canonical values. Sources named
 in `comparison_only` are compared and shown in provenance and discrepancy
@@ -327,11 +333,11 @@ reports, but never chosen for canonical values. With `allowed_licenses`
 set, only sources whose documented data license (`SOURCE_LICENSES`) is in
 the set donate values; a source without a documented license is barred,
 and barred sources still appear in the provenance. Both settings leave
-comparisons intact: they change who can win, not what is shown.
+comparisons intact. They change who can win, not what is shown.
 
 One source sometimes returns several records for one entity (OpenAlex
-splits one author into several profiles under one ORCID). Two or three
-records merge: their values and metrics combine per source. More than
+splits one author into several profiles under one ORCID iD). Two or three
+records merge so that their values and metrics combine per source. More than
 three do not merge, because a split that large usually means the source
 lists several entities under one identifier; only the first record
 donates values, and every record id is listed on a `CardinalityWarning`
@@ -339,19 +345,19 @@ donates values, and every record id is listed on a `CardinalityWarning`
 
 ## Persons
 
-A person's key is the ORCID iD, and every source can be reached from any
-identifier a person carries: ORCID and OpenAIRE search by ORCID, OpenAlex
-answers by ORCID or by its own A-id, and Wikidata answers by Q-item,
-ORCID (P496), or Semantic Scholar id (P4012). P4012 is Semantic Scholar,
-not Scopus, so it maps to the `s2` scheme. The OpenAlex ORCID search
-pages through its cursor, so a person with many profiles is not cut off
-at the first page.
+A person's key is the ORCID iD, and every source is reachable from any
+identifier that a person carries. ORCID and OpenAIRE search by ORCID iD,
+OpenAlex answers by ORCID iD or by its own A-id, and Wikidata answers by
+Q-item, ORCID iD (P496), or Semantic Scholar id (P4012). P4012 is Semantic
+Scholar, not Scopus, so it maps to the `s2` scheme. The OpenAlex ORCID
+search pages through its cursor so that a person with many profiles is not
+cut off at the first page.
 
 Every person source in the trial answered
 for all 30 iDs except Wikidata, which holds only 15 of them, but the depth
 of the answers differs. ORCID holds employments and educations with ROR
 ids. OpenAlex holds a last-known institution and counts. OpenAIRE holds a
-name and a bag of other identifiers (Scopus author ids on 16 of 30). Wikidata
+name and additional identifiers (Scopus author ids on 16 of 30). Wikidata
 holds the library crosswalk: ISNI, VIAF, and GND.
 
 - **Names.** ORCID and OpenAlex agree exactly on 25 of 30 names. The other
@@ -363,11 +369,11 @@ holds the library crosswalk: ISNI, VIAF, and GND.
   a ROR id. The other four are different views of now, such as an employer
   and its merged predecessor. Affiliations are a union with the source and
   dates on each entry, never one chosen value. One entry covers one
-  organization and one relation: two sources that both place the person at
-  an organization in the same role share an entry, and the later source
-  fills the role or dates the first left out, and a name-only organization
-  joins the same organization that another source carries with a ROR id.
-  OpenAlex's generic `affiliation` relation joins the same organization's
+  organization and one relation. When two sources place the person at an
+  organization in the same role, they share an entry, and the later source
+  fills the role or dates that the first left out. A name-only organization
+  also joins the same organization when another source carries it with a ROR
+  id. OpenAlex's generic `affiliation` relation joins the same organization's
   employment entry, while the entry keeps the more specific relation.
   Distinct ORCID tenures at one organization (different roles or dates)
   stay separate entries. An
@@ -379,7 +385,7 @@ holds the library crosswalk: ISNI, VIAF, and GND.
   `keywords` field. The `urls` field carries the ORCID researcher URLs and
   Wikidata's homepage (P856), and the Wikidata QID stays an identifier.
 - **Works.** The `works` field lists `WorkRef` entries built from the ORCID
-  works summary the record already carries: DOI, other work identifiers
+  works summary that the record already carries: DOI, other work identifiers
   (PMID, PMCID, arXiv), title, year, and venue. No person source ships a
   works list beyond ORCID, so no new fetch happens for it.
 - **Counts.** ORCID lists more works than OpenAlex for 10 of 29 persons and
@@ -393,18 +399,18 @@ An organization's key is the ROR id, and funders are organizations with
 OpenAlex agreed with ROR on all 40 countries.
 
 The name of a funder needs another authority. ROR's display name is often
-not the funder's official name: ROR gives `Commission européenne` and
+not the funder's official name. ROR gives `Commission européenne` and
 Crossref `European Commission`, ROR `WT` and Crossref `Wellcome`, and ROR's
 name for KWF is `DCS`. So `organization.name` takes Crossref's Funder
 Registry first, and ROR's names go into `other_names`.
 
 A Funder Registry DOI maps to one ROR id at most; the trial checked 120 of
-them and none mapped to two. The other direction is ambiguous: ROR lists 62
+them and none mapped to two. The other direction is ambiguous. ROR lists 62
 Funder Registry DOIs for the European Commission and 58 for the NSFC,
-because the registry has a DOI per programme. Clustering therefore joins a
+because the registry has a DOI per program. Clustering therefore joins a
 Crossref funder to an organization through the ROR record's Funder Registry
-ids, and OpenAlex funder records, which are also per programme, join the
-same way. Funders are never resolved by a name search in ROR: the query
+ids, and OpenAlex funder records, which are also per program, join the same
+way. Funders are never resolved by a name search in ROR. The query
 `European Commission` returns 1,349 ROR organizations.
 
 Inactive ROR records keep their relationships, and a ROR record's
@@ -415,7 +421,7 @@ ROR and of OpenAlex's associated institutions live in `links` as typed
 of each source.
 
 Short names become acronyms only when they do not repeat a name (compared
-casefolded) and read like acronyms: no whitespace, or short. OpenAIRE's
+casefolded) and read like acronyms (no whitespace, or short). OpenAIRE's
 `legalShortName` often spells the full legal name out, and Wikidata's P1813
 sometimes does the same; such values land in `other_names`. The `urls`
 field gathers every web address the sources carry: the ROR website and
@@ -433,9 +439,10 @@ on all 40.
   Business Media LLC`), DOAJ the brand (`Springer Nature`), and OpenAlex a
   host organization with a ROR id. A different publisher name is a minor
   conflict, because the names label one organization.
-- **Type.** One ISSN can name a journal and a repository: OpenAlex types
-  arXiv as a repository with ISSN `2331-8422`. A venue therefore carries a
-  type (journal, repository, book series, conference, ebook platform), and
+- **Type.** One ISSN can name both a journal and a repository. OpenAlex
+  types arXiv as a repository with ISSN `2331-8422`. A venue therefore
+  carries a type (journal, repository, book series, conference, ebook
+  platform), and
   a type disagreement is reported.
 - **Open access.** DOAJ membership matched OpenAlex `is_in_doaj` on all 40.
   APC amounts come in three vocabularies (DOAJ, OpenAlex `apc_usd`, JUFO),
@@ -444,31 +451,32 @@ on all 40.
   one (`None` when no source states it, which only DOAJ does). A computed
   `oa_model` names a journal `diamond` (open, with `has_apc` false or a
   zero APC), `gold` (open, with charges), or `open` (a source says open
-  access but no source states charges). DOAJ's `oa_start` year (every new
-  content open) has its own `oa_start` field, next to `start_year` and
-  `end_year` for the venue's own lifetime. Keywords, typed subjects, the
-  preservation services, and the review process of DOAJ fill the
+  access but no source states charges). DOAJ's `oa_start` year (the year
+  from which all new content is open) has its own `oa_start` field, next to
+  `start_year` and `end_year` for the venue's own lifetime. Keywords, typed
+  subjects, preservation services, and review processes from DOAJ fill the
   `keywords`, `topics`, `preservation`, and `review_process` fields, and
   OpenAlex adds its topic list and `summary_stats` h and i10 indexes.
-  DOAJ's license entries keep the version: the versioned license URL maps
-  to the SPDX id (`CC-BY-4.0`) even when the label omits the version.
+  DOAJ's license entries keep the version. The versioned license URL maps to
+  the SPDX id (`CC-BY-4.0`) even when the label omits the version.
 
 ## Projects
 
 A project's key is the funder and the award code. Codes are normalized
-before lookup: spaces and case are stripped, and NIH codes drop the
+before lookup. Spaces and case are stripped, and NIH codes drop the
 application type and support year, so `5R01CA258298-05` is
 `NIH/R01CA258298`. A spaced code (`KICH1. LWV02.20.004`) misses in both
 OpenAlex and OpenAIRE until it is normalized.
 
 OpenAlex awards matched 28 of 30 codes and OpenAIRE projects 24. The
-funder databases answer only for their own grants but hold what no
-aggregator has: NIH RePORTER holds full project dates, the PI, and the total
+funder databases answer only for their own grants but hold fields that no
+aggregator has. NIH RePORTER holds full project dates, the PI, and the total
 cost, including training and center grants that OpenAlex misses.
 
-- **Amounts** are near but never equal. EC grant `101057699` is 5,838,580
-  EUR in OpenAIRE and 5,838,576 in OpenAlex, and NSF `2138008` is 255,427
-  USD funded so far in OpenAIRE against a 375,000 USD total in OpenAlex.
+- **Amounts.** Amounts are near but never equal. EC grant `101057699` is
+  5,838,580 EUR in OpenAIRE and 5,838,576 in OpenAlex, and NSF `2138008` is
+  255,427 USD funded so far in OpenAIRE against a 375,000 USD total in
+  OpenAlex.
   Amounts keep their currency and are compared, never added; OpenAlex's
   dollar conversion lands in `amount_usd`. Two sums in one currency within
   1% of each other are a minor conflict, because the gap is rounding; a
@@ -481,8 +489,8 @@ cost, including training and center grants that OpenAlex misses.
   adapter turns such a DOI into the `award` pid `EC/<code>` (the deposited
   record carries no funder), and OpenAIRE, which cannot look projects up by
   DOI, is asked for that award.
-- **Outputs** never agree in count (91 against 170 works for one EC grant).
-  Works join a project through the funding entries of the works, not
+- **Outputs.** Outputs never agree in count (91 against 170 works for one EC
+  grant). Works join a project through the funding entries of the works, not
   through the project's count.
 - **Participants and topics.** OpenAIRE's `hasParticipant` links name the
   participant organizations with their countries and ROR ids. Typed
@@ -507,30 +515,33 @@ every `dc:identifier` and `dc:relation` by scheme before any value becomes a
 link. A bare DOI or a `doi.org` URL becomes a `same` link; a `DOI:` value in
 `dc:relation` is a related work; URLs become locations. An arXiv record gets
 its DataCite DOI `10.48550/arxiv.<id>`. The repository's own name labels the
-locations' host, never the venue: a repository is where a copy sits, not
+locations' host, never the venue. A repository is where a copy sits, not
 where the work was published, and the same rule keeps OpenAlex repository
 sources (`source.type == "repository"`) from naming `Work.venue` while their
-ISSNs still reach it. `Canon.harvest` reads a page range
-of records and asks the other sources about their DOIs, so a repository
-record joins its work when the work has a DOI and stays a separate work with
-duplicate candidates when it has none.
+ISSNs still reach it. `Canon.harvest` reads a page range of records and asks
+the other sources about their DOIs. A repository record joins its work when
+the work has a DOI and stays a separate work with duplicate candidates when
+it has none.
 
-The University of Twente repository answered 404 or 403 on every OAI-PMH
-path tried, so UT records arrive only through OpenAIRE.
+During the initial `oai_dc` trial, the University of Twente repository
+answered 404 or 403 on every OAI-PMH path tried. Version 0.2.0 later added
+the `oai_cerif_openaire` metadata prefix so that bibliocanon can harvest
+Pure and other Dutch CRIS repositories, such as `ris.utwente.nl/ws/oai`,
+directly.
 
 ## Provenance and discrepancies
 
 Every fused field has a `FieldProvenance` entry: the chosen source and
 record, the other sources and their values, and a conflict level (`none`,
 `minor`, `conflict`). Nothing is overwritten silently, and nothing is
-discarded: the losing values stay in the provenance.
+discarded. The losing values stay in the provenance.
 
 `discrepancies(entities)` flattens the provenance of many entities into one
 list of `Discrepancy` rows: kind, canonical id, field, level, the chosen
 sources, each source's value, and the sources that disagree. Identity
 conflicts and duplicate candidates appear in the same list, under
-`identity.<scheme>` and `possible_duplicate` (with the canonical id the
-side could take), so one report covers values and identity.
+`identity.<scheme>` and `possible_duplicate` (with the canonical id that the
+other cluster could take), so one report covers values and identity.
 `to_markdown` and `to_csv` write the list for review. Source names in
 every explanation sentence come from `SOURCE_NAMES` in `rules.py`, so the
 reports say `OpenAlex` rather than the internal code `openalex`.
@@ -546,7 +557,7 @@ rate on one field points at a mapping difference or a curation problem in
 one source. Truth-discovery methods learn per-source trust from the same
 counts; bibliocanon reports them and leaves the order to the policy, because
 the trial shows source quality differs per field (OpenCitations Meta is
-reliable for ORCIDs and wrong on venues).
+reliable for ORCID iDs and wrong on venues).
 
 ## Raw payloads
 
@@ -589,9 +600,9 @@ steps:
 
 1. Read each identifier with `pid_for`, which normalizes it per scheme.
 2. For works, ask the DOI registration agency of each DOI with one batched
-   `doi.org/ra` call, so Crossref is asked only for Crossref DOIs and
+   `doi.org/ra` call so that Crossref is asked only for Crossref DOIs and
    DataCite only for DataCite DOIs.
-3. Ask every source of the kind for the identifiers it can look up,
+3. Ask every source of the kind for the identifiers that it can look up,
    concurrently, with batch calls where the client has them. Each
    `SourceSpec` names the schemes its source accepts. Each source runs
    inside its own timeout and error boundary.
@@ -604,24 +615,25 @@ steps:
 A `Resolution` holds the entity, the sources that answered, and a
 `SourceFailure` for each source that failed, with the error type and whether
 a retry may help. A failing source degrades the result; it does not fail the
-call. The works trial showed why: Europe PMC answered 53 of 74 requests with
+call. The works trial showed why. Europe PMC answered 53 of 74 requests with
 503, and the Semantic Scholar key in use was rejected with 403 on every
 request.
 
 ## Exports
 
 `to_csl_json(work)` and `to_bibtex(work)` write the two citation formats from
-a fused `Work`. Both are lossy by design: they drop provenance, funding, and
+a fused `Work`. Both are lossy by design and drop provenance, funding, and
 conflicts. The `_many` variants cover a list of works. `to_skg_if(entities)`
-writes any mix of entity kinds as one RDA SKG-IF JSON-LD document: works
-become research products, persons and organisations agents, venues venues,
-and projects grants, with the field names the SKG-IF interoperability
-framework defines and only the fields bibliocanon has. Each object's
-`local_identifier` is its canonical id, and cross-references (authors,
-affiliations, funders) use `urn:biblio:...` strings built from the same ids,
-so an object references the exported object of its kind when the graph
-carries it. A referenced person without an ORCID gets a name-derived
-identifier, which is stable across exports but not guaranteed unique.
+writes any mix of entity kinds as one RDA SKG-IF JSON-LD document. Works
+become research products, persons and organizations become agents, venues
+stay venues, and projects become grants. The output uses the field names
+that the SKG-IF interoperability framework defines and includes only the
+fields that bibliocanon holds. Each object's `local_identifier` is its
+canonical id, and cross-references (authors, affiliations, funders) use
+`urn:biblio:...` strings built from the same ids so that an object
+references the exported object of its kind when the graph carries it. A
+referenced person without an ORCID iD gets a name-derived identifier, which
+is stable across exports but not guaranteed unique.
 
 ## Curation
 
@@ -629,13 +641,13 @@ Disagreement triage and per-field fixes live in the store, not in the fused
 data, so re-fusion under any policy keeps them. A dismissal states a class
 (kind, field, source pair, level), and `dismissed_by` matches a discrepancy
 when the field is the same, the sources are exactly the pair that disagree,
-and the level is covered: a conflict dismissal covers minor items too,
+and the level is covered. A conflict dismissal covers minor items too,
 because a curator who accepts a known difference does not want it reported
 at either strength. Pins are applied after fusion, at read time, for two
 reasons: the stored run results stay untouched evidence, and a policy change
 re-fuses from records, which would otherwise drop the fix. A pin's
-provenance keeps the other sources' values, so the comparison a curator
-based the decision on is still visible. `what_if` compares two curated
+provenance keeps the other sources' values so that the comparison that a
+curator used for the decision stays visible. `what_if` compares two curated
 fusions rather than raw ones, so its changes are what the policy alone would
 alter.
 
@@ -651,18 +663,19 @@ wrong or different value in one source:
 
 |Field|Works|Cause|
 |---|---|---|
-|authors|6|OpenAlex and OpenAIRE give one author different ORCIDs (see Authors)|
+|authors|6|OpenAlex and OpenAIRE give one author different ORCID iDs (see Authors)|
 |venue|4|OpenCitations Meta names an unrelated journal|
 |type|4|OpenAIRE types University of Twente dissertations as articles|
 |title|2|OpenCitations Meta drops spaces or keeps only the subtitle|
 |issued|1|OpenAIRE gives 2020 for a 2024 article; it holds the arXiv preprint of the article in the same product|
 |pages|1|OpenCitations Meta gives `1-21` for pages 415 to 435|
 
-The fused works hold 1,201 authors, 797 of them with an ORCID. 234 of those
-ORCIDs come from OpenAlex alone, 97 from OpenCitations Meta alone, and 66
-from OpenAIRE alone, so every source in the default set adds ORCIDs that the
-others lack. 30 of the 151 funding entries merge claims from more than one
-source. 35 of the 115 licenses map to SPDX ids and 15 more to a Creative
+The fused works hold 1,201 authors, 797 of them with an ORCID iD. 234 of
+those ORCID iDs come from OpenAlex alone, 97 from OpenCitations Meta alone,
+and 66 from OpenAIRE alone, so every source in the default set adds ORCID
+iDs that the others lack. 30 of the 151 funding entries merge claims from
+more than one source. 35 of the 115 licenses map to SPDX ids and 15 more to
+a Creative
 Commons family without a version; the other 65 are publisher
 text-and-data-mining licenses or unmapped URLs, kept raw.
 
@@ -671,12 +684,12 @@ are the online and print dates, the review and article types, and the label
 differences described above. Counted as conflicts, they would flag about two
 thirds of the works, which is why the minor level exists.
 
-## What version 0.1 leaves out
+## What bibliocanon leaves out
 
 - **Merges from title similarity.** Title, first author, and year produce
   duplicate candidates for review, never automatic merges, because that rule
   joined correctly only 77% of the time in OpenAlex's measurement, and
-  ut-metadata had to retract the merges it made.
+  ut-metadata had to retract the merges that it made.
 - **Person and organization matching without an identifier.** An author
   string without an ORCID iD, or an affiliation string without a ROR id,
   stays a label on the work. On 20 Crossref affiliation strings, ROR's

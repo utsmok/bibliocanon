@@ -4,11 +4,11 @@ title: "Deferred work"
 
 # Deferred work
 
-This page lists the findings of the December 2026 code review that are still
-open, grouped by package. Each entry names the file that carries the gap and
-what remains. An entry leaves this page only when it is done.
+The December 2026 code review found the gaps listed below, grouped by
+package. Each entry names the file that carries the gap and what remains. An
+entry leaves this page only when it is done.
 
-## Bibliocanon (`packages/bibliocanon`)
+## bibliocanon (`packages/bibliocanon`)
 
 | Item | Gap |
 |---|---|
@@ -20,7 +20,7 @@ what remains. An entry leaves this page only when it is done.
 | Project funder fetch | `sources/project.py:108-132`: the OpenAlex fetch returns nothing for an award pid whose funder is outside `FUNDERS`, even when the pid carries `fundref:`, and the OpenAIRE fetch stops at the first non-empty page before the funder filter runs. |
 | Investigator dedup | `project.py:394-395`: `investigators` and `participants` union on `person_key` and `org_key`, so an entry with an ORCID or ROR and a name-only entry for the same person or organization both survive. |
 | Location URL key | `rules.py:243-247`: `url_key` treats `dx.doi.org/...` and `doi.org/...` as different keys, so the same link survives fusion twice. |
-| Funding award codes | `work.py` (`fuse_funding`): NIH award strings keep their programme suffixes because `fuse_funding` keys on the raw award value instead of the `award_code` normalization that `project.py` uses. |
+| Funding award codes | `work.py` (`fuse_funding`): NIH award strings keep their program suffixes because `fuse_funding` keys on the raw award value instead of the `award_code` normalization that `project.py` uses. |
 | Language mapping | `vocab.py:116-125`: `language_of` drops BCP-47 subtags (`en-US` maps to nothing) and covers only about 14 ISO 639-2 codes. |
 | License family pick | `vocab.py:246-259`: `location_license` returns the first license of a family instead of preferring one that carries an SPDX id. |
 | Empty venue refs | `adapters/work/datacite.py` and `adapters/work/openaire.py`: a container with only volume, issue, or pages still yields `VenueRef(name=None, issns=[])`, which can override a real venue during fusion. |
@@ -64,4 +64,9 @@ what remains. An entry leaves this page only when it is done.
 | Overflow leftovers | `src/components/UnionMatrix.tsx:31` renders full source titles inside `w-14` column headers instead of the two-letter codes, and `src/components/InspectorPanel.tsx:22-33` calls `show()` or `showModal()` without a `dialog.open` guard and never re-checks the desktop breakpoint while open. |
 | TopBar reflow | `src/components/TopBar.tsx:29`: the single-row `h-12` header has no reflow below desktop widths; only the search field shrinks. |
 | Font payload | `src/main.tsx:5-6`: the Montserrat 600 and 700 imports still ship 20 subset font files in `static/assets/`. |
-| Small logic bugs | `src/components/DataTable.tsx:96` discards a caller's `className` on clickable rows, `src/lib/params.ts:102-108` rejects a whitespace-only optional list as required, `src/components/CopyButton.tsx` never clears its timer and reads a ref during render, `src/components/RelativeTime.tsx:15` starts a 30-second interval per instance, `src/components/Tabs.tsx:82` builds global `tab-<id>` DOM ids that collide when two tab sets mount, and `src/pages/canon/CanonEntity.tsx:219` and `src/pages/canon/components/SourcesTab.tsx:49` open only the first record of a multi-record source. |
+| Clickable row class | `src/components/DataTable.tsx:96` discards a caller's `className` on clickable rows. |
+| Optional list params | `src/lib/params.ts:102-108` rejects a whitespace-only optional list as required. |
+| CopyButton timer | `src/components/CopyButton.tsx` never clears its timer and reads a ref during render. |
+| RelativeTime interval | `src/components/RelativeTime.tsx:15` starts a 30-second interval per instance. |
+| Tab DOM ids | `src/components/Tabs.tsx:82` builds global `tab-<id>` DOM ids that collide when two tab sets mount. |
+| Multi-record sources | `src/pages/canon/CanonEntity.tsx:219` and `src/pages/canon/components/SourcesTab.tsx:49` open only the first record of a multi-record source. |

@@ -16,7 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Pure) map to works with structured authors, ORCID iDs, affiliations,
   venue with ISSNs, volume, issue, pages, publisher, funding, COAR types
   and access rights, and DOI/handle/PMCID identifiers. Person and
-  organisation-unit records map to person and organization records;
+  organization-unit records map to person and organization records;
   project records are skipped with a log line. `oai_dc` stays the default.
 
 ### Changed
@@ -35,7 +35,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   ROR id, Funder Registry DOI, ISSN, ISSN-L, and `award:<FUNDER>/<CODE>`.
 - `Canon.discrepancies` lists every disagreement between sources with the
   place to report a correction upstream.
-- `Store` keeps raw response bodies in SQLite, so you can fuse again offline.
+- `Store` keeps raw response bodies in SQLite, so that you can fuse again
+  offline.
 - Curation: dismissals, pinned values, comparison-only sources,
   `allowed_licenses`, and policy previews (`Store.fuse(policy=...)`).
 - `Canon.harvest` maps a bounded OAI-PMH harvest (`oai_dc`) to works.

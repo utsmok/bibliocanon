@@ -1,13 +1,27 @@
 site_name: bibliocanon
+site_url: https://utsmok.github.io/bibliocanon/
 repo_url: https://github.com/utsmok/bibliocanon/
 repo_name: utsmok/bibliocanon
 site_author: S. Mok
+site_description: "Fuse records from bibliofabric clients into typed canonical scholarly entities with per-field provenance."
 
 theme:
   name: material
   features:
+    - navigation.indexes
     - navigation.sections
+    - navigation.top
+    - navigation.footer
     - content.code.copy
+  palette:
+    - scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
 
 plugins:
   - search
@@ -25,16 +39,22 @@ plugins:
             show_bases: false
             show_signature_annotations: true
 
+watch:
+  - packages/bibliocanon/src/bibliocanon
+
 markdown_extensions:
   - toc
   - tables
   - fenced_code
+  - pymdownx.snippets:
+      base_path: .
 
 nav:
-  - Overview: bibliocanon/index.md
-  - Design: bibliocanon/design.md
-  - API reference: bibliocanon/reference.md
+  - Overview: index.md
+  - Design: design.md
+  - API reference: reference.md
   - Roadmap:
       - Canonical entity fusion architecture: roadmap/canonical-fusion.md
       - Deferred work: roadmap/deferred.md
       - Venue model trial against journal-browser data: roadmap/venue-eval-journal-browser.md
+  - Changelog: changelog.md

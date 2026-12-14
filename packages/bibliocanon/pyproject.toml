@@ -26,7 +26,10 @@ dependencies = [
 ]
 
 [project.urls]
+Homepage = "https://github.com/utsmok/bibliocanon"
 Repository = "https://github.com/utsmok/bibliocanon"
+Documentation = "https://utsmok.github.io/bibliocanon/"
+Issues = "https://github.com/utsmok/bibliocanon/issues"
 Changelog = "https://github.com/utsmok/bibliocanon/blob/main/packages/bibliocanon/CHANGELOG.md"
 
 [tool.uv.sources]

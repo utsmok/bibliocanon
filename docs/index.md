@@ -11,15 +11,16 @@ projects. Each field of a canonical record names the source that supplied
 it, the values of the other sources, and whether they disagree. The package
 is published on PyPI (`uv add bibliocanon`) and depends on bibliofabric.
 
-This page shows how to use it. The [design page](design.md) explains the
-rules and the trial data behind them, and the [API reference](reference.md)
-lists every class.
+The examples below show how to use the package. The [design page](design.md)
+explains the rules and the trial data behind them, and the [API
+reference](reference.md) lists every class. The [changelog](changelog.md)
+lists the releases.
 
 ## Resolve one entity
 
 `Canon` has one method per kind. Each takes an identifier the way you would
 paste it, a resolver URL, a `scheme:value` string, or a bare value whose
-shape names its scheme:
+format identifies its scheme:
 
 ```python
 import asyncio
@@ -41,7 +42,7 @@ async def main() -> None:
 asyncio.run(main())
 ```
 
-Each method returns `None` when no source knows the identifier.
+Each method returns `None` when no source has a record for the identifier.
 
 | Kind | Method | Identifiers | Key of the canonical record |
 |---|---|---|---|
@@ -76,9 +77,9 @@ A source that fails does not fail the call. `Resolution.failures` lists one
 again later may help (rate limits, timeouts, server errors).
 
 After the first answers, the resolver asks the sources again for the
-identifiers that other sources added to the entity. A person found by ORCID
-in OpenAlex brings an OpenAlex id, and a Wikidata item brings an ISNI. Pass
-`rounds=1` to `Canon` to skip this second round.
+identifiers that other sources added to the entity. A person found by ORCID iD
+in OpenAlex also has an OpenAlex id, and a Wikidata item also has an ISNI.
+Pass `rounds=1` to `Canon` to skip the second round.
 
 ## Choose the sources
 
@@ -127,8 +128,8 @@ those, where to report a fix (`fix_at`). Three kinds of discrepancy appear:
 - `possible_duplicate`: two works with no shared identifier have the same
   title, first author, and year. Pass `include_minor=True` to list these.
 
-Pass `include_minor=True` also to see minor differences, such as an online
-date and a print date one year apart. Filter with `fields=["title"]` or
+Pass `include_minor=True` to see minor differences as well, such as an
+online date and a print date one year apart. Filter with `fields=["title"]` or
 with `sources=["openalex"]`, which keeps the discrepancies in which OpenAlex
 disagrees.
 
@@ -167,10 +168,10 @@ sources.
 ### CERIF repositories
 
 Dutch CRIS repositories such as Pure expose the OpenAIRE CERIF-XML profile
-under the `oai_cerif_openaire` metadata prefix. That format carries
-structured authors with ORCID iDs and affiliations, funding, DOIs, handles,
-and open-access statements that Dublin Core cannot. For those repositories,
-pass the prefix:
+under the `oai_cerif_openaire` metadata prefix. CERIF-XML carries structured
+authors with ORCID iDs and affiliations, funding, DOIs, handles, and
+open-access statements that Dublin Core cannot. For a CERIF repository, pass
+the prefix:
 
 ```python
 works = await canon.harvest(
@@ -183,12 +184,13 @@ works = await canon.harvest(
 
 `oai_dc` stays the default prefix for every repository. Under the CERIF
 prefix, publications become works, products (datasets and software) become
-works of that type, and person and organisation-unit records become person
+works of that type, and person and organization-unit records become person
 and organization records; a project record is logged and skipped, because
-projects come from the dedicated project sources. COAR resource type URIs
-map to the canonical work types, and COAR access right URIs set `is_oa`.
+projects come from the dedicated project sources. COAR URIs for resource
+types map to the canonical work types, and COAR URIs for access rights set
+`is_oa`.
 
-## Keep the raw data and re-fuse offline
+## Keep the raw data and fuse again offline
 
 With a store, `Canon` saves every HTTP response body and every source record
 in one SQLite file:
@@ -205,7 +207,7 @@ with Store("canon.sqlite") as store:
 ```
 
 `Store.fuse` rebuilds the entities from the stored records without network
-access, so you can try another `FusionPolicy` on the same data.
+access, so that you can try another `FusionPolicy` on the same data.
 `Store.response_body(record.response_id)` returns the bytes the source sent
 for a record. `Store.response_meta(id)` returns the method, URL, status,
 and fetch time of one stored response, and `Store.stats()` counts the rows
@@ -216,7 +218,7 @@ per table and per source.
 Every ask of a source is saved in the store with its outcome: which records
 it found, that the identifier was unknown, or that it failed. Pass
 `max_age` to `Canon` or `Resolver` to skip sources whose saved answer is
-still young enough:
+newer than `max_age`:
 
 ```python
 from datetime import timedelta
@@ -226,9 +228,9 @@ async with Canon(store="canon.sqlite", max_age=timedelta(days=7)) as canon:
 ```
 
 A source whose latest answer for an identifier is younger than `max_age`
-answers from the store, and its `Ask` carries `cached=True`. Failed asks
-are never reused: the source is asked again. Without `max_age`, every
-resolve fetches as before. `Store.forget()` deletes stored asks, records,
+answers from the store, and its `Ask` carries `cached=True`. Failed asks are
+never reused; the source is asked again. Without `max_age`, every resolve
+fetches as before. `Store.forget()` deletes stored asks, records,
 and the responses that nothing refers to anymore, filtered by `source`,
 `kind`, or `older_than`, and returns how many rows it removed.
 
@@ -236,7 +238,7 @@ and the responses that nothing refers to anymore, filtered by `source`,
 
 Each ask of one source in one round is an `Ask` with the identifiers it
 covered, what was found, what failed, how long it took, and the ids of the
-stored responses. Two ways to read them:
+stored responses. You can read them in two ways:
 
 ```python
 from bibliocanon import Canon
@@ -246,15 +248,16 @@ results = await canon.works(dois)
 results[0].asks  # the asks that involved this entity's identifiers
 ```
 
-`on_ask` runs as each ask completes, so a dashboard can stream them as they
-happen. `Resolution.asks` holds the asks that involved the identifiers of
-the resolved entity, or of the query when no entity was found.
+`on_ask` runs as each ask completes, so that a dashboard can stream the
+asks as they happen. `Resolution.asks` holds the asks that involved the
+identifiers of the resolved entity, or of the query when no entity was
+found.
 
 ## Explain the fusion rules
 
 `explain(kind, field)` returns a `RuleInfo` that says, in one sentence, how
-a field picks its value, with the source order, the comparison function,
-and its rule:
+the value of a field is chosen, with the source order, the comparison
+function, and its rule:
 
 ```python
 from bibliocanon import EntityKind, explain
@@ -293,10 +296,10 @@ canonical id as its `local_identifier`.
 
 ## Curate the fused data
 
-Fusion gets two things wrong that only a person can judge: it reports
-disagreements a person has already triaged, and it cannot know when one
-source's value is simply the right one. Curated state lives in the
-`Store`, so it survives re-fusion and runs:
+Fusion leaves two judgments to a person: it keeps reporting disagreements
+that a person has already triaged, and it cannot tell which source has the
+right value. Curated state lives in the `Store`, so it survives later
+fusion runs:
 
 ```python
 from bibliocanon import Dismissal, EntityKind, Pin, Store
@@ -323,11 +326,12 @@ with Store("canon.sqlite") as store:
 ```
 
 A dismissal names a field, the source pair it is between (empty for any
-pair), and a level: dismissing a conflict also covers minor disagreements of
-the same field. `discrepancies(entities, dismissals=...)` drops the matching
-items; `store.dismissals()` lists what is stored. A pin sets one field of one
-entity to one source's value, or to an explicit value. `store.fuse()` applies
-the stored pins after fusion; pass `curated=False` to see the raw fusion.
+pair), and a level. Dismissing a conflict also covers minor disagreements
+of the same field. `discrepancies(entities, dismissals=...)` drops the
+matching items; `store.dismissals()` lists what is stored. A pin sets one
+field of one entity to one source's value, or to an explicit value.
+`store.fuse()` applies the stored pins after fusion; pass `curated=False`
+to see the raw fusion.
 Every pinned field's provenance carries `pinned=True` and the chosen source
 (`["curator"]` for explicit values), so reports can show what a person set.
 

@@ -26,6 +26,11 @@ async def main() -> None:
 asyncio.run(main())
 ```
 
-The package is experimental: its models and policies can change between
-minor versions. The source, the usage guide, and the design notes live in
-the [bibliocanon repository](https://github.com/utsmok/bibliocanon).
+The package is experimental. Its models and policies can change between
+minor versions. The source lives in the
+[bibliocanon repository](https://github.com/utsmok/bibliocanon). The
+[usage guide](https://utsmok.github.io/bibliocanon/) has examples, the
+[design notes](https://utsmok.github.io/bibliocanon/design/) explain the
+fusion rules, and the
+[API reference](https://utsmok.github.io/bibliocanon/reference/) lists
+every class.

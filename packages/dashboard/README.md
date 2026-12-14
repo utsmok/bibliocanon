@@ -1,10 +1,10 @@
 # bibliofabric dashboard
 
-A local web tool for the bibliofabric clients: call any client method from a
-form, inspect the typed result next to the raw HTTP responses it came from,
-export results, and keep settings and a reuse cache in one folder. The canon
-section (bibliocanon) resolves identifiers into fused records and shows where
-the sources disagree.
+The dashboard is a local web tool for the bibliofabric clients. You call any
+client method from a form, inspect the typed result next to the raw HTTP
+responses it came from, export results, and keep settings and a reuse cache
+in one folder. The canon section (bibliocanon) resolves identifiers into
+fused records and shows where the sources disagree.
 
 ## Starting it
 
@@ -26,8 +26,9 @@ The server binds to 127.0.0.1:8765 and opens a browser window. Flags:
 On start the CLI builds the frontend when `frontend/` exists and the built
 `static/` folder is missing or older than `frontend/src` (it runs `npm ci`
 first when `node_modules` is missing). When npm is missing and `static/` is
-absent it says so clearly and serves only the API. The API also works on its
-own: every endpoint lives under `/api`, and `/docs` shows the OpenAPI UI.
+absent, the CLI prints a message and serves only the API. The API also works
+on its own. Every endpoint lives under `/api`, and `/docs` shows the OpenAPI
+UI.
 
 ## Remote access
 
@@ -50,9 +51,9 @@ Origin header that does not match the request's host and port gets a
 OAI-PMH endpoints must use http or https, must resolve, and must not
 point at link-local addresses, where cloud metadata services live
 (169.254.0.0/16 and fe80::/10, plus the well-known metadata addresses).
-Loopback and private LAN hosts stay allowed so a local CRIS instance
-works. The same validation applies when the OAI test follows a
-redirect: every redirect target is validated before it is fetched.
+Loopback and private LAN hosts stay allowed so that a local CRIS instance
+works. The same validation applies when the OAI test follows a redirect.
+Every redirect target is validated before it is fetched.
 
 `uv run bibliocanon openapi` prints the OpenAPI JSON of the API; the
 frontend generates its TypeScript types from it.
@@ -60,9 +61,9 @@ frontend generates its TypeScript types from it.
 ## Where data lives
 
 Everything the dashboard stores sits in one folder:
-
 `$BIBLIOFABRIC_DASHBOARD_DIR`, else `$XDG_DATA_HOME/bibliofabric`, else
-`~/.local/share/bibliofabric` (override per start with `--data-dir`).
+`~/.local/share/bibliofabric`. Override the folder per start with
+`--data-dir`.
 
 | File | Contents |
 |---|---|
@@ -71,9 +72,9 @@ Everything the dashboard stores sits in one folder:
 | `canon.sqlite` | the bibliocanon store |
 
 Saved client values are also written into the environment
-(`OPENALEX_API_KEY` and so on) so the bibliofabric clients and bibliocanon
-see them. A value that already existed in the environment before the
-dashboard started is shown as coming from the environment and is never
+(`OPENALEX_API_KEY` and so on) so that the bibliofabric clients and
+bibliocanon see them. A value that already existed in the environment before
+the dashboard started is shown as coming from the environment and is never
 written to `settings.json` unless you save it from the settings page.
 
 ## Developing the frontend

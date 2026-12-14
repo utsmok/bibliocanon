@@ -16,6 +16,10 @@ title: "bibliocanon API reference"
 
 ::: bibliocanon.discrepancies
 
+## Curation
+
+::: bibliocanon.curation
+
 ## Shared model
 
 ::: bibliocanon.model
