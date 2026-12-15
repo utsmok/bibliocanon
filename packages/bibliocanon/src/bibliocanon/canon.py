@@ -32,7 +32,7 @@ from .organization import Organization
 from .person import Person
 from .project import Project, award_pid
 from .record import KINDS, AnyEntity, SourceRecord
-from .resolver import Ask, Resolution, Resolver
+from .resolver import Ask, ClientLike, Resolution, Resolver
 from .rules import FusionPolicy
 from .store import Store
 from .venue import Venue
@@ -132,12 +132,17 @@ class Canon:
         policy: Source orders that decide which source a field comes from.
         sources: Source names to ask, per kind; a kind missing here asks
             its default sources (see :data:`bibliocanon.sources.SOURCES`).
-        timeout: Seconds one source may take for one batch.
+        timeout: Seconds one HTTP request may take; one slow request fails
+            its own identifiers, never a whole source.
         rounds: Expansion rounds: after the first answers, sources are asked
             again for identifiers that other sources added to the entity.
         on_ask: Called with each finished :class:`~bibliocanon.resolver.Ask`.
         max_age: With a store, reuse a source's stored answer for an
             identifier while it is younger than this; ``None`` always fetches.
+        clients: Source name to a ready client or a zero-arg client factory,
+            for a per-user API key, a response listener, or one shared paced
+            client. This object never closes an injected client; factories
+            and the default ``spec.client()`` are built and closed per ask.
     """
 
     def __init__(
@@ -150,6 +155,7 @@ class Canon:
         rounds: int = 2,
         on_ask: Callable[[Ask], None] | None = None,
         max_age: timedelta | None = None,
+        clients: Mapping[str, ClientLike] | None = None,
     ) -> None:
         self._owns_store = isinstance(store, str | Path)
         self.store = Store(store) if isinstance(store, str | Path) else store
@@ -159,6 +165,7 @@ class Canon:
         self._rounds = rounds
         self._on_ask = on_ask
         self._max_age = max_age
+        self._clients = clients
 
     async def __aenter__(self) -> Self:
         return self
@@ -187,6 +194,7 @@ class Canon:
             rounds=self._rounds,
             on_ask=self._on_ask,
             max_age=self._max_age,
+            clients=self._clients,
         )
 
     async def resolve(

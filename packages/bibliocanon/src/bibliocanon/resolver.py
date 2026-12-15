@@ -16,12 +16,19 @@ from __future__ import annotations
 import asyncio
 import builtins
 import logging
-from collections.abc import Callable, Iterable, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
+from contextlib import AsyncExitStack
 from datetime import UTC, datetime, timedelta
 from typing import Any, Literal
 
 import httpx
-from bibliofabric import APIError, BibliofabricError, NetworkError, RateLimitError
+from bibliofabric import (
+    APIError,
+    BaseApiClient,
+    BibliofabricError,
+    NetworkError,
+    RateLimitError,
+)
 from bibliofabric.doi import DoiClient
 from pydantic import BaseModel, Field
 
@@ -41,6 +48,11 @@ _AGENCY_ATTEMPTS = 3
 """Tries the doi.org agency lookup gets before every source is asked."""
 _AGENCY_BACKOFF = 0.1
 """Seconds between agency lookup retries; each retry waits twice as long."""
+
+
+type ClientLike = BaseApiClient | Callable[[], BaseApiClient]
+"""One source's client: a built instance the caller owns, or a zero-arg
+factory the resolver builds and closes after each ask, like its default."""
 
 
 class SourceFailure(BaseModel):
@@ -144,6 +156,12 @@ class Resolver:
     With a :class:`~bibliocanon.store.Store`, every HTTP body and every
     record is stored, and :meth:`Store.fuse` can rebuild the entities later
     without network access.
+
+    ``clients`` maps a source name to a ready client or a zero-arg factory,
+    so a caller can use a per-user API key, attach response listeners, or
+    share one paced client between runs. The resolver never closes an
+    injected client; factory-built and default clients are built per ask
+    and closed, as before.
     """
 
     def __init__(
@@ -158,6 +176,7 @@ class Resolver:
         route_by_agency: bool = True,
         on_ask: Callable[[Ask], None] | None = None,
         max_age: timedelta | None = None,
+        clients: Mapping[str, ClientLike] | None = None,
     ) -> None:
         self.kind = kind
         self._specs = specs_for(kind, sources)
@@ -168,6 +187,7 @@ class Resolver:
         self._route_by_agency = route_by_agency
         self._on_ask = on_ask
         self._max_age = max_age
+        self._clients = dict(clients) if clients else {}
         self._asks: list[Ask] = []
         self._routing: Literal["agency", "all-sources"] = "agency"
         self._routing_error: str | None = None
@@ -231,7 +251,14 @@ class Resolver:
         if not pids:
             return Fetched(), capture, started_at, 0
         try:
-            async with spec.client() as client:
+            async with AsyncExitStack() as stack:
+                entry = self._clients.get(spec.name)
+                if isinstance(entry, BaseApiClient):
+                    client = entry  # the caller owns it and closes it
+                else:
+                    client = await stack.enter_async_context(
+                        entry() if entry is not None else spec.client()
+                    )
                 client.add_response_listener(capture)
                 # The timeout limits each request inside the fetch, so one
                 # slow request fails its own ids, never the whole ask.
@@ -599,4 +626,4 @@ class Resolver:
             return SourceFailure.of(spec.name, error)
 
 
-__all__ = ["Ask", "Resolution", "Resolver", "SourceFailure"]
+__all__ = ["Ask", "ClientLike", "Resolution", "Resolver", "SourceFailure"]

@@ -76,7 +76,7 @@ from .organization import (
 from .person import Person, PersonFacts
 from .project import FUNDERS, Funder, Project, ProjectFacts, award_pid
 from .record import KINDS, AnyEntity, AnyFacts, SourceRecord
-from .resolver import Ask, Resolution, Resolver, SourceFailure
+from .resolver import Ask, ClientLike, Resolution, Resolver, SourceFailure
 from .rules import DEFAULT_FIELD_ORDER, DEFAULT_ORDER, FusionPolicy
 from .sources import SOURCES, SourceSpec
 from .store import ResponseMeta, Store
@@ -106,6 +106,7 @@ __all__ = [
     "AnyEntity",
     "AnyFacts",
     "Ask",
+    "ClientLike",
     "Canon",
     "Canonical",
     "CardinalityWarning",
