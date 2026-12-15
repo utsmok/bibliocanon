@@ -262,3 +262,26 @@ def test_exports_keep_identifiers_verbatim_and_authors_valid(make_record):
     assert "doi = {10.1000/a_b}" in entry
     assert "pages = {10--20}" in entry
     assert "title = {Ranges \\&https://example.org/x risks}" in entry
+
+
+def test_keys_linking_finds_records_by_a_linked_pid(make_record):
+    preprint = "arxiv:2001.00001"
+    published = make_record(
+        "crossref",
+        "10.1234/pub",
+        same=["doi:10.1234/pub"],
+        links=[(LinkKind.VERSION, preprint)],
+    )
+    other = make_record("openalex", "W1", same=[preprint])
+    with Store() as store:
+        store.add_records([published, other])
+        pid = Pid(scheme="arxiv", value="2001.00001")
+
+        assert store.keys_linking(pid, kind=LinkKind.VERSION) == [
+            ("crossref", EntityKind.WORK, "10.1234/pub")
+        ]
+        assert store.keys_linking(pid) == [
+            ("crossref", EntityKind.WORK, "10.1234/pub"),
+            ("openalex", EntityKind.WORK, "W1"),
+        ]
+        assert store.keys_linking(pid, entity=EntityKind.PERSON) == []

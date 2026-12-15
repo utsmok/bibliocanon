@@ -362,6 +362,36 @@ class Store:
                 )
         return out
 
+    def keys_linking(
+        self,
+        pid: Pid,
+        *,
+        kind: LinkKind | None = None,
+        entity: EntityKind | None = None,
+    ) -> list[tuple[str, EntityKind, str]]:
+        """Record keys ``(source, kind, record_id)`` whose links carry ``pid``.
+
+        The reverse of a record's links: which stored records point at this
+        identifier, optionally only through links of ``kind`` (for example
+        ``LinkKind.VERSION``) and only for records of ``entity``.
+        """
+        sql = (
+            "SELECT DISTINCT source, entity, record_id FROM links"
+            " WHERE scheme = ? AND value = ?"
+        )
+        params: list[str] = [pid.scheme, pid.value]
+        if kind is not None:
+            sql += " AND kind = ?"
+            params.append(str(kind))
+        if entity is not None:
+            sql += " AND entity = ?"
+            params.append(str(entity))
+        with self._lock:
+            rows = self._db.execute(
+                sql + " ORDER BY source, record_id", params
+            ).fetchall()
+        return [(source, EntityKind(ent), record_id) for source, ent, record_id in rows]
+
     def forget(
         self,
         source: str | None = None,
