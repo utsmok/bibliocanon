@@ -255,12 +255,15 @@ def payload_of(name: str) -> dict:
     """The captured payload of one fixture, for small offline variants.
 
     The newer fixtures are single-work responses, whose ``message`` is the
-    work itself instead of an ``items`` list.
+    work itself instead of an ``items`` list; only a work-list envelope
+    reads through ``results``.
     """
     body = json.loads((FIXTURES / f"{name}.json").read_text())
     unwrapper = CrossrefUnwrapper()
-    items = unwrapper.results(body)
-    return items[0] if items else unwrapper.item(body)
+    message = body.get("message")
+    if isinstance(message, dict) and "items" in message:
+        return unwrapper.results(body)[0]
+    return unwrapper.item(body)
 
 
 def record_payload(payload: dict) -> SourceRecord:

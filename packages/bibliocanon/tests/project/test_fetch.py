@@ -123,7 +123,8 @@ async def test_nsfawards_fetch_by_award_id(nsfawards_client) -> None:  # noqa: A
 async def test_nsfawards_empty_body_means_not_found(nsfawards_client) -> None:  # noqa: ANN001
     def handler(request: httpx.Request) -> httpx.Response:
         assert "/awards/2138008.json" in str(request.url)
-        return httpx.Response(200, json={})
+        # An unknown id answers HTTP 200 with an empty award list.
+        return httpx.Response(200, json={"response": {"award": []}})
 
     mount(nsfawards_client, handler)
 
