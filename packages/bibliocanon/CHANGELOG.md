@@ -7,6 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `Resolver` and `Canon` accept `clients`, a mapping from source name to a
+  bibliofabric client or a zero-arg client factory. Use it for a per-user
+  API key, a response listener, or one shared paced client between runs.
+  The resolver never closes an injected client; factory-built and default
+  clients are built and closed per ask, as before (#4).
+
+### Fixed
+
+- The Europe PMC work source fetches DOIs in OR-query chunks (15 per
+  request, 25 results per page) instead of one search per DOI, and matches
+  the answers back to the requested DOIs by their normalized value (#1).
+- The resolver's timeout now limits each HTTP request instead of a
+  source's whole batch, so one slow request fails only its own
+  identifiers (#1).
+- A failed doi.org agency lookup retries twice with a short backoff, and
+  `Resolution` reports the degraded routing as `routing="all-sources"`
+  with the error in `routing_error`, instead of failing silently (#2).
+- Round 2 of the resolver no longer re-asks a source for identifiers that
+  the source's own records already hold (#3).
+
 ## [0.2.0] - 2026-12-11
 
 ### Added

@@ -601,14 +601,19 @@ steps:
 1. Read each identifier with `pid_for`, which normalizes it per scheme.
 2. For works, ask the DOI registration agency of each DOI with one batched
    `doi.org/ra` call so that Crossref is asked only for Crossref DOIs and
-   DataCite only for DataCite DOIs.
+   DataCite only for DataCite DOIs. The call retries twice on failure; if
+   it still fails, every source is asked and the `Resolution` carries
+   `routing="all-sources"` with the error, so the degraded run stays
+   visible.
 3. Ask every source of the kind for the identifiers that it can look up,
    concurrently, with batch calls where the client has them. Each
-   `SourceSpec` names the schemes its source accepts. Each source runs
-   inside its own timeout and error boundary.
+   `SourceSpec` names the schemes its source accepts. The timeout limits
+   each HTTP request, so one slow request fails its own identifiers
+   without failing the ask.
 4. In a second round, ask the sources for the identifiers that the first
    answers added: a Wikidata item found by ORCID iD, an ISSN-L found by
-   e-ISSN, a ROR id found by Funder Registry DOI.
+   e-ISSN, a ROR id found by Funder Registry DOI. A source is never
+   re-asked for an identifier that its own records already hold.
 5. Cluster the records, fuse each cluster, and return one `Resolution` per
    requested identifier.
 
