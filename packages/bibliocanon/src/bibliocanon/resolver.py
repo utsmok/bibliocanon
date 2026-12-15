@@ -18,7 +18,7 @@ import builtins
 import logging
 from collections.abc import Callable, Iterable, Sequence
 from datetime import UTC, datetime, timedelta
-from typing import Any
+from typing import Any, Literal
 
 import httpx
 from bibliofabric import APIError, BibliofabricError, NetworkError, RateLimitError
@@ -36,6 +36,11 @@ from .store import Store, StoredAsk
 logger = logging.getLogger(__name__)
 
 _SERVER_ERROR = 500
+
+_AGENCY_ATTEMPTS = 3
+"""Tries the doi.org agency lookup gets before every source is asked."""
+_AGENCY_BACKOFF = 0.1
+"""Seconds between agency lookup retries; each retry waits twice as long."""
 
 
 class SourceFailure(BaseModel):
@@ -95,6 +100,11 @@ class Resolution(BaseModel):
     sources_answered: list[str]
     """Sources that answered for this identifier, with a record or with "not found"."""
     failures: list[SourceFailure]
+    routing: Literal["agency", "all-sources"] = "agency"
+    """Whether DOIs were routed by registration agency (``agency``) or, after
+    the doi.org lookup failed, every source was asked (``all-sources``)."""
+    routing_error: str | None = None
+    """The agency lookup error behind ``routing="all-sources"``."""
     asks: list[Ask] = Field(default_factory=list)
     """The asks that involved an identifier of the resolved entity (or of the query)."""
 
@@ -159,6 +169,8 @@ class Resolver:
         self._on_ask = on_ask
         self._max_age = max_age
         self._asks: list[Ask] = []
+        self._routing: Literal["agency", "all-sources"] = "agency"
+        self._routing_error: str | None = None
 
     async def _agencies(self, pids: list[Pid]) -> dict[Pid, str]:
         dois = [pid for pid in pids if pid.scheme == "doi"]
@@ -168,13 +180,29 @@ class Resolver:
             or all(spec.agencies is None for spec in self._specs)
         ):
             return {}
-        try:
-            async with DoiClient() as client:
-                answers = await asyncio.wait_for(
-                    client.agencies([pid.value for pid in dois]), self._timeout
-                )
-        except Exception as error:  # noqa: BLE001
-            logger.warning("DOI agency lookup failed, asking every source: %s", error)
+        answers: list[Any] = []
+        error: Exception | None = None
+        for attempt in range(1, _AGENCY_ATTEMPTS + 1):
+            try:
+                async with DoiClient() as client:
+                    answers = await asyncio.wait_for(
+                        client.agencies([pid.value for pid in dois]), self._timeout
+                    )
+                error = None
+                break
+            except Exception as err:  # noqa: BLE001
+                error = err
+                if attempt < _AGENCY_ATTEMPTS:
+                    await asyncio.sleep(_AGENCY_BACKOFF * attempt)
+        if error is not None:
+            message = str(error)[:500]
+            logger.warning(
+                "DOI agency lookup failed after %d attempts, asking every source: %s",
+                _AGENCY_ATTEMPTS,
+                message,
+            )
+            self._routing = "all-sources"
+            self._routing_error = message
             return {}
         agencies: dict[Pid, str] = {}
         for answer in answers:
@@ -463,6 +491,8 @@ class Resolver:
         failures: dict[Pid, list[SourceFailure]] = {}
         answered: dict[Pid, list[str]] = {}
         self._asks = []
+        self._routing = "agency"
+        self._routing_error = None
         pending = requested
         for round_no in range(1, self._rounds + 1):
             if not pending:
@@ -517,6 +547,8 @@ class Resolver:
                         )
                     ),
                     failures=[f for p in asked_pids for f in failures.get(p, [])],
+                    routing=self._routing,
+                    routing_error=self._routing_error,
                     asks=[ask for ask in self._asks if set(ask.pids) & set(asked_pids)],
                 )
             )

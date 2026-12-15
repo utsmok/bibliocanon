@@ -3,11 +3,13 @@
 import json
 import re
 from pathlib import Path
+from urllib.parse import unquote
 
 import pytest
+from bibliofabric.doi import DoiClient, DoiSettings
 from pytest_httpx import HTTPXMock
 
-from bibliocanon import Canon, EntityKind, Store, Work
+from bibliocanon import Canon, EntityKind, Store, Work, resolver as resolver_module
 
 FIXTURES = Path(__file__).parent / "fixtures" / "work"
 CROSSREF_DOI = "10.1002/adma.201806590"
@@ -97,3 +99,124 @@ async def test_routes_by_agency_isolates_a_failing_source_and_keeps_bodies(
 async def test_malformed_identifier_raises_before_any_request() -> None:
     with pytest.raises(ValueError, match="not a doi"):
         await Canon().works(["not a doi"])
+
+
+RA_URL = re.compile(r"https://doi\.org/ra/.*")
+
+
+def _fast_doi_client(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Zero client-internal retries, so the resolver's retry loop is the
+    only one under test and no attempt waits out a backoff."""
+
+    def build() -> DoiClient:
+        return DoiClient(
+            settings=DoiSettings(
+                _env_file=None,
+                user_agent=None,
+                max_requests_per_second=None,
+                rate_limits={},
+                max_concurrency=8,
+                max_retries=0,
+            )
+        )
+
+    monkeypatch.setattr(resolver_module, "DoiClient", build)
+
+
+def _ra_answer() -> list[dict]:
+    return [
+        {"DOI": CROSSREF_DOI, "RA": "Crossref"},
+        {"DOI": DATACITE_DOI, "RA": "DataCite"},
+    ]
+
+
+def _degraded_canon(store: Store) -> Canon:
+    return Canon(
+        store=store,
+        sources={EntityKind.WORK: ["openalex", "crossref", "datacite"]},
+        rounds=1,
+    )
+
+
+async def test_agency_lookup_retries_and_recovers(
+    httpx_mock: HTTPXMock, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _fast_doi_client(monkeypatch)
+    httpx_mock.add_response(url=RA_URL, status_code=500, json={})
+    httpx_mock.add_response(url=RA_URL, status_code=500, json={})
+    httpx_mock.add_response(url=RA_URL, json=_ra_answer(), is_reusable=True)
+    httpx_mock.add_response(
+        url=re.compile(r"https://api\.openalex\.org/.*"),
+        status_code=403,
+        json={"error": "Forbidden"},
+        is_reusable=True,
+    )
+    httpx_mock.add_response(
+        url=re.compile(r"https://api\.crossref\.org/.*"),
+        json=_fixture("crossref/adma-funders-jats-abstract.json"),
+        is_reusable=True,
+    )
+    httpx_mock.add_response(
+        url=re.compile(r"https://api\.datacite\.org/dois/.*"),
+        json=_fixture("datacite/zenodo-funding-cc-by-nc.json"),
+        is_reusable=True,
+    )
+
+    with Store() as store:
+        [article, dataset] = await _degraded_canon(store).works(
+            [CROSSREF_DOI, DATACITE_DOI]
+        )
+
+    agency_calls = [
+        request
+        for request in httpx_mock.get_requests()
+        if request.url.host == "doi.org"
+    ]
+    assert len(agency_calls) == 3
+    assert article.routing == "agency"
+    assert article.routing_error is None
+    assert dataset.routing == "agency"
+    assert dataset.routing_error is None
+    # Routing still kept the Crossref DOI away from DataCite.
+    assert not any(
+        CROSSREF_DOI in str(request.url) and request.url.host == "api.datacite.org"
+        for request in httpx_mock.get_requests()
+    )
+
+
+async def test_agency_lookup_failure_is_reported_on_the_resolution(
+    httpx_mock: HTTPXMock, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _fast_doi_client(monkeypatch)
+    httpx_mock.add_response(url=RA_URL, status_code=500, json={}, is_reusable=True)
+    httpx_mock.add_response(
+        url=re.compile(r"https://api\.openalex\.org/.*"),
+        status_code=403,
+        json={"error": "Forbidden"},
+        is_reusable=True,
+    )
+    httpx_mock.add_response(
+        url=re.compile(r"https://api\.crossref\.org/.*"),
+        json=_fixture("crossref/adma-funders-jats-abstract.json"),
+        is_reusable=True,
+    )
+    httpx_mock.add_response(
+        url=re.compile(r"https://api\.datacite\.org/dois/.*"),
+        json=_fixture("datacite/zenodo-funding-cc-by-nc.json"),
+        is_reusable=True,
+    )
+
+    with Store() as store:
+        [article] = await _degraded_canon(store).works([CROSSREF_DOI])
+
+    assert article.routing == "all-sources"
+    assert article.routing_error is not None
+    assert "500" in article.routing_error
+    # Degraded: the Crossref DOI went to every source, DataCite included.
+    # DataCite percent-encodes the DOI in its record path.
+    assert any(
+        request.url.host == "api.datacite.org"
+        and CROSSREF_DOI in unquote(str(request.url))
+        for request in httpx_mock.get_requests()
+    )
+    assert isinstance(article.entity, Work)
