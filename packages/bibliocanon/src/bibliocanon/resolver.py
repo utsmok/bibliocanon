@@ -498,6 +498,10 @@ class Resolver:
             if not pending:
                 break
             await self._round(pending, asked, records, failures, answered, round_no)
+            for name, pids in self._revealed(records).items():
+                # A source never gets asked again for ids its own records
+                # already answered with.
+                asked[name] |= pids
             pending = self._expansion(records, requested, asked)
         if self._store is not None:
             # One commit for every response, ask row, and record of this run:
@@ -505,6 +509,15 @@ class Resolver:
             self._store.add_records(records)
             self._store.commit()
         return failures, answered
+
+    def _revealed(self, records: list[SourceRecord]) -> dict[str, set[Pid]]:
+        """Identifiers each source's own records hold, by source name."""
+        held: dict[str, set[Pid]] = {spec.name: set() for spec in self._specs}
+        for record in records:
+            pids = held.get(record.source)
+            if pids is not None:
+                pids.update(record.same_pids())
+        return held
 
     async def enrich(self, records: Iterable[SourceRecord]) -> list[AnyEntity]:
         """Ask the sources for the identifiers of ``records`` and fuse everything.

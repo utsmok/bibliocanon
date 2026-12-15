@@ -75,9 +75,9 @@ async def test_venue_from_openalex_source_id_expands_through_the_portal(
         json={"results": [payload["source"]]},
         is_reusable=True,
     )
-    # One host resolution for the round-1 id batch and one per round-2
-    # ISSN and ISSN-L batch.
-    _mock_publishers(httpx_mock, payload["host"], rounds=3)
+    # One host resolution for the round-1 id batch; round 2 does not re-ask
+    # OpenAlex for the ISSNs its own record revealed.
+    _mock_publishers(httpx_mock, payload["host"], rounds=1)
     _mock_issn_record(httpx_mock, "2041-1723")
     _mock_issn_cluster(httpx_mock, "2041-1723")
 
@@ -133,17 +133,6 @@ async def test_venue_from_wikidata_qid_expands_through_the_other_sources(
         url=re.compile(r"https://query\.wikidata\.org/sparql\?.*"),
         json=_qid_rows(),
     )
-    # Round 2 asks Wikidata again, by the ISSNs the item carries; the
-    # captured ISSN answers rebind them to the same items.
-    rows = [
-        *_fixture("wikidata/0028-0836.json"),
-        *_fixture("wikidata/1476-4687.json"),
-    ]
-    httpx_mock.add_response(
-        url=re.compile(r"https://query\.wikidata\.org/sparql\?.*"),
-        json={"head": {"vars": ["issn"]}, "results": {"bindings": rows}},
-        is_reusable=True,
-    )
     payload = _fixture("openalex/0028-0836.json")
     httpx_mock.add_response(
         url=re.compile(r"https://api\.openalex\.org/sources\?.*"),
@@ -151,7 +140,8 @@ async def test_venue_from_wikidata_qid_expands_through_the_other_sources(
         is_reusable=True,
     )
     # One host resolution per round-2 OpenAlex batch: the ISSN filter, the
-    # ISSN-L filter, and the id the Wikidata item carries.
+    # ISSN-L filter, and the id the Wikidata item carries. Wikidata itself
+    # is not re-asked: its own round-1 record revealed those ISSNs.
     _mock_publishers(httpx_mock, payload["host"], rounds=3)
     _mock_issn_record(httpx_mock, "0028-0836")
     _mock_issn_record(httpx_mock, "1476-4687")

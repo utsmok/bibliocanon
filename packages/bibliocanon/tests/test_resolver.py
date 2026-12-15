@@ -220,3 +220,37 @@ async def test_agency_lookup_failure_is_reported_on_the_resolution(
         for request in httpx_mock.get_requests()
     )
     assert isinstance(article.entity, Work)
+
+
+async def test_round2_skips_the_source_that_revealed_the_id(
+    httpx_mock: HTTPXMock,
+) -> None:
+    work = {
+        "id": "https://openalex.org/W2100837269",
+        "doi": "https://doi.org/10.1002/adma.201806590",
+        "title": "A title",
+        "publication_year": 2019,
+        "type": "article",
+        "ids": {
+            "openalex": "https://openalex.org/W2100837269",
+            "doi": "https://doi.org/10.1002/adma.201806590",
+            "pmid": "https://pubmed.ncbi.nlm.nih.gov/12345678/",
+            "pmcid": "https://www.ncbi.nlm.nih.gov/pmc/PMC6549058/",
+        },
+    }
+    httpx_mock.add_response(
+        url=re.compile(r"https://api\.openalex\.org/works\?.*"),
+        json={"results": [work]},
+        is_reusable=True,
+    )
+    asks: list = []
+    canon = Canon(sources={EntityKind.WORK: ["openalex"]}, rounds=2, on_ask=asks.append)
+
+    [result] = await canon.works([CROSSREF_DOI])
+
+    # Round 2 asked nothing: the pmid, pmcid, and OpenAlex id all sit on the
+    # record OpenAlex itself returned in round 1.
+    assert [(ask.round, ask.source) for ask in asks] == [(1, "openalex")]
+    assert len(httpx_mock.get_requests()) == 1
+    assert result.entity is not None
+    assert "pmid:12345678" in {str(pid) for pid in result.entity.identifiers}
