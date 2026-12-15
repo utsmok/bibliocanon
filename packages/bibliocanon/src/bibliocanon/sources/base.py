@@ -22,7 +22,7 @@ class Fetched:
     errors: dict[Pid, BaseException] = field(default_factory=dict)
 
 
-type Fetcher = Callable[[Any, list[Pid]], Awaitable[Fetched]]
+type Fetcher = Callable[[Any, list[Pid], float], Awaitable[Fetched]]
 type Adapter = Callable[..., SourceRecord]
 
 
@@ -58,18 +58,28 @@ class SourceSpec:
         return self.adapt(model, fetched_at=fetched_at, response_id=response_id)
 
 
+async def _within(awaitable: Awaitable[Any], timeout: float | None) -> Any:
+    """Await with ``timeout`` when given: one request's limit, never a whole ask's."""
+    if timeout is None:
+        return await awaitable
+    return await asyncio.wait_for(awaitable, timeout)
+
+
 async def batch(
     call: Callable[[list[str]], Awaitable[dict[str, Any]]],
     pids: list[Pid],
     key: Callable[[str], Pid | None],
+    timeout: float | None = None,
 ) -> Fetched:
     """Fetch ``pids`` with one batched ``call`` of their values.
 
-    ``key`` maps each key of the answer back to the requested pid.
+    ``key`` maps each key of the answer back to the requested pid. With
+    ``timeout``, the request carries its own limit: a slow or failing
+    request fails only the ids it carried.
     """
     result = Fetched()
     try:
-        found = await call([pid.value for pid in pids])
+        found = await _within(call([pid.value for pid in pids]), timeout)
     except Exception as error:  # noqa: BLE001
         result.errors = dict.fromkeys(pids, error)
         return result
@@ -85,17 +95,20 @@ PER_PID_CONCURRENCY = 8
 
 
 async def per_pid(
-    call: Callable[[Pid], Awaitable[list[Any]]], pids: list[Pid]
+    call: Callable[[Pid], Awaitable[list[Any]]],
+    pids: list[Pid],
+    timeout: float | None = None,
 ) -> Fetched:
     """Fetch ``pids`` one request each, up to :data:`PER_PID_CONCURRENCY` at
-    a time; "not found" is no answer, not an error."""
+    a time; "not found" is no answer, not an error. With ``timeout``, each
+    request carries its own limit, so one slow request fails its pid only."""
     result = Fetched()
     gate = asyncio.Semaphore(PER_PID_CONCURRENCY)
 
     async def one(pid: Pid) -> None:
         async with gate:
             try:
-                models = await call(pid)
+                models = await _within(call(pid), timeout)
             except NotFoundError:
                 return
             except Exception as error:  # noqa: BLE001

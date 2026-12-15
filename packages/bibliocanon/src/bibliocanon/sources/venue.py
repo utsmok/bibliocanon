@@ -31,7 +31,7 @@ def _openalex_id(url: str) -> str:
     return url.strip().rsplit("/", 1)[-1].upper()
 
 
-async def _fetch_issn(client: IssnClient, pids: list[Pid]) -> Fetched:
+async def _fetch_issn(client: IssnClient, pids: list[Pid], timeout: float) -> Fetched:
     """Fetch the record node and the ISSN-L node of every ISSN (2-3 requests each).
 
     The record route often hides the ISSN-L node (V2), so the cluster comes
@@ -64,26 +64,30 @@ async def _fetch_issn(client: IssnClient, pids: list[Pid]) -> Fetched:
             cluster = None
         return [PortalRecord(record=record, cluster=cluster)]
 
-    return await per_pid(one, pids)
+    return await per_pid(one, pids, timeout)
 
 
-async def _fetch_doaj(client: DoajClient, pids: list[Pid]) -> Fetched:
+async def _fetch_doaj(client: DoajClient, pids: list[Pid], timeout: float) -> Fetched:
     async def one(pid: Pid) -> list[Any]:
         return [await client.journals.get(pid.value)]
 
-    return await per_pid(one, pids)
+    return await per_pid(one, pids, timeout)
 
 
-async def _fetch_crossref(client: CrossrefClient, pids: list[Pid]) -> Fetched:
+async def _fetch_crossref(
+    client: CrossrefClient, pids: list[Pid], timeout: float
+) -> Fetched:
     """Fetch one journal per ISSN; 404 for e-ISSN-only journals is no answer."""
 
     async def one(pid: Pid) -> list[Any]:
         return [await client.journals.get(pid.value)]
 
-    return await per_pid(one, pids)
+    return await per_pid(one, pids, timeout)
 
 
-async def _fetch_openalex(client: OpenAlexClient, pids: list[Pid]) -> Fetched:
+async def _fetch_openalex(
+    client: OpenAlexClient, pids: list[Pid], timeout: float
+) -> Fetched:
     """Fetch sources by ISSN and ISSN-L in batches, by source id, plus host
     org batches.
 
@@ -116,7 +120,7 @@ async def _fetch_openalex(client: OpenAlexClient, pids: list[Pid]) -> Fetched:
             }
 
         fetched = await batch(
-            call, group, lambda raw, scheme=scheme: Pid.of(scheme, raw)
+            call, group, lambda raw, scheme=scheme: Pid.of(scheme, raw), timeout
         )
         result.found.update(fetched.found)
         result.errors.update(fetched.errors)
@@ -206,7 +210,9 @@ _WIKIDATA_QID_QUERY = """SELECT ?item ?itemLabel (GROUP_CONCAT(DISTINCT ?issnVal
 } GROUP BY ?item ?itemLabel ?issnl ?publisherLabel ?cc ?homepage LIMIT 1000"""
 
 
-async def _fetch_wikidata(client: WikidataClient, pids: list[Pid]) -> Fetched:
+async def _fetch_wikidata(
+    client: WikidataClient, pids: list[Pid], timeout: float
+) -> Fetched:
     """Answer every ISSN and ISSN-L with one SPARQL query over a ``VALUES``
     clause, and every QID with one query per batch of items.
 
@@ -241,7 +247,7 @@ async def _fetch_wikidata(client: WikidataClient, pids: list[Pid]) -> Fetched:
         def key(raw: str, scheme: str = scheme) -> Pid | None:
             return Pid.of(scheme, raw.rsplit(":", 1)[0])
 
-        fetched = await batch(call, group, key)
+        fetched = await batch(call, group, key, timeout)
         result.found.update(fetched.found)
         result.errors.update(fetched.errors)
 
@@ -260,7 +266,7 @@ async def _fetch_wikidata(client: WikidataClient, pids: list[Pid]) -> Fetched:
                 rows[item.value.rsplit("/", 1)[-1]] = row
             return rows
 
-        fetched = await batch(call, qids, lambda raw: Pid.of("wikidata", raw))
+        fetched = await batch(call, qids, lambda raw: Pid.of("wikidata", raw), timeout)
         result.found.update(fetched.found)
         result.errors.update(fetched.errors)
     return result

@@ -205,9 +205,9 @@ class Resolver:
         try:
             async with spec.client() as client:
                 client.add_response_listener(capture)
-                fetched = await asyncio.wait_for(
-                    spec.fetch(client, pids), self._timeout
-                )
+                # The timeout limits each request inside the fetch, so one
+                # slow request fails its own ids, never the whole ask.
+                fetched = await spec.fetch(client, pids, self._timeout)
         except Exception as error:  # noqa: BLE001
             fetched = Fetched(errors=dict.fromkeys(pids, error))
         duration_ms = int((datetime.now(UTC) - started_at).total_seconds() * 1000)

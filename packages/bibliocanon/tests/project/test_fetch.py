@@ -11,6 +11,7 @@ from bibliocanon.model import Pid
 from bibliocanon.sources.project import SPECS
 
 FIXTURES = Path(__file__).resolve().parent.parent / "fixtures" / "project"
+TIMEOUT = 5.0
 
 
 def fixture(source: str, name: str) -> dict:
@@ -56,7 +57,7 @@ async def test_openalex_fetch_by_funder_and_award_id(openalex_client) -> None:  
 
     pid = Pid.of("award", "EC/856619")
     assert pid is not None
-    fetched = await spec("openalex").fetch(openalex_client, [pid])
+    fetched = await spec("openalex").fetch(openalex_client, [pid], TIMEOUT)
 
     assert list(fetched.found) == [pid]
     assert fetched.found[pid][0].id == "https://openalex.org/G7931441141"
@@ -67,7 +68,7 @@ async def test_openalex_fetch_by_grant_doi(openalex_client) -> None:  # noqa: AN
 
     pid = Pid.of("doi", "10.3030/856619")
     assert pid is not None
-    fetched = await spec("openalex").fetch(openalex_client, [pid])
+    fetched = await spec("openalex").fetch(openalex_client, [pid], TIMEOUT)
 
     assert list(fetched.found) == [pid]
     assert fetched.found[pid][0].id == "https://openalex.org/G7931441141"
@@ -78,7 +79,7 @@ async def test_openaire_fetch_by_code(openaire_client) -> None:  # noqa: ANN001
 
     pid = Pid.of("award", "EC/856619")
     assert pid is not None
-    fetched = await spec("openaire").fetch(openaire_client, [pid])
+    fetched = await spec("openaire").fetch(openaire_client, [pid], TIMEOUT)
 
     assert list(fetched.found) == [pid]
     assert fetched.found[pid][0].id == (
@@ -91,7 +92,7 @@ async def test_nihreporter_fetch_by_core_project_number(nihreporter_client) -> N
 
     pid = Pid.of("award", "NIH/R01CA258298")
     assert pid is not None
-    fetched = await spec("nihreporter").fetch(nihreporter_client, [pid])
+    fetched = await spec("nihreporter").fetch(nihreporter_client, [pid], TIMEOUT)
 
     assert list(fetched.found) == [pid]
     assert fetched.found[pid][0].core_project_num == "R01CA258298"
@@ -102,7 +103,7 @@ async def test_ukrigtr_fetch_by_grant_reference(ukrigtr_client) -> None:  # noqa
 
     pid = Pid.of("award", "UKRI/MR/R00160X/1")
     assert pid is not None
-    fetched = await spec("ukrigtr").fetch(ukrigtr_client, [pid])
+    fetched = await spec("ukrigtr").fetch(ukrigtr_client, [pid], TIMEOUT)
 
     assert list(fetched.found) == [pid]
     assert fetched.found[pid][0].project.id == ("B32E79AA-FA7C-4BD9-8155-28B8DF4166FC")
@@ -113,7 +114,7 @@ async def test_nsfawards_fetch_by_award_id(nsfawards_client) -> None:  # noqa: A
 
     pid = Pid.of("award", "NSF/2138008")
     assert pid is not None
-    fetched = await spec("nsfawards").fetch(nsfawards_client, [pid])
+    fetched = await spec("nsfawards").fetch(nsfawards_client, [pid], TIMEOUT)
 
     assert list(fetched.found) == [pid]
     assert fetched.found[pid][0].id == "2138008"
@@ -130,6 +131,6 @@ async def test_nsfawards_empty_body_means_not_found(nsfawards_client) -> None:  
     assert pid is not None
     # The client raises NotFoundError on the empty envelope; per_pid counts
     # that as no answer, so the pid is simply absent from ``found``.
-    fetched = await spec("nsfawards").fetch(nsfawards_client, [pid])
+    fetched = await spec("nsfawards").fetch(nsfawards_client, [pid], TIMEOUT)
     assert fetched.found == {}
     assert fetched.errors == {}

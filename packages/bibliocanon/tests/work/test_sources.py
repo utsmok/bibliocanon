@@ -5,18 +5,23 @@ import re
 from pathlib import Path
 from typing import Any
 
+from bibliofabric import APIError
 from bibliofabric.arxiv import ArxivClient, ArxivSettings
+from bibliofabric.europepmc import EuropePmcClient, EuropePmcSettings
 from bibliofabric.openalex import OpenAlexClient, OpenAlexSettings
 from bibliofabric.opencitations import OpenCitationsClient, OpenCitationsSettings
 
 from bibliocanon.model import Pid
 from bibliocanon.sources.work import (
+    EUROPEPMC_CHUNK,
     _fetch_arxiv,
+    _fetch_europepmc,
     _fetch_openalex,
     _fetch_opencitations,
 )
 
 FIXTURES = Path(__file__).parent.parent / "fixtures"
+TIMEOUT = 5.0
 
 
 def load(kind: str, name: str) -> Any:
@@ -71,7 +76,7 @@ async def test_openalex_fetch_answers_external_ids(httpx_mock) -> None:
             "pmcid:PMC6549058",
             "openalex:W2100837269",
         ):
-            fetched = await _fetch_openalex(client, [pid(asked)])
+            fetched = await _fetch_openalex(client, [pid(asked)], TIMEOUT)
             assert fetched.errors == {}
             assert len(fetched.found) == 1
             [(answer_pid, models)] = fetched.found.items()
@@ -103,7 +108,7 @@ async def test_arxiv_fetch_answers_the_preprint(httpx_mock) -> None:
         url=re.compile(r"https?://export\.arxiv\.org/api/query.*"), text=FEED
     )
     async with ArxivClient(settings=settings(ArxivSettings)) as client:
-        fetched = await _fetch_arxiv(client, [pid("arxiv:1902.06646")])
+        fetched = await _fetch_arxiv(client, [pid("arxiv:1902.06646")], TIMEOUT)
     assert fetched.errors == {}
     [(answer, models)] = fetched.found.items()
     assert answer == pid("arxiv:1902.06646")
@@ -122,9 +127,86 @@ async def test_opencitations_keeps_meta_when_index_fails(httpx_mock) -> None:
     )
     async with OpenCitationsClient(settings=settings(OpenCitationsSettings)) as client:
         fetched = await _fetch_opencitations(
-            client, [pid("doi:10.1002/adma.201806590")]
+            client, [pid("doi:10.1002/adma.201806590")], TIMEOUT
         )
     assert fetched.errors == {}
     [(answer, models)] = fetched.found.items()
     assert answer == pid("doi:10.1002/adma.201806590")
     assert models[0].meta is not None
+
+
+SEARCH_URL = re.compile(
+    r"https://www\.ebi\.ac\.uk/europepmc/webservices/rest/search\?.*"
+)
+
+
+async def test_europepmc_fetch_batches_dois_into_or_queries(httpx_mock) -> None:
+    hit = load("work/europepmc", "s41467-019-10468-7")
+    hit["doi"] = hit["doi"].upper()
+    stranger = dict(hit, id="10932956", pmid="10932956", doi="10.5281/zenodo.10932956")
+    asked = [
+        pid("doi:10.1038/s41467-019-10468-7"),
+        *(pid(f"doi:10.1234/batch-{i:02d}") for i in range(EUROPEPMC_CHUNK - 1)),
+        pid("doi:10.1234/batch-14"),
+    ]
+    # Each answer pins to its chunk's query, so the concurrent chunks pair
+    # deterministically: the first chunk carries the s41467 DOI.
+    httpx_mock.add_response(
+        url=re.compile(r"https://www\.ebi\.ac\.uk/.*10\.1038%2Fs41467-019-10468-7"),
+        json={"hitCount": 1, "resultList": {"result": [hit]}},
+    )
+    httpx_mock.add_response(
+        url=re.compile(r"https://www\.ebi\.ac\.uk/.*batch-14"),
+        json={"hitCount": 1, "resultList": {"result": [stranger]}},
+    )
+
+    async with EuropePmcClient(settings=settings(EuropePmcSettings)) as client:
+        fetched = await _fetch_europepmc(client, asked, TIMEOUT)
+
+    assert fetched.errors == {}
+    [(answer, models)] = fetched.found.items()
+    assert answer == asked[0]
+    assert models[0].doi == "10.1038/S41467-019-10468-7"
+    requests = httpx_mock.get_requests()
+    assert len(requests) == 2
+    first, second = sorted(request.url.params["query"] for request in requests)
+    assert first.count(" OR ") == EUROPEPMC_CHUNK - 1
+    assert "10.1038/s41467-019-10468-7" in first
+    assert second == 'DOI:"10.1234/batch-14"'
+    assert all(request.url.params["pageSize"] == "25" for request in requests)
+
+
+async def test_europepmc_chunk_failure_fails_only_its_own_ids(httpx_mock) -> None:
+    asked = [
+        pid("doi:10.1038/s41467-019-10468-7"),
+        *(pid(f"doi:10.1234/broken-{i:02d}") for i in range(EUROPEPMC_CHUNK - 1)),
+        pid("doi:10.1234/broken-14"),
+    ]
+    # The 503 pins to the first chunk's query; the second chunk, one id
+    # only, keeps its answer.
+    httpx_mock.add_response(
+        url=re.compile(r"https://www\.ebi\.ac\.uk/.*broken-00"),
+        status_code=503,
+        text="busy",
+    )
+    httpx_mock.add_response(
+        url=re.compile(r"https://www\.ebi\.ac\.uk/.*broken-14"),
+        json={"hitCount": 0, "resultList": {"result": []}},
+    )
+
+    async with EuropePmcClient(settings=settings(EuropePmcSettings)) as client:
+        fetched = await _fetch_europepmc(client, asked, TIMEOUT)
+
+    assert fetched.found == {}
+    assert set(fetched.errors) == set(asked[:EUROPEPMC_CHUNK])
+    assert all(isinstance(error, APIError) for error in fetched.errors.values())
+
+
+async def test_europepmc_empty_chunk_is_no_answer_not_an_error(httpx_mock) -> None:
+    httpx_mock.add_response(
+        url=SEARCH_URL, json={"hitCount": 0, "resultList": {"result": []}}
+    )
+    async with EuropePmcClient(settings=settings(EuropePmcSettings)) as client:
+        fetched = await _fetch_europepmc(client, [pid("doi:10.1234/gone")], TIMEOUT)
+    assert fetched.found == {}
+    assert fetched.errors == {}

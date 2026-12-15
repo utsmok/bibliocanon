@@ -24,6 +24,7 @@ from bibliocanon.sources.venue import (
 from bibliocanon.venue import VenueFacts
 
 FIXTURES = Path(__file__).parent.parent / "fixtures" / "venue"
+TIMEOUT = 5.0
 
 
 def load(kind: str, name: str) -> Any:
@@ -53,7 +54,7 @@ async def test_issn_fetch_returns_record_and_cluster(httpx_mock) -> None:
     httpx_mock.add_response(json=payload["record"])
     httpx_mock.add_response(json=payload["issn_l"])
     async with IssnClient(settings=settings(IssnSettings)) as client:
-        fetched = await _fetch_issn(client, [pid("issn:0028-0836")])
+        fetched = await _fetch_issn(client, [pid("issn:0028-0836")], TIMEOUT)
     assert fetched.errors == {}
     assert len(httpx_mock.get_requests()) == 2
     pairs = fetched.found[pid("issn:0028-0836")]
@@ -65,7 +66,7 @@ async def test_issn_fetch_returns_record_and_cluster(httpx_mock) -> None:
 async def test_crossref_404_is_no_answer_not_a_crash(httpx_mock) -> None:
     httpx_mock.add_response(status_code=404)
     async with CrossrefClient(settings=settings(CrossrefSettings)) as client:
-        fetched = await _fetch_crossref(client, [pid("issn:2331-8422")])
+        fetched = await _fetch_crossref(client, [pid("issn:2331-8422")], TIMEOUT)
     assert fetched.found == {}
     assert fetched.errors == {}
 
@@ -74,7 +75,7 @@ async def test_doaj_fetch_returns_the_journal(httpx_mock) -> None:
     journal = load("doaj", "2041-1723")
     httpx_mock.add_response(json={"results": [journal]})
     async with DoajClient(settings=settings(DoajSettings)) as client:
-        fetched = await _fetch_doaj(client, [pid("issn:2041-1723")])
+        fetched = await _fetch_doaj(client, [pid("issn:2041-1723")], TIMEOUT)
     assert fetched.errors == {}
     models = fetched.found[pid("issn:2041-1723")]
     assert models[0].title == "Nature Communications"
@@ -88,7 +89,7 @@ async def test_doaj_chargeless_journal_declares_no_apc(httpx_mock) -> None:
     ]
     httpx_mock.add_response(json={"results": [journal]})
     async with DoajClient(settings=settings(DoajSettings)) as client:
-        fetched = await _fetch_doaj(client, [pid("issn:2041-1723")])
+        fetched = await _fetch_doaj(client, [pid("issn:2041-1723")], TIMEOUT)
     facts = doaj_venue(
         fetched.found[pid("issn:2041-1723")][0], fetched_at=datetime(2026, 1, 1)
     ).facts
@@ -117,7 +118,7 @@ async def test_openalex_fetch_batches_sources_and_hosts(httpx_mock) -> None:
     async with OpenAlexClient(
         settings=settings(OpenAlexSettings, api_key=None)
     ) as client:
-        fetched = await _fetch_openalex(client, [pid("issn:1476-4687")])
+        fetched = await _fetch_openalex(client, [pid("issn:1476-4687")], TIMEOUT)
     assert fetched.errors == {}
     pair = fetched.found[pid("issn:1476-4687")][0]
     # The publisher is the lineage root, not the imprint host.
@@ -136,7 +137,7 @@ async def test_openalex_host_without_resolvable_root_keeps_the_host(httpx_mock) 
     async with OpenAlexClient(
         settings=settings(OpenAlexSettings, api_key=None)
     ) as client:
-        fetched = await _fetch_openalex(client, [pid("issn:1476-4687")])
+        fetched = await _fetch_openalex(client, [pid("issn:1476-4687")], TIMEOUT)
     pair = fetched.found[pid("issn:1476-4687")][0]
     assert pair.host is not None
     assert pair.host.name == "Nature Portfolio"
@@ -150,7 +151,7 @@ async def test_wikidata_fetch_keys_rows_by_issn(httpx_mock) -> None:
     )
     async with WikidataClient(settings=settings(WikidataSettings)) as client:
         fetched = await _fetch_wikidata(
-            client, [pid("issn:0003-9276"), pid("issn:0302-8933")]
+            client, [pid("issn:0003-9276"), pid("issn:0302-8933")], TIMEOUT
         )
     assert fetched.errors == {}
     assert len(fetched.found) == 2
@@ -208,4 +209,4 @@ async def fetch_nature_with_root(httpx_mock, root: dict, *extra: dict):
     async with OpenAlexClient(
         settings=settings(OpenAlexSettings, api_key=None)
     ) as client:
-        return await _fetch_openalex(client, [pid("issn:1476-4687")])
+        return await _fetch_openalex(client, [pid("issn:1476-4687")], TIMEOUT)

@@ -78,7 +78,7 @@ def _ror_pid(raw: str) -> Pid | None:
     return Pid.of("ror", raw)
 
 
-async def _fetch_ror(client: RorClient, pids: list[Pid]) -> Fetched:
+async def _fetch_ror(client: RorClient, pids: list[Pid], timeout: float) -> Fetched:
     """One request per pid; ROR has no batch route.
 
     A Funder Registry DOI folds through ``by_funder_doi``, ISNI and GRID
@@ -96,17 +96,21 @@ async def _fetch_ror(client: RorClient, pids: list[Pid]) -> Fetched:
             return list(await client.organizations.by_external_id(pid.value))
         return []
 
-    return await per_pid(one, pids)
+    return await per_pid(one, pids, timeout)
 
 
-async def _fetch_crossref(client: CrossrefClient, pids: list[Pid]) -> Fetched:
+async def _fetch_crossref(
+    client: CrossrefClient, pids: list[Pid], timeout: float
+) -> Fetched:
     async def one(pid: Pid) -> list[Any]:
         return [await client.funders.get(pid.value)]
 
-    return await per_pid(one, pids)
+    return await per_pid(one, pids, timeout)
 
 
-async def _fetch_openalex(client: OpenAlexClient, pids: list[Pid]) -> Fetched:
+async def _fetch_openalex(
+    client: OpenAlexClient, pids: list[Pid], timeout: float
+) -> Fetched:
     """Institutions in batched requests by ROR and OpenAlex id; funders one
     Funder DOI each.
 
@@ -122,6 +126,7 @@ async def _fetch_openalex(client: OpenAlexClient, pids: list[Pid]) -> Fetched:
             lambda values: client.institutions.batch_get(values, field="ror"),
             ror_pids,
             _ror_pid,
+            timeout,
         )
         result.found.update(fetched.found)
         result.errors.update(fetched.errors)
@@ -130,12 +135,13 @@ async def _fetch_openalex(client: OpenAlexClient, pids: list[Pid]) -> Fetched:
             lambda values: client.institutions.batch_get(values, field="id"),
             openalex_pids,
             lambda raw: Pid.of("openalex", raw),
+            timeout,
         )
         result.found.update(fetched.found)
         result.errors.update(fetched.errors)
     if fundref_pids:
         fetched = await per_pid(
-            lambda pid: _funder_by_doi(client, pid.value), fundref_pids
+            lambda pid: _funder_by_doi(client, pid.value), fundref_pids, timeout
         )
         result.found.update(fetched.found)
         result.errors.update(fetched.errors)
@@ -146,7 +152,9 @@ async def _funder_by_doi(client: OpenAlexClient, doi: str) -> list[Any]:
     return [await client.funders.get(f"https://doi.org/{doi}")]
 
 
-async def _fetch_openaire(client: OpenAireClient, pids: list[Pid]) -> Fetched:
+async def _fetch_openaire(
+    client: OpenAireClient, pids: list[Pid], timeout: float
+) -> Fetched:
     """One request per pid: the V4 filter answers one pid per request well.
 
     OpenAIRE deduplicates, so one pid can answer with several organization
@@ -160,7 +168,7 @@ async def _fetch_openaire(client: OpenAireClient, pids: list[Pid]) -> Fetched:
         )
         return list(page.results)
 
-    return await per_pid(one, pids)
+    return await per_pid(one, pids, timeout)
 
 
 def _row_key(raw: dict[str, Any]) -> str | None:
@@ -207,7 +215,9 @@ async def _sparql_rows(
     return merged, qids
 
 
-async def _fetch_wikidata(client: WikidataClient, pids: list[Pid]) -> Fetched:
+async def _fetch_wikidata(
+    client: WikidataClient, pids: list[Pid], timeout: float
+) -> Fetched:
     """Chunk the ROR ids and QIDs into SPARQL ``VALUES`` queries.
 
     ROR-id rows key on the ROR id, QID rows on the QID; an item that binds
@@ -231,7 +241,9 @@ async def _fetch_wikidata(client: WikidataClient, pids: list[Pid]) -> Fetched:
     for start in range(0, len(ror_pids), _WIKIDATA_CHUNK):
         chunk = ror_pids[start : start + _WIKIDATA_CHUNK]
         query = _SPARQL.format(values=" ".join(f'"{pid.value}"' for pid in chunk))
-        answers = await batch(lambda values, query=query: call(query), chunk, _ror_pid)
+        answers = await batch(
+            lambda values, query=query: call(query), chunk, _ror_pid, timeout
+        )
         fetched.found.update(answers.found)
         fetched.errors.update(answers.errors)
     for start in range(0, len(qid_pids), _WIKIDATA_CHUNK):
@@ -241,6 +253,7 @@ async def _fetch_wikidata(client: WikidataClient, pids: list[Pid]) -> Fetched:
             lambda values, query=query: call(query, by_qid=True),
             chunk,
             lambda raw: Pid.of("wikidata", raw),
+            timeout,
         )
         fetched.found.update(answers.found)
         fetched.errors.update(answers.errors)

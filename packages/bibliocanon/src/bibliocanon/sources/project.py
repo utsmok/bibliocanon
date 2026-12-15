@@ -66,7 +66,9 @@ def _code_variants(code: str) -> list[str]:
     return variants
 
 
-async def _fetch_openaire(client: OpenAireClient, pids: list[Pid]) -> Fetched:
+async def _fetch_openaire(
+    client: OpenAireClient, pids: list[Pid], timeout: float
+) -> Fetched:
     async def one(pid: Pid) -> list[Any]:
         if pid.scheme == "openaire":
             return [await client.projects.get(pid.value)]
@@ -85,7 +87,7 @@ async def _fetch_openaire(client: OpenAireClient, pids: list[Pid]) -> Fetched:
             project for project in results if _openaire_funder_code(project) == funder
         ]
 
-    return await per_pid(one, pids)
+    return await per_pid(one, pids, timeout)
 
 
 def _openaire_funder_code(project: Any) -> str | None:
@@ -99,7 +101,9 @@ def _openaire_funder_code(project: Any) -> str | None:
     return None
 
 
-async def _fetch_openalex(client: OpenAlexClient, pids: list[Pid]) -> Fetched:
+async def _fetch_openalex(
+    client: OpenAlexClient, pids: list[Pid], timeout: float
+) -> Fetched:
     async def one(pid: Pid) -> list[Any]:
         if pid.scheme == "openalex":
             return [await client.awards.get(pid.value)]
@@ -132,18 +136,22 @@ async def _fetch_openalex(client: OpenAlexClient, pids: list[Pid]) -> Fetched:
             == funder
         ]
 
-    return await per_pid(one, pids)
+    return await per_pid(one, pids, timeout)
 
 
-async def _fetch_crossref(client: CrossrefClient, pids: list[Pid]) -> Fetched:
+async def _fetch_crossref(
+    client: CrossrefClient, pids: list[Pid], timeout: float
+) -> Fetched:
     async def one(pid: Pid) -> list[Any]:
         work = await client.works.get(pid.value)
         return [work] if (work.type or "") == "grant" else []
 
-    return await per_pid(one, pids)
+    return await per_pid(one, pids, timeout)
 
 
-async def _fetch_nihreporter(client: NihReporterClient, pids: list[Pid]) -> Fetched:
+async def _fetch_nihreporter(
+    client: NihReporterClient, pids: list[Pid], timeout: float
+) -> Fetched:
     async def one(pid: Pid) -> list[Any]:
         funder, code = _award_parts(pid)
         if funder != "NIH" or code is None:
@@ -153,7 +161,7 @@ async def _fetch_nihreporter(client: NihReporterClient, pids: list[Pid]) -> Fetc
         )
         return [project for project in page.results if _nih_code(project) == code]
 
-    return await per_pid(one, pids)
+    return await per_pid(one, pids, timeout)
 
 
 def _nih_code(project: Any) -> str | None:
@@ -161,7 +169,9 @@ def _nih_code(project: Any) -> str | None:
     return None if core is None else award_code("NIH", core)
 
 
-async def _fetch_ukrigtr(client: UkriGtrClient, pids: list[Pid]) -> Fetched:
+async def _fetch_ukrigtr(
+    client: UkriGtrClient, pids: list[Pid], timeout: float
+) -> Fetched:
     async def one(pid: Pid) -> list[Any]:
         funder, code = _award_parts(pid)
         if funder != "UKRI" or code is None:
@@ -194,10 +204,12 @@ async def _fetch_ukrigtr(client: UkriGtrClient, pids: list[Pid]) -> Fetched:
             )
         return found
 
-    return await per_pid(one, pids)
+    return await per_pid(one, pids, timeout)
 
 
-async def _fetch_nsfawards(client: NsfAwardsClient, pids: list[Pid]) -> Fetched:
+async def _fetch_nsfawards(
+    client: NsfAwardsClient, pids: list[Pid], timeout: float
+) -> Fetched:
     async def one(pid: Pid) -> list[Any]:
         funder, code = _award_parts(pid)
         if funder != "NSF" or code is None:
@@ -206,17 +218,17 @@ async def _fetch_nsfawards(client: NsfAwardsClient, pids: list[Pid]) -> Fetched:
         # raises NotFoundError, which per_pid counts as no answer.
         return [await client.awards.get(code)]
 
-    return await per_pid(one, pids)
+    return await per_pid(one, pids, timeout)
 
 
-async def _fetch_raid(client: RaidClient, pids: list[Pid]) -> Fetched:
+async def _fetch_raid(client: RaidClient, pids: list[Pid], timeout: float) -> Fetched:
     """One filter request per handle; a malformed handle answers empty."""
 
     async def one(pid: Pid) -> list[Any]:
         page = await client.raids.search(filters=RaidFilters(raid=pid.value))
         return list(page.results)
 
-    return await per_pid(one, pids)
+    return await per_pid(one, pids, timeout)
 
 
 SPECS: tuple[SourceSpec, ...] = (

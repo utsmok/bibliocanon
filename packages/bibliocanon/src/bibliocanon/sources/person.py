@@ -14,7 +14,7 @@ from bibliofabric.wikidata import WikidataClient
 
 from ..adapters.person import openaire, openalex, orcid, wikidata
 from ..model import EntityKind, Pid
-from .base import Fetched, SourceSpec, batch, per_pid
+from .base import Fetched, SourceSpec, _within, batch, per_pid
 
 logger = logging.getLogger(__name__)
 
@@ -75,14 +75,16 @@ def _orcid(raw: str) -> Pid | None:
     return Pid.of("orcid", raw)
 
 
-async def _fetch_orcid(client: OrcidClient, pids: list[Pid]) -> Fetched:
+async def _fetch_orcid(client: OrcidClient, pids: list[Pid], timeout: float) -> Fetched:
     async def one(pid: Pid) -> list[Any]:
         return [await client.records.get(pid.value)]
 
-    return await per_pid(one, pids)
+    return await per_pid(one, pids, timeout)
 
 
-async def _fetch_openalex(client: OpenAlexClient, pids: list[Pid]) -> Fetched:
+async def _fetch_openalex(
+    client: OpenAlexClient, pids: list[Pid], timeout: float
+) -> Fetched:
     """Ask by ORCID (paginated, one profile is one record) or by A-id.
 
     An ORCID often maps to more than one OpenAlex author (an upstream split);
@@ -94,7 +96,7 @@ async def _fetch_openalex(client: OpenAlexClient, pids: list[Pid]) -> Fetched:
     for start in range(0, len(pids), _OPENALEX_CHUNK):
         chunk = list(pids[start : start + _OPENALEX_CHUNK])
         if chunk[0].scheme == "openalex":
-            await _collect_ids(client, chunk, result)
+            await _collect_ids(client, chunk, result, timeout)
             continue
         query = "|".join(pid.value for pid in chunk)
         own = {pid.value: pid for pid in chunk}
@@ -102,10 +104,13 @@ async def _fetch_openalex(client: OpenAlexClient, pids: list[Pid]) -> Fetched:
         pages = 0
         try:
             while cursor:
-                page = await client.authors.search(
-                    filters=AuthorsFilters(orcid=query),
-                    page_size=100,
-                    cursor=cursor,
+                page = await _within(
+                    client.authors.search(
+                        filters=AuthorsFilters(orcid=query),
+                        page_size=100,
+                        cursor=cursor,
+                    ),
+                    timeout,
                 )
                 for author in page.results:
                     raw = author.orcid
@@ -135,11 +140,13 @@ async def _fetch_openalex(client: OpenAlexClient, pids: list[Pid]) -> Fetched:
 
 
 async def _collect_ids(
-    client: OpenAlexClient, pids: list[Pid], result: Fetched
+    client: OpenAlexClient, pids: list[Pid], result: Fetched, timeout: float
 ) -> None:
     """Fetch author profiles by their OpenAlex A-ids."""
     try:
-        found = await client.authors.batch_get([pid.value for pid in pids])
+        found = await _within(
+            client.authors.batch_get([pid.value for pid in pids]), timeout
+        )
     except Exception as error:  # noqa: BLE001
         result.errors.update(dict.fromkeys(pids, error))
         return
@@ -150,8 +157,10 @@ async def _collect_ids(
             result.found.setdefault(pid, []).append(author)
 
 
-async def _fetch_openaire(client: OpenAireClient, pids: list[Pid]) -> Fetched:
-    return await batch(client.persons.batch_get_by_orcid, pids, _orcid)
+async def _fetch_openaire(
+    client: OpenAireClient, pids: list[Pid], timeout: float
+) -> Fetched:
+    return await batch(client.persons.batch_get_by_orcid, pids, _orcid, timeout)
 
 
 def _by_scheme(pids: list[Pid]) -> list[tuple[str, list[Pid]]]:
@@ -161,7 +170,9 @@ def _by_scheme(pids: list[Pid]) -> list[tuple[str, list[Pid]]]:
     return list(by_scheme.items())
 
 
-async def _fetch_wikidata(client: WikidataClient, pids: list[Pid]) -> Fetched:
+async def _fetch_wikidata(
+    client: WikidataClient, pids: list[Pid], timeout: float
+) -> Fetched:
     """One SPARQL query per lookup scheme, over a VALUES list of its values."""
     result = Fetched()
 
@@ -177,7 +188,7 @@ async def _fetch_wikidata(client: WikidataClient, pids: list[Pid]) -> Fetched:
             logger.debug("no Wikidata property to look %s values up by", scheme)
             return
         query = _WIKIDATA_QUERY.format(keys=keys)
-        answer = await client.sparql.query(query)
+        answer = await _within(client.sparql.query(query), timeout)
         rows = answer.results.bindings if answer.results is not None else []
         wanted = {pid.value: pid for pid in group}
         by_item: dict[tuple[str, str], list[Any]] = {}

@@ -1,15 +1,18 @@
 """Work sources: each looks works up by DOI.
 
-Europe PMC is not a default source: it holds biomedical literature only, and
-it answers one DOI per request. Repository records come from OAI-PMH
-harvests (:mod:`bibliocanon.harvest`), not from lookups.
+Europe PMC is not a default source: it holds biomedical literature only,
+and it fetches DOIs in OR-query chunks. Repository records come from
+OAI-PMH harvests (:mod:`bibliocanon.harvest`), not from lookups.
 """
 
 from __future__ import annotations
 
+import asyncio
 import logging
+from itertools import batched
 from typing import Any
 
+from bibliofabric import NotFoundError
 from bibliofabric.arxiv import ArxivClient
 from bibliofabric.crossref import CrossrefClient
 from bibliofabric.datacite import DataCiteClient
@@ -31,13 +34,18 @@ from ..adapters.work import (
     wikidata,
 )
 from ..model import EntityKind, Pid
-from .base import Fetched, SourceSpec, batch, per_pid, scheme_of
+from .base import PER_PID_CONCURRENCY, Fetched, SourceSpec, batch, per_pid, scheme_of
 
 KIND = EntityKind.WORK
 _DOI = frozenset({"doi"})
 _OPENALEX = frozenset({"doi", "pmid", "pmcid", "openalex"})
 
 logger = logging.getLogger(__name__)
+
+EUROPEPMC_CHUNK = 15
+"""DOIs one Europe PMC search request carries in its OR query."""
+EUROPEPMC_PAGE_SIZE = 25
+"""Results requested per chunk: every hit names one of the queried DOIs."""
 
 #: ``batch_get`` fields by pid scheme; OpenAlex has no ``id`` filter, so the
 #: client maps ``id`` to the ``openalex`` filter.
@@ -72,7 +80,9 @@ _WIKIDATA_QID_QUERY = """SELECT ?item ?itemLabel (GROUP_CONCAT(DISTINCT ?doi; se
 } GROUP BY ?item ?itemLabel LIMIT 1000"""
 
 
-async def _fetch_openalex(client: OpenAlexClient, pids: list[Pid]) -> Fetched:
+async def _fetch_openalex(
+    client: OpenAlexClient, pids: list[Pid], timeout: float
+) -> Fetched:
     """DOIs and OpenAlex ids in batched requests; PMIDs and PMCIDs filter by
     their external id, whose answers key back through the works' ids block."""
     result = Fetched()
@@ -89,28 +99,37 @@ async def _fetch_openalex(client: OpenAlexClient, pids: list[Pid]) -> Fetched:
             lambda raw, scheme=scheme: Pid.of(
                 scheme, raw.rsplit("PMC", 1)[-1].lower() if scheme == "pmcid" else raw
             ),
+            timeout,
         )
         result.found.update(fetched.found)
         result.errors.update(fetched.errors)
     return result
 
 
-async def _fetch_crossref(client: CrossrefClient, pids: list[Pid]) -> Fetched:
-    return await batch(client.works.batch_get_by_doi, pids, _doi)
+async def _fetch_crossref(
+    client: CrossrefClient, pids: list[Pid], timeout: float
+) -> Fetched:
+    return await batch(client.works.batch_get_by_doi, pids, _doi, timeout)
 
 
-async def _fetch_openaire(client: OpenAireClient, pids: list[Pid]) -> Fetched:
-    return await batch(client.research_products.batch_get_by_doi, pids, _doi)
+async def _fetch_openaire(
+    client: OpenAireClient, pids: list[Pid], timeout: float
+) -> Fetched:
+    return await batch(client.research_products.batch_get_by_doi, pids, _doi, timeout)
 
 
-async def _fetch_datacite(client: DataCiteClient, pids: list[Pid]) -> Fetched:
+async def _fetch_datacite(
+    client: DataCiteClient, pids: list[Pid], timeout: float
+) -> Fetched:
     async def one(pid: Pid) -> list[Any]:
         return [await client.dois.get(pid.value)]
 
-    return await per_pid(one, pids)
+    return await per_pid(one, pids, timeout)
 
 
-async def _fetch_opencitations(client: OpenCitationsClient, pids: list[Pid]) -> Fetched:
+async def _fetch_opencitations(
+    client: OpenCitationsClient, pids: list[Pid], timeout: float
+) -> Fetched:
     """The Meta row of each DOI, wrapped with its Index references and citations.
 
     Index serves citations and references on separate routes; one route
@@ -142,31 +161,59 @@ async def _fetch_opencitations(client: OpenCitationsClient, pids: list[Pid]) -> 
             for row in rows
         ]
 
-    return await per_pid(one, pids)
+    return await per_pid(one, pids, timeout)
 
 
-async def _fetch_arxiv(client: ArxivClient, pids: list[Pid]) -> Fetched:
+async def _fetch_arxiv(client: ArxivClient, pids: list[Pid], timeout: float) -> Fetched:
     async def one(pid: Pid) -> list[Any]:
         return [await client.query.get(pid.value)]
 
-    return await per_pid(one, pids)
+    return await per_pid(one, pids, timeout)
 
 
-async def _fetch_europepmc(client: EuropePmcClient, pids: list[Pid]) -> Fetched:
-    async def one(pid: Pid) -> list[Any]:
-        page = await client.articles.search(
-            query=f'DOI:"{pid.value}"', result_type="core"
-        )
-        return [
-            article
-            for article in page.results
-            if article.doi is not None and normalize_doi(article.doi) == pid.value
-        ]
+async def _fetch_europepmc(
+    client: EuropePmcClient, pids: list[Pid], timeout: float
+) -> Fetched:
+    """DOIs in OR-query chunks of :data:`EUROPEPMC_CHUNK`, matched back to
+    the requested DOIs locally by their normalized value. One failed or slow
+    request fails only its own chunk's ids."""
+    result = Fetched()
+    gate = asyncio.Semaphore(PER_PID_CONCURRENCY)
 
-    return await per_pid(one, pids)
+    async def chunk(group: list[Pid]) -> None:
+        query = " OR ".join(f'DOI:"{pid.value}"' for pid in group)
+        async with gate:
+            try:
+                page = await asyncio.wait_for(
+                    client.articles.search(
+                        query=query,
+                        result_type="core",
+                        page_size=EUROPEPMC_PAGE_SIZE,
+                    ),
+                    timeout,
+                )
+            except NotFoundError:
+                return
+            except Exception as error:  # noqa: BLE001 - one chunk's ids only
+                result.errors.update(dict.fromkeys(group, error))
+                return
+        by_doi: dict[str, list[Any]] = {}
+        for article in page.results:
+            if article.doi is not None:
+                by_doi.setdefault(normalize_doi(article.doi), []).append(article)
+        for asked in group:
+            if models := by_doi.get(asked.value):
+                result.found[asked] = models
+
+    await asyncio.gather(
+        *(chunk(list(group)) for group in batched(pids, EUROPEPMC_CHUNK))
+    )
+    return result
 
 
-async def _fetch_wikidata(client: WikidataClient, pids: list[Pid]) -> Fetched:
+async def _fetch_wikidata(
+    client: WikidataClient, pids: list[Pid], timeout: float
+) -> Fetched:
     """Answer every QID with one SPARQL query over a ``VALUES`` clause.
 
     The query aggregates the work ids Wikidata holds per item, so the
@@ -189,7 +236,7 @@ async def _fetch_wikidata(client: WikidataClient, pids: list[Pid]) -> Fetched:
             rows[item.value.rsplit("/", 1)[-1]] = row
         return rows
 
-    return await batch(call, pids, lambda raw: Pid.of("wikidata", raw))
+    return await batch(call, pids, lambda raw: Pid.of("wikidata", raw), timeout)
 
 
 SPECS: tuple[SourceSpec, ...] = (
