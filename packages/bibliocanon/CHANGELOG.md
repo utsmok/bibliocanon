@@ -5,6 +5,16 @@ All notable changes to bibliocanon are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.1] - 2026-12-15
+
+### Added
+
+- `Store.keys_linking(pid, kind=..., entity=...)` returns the keys of the
+  stored records whose links carry `pid`, optionally only through links of
+  one kind (for example `LinkKind.VERSION`) and only for one entity kind.
+  Callers no longer need the store's private SQLite handle to find the
+  other versions of a work.
+
 ## [0.3.0] - 2026-12-15
 
 ### Added
