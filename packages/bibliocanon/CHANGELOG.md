@@ -5,7 +5,7 @@ All notable changes to bibliocanon are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.3.0] - 2026-12-15
 
 ### Added
 
@@ -28,6 +28,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   with the error in `routing_error`, instead of failing silently (#2).
 - Round 2 of the resolver no longer re-asks a source for identifiers that
   the source's own records already hold (#3).
+
+### Changed
+
+- Requires bibliofabric 0.19.0, whose OpenAIRE client sends DOI lookups
+  over `pids.value`, so OpenAIRE answers DOI asks again after the Graph v4
+  filter rename.
+- The test suite matches bibliofabric 0.19: the Crossref adapter tests
+  unwrap single-work fixtures through the singleton route, and the NSF
+  not-found fixture answers the empty `response.award` envelope the API
+  really sends.
 
 ## [0.2.0] - 2026-12-11
 
