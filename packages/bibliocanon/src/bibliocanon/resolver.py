@@ -14,7 +14,6 @@ Semantic Scholar key drew HTTP 403 on every request.
 from __future__ import annotations
 
 import asyncio
-import builtins
 import logging
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from contextlib import AsyncExitStack
@@ -22,16 +21,11 @@ from datetime import UTC, datetime, timedelta
 from typing import Any, Literal
 
 import httpx
-from bibliofabric import (
-    APIError,
-    BaseApiClient,
-    BibliofabricError,
-    NetworkError,
-    RateLimitError,
-)
+from bibliofabric import BaseApiClient
 from bibliofabric.doi import DoiClient
 from pydantic import BaseModel, Field
 
+from .failures import SourceFailure
 from .fusion import fuse_cluster
 from .identity import cluster
 from .model import EntityKind, Pid
@@ -41,8 +35,6 @@ from .sources import Fetched, SourceSpec, specs_for
 from .store import Store, StoredAsk
 
 logger = logging.getLogger(__name__)
-
-_SERVER_ERROR = 500
 
 _AGENCY_ATTEMPTS = 3
 """Tries the doi.org agency lookup gets before every source is asked."""
@@ -58,36 +50,6 @@ async def _agencies_of(client: Any, dois: list[str], timeout: float) -> list[Any
 type ClientLike = BaseApiClient | Callable[[], BaseApiClient]
 """One source's client: a built instance the caller owns, or a zero-arg
 factory the resolver builds and closes after each ask, like its default."""
-
-
-class SourceFailure(BaseModel):
-    """Why a source gave no answer for one identifier, or why part of one
-    answer is missing (a non-fatal note, as when one OpenCitations Index
-    route fails while the Meta row survives)."""
-
-    source: str
-    error_type: str
-    message: str
-    retryable: bool
-    """Whether asking again later may succeed (rate limits, timeouts, server errors)."""
-
-    @classmethod
-    def of(cls, source: str, error: BaseException) -> SourceFailure:
-        """Describe ``error`` raised while asking ``source``."""
-        status = error.status_code if isinstance(error, BibliofabricError) else None
-        retryable = isinstance(
-            error, RateLimitError | NetworkError | builtins.TimeoutError
-        ) or (
-            isinstance(error, APIError)
-            and status is not None
-            and status >= _SERVER_ERROR
-        )
-        return cls(
-            source=source,
-            error_type=type(error).__name__,
-            message=str(error)[:500],
-            retryable=retryable,
-        )
 
 
 class Ask(BaseModel):
@@ -333,7 +295,9 @@ class Resolver:
             pids=list(cached),
             found=found,
             not_found=not_found,
-            failures=[],
+            failures=[
+                failure for stored in cached.values() for failure in stored.failures
+            ],
             started_at=datetime.now(UTC),
             duration_ms=0,
             cached=True,
@@ -385,11 +349,13 @@ class Resolver:
             ask_not_found: list[Pid] = []
             for pid in fresh:
                 asked[spec.name].add(pid)
+                pid_failures: list[SourceFailure] = []
                 error = fetched.errors.get(pid)
                 if error is not None:
                     failure = SourceFailure.of(spec.name, error)
                     failures.setdefault(pid, []).append(failure)
                     ask_failures.append(failure)
+                    pid_failures.append(failure)
                     self._persist(
                         spec,
                         pid,
@@ -397,6 +363,7 @@ class Resolver:
                         [],
                         capture.ids,
                         started_at,
+                        pid_failures,
                     )
                     continue
                 for note in fetched.warnings.get(pid, []):
@@ -405,6 +372,7 @@ class Resolver:
                     failure = SourceFailure.of(spec.name, note)
                     failures.setdefault(pid, []).append(failure)
                     ask_failures.append(failure)
+                    pid_failures.append(failure)
                 answered.setdefault(pid, []).append(spec.name)
                 triples: list[tuple[str, str, str]] = []
                 adapted_failed = False
@@ -415,6 +383,7 @@ class Resolver:
                     if isinstance(record, SourceFailure):
                         failures.setdefault(pid, []).append(record)
                         ask_failures.append(record)
+                        pid_failures.append(record)
                         adapted_failed = True
                     elif record.kind is self.kind:
                         triples.append(
@@ -434,11 +403,14 @@ class Resolver:
                         triples,
                         capture.response_ids_for(pid),
                         started_at,
+                        pid_failures,
                     )
                 elif adapted_failed:
                     # The source answered, but its adapter broke; a retry may
                     # succeed, so this is a failure, never a cached absence.
-                    self._persist(spec, pid, "failed", [], capture.ids, started_at)
+                    self._persist(
+                        spec, pid, "failed", [], capture.ids, started_at, pid_failures
+                    )
                 else:
                     ask_not_found.append(pid)
                     self._persist(
@@ -448,6 +420,7 @@ class Resolver:
                         [],
                         capture.response_ids_for(pid),
                         started_at,
+                        pid_failures,
                     )
             if fresh or capture.ids:
                 self._record_ask(
@@ -474,6 +447,7 @@ class Resolver:
                     records,
                     answered,
                     seen,
+                    failures,
                 )
 
     def _record_ask(self, ask: Ask) -> None:
@@ -490,8 +464,10 @@ class Resolver:
         record_keys: list[tuple[str, str, str]],
         response_ids: list[int],
         asked_at: datetime,
+        failures: list[SourceFailure],
     ) -> None:
-        """Store the outcome of one fresh ask of ``spec`` for ``pid``.
+        """Store the outcome of one fresh ask of ``spec`` for ``pid``, with
+        the failures the ask carried.
 
         The row is written without committing: the store commits once the
         records it names are added, so a cache can never name missing
@@ -508,6 +484,7 @@ class Resolver:
             record_keys=record_keys,
             response_ids=list(response_ids),
             asked_at=asked_at,
+            failures=failures,
             commit=False,
         )
 
@@ -519,8 +496,10 @@ class Resolver:
         records: list[SourceRecord],
         answered: dict[Pid, list[str]],
         seen: set[str],
+        failures: dict[Pid, list[SourceFailure]],
     ) -> None:
-        """Reuse stored outcomes: load the records they named."""
+        """Reuse stored outcomes: load the records they named, and replay the
+        failures the stored asks carried."""
         keys = [
             (source, kind, record_id)
             for stored in cached.values()
@@ -536,9 +515,10 @@ class Resolver:
                 if record.kind is self.kind and record.key not in seen:
                     seen.add(record.key)
                     records.append(record)
-        for pid in cached:
+        for pid, stored in cached.items():
             asked[spec.name].add(pid)
             answered.setdefault(pid, []).append(spec.name)
+            failures.setdefault(pid, []).extend(stored.failures)
 
     async def _collect(
         self, requested: list[Pid], records: list[SourceRecord]

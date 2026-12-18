@@ -21,7 +21,7 @@ from typing import Self
 
 import httpx
 from bibliofabric.utils import sanitize_url
-from pydantic import BaseModel, TypeAdapter
+from pydantic import BaseModel, Field, TypeAdapter
 
 from .curation import (
     Dismissal,
@@ -30,12 +30,14 @@ from .curation import (
     apply_pins,
     compare_fusions,
 )
+from .failures import SourceFailure
 from .fusion import fuse
 from .model import ConflictLevel, EntityKind, Link, LinkKind, Pid
 from .record import AnyEntity, AnyFacts, SourceRecord
 from .rules import FusionPolicy
 
 _FACTS: TypeAdapter[AnyFacts] = TypeAdapter(AnyFacts)
+_FAILURES: TypeAdapter[list[SourceFailure]] = TypeAdapter(list[SourceFailure])
 
 
 class ResponseMeta(BaseModel):
@@ -62,6 +64,8 @@ class StoredAsk(BaseModel):
     outcome: str
     record_keys: list[tuple[str, str, str]]
     response_ids: list[int]
+    failures: list[SourceFailure] = Field(default_factory=list)
+    """Why the ask gave no answer, or why part of its answer is missing."""
     asked_at: datetime
 
 
@@ -110,6 +114,7 @@ CREATE TABLE IF NOT EXISTS asks (
     outcome TEXT NOT NULL CHECK (outcome IN ('found', 'not_found', 'failed')),
     record_keys TEXT NOT NULL,
     response_ids TEXT NOT NULL,
+    failures TEXT NOT NULL DEFAULT '[]',
     asked_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS asks_lookup ON asks (source, entity, scheme, value);
@@ -162,7 +167,8 @@ class Store:
 
     def _migrate(self) -> None:
         """Add the body-size and compression columns to stores made by older
-        versions, and fill the size of bodies stored before compression."""
+        versions, and fill the size of bodies stored before compression; add
+        the per-ask failure notes to stores made before they were kept."""
         columns = {row[1] for row in self._db.execute("PRAGMA table_info(responses)")}
         if "size" not in columns:
             self._db.execute(
@@ -173,6 +179,11 @@ class Store:
                 "ALTER TABLE responses ADD COLUMN compressed INTEGER NOT NULL DEFAULT 0"
             )
         self._db.execute("UPDATE responses SET size = length(body) WHERE size = 0")
+        ask_columns = {row[1] for row in self._db.execute("PRAGMA table_info(asks)")}
+        if "failures" not in ask_columns:
+            self._db.execute(
+                "ALTER TABLE asks ADD COLUMN failures TEXT NOT NULL DEFAULT '[]'"
+            )
 
     def __enter__(self) -> Self:
         return self
@@ -276,9 +287,11 @@ class Store:
         record_keys: list[tuple[str, str, str]],
         response_ids: list[int],
         asked_at: datetime,
+        failures: list[SourceFailure] | None = None,
         commit: bool = True,
     ) -> int:
-        """Persist one ask of a source for one identifier; return its row id.
+        """Persist one ask of a source for one identifier, with the failures
+        it carried; return its row id.
 
         Pass ``commit=False`` to batch several asks into one commit and
         flush them with :meth:`commit`.
@@ -286,7 +299,7 @@ class Store:
         with self._lock:
             cursor = self._db.execute(
                 "INSERT INTO asks (source, entity, scheme, value, outcome, record_keys,"
-                " response_ids, asked_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                " response_ids, failures, asked_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 (
                     source,
                     entity,
@@ -295,6 +308,7 @@ class Store:
                     outcome,
                     json.dumps([list(key) for key in record_keys]),
                     json.dumps(response_ids),
+                    json.dumps([failure.model_dump() for failure in failures or []]),
                     asked_at.isoformat(),
                 ),
             )
@@ -313,7 +327,7 @@ class Store:
         with self._lock:
             row = self._db.execute(
                 "SELECT id, source, entity, scheme, value, outcome, record_keys,"
-                " response_ids, asked_at FROM asks"
+                " response_ids, failures, asked_at FROM asks"
                 " WHERE source = ? AND entity = ? AND scheme = ? AND value = ?"
                 " ORDER BY id DESC LIMIT 1",
                 (source, entity, scheme, value),
@@ -329,7 +343,8 @@ class Store:
             outcome=row[5],
             record_keys=[(key[0], key[1], key[2]) for key in json.loads(row[6])],
             response_ids=json.loads(row[7]),
-            asked_at=datetime.fromisoformat(row[8]),
+            failures=_FAILURES.validate_json(row[8]),
+            asked_at=datetime.fromisoformat(row[9]),
         )
 
     def records_by_keys(

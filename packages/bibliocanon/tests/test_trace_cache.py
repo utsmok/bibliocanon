@@ -3,6 +3,8 @@ rule explanations, join evidence, and store administration."""
 
 import json
 import re
+import sqlite3
+from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -30,6 +32,8 @@ from bibliocanon.adapters.work.crossref import to_record as crossref_to_record
 from bibliocanon.adapters.work.datacite import to_record as datacite_to_record
 from bibliocanon.adapters.work.openalex import to_record as openalex_to_record
 from bibliocanon.resolver import Resolver, SourceFailure
+from bibliocanon.sources import SOURCES as ALL_SOURCES
+from bibliocanon.sources.work import _fetch_crossref
 
 FIXTURES = Path(__file__).parent / "fixtures" / "work"
 OAI_FIXTURES = FIXTURES / "oai"
@@ -109,6 +113,10 @@ async def test_failed_ask_is_not_reused(httpx_mock: HTTPXMock) -> None:
         [result] = await canon.works([f"doi:{DOI}"])
         assert result.entity is None
         assert result.failures
+        stored = store.latest_ask("crossref", "doi", DOI, entity="work")
+        assert stored is not None and stored.outcome == "failed"
+        [failure] = stored.failures
+        assert failure.source == "crossref" and failure.retryable
 
         httpx_mock.reset()
         httpx_mock.add_response(
@@ -121,6 +129,109 @@ async def test_failed_ask_is_not_reused(httpx_mock: HTTPXMock) -> None:
         [retried] = await canon2.works([f"doi:{DOI}"])
         assert retried.entity is not None
         assert httpx_mock.get_requests()
+
+
+async def _crossref_with_note(client, pids, timeout):
+    """The real Crossref fetch, plus one non-fatal note per identifier."""
+    fetched = await _fetch_crossref(client, pids, timeout)
+    for pid in pids:
+        fetched.warnings[pid] = [RuntimeError("Index citations lookup failed")]
+    return fetched
+
+
+def _ask_with_note(monkeypatch: pytest.MonkeyPatch) -> None:
+    spec = ALL_SOURCES[EntityKind.WORK]["crossref"]
+    monkeypatch.setitem(
+        ALL_SOURCES[EntityKind.WORK],
+        "crossref",
+        replace(spec, fetch=_crossref_with_note),
+    )
+
+
+async def test_warning_note_is_persisted(
+    httpx_mock: HTTPXMock, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    httpx_mock.add_response(
+        url=re.compile(r"https://doi\.org/ra/.*"), json=[], is_reusable=True
+    )
+    httpx_mock.add_response(
+        url=CROSSREF,
+        json=_fixture("crossref/adma-funders-jats-abstract.json"),
+        is_reusable=True,
+    )
+    _ask_with_note(monkeypatch)
+    with Store() as store:
+        canon = Canon(store=store, sources=SOURCES, rounds=1)
+        [result] = await canon.works([f"doi:{DOI}"])
+        assert result.entity is not None
+        stored = store.latest_ask("crossref", "doi", DOI, entity="work")
+        assert stored is not None and stored.outcome == "found"
+        [failure] = stored.failures
+        assert (failure.source, failure.error_type) == ("crossref", "RuntimeError")
+        assert failure.message == "Index citations lookup failed"
+        assert not failure.retryable
+
+
+async def test_cached_ask_replays_stored_failures(
+    httpx_mock: HTTPXMock, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    httpx_mock.add_response(
+        url=re.compile(r"https://doi\.org/ra/.*"), json=[], is_reusable=True
+    )
+    httpx_mock.add_response(
+        url=CROSSREF,
+        json=_fixture("crossref/adma-funders-jats-abstract.json"),
+        is_reusable=True,
+    )
+    _ask_with_note(monkeypatch)
+    with Store() as store:
+        canon = Canon(store=store, sources=SOURCES, rounds=1)
+        await canon.works([f"doi:{DOI}"])
+
+        httpx_mock.reset()
+        canon2 = Canon(
+            store=store, sources=SOURCES, rounds=1, max_age=timedelta(hours=1)
+        )
+        [reused] = await canon2.works([f"doi:{DOI}"])
+        assert reused.entity is not None
+        assert reused.failures
+        assert reused.failures[0].message == "Index citations lookup failed"
+        [cached_ask] = reused.asks
+        assert cached_ask.cached
+        assert cached_ask.failures == reused.failures
+        assert not [
+            request
+            for request in httpx_mock.get_requests()
+            if "crossref" in str(request.url)
+        ]
+
+
+def test_store_created_before_failures_keeps_working(tmp_path: Path) -> None:
+    path = tmp_path / "old.sqlite"
+    with sqlite3.connect(path) as conn:
+        conn.execute(
+            "CREATE TABLE asks ("
+            " id INTEGER PRIMARY KEY,"
+            " source TEXT NOT NULL,"
+            " entity TEXT NOT NULL,"
+            " scheme TEXT NOT NULL,"
+            " value TEXT NOT NULL,"
+            " outcome TEXT NOT NULL"
+            " CHECK (outcome IN ('found', 'not_found', 'failed')),"
+            " record_keys TEXT NOT NULL,"
+            " response_ids TEXT NOT NULL,"
+            " asked_at TEXT NOT NULL)"
+        )
+        conn.execute(
+            "INSERT INTO asks (source, entity, scheme, value, outcome, record_keys,"
+            " response_ids, asked_at) VALUES"
+            " ('crossref', 'work', 'doi', ?, 'not_found', '[]', '[]', ?)",
+            (DOI, datetime(2026, 1, 1, tzinfo=UTC).isoformat()),
+        )
+    with Store(path) as store:
+        stored = store.latest_ask("crossref", "doi", DOI, entity="work")
+        assert stored is not None and stored.outcome == "not_found"
+        assert stored.failures == []
 
 
 async def test_on_ask_receives_every_ask(httpx_mock: HTTPXMock) -> None:

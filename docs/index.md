@@ -224,7 +224,10 @@ per table and per source.
 ## Reuse stored answers
 
 Every ask of a source is saved in the store with its outcome: which records
-it found, that the identifier was unknown, or that it failed. Pass
+it found, that the identifier was unknown, or that it failed. Each ask also
+keeps the failures it carried (fetch errors, adapter failures, and
+non-fatal notes), and an answer served from the store carries the same
+notes as when it was fresh. Pass
 `max_age` to `Canon` or `Resolver` to skip sources whose saved answer is
 newer than `max_age`:
 
