@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+from contextlib import AsyncExitStack
 from datetime import UTC, datetime
 
 import httpx
@@ -14,6 +15,7 @@ from .adapters.venue.oai import oai_venue
 from .adapters.work.oai import SOURCE, oai_work
 from .adapters.work.oai_cerif import oai_cerif_record
 from .record import SourceRecord
+from .resolver import ClientLike
 from .store import Store
 
 logger = logging.getLogger(__name__)
@@ -93,6 +95,7 @@ async def harvest(
     until: str | None = None,
     limit: int | None = None,
     store: Store | None = None,
+    client: ClientLike | None = None,
 ) -> list[SourceRecord]:
     """Harvest one OAI-PMH repository into source records.
 
@@ -106,15 +109,26 @@ async def harvest(
     raises is logged and skipped rather than ending the walk. ``limit``
     caps the number of records in the result; the venue record does
     not count. With a ``store``, every HTTP response goes in and each
-    record keeps the id of the response that carried it.
+    record keeps the id of the response that carried it. ``client``
+    swaps the harvest client (a ready client the caller closes, or a
+    zero-arg factory built per call); without it the client comes from
+    the ``OAI_`` settings.
     """
     capture = _StoreCapture(store) if store is not None else None
 
     records: list[SourceRecord] = []
-    async with _client(endpoint) as client:
+    async with AsyncExitStack() as stack:
+        if client is None:
+            http = await stack.enter_async_context(_client(endpoint))
+        elif isinstance(client, BaseApiClient):
+            http = client  # the caller owns it and closes it
+        else:
+            http = await stack.enter_async_context(client())
         if capture is not None:
-            client.add_response_listener(capture)
-        resource = OaiPmhResource(client, endpoint=endpoint)
+            http.add_response_listener(capture)
+            # A reused client must not keep this harvest's listener (BC-1).
+            stack.callback(http.remove_response_listener, capture)
+        resource = OaiPmhResource(http, endpoint=endpoint)
         fetched_at = datetime.now(UTC)
         identify = await resource.identify()
         venue = oai_venue(identify, endpoint=endpoint, fetched_at=fetched_at)

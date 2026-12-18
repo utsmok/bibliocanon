@@ -10,6 +10,7 @@ from pathlib import Path
 
 import httpx
 import pytest
+from bibliofabric import BaseApiClient
 from bibliofabric.crossref.models import Work as CrossrefWork
 from bibliofabric.datacite import DataCiteDoi
 from bibliofabric.openalex.models import Work as OpenAlexWork
@@ -31,6 +32,7 @@ from bibliocanon import (
 from bibliocanon.adapters.work.crossref import to_record as crossref_to_record
 from bibliocanon.adapters.work.datacite import to_record as datacite_to_record
 from bibliocanon.adapters.work.openalex import to_record as openalex_to_record
+from bibliocanon.harvest import OaiSettings, harvest
 from bibliocanon.resolver import Resolver, SourceFailure
 from bibliocanon.sources import SOURCES as ALL_SOURCES
 from bibliocanon.sources.work import _fetch_crossref
@@ -384,6 +386,58 @@ async def test_harvest_deleted_records_do_not_count_against_limit(
         entities = await canon.harvest(ENDPOINT, limit=1, enrich=False)
         works = [entity for entity in entities if entity.KIND is EntityKind.WORK]
         assert len(works) == 1
+
+
+def _oai_client() -> BaseApiClient:
+    """The harvest client a factory would build, without network settings."""
+    return BaseApiClient(
+        base_url=ENDPOINT,
+        settings=OaiSettings(
+            _env_file=None, follow_redirects=True, max_requests_per_second=10.0
+        ),
+    )
+
+
+async def test_harvest_takes_the_oai_client_from_clients(httpx_mock: HTTPXMock) -> None:
+    identify = (OAI_FIXTURES / "hal-identify.xml").read_text()
+    page = (OAI_FIXTURES / "hal-record.xml").read_text()
+    httpx_mock.add_response(url=re.compile(rf"{ENDPOINT}.*"), text=identify)
+    httpx_mock.add_response(url=re.compile(rf"{ENDPOINT}.*"), text=page)
+    built: list[bool] = []
+
+    def factory() -> BaseApiClient:
+        built.append(True)
+        return _oai_client()
+
+    with Store() as store:
+        canon = Canon(store=store, clients={"oai": factory})
+        entities = await canon.harvest(ENDPOINT, enrich=False)
+    assert built, "the factory built the harvest client"
+    assert any(entity.KIND is EntityKind.WORK for entity in entities)
+
+
+async def test_harvest_uses_a_ready_client_and_leaves_it_open(
+    httpx_mock: HTTPXMock,
+) -> None:
+    identify = (OAI_FIXTURES / "hal-identify.xml").read_text()
+    page = (OAI_FIXTURES / "hal-record.xml").read_text()
+    httpx_mock.add_response(url=re.compile(rf"{ENDPOINT}.*"), text=identify)
+    httpx_mock.add_response(url=re.compile(rf"{ENDPOINT}.*"), text=page)
+    client = _oai_client()
+    with Store() as store:
+        records = await harvest(ENDPOINT, client=client, store=store)
+        assert records
+        assert records[0].kind is EntityKind.VENUE
+        assert any(record.kind is EntityKind.WORK for record in records)
+        # The harvest's store listener leaves with it, so a reused client
+        # does not store every later response again (BC-1).
+        assert client._response_listeners == []
+        # A ready client stays open: it answers a second harvest.
+        httpx_mock.add_response(url=re.compile(rf"{ENDPOINT}.*"), text=identify)
+        httpx_mock.add_response(url=re.compile(rf"{ENDPOINT}.*"), text=page)
+        records = await harvest(ENDPOINT, client=client, store=store)
+        assert records
+    await client.aclose()
 
 
 def test_explain_sentences() -> None:

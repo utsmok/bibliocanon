@@ -283,6 +283,10 @@ class Canon:
         sources are asked about the records' identifiers, so a repository
         record with a DOI joins its work; without it, only the harvested
         records are fused. ``limit`` caps the number of harvested records.
+        The harvest client comes from the ``oai`` entry of the
+        :attr:`clients` mapping, so it takes the same injected client or
+        factory as every source; without one it is built from the
+        ``OAI_`` settings.
         """
         records = await harvest(
             endpoint,
@@ -292,6 +296,7 @@ class Canon:
             until=until,
             limit=limit,
             store=self.store,
+            client=(self._clients or {}).get("oai"),
         )
         if enrich:
             return await self.enrich(records)
