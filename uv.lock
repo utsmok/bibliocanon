@@ -79,7 +79,7 @@ wheels = [
 
 [[package]]
 name = "bibliocanon"
-version = "0.3.1"
+version = "0.3.2"
 source = { editable = "packages/bibliocanon" }
 dependencies = [
     { name = "bibliofabric" },
@@ -89,14 +89,14 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "bibliofabric", specifier = ">=0.19.0" },
+    { name = "bibliofabric", specifier = ">=0.20.0" },
     { name = "httpx", specifier = ">=0.27.0" },
-    { name = "pydantic", specifier = ">=2.9.0" },
+    { name = "pydantic", specifier = ">=2.10.0" },
 ]
 
 [[package]]
 name = "bibliofabric"
-version = "0.19.0"
+version = "0.20.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "httpx" },
@@ -104,9 +104,9 @@ dependencies = [
     { name = "pydantic-settings" },
     { name = "tenacity" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/72/64/c7f0e2a9b9ccee28b7a332f442a1fb633bd81563543d59f9b03fb7fd265a/bibliofabric-0.19.0.tar.gz", hash = "sha256:63bd0e47daf72e3d8614c2c6e07c7727b45986c209a6e80d0d493f92bc01fce7", size = 1172524, upload-time = "2026-12-15T17:12:07.308Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e0/03/b02a5279066ae421b074674b8a5f5c33e40e74552f4619511921aecf3954/bibliofabric-0.20.0.tar.gz", hash = "sha256:4bf9ef02ac1ebe1f45f01f697127247c51d6189b7e69296fd2369e86aa2fe069", size = 1176208, upload-time = "2026-12-18T20:27:36.048Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/bd/60/f54f7b7f6c061550758a0fa64b3d061788052a28c8e06447e4ff9382dcb7/bibliofabric-0.19.0-py3-none-any.whl", hash = "sha256:53ab4e1799e6a7c3fbb882b7ccfd965211d6e3601a72efd8791831feb20429b9", size = 1817778, upload-time = "2026-12-15T17:12:05.747Z" },
+    { url = "https://files.pythonhosted.org/packages/3b/d1/bf4c0ffb2f917770a3da52933c609919ee6f225ea8da8960163f57eac826/bibliofabric-0.20.0-py3-none-any.whl", hash = "sha256:04d9257e49d0e289afa1d0bcf3e36e61c36542df3e82c584e4394dcf3aed374a", size = 1822393, upload-time = "2026-12-18T20:27:34.586Z" },
 ]
 
 [[package]]
@@ -124,7 +124,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "bibliocanon", editable = "packages/bibliocanon" },
-    { name = "bibliofabric", specifier = ">=0.17.0" },
+    { name = "bibliofabric", specifier = ">=0.20.0" },
     { name = "duckdb", specifier = ">=2.0.0" },
     { name = "fastapi", specifier = ">=0.167.0" },
     { name = "uvicorn", specifier = ">=0.56.0" },

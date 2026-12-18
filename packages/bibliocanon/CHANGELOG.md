@@ -5,6 +5,42 @@ All notable changes to bibliocanon are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.2] - 2026-12-18
+
+### Added
+
+- The OpenAlex work adapter emits a `related` link for each entry of
+  `related_works` (#5).
+- `Fetched.warnings` carries non-fatal failures: the source answered, but
+  part of its answer failed. The resolver reports each one as a
+  `SourceFailure` and keeps the records.
+
+### Fixed
+
+- The resolver removes its response capture listener after each ask. A
+  client passed through `clients=` and reused across asks stored every
+  response again on each later ask.
+- The DOI registration-agency lookup uses an injected `doi.org` client
+  instead of always building its own.
+- Works looked up by Wikidata QID are found again. Since the May 2025
+  Wikidata graph split, scholarly articles live on
+  `query-scholarly.wikidata.org`, and the work source now queries that
+  endpoint.
+- The ISSN Portal source treats only a 404 as "no record". Transport,
+  authentication, and server errors now surface as source failures instead
+  of looking like missing data.
+- The OpenCitations work source asks both Index routes concurrently and
+  reports a failed route as a non-fatal note instead of logging it only.
+- Followed fields, such as `source_type`, now get a provenance entry.
+- A field that only barred sources state now gets a provenance entry with
+  an empty `chosen` list. When those values differ, the field shows up as
+  a conflict in `discrepancies()`.
+
+### Changed
+
+- Requires `bibliofabric>=0.20.0` and `pydantic>=2.10.0`. Pydantic 2.9
+  cannot build the record models.
+
 ## [0.3.1] - 2026-12-15
 
 ### Added
