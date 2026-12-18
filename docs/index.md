@@ -155,6 +155,31 @@ for row in agreement(entities):
 Counts such as citations and works, and open-access status, are never
 combined; `entity.metrics` keeps one value per source.
 
+### Render a correction for the source's channel
+
+`correction_payload` turns one discrepancy into the text each channel
+takes. ROR gets the body of a `ror-community/ror-updates` issue,
+Wikidata gets QuickStatements lines that set the canonical value with a
+`stated in` reference, OpenAlex gets a ticket draft in its four-part
+format (what is wrong, where, what it should be, evidence), and every
+other channel gets a short human-readable paragraph. Nothing is posted;
+the texts go into the source's own form:
+
+```python
+from bibliocanon import Canon, correction_payload
+
+async with Canon() as canon:
+    org = await canon.organization("ror:05xg72x27")
+    for item in Canon.discrepancies([org]):
+        for source, text in correction_payload(item, entity=org).items():
+            print(f"--- {source} ---\n{text}")
+```
+
+Pass the entity so the channels that need identifiers (the ROR id and
+name, the Wikidata item id, the OpenAlex record id) can read them; a
+channel whose data is missing raises `ValueError` instead of producing
+an incomplete form.
+
 ## Harvest a repository
 
 `Canon.harvest` reads records from an OAI-PMH endpoint and fuses them with
@@ -274,6 +299,40 @@ async with Canon(store="canon.sqlite", clients={"openalex": client}) as canon:
     await canon.works(dois)
 ```
 
+Every HTTP client goes through this mapping: the per-source clients, the
+`doi.org` registration-agency lookup under the `"doi.org"` key, and the
+OAI-PMH harvest client under the `"oai"` key of `Canon.harvest`.
+
+### Inject a per-source HTTP cache
+
+A factory can build the client with the cache settings of the embedding
+application. Explicit keyword arguments override the environment, and the
+remaining settings (credentials such as `OPENALEX_API_KEY`, pacing) are
+still read from the environment as usual:
+
+```python
+from bibliofabric.crossref import CrossrefClient, CrossrefSettings
+
+
+def crossref_factory():
+    return CrossrefClient(
+        CrossrefSettings(
+            cache_enabled=True,
+            cache_sqlite_path="cache/crossref.sqlite3",
+            cache_ttl=604800,
+        )
+    )
+
+
+async with Canon(clients={"crossref": crossref_factory}) as canon:
+    await canon.works(dois)
+```
+
+This replaces the older pattern of pointing clients at a shared cache
+through `{PREFIX}CACHE_SQLITE_PATH` environment variables (for example
+`OPENALEX_CACHE_SQLITE_PATH`): a factory names the cache in code, keeps
+the env-based credentials, and never leaks into other processes.
+
 ## Follow the trace
 
 Each ask of one source in one round is an `Ask` with the identifiers it
@@ -390,7 +449,71 @@ identifiers, kind by kind, and returns one canonical entity per cluster.
 `Canon.enrich(records)` does the same after asking the sources about the
 records' identifiers.
 
+`doi_map(client, openalex_ids)` maps OpenAlex work ids to bare DOIs in
+batched `works.batch_get` calls (100 ids per call), so edges named by
+OpenAlex id can meet edges named by DOI:
+
+```python
+from bibliocanon import doi_map
+
+dois = await doi_map(openalex_client, work.referenced_works)
+```
+
 The script `packages/bibliocanon/examples/resolve_dois.py` resolves a few
 DOIs and prints their discrepancies and BibTeX.
 `packages/bibliocanon/examples/resolve_entities.py` resolves one entity of
 each kind and writes a discrepancy report as Markdown and CSV.
+
+## Merge citation edges and version groups
+
+`merge_edges` turns per-source citation observations into one edge per
+work pair. Each merged edge lists the sources that reported it (its
+`confidence`), and an edge read from the citing work's own reference
+list outranks one inferred from a citation list:
+
+```python
+from bibliocanon import EdgeObservation, merge_edges
+
+edges = merge_edges(
+    [
+        EdgeObservation("W1", "W2", "openalex", from_reference_list=True),
+        EdgeObservation("W1", "W2", "opencitations"),
+    ]
+)
+edges[0].confidence  # 2: two sources agree on this edge
+```
+
+A preprint and its version of record stay two works joined by a version
+link. `version_groups(works)` collects the groups, and `rollup_edges`
+maps both ends of every edge to its group's representative (the member
+with the latest year), so a citation of the preprint counts for the
+version of record without merging the two works:
+
+```python
+from bibliocanon import rollup_edges, version_groups
+
+groups = version_groups(fused_works)
+display_edges = rollup_edges(edges, groups)
+```
+
+## Group topics from different schemes
+
+One work carries topics from several schemes (OpenAlex topics, MeSH,
+SDG keywords). `group_topics` merges the chips that are the same term:
+first identical normalized labels, then a crosswalk of known links,
+then embedding similarity at a threshold, each chip keeping how it
+joined its group. `coassignment_counts` counts, over many works, which
+term pairs from different schemes co-occur, and
+`association_measures` turns one count into P(B|A), PMI, and Jaccard.
+Those numbers decide which pairs enter the crosswalk:
+
+```python
+from bibliocanon import coassignment_counts, group_topics
+
+pairs = coassignment_counts(works_topics)
+groups = group_topics(work.topics, crosswalk=crosswalk)
+```
+
+Labels are compared with `normalize_label` (casefolded, diacritics
+folded, punctuation dropped), the same rule fusion uses to merge
+topics.

@@ -12,6 +12,7 @@ disagree. :class:`~bibliocanon.canon.Canon` does all of it for identifiers
 of any kind.
 """
 
+from .adapters.work.openalex import bare_openalex_id, doi_map
 from .canon import Canon, pid_for
 from .curation import (
     Dismissal,
@@ -26,12 +27,15 @@ from .discrepancies import (
     CORRECTIONS,
     Agreement,
     Correction,
+    CorrectionFormat,
     Discrepancy,
     agreement,
+    correction_payload,
     discrepancies,
     to_csv,
     to_markdown,
 )
+from .edges import EdgeObservation, MergedEdge, merge_edges
 from .export import (
     SKG_IF_CONTEXT,
     to_bibtex,
@@ -80,7 +84,17 @@ from .resolver import Ask, ClientLike, Resolution, Resolver, SourceFailure
 from .rules import DEFAULT_FIELD_ORDER, DEFAULT_ORDER, FusionPolicy
 from .sources import SOURCES, SourceSpec
 from .store import ResponseMeta, Store
+from .topics import (
+    TopicPair,
+    association_measures,
+    coassignment_counts,
+    group_topics,
+    normalize_label,
+    spearman,
+    term_key,
+)
 from .venue import Venue, VenueFacts, VenueType
+from .versions import VersionGroup, rollup_edges, version_groups
 from .work import (
     InstitutionSummary,
     Location,
@@ -97,9 +111,13 @@ __all__ = [
     "CORRECTIONS",
     "DEFAULT_FIELD_ORDER",
     "DEFAULT_ORDER",
+    "EdgeObservation",
     "FUNDERS",
     "KINDS",
+    "MergedEdge",
     "SOURCES",
+    "TopicPair",
+    "VersionGroup",
     "Affiliation",
     "Agreement",
     "Amount",
@@ -169,18 +187,29 @@ __all__ = [
     "WorkType",
     "agreement",
     "apply_pins",
+    "association_measures",
     "award_pid",
+    "bare_openalex_id",
     "canonical_id",
     "cluster",
+    "coassignment_counts",
     "compare_fusions",
+    "correction_payload",
     "discrepancies",
     "dismissed_by",
+    "doi_map",
     "explain",
     "explain_all",
     "fuse",
     "fuse_cluster",
+    "group_topics",
     "join_evidence",
+    "merge_edges",
+    "normalize_label",
     "pid_for",
+    "rollup_edges",
+    "spearman",
+    "term_key",
     "to_bibtex",
     "to_bibtex_many",
     "to_csl_json",
@@ -188,4 +217,5 @@ __all__ = [
     "to_csv",
     "to_markdown",
     "to_skg_if",
+    "version_groups",
 ]

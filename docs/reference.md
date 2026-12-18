@@ -16,6 +16,18 @@ title: "bibliocanon API reference"
 
 ::: bibliocanon.discrepancies
 
+## Citation edges
+
+::: bibliocanon.edges
+
+## Version groups
+
+::: bibliocanon.versions
+
+## Topic merge
+
+::: bibliocanon.topics
+
 ## Curation
 
 ::: bibliocanon.curation

@@ -624,6 +624,33 @@ call. The works trial showed why. Europe PMC answered 53 of 74 requests with
 503, and the Semantic Scholar key in use was rejected with 403 on every
 request.
 
+## Citation edges, version groups, and topics
+
+A citation edge is one work citing another, but each source reports its
+own identifier space. `bibliocanon.edges` normalizes both ends to an
+OpenAlex work id (`doi_map` translates OpenAlex ids to bare DOIs in
+batched calls) and `merge_edges` folds the observations into one edge per
+pair. The merged edge keeps every reporting source; an edge read from the
+citing work's own reference list outranks one inferred from a citation
+list, and a self-edge is dropped. This is the behavior the journal-browser
+citation trial (`canon_trial.edges`) validated on real merges.
+
+Works still stay separate across version links: a preprint and its version
+of record are two fused works joined by a version relation.
+`bibliocanon.versions` collects those groups (`version_groups`, the
+`canon_trial.versions` logic) and `rollup_edges` maps both ends of every
+edge to the group's representative, the member with the latest year, so a
+citation of the preprint counts for the published version without merging
+the two records.
+
+Topics fuse per source today. `bibliocanon.topics` groups the topic chips
+of one work across schemes: identical normalized labels first, then a
+crosswalk of known links, then embedding similarity at a threshold, each
+chip keeping how it joined. `coassignment_counts` and
+`association_measures` (conditional probability, PMI, Jaccard) mine the
+co-occurrences that fill the crosswalk, as prototyped in the
+`canon_trial.topics` trial.
+
 ## Exports
 
 `to_csl_json(work)` and `to_bibtex(work)` write the two citation formats from

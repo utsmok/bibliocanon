@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from datetime import datetime
+from typing import Any
 
 from bibliofabric.openalex.models import Work
 from bibliofabric.openalex.models.common import (
@@ -525,3 +527,52 @@ def to_record(
         facts=facts,
         response_id=response_id,
     )
+
+
+OPENALEX_URL_PREFIX = "https://openalex.org/"
+
+_BATCH_SIZE = 100
+"""OpenAlex accepts 100 OR values per filter call (bibliofabric MAX_OR_VALUES)."""
+
+
+def bare_openalex_id(value: Any) -> str | None:
+    """``https://openalex.org/W123`` or ``W123`` -> ``W123``; else None."""
+    text = str(value).strip().removeprefix(OPENALEX_URL_PREFIX)
+    return text if text.startswith("W") and text[1:].isdigit() else None
+
+
+def _bare_doi(work: Any) -> str | None:
+    """The lowercase bare DOI of one OpenAlex work model, or None."""
+    doi = getattr(work, "doi", None)
+    if not doi:
+        return None
+    text = str(doi).strip().lower()
+    text = text.removeprefix("https://doi.org/")
+    return text or None
+
+
+async def doi_map(
+    client: Any,
+    openalex_ids: Iterable[str],
+    *,
+    batch_size: int = _BATCH_SIZE,
+) -> dict[str, str | None]:
+    """Map OpenAlex work ids to bare DOIs in batches of one filter call.
+
+    Returns one entry per id OpenAlex answered: the lowercase bare DOI,
+    or None when OpenAlex names no DOI for the work. Ids OpenAlex does
+    not know are absent from the result. ``client`` is a bibliofabric
+    :class:`~bibliofabric.openalex.OpenAlexClient` or anything whose
+    ``works.batch_get`` is keyed by the normalized requested id.
+    """
+    ids = list(
+        dict.fromkeys(bare for bare in map(bare_openalex_id, openalex_ids) if bare)
+    )
+    if not ids:
+        return {}
+    works = await client.works.batch_get(
+        ids, select=["id", "doi"], batch_size=batch_size
+    )
+    return {
+        bare_openalex_id(key) or key: _bare_doi(work) for key, work in works.items()
+    }
