@@ -4,6 +4,9 @@ import json
 import re
 from pathlib import Path
 
+from bibliofabric.crossref import CrossrefClient
+from bibliofabric.openaire import OpenAireClient
+from bibliofabric.openalex import OpenAlexClient
 from pytest_httpx import HTTPXMock
 
 from bibliocanon import Canon, EntityKind, PartialDate
@@ -59,6 +62,9 @@ async def test_nsf_award_dates_and_amount(httpx_mock: HTTPXMock) -> None:
 
 async def test_ec_grant_fuses_crossref_openaire_and_openalex(
     httpx_mock: HTTPXMock,
+    crossref_client: CrossrefClient,
+    openaire_client: OpenAireClient,
+    openalex_client: OpenAlexClient,
 ) -> None:
     httpx_mock.add_response(
         url=re.compile(r"https://api\.crossref\.org/v1/works/"),
@@ -77,8 +83,16 @@ async def test_ec_grant_fuses_crossref_openaire_and_openalex(
     )
     # The grant DOI is the only key Crossref answers for; its record carries
     # the award id, and the second round asks the other sources for it.
+    # The clients carry no credentials, so OpenAIRE sends no token request
+    # when the shell exports the repository's .env.
     canon = Canon(
-        sources={EntityKind.PROJECT: ["crossref", "openaire", "openalex"]}, rounds=2
+        sources={EntityKind.PROJECT: ["crossref", "openaire", "openalex"]},
+        rounds=2,
+        clients={
+            "crossref": crossref_client,
+            "openaire": openaire_client,
+            "openalex": openalex_client,
+        },
     )
     [result] = await canon.projects(["doi:10.3030/856619"])
     entity = result.entity
