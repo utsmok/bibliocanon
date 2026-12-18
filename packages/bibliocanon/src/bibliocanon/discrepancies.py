@@ -13,10 +13,12 @@ from __future__ import annotations
 import csv
 import io
 import json
+import re
 from collections.abc import Iterable
+from datetime import UTC, datetime
 from functools import cache
 from itertools import combinations
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, TypeAdapter
 
@@ -25,32 +27,82 @@ from .fusion import rules_of
 from .model import Canonical, ConflictLevel, EntityKind, Strategy, dump
 from .record import KINDS
 
+CorrectionFormat = Literal["text", "ror-issue", "wikidata", "openalex"]
+"""The payload shape :func:`correction_payload` renders for one channel."""
+
 
 class Correction(BaseModel):
     """Who can fix a value at a source, and where to ask."""
 
     who: str
     url: str | None = None
+    format: CorrectionFormat = "text"
+    """The payload shape the channel takes."""
 
 
 CORRECTIONS: dict[str, Correction] = {
     "openalex": Correction(
         who="OpenAlex support, with the record id, the field, the right value, and an evidence URL",
         url="https://help.openalex.org/access/fixing-errors/works",
+        format="openalex",
     ),
     "crossref": Correction(
         who="the publisher or funder that deposited the record, by redepositing it",
         url="https://www.crossref.org/documentation/register-maintain-records/maintaining-your-metadata/updating-your-metadata",
     ),
     "datacite": Correction(who="the repository or data centre that registered the DOI"),
-    "ror": Correction(who="ROR curation", url="https://curation-request.ror.org/"),
+    "ror": Correction(
+        who="ROR curation",
+        url="https://curation-request.ror.org/",
+        format="ror-issue",
+    ),
     "orcid": Correction(who="the person who holds the ORCID record"),
     "openaire": Correction(
         who="the data source that OpenAIRE aggregates; organizations through OpenOrgs",
         url="https://openorgs.openaire.eu/what-is-openorgs",
     ),
     "oai": Correction(who="the repository's manager"),
-    "wikidata": Correction(who="any Wikidata editor", url="https://www.wikidata.org/"),
+    "wikidata": Correction(
+        who="any Wikidata editor", url="https://www.wikidata.org/", format="wikidata"
+    ),
+    # https://europepmc.org/ContactUs names the help desk for website and data feedback.
+    "europepmc": Correction(
+        who="the Europe PMC help desk (helpdesk@europepmc.org)",
+        url="https://europepmc.org/ContactUs",
+    ),
+    # The feedback page lists the OpenCitations contact addresses
+    # (contact@opencitations.net, tech@opencitations.net).
+    "opencitations": Correction(
+        who="OpenCitations through the feedback page, or contact@opencitations.net",
+        url="https://opencitations.net/feedback-page/",
+    ),
+    # portal.issn.org/faq6 is the portal's "Modification requests" FAQ.
+    "issn": Correction(
+        who="the ISSN centre, through the portal's modification request",
+        url="https://portal.issn.org/faq6",
+    ),
+    # https://doaj.org/contact routes metadata feedback to the help desk.
+    "doaj": Correction(
+        who="the DOAJ help desk (helpdesk@doaj.org)",
+        url="https://doaj.org/contact",
+    ),
+    # report.nih.gov/contactus ("Need Help?") asks for a Corrections subject
+    # line (Corrections - Project Abstract or Title, ...) and carries the
+    # mailto link to report@mail.nih.gov.
+    "nihreporter": Correction(
+        who="the NIH RePORT support team by email (report@mail.nih.gov), with a Corrections subject line",
+        url="https://report.nih.gov/contactus",
+    ),
+    "ukrigtr": Correction(
+        who="the Gateway to Research help desk (support@funding-service.ukri.org)",
+        url="https://gtr.ukri.org/contact-us",
+    ),
+    # The Research.gov FAQ answers "What should I do if I see incorrect data
+    # for an award record?" with "contact Research.gov" (rgov@nsf.gov).
+    "nsfawards": Correction(
+        who="the Research.gov team (rgov@nsf.gov)",
+        url="https://resources.research.gov/common/robohelp/public/WebHelp/Frequently_Asked_Questions.htm",
+    ),
 }
 """Where each source takes corrections, from the sources' own documentation."""
 
@@ -341,12 +393,248 @@ def to_markdown(items: Iterable[Discrepancy]) -> str:
     return "\n".join(lines)
 
 
+_WIKIDATA_ITEMS: dict[str, str] = {
+    "openalex": "Q107507571",
+    "crossref": "Q5188229",
+    "openaire": "Q109498259",
+    "ror": "Q110235640",
+    "datacite": "Q821542",
+    "doaj": "Q1227538",
+    "opencitations": "Q26382154",
+    "europepmc": "Q5412157",
+    "arxiv": "Q118398",
+}
+"""The Wikidata item of each source that has one, for ``stated in`` references."""
+
+_FIELD_PROPERTIES: dict[tuple[EntityKind, str], str] = {
+    (EntityKind.WORK, "title"): "P1476",
+    (EntityKind.WORK, "doi"): "P356",
+    (EntityKind.WORK, "publication_year"): "P577",
+    (EntityKind.VENUE, "name"): "P1476",
+    (EntityKind.VENUE, "abbreviated_name"): "P1813",
+    (EntityKind.VENUE, "issn_l"): "P236",
+    (EntityKind.VENUE, "issns"): "P236",
+    (EntityKind.VENUE, "homepage"): "P856",
+    (EntityKind.ORGANIZATION, "name"): "P1448",
+    (EntityKind.ORGANIZATION, "acronyms"): "P1813",
+    (EntityKind.ORGANIZATION, "website"): "P856",
+    (EntityKind.ORGANIZATION, "established"): "P571",
+    (EntityKind.ORGANIZATION, "city"): "P159",
+    (EntityKind.ORGANIZATION, "country"): "P17",
+}
+"""The Wikidata property of each field QuickStatements can set."""
+
+_ITEM_PROPERTIES = frozenset({"P17", "P159"})
+"""Properties whose value must be a Wikidata item id, not a string."""
+
+_QID = re.compile(r"^Q\d+$")
+
+
+def _display(value: Any) -> str:
+    return _cell(value) if value is not None else "(no value)"
+
+
+def _urn_pid(canonical_id: str, scheme: str) -> str | None:
+    """The ``scheme`` value inside ``urn:biblio:<kind>:<scheme>:<value>``."""
+    body = canonical_id.removeprefix("urn:biblio:")
+    if body == canonical_id:
+        return None
+    _kind, _, rest = body.partition(":")
+    got_scheme, sep, value = rest.partition(":")
+    if sep and got_scheme == scheme and value:
+        return value
+    return None
+
+
+def _entity_pid(item: Discrepancy, entity: Canonical | None, scheme: str) -> str | None:
+    if entity is not None and (value := entity.pid(scheme)):
+        return value
+    return _urn_pid(item.canonical_id, scheme)
+
+
+def _entity_label(entity: Canonical | None) -> str | None:
+    for name in ("title", "name"):
+        if isinstance(value := getattr(entity, name, None), str) and value:
+            return value
+    return None
+
+
+def _ror_issue_body(item: Discrepancy, entity: Canonical | None) -> str:
+    """The body of a ``ror-community/ror-updates`` "Modify existing ROR record" issue."""
+    if entity is None:
+        msg = "the ror channel needs the fused entity; pass entity="
+        raise ValueError(msg)
+    label = getattr(entity, "name", None)
+    ror = _entity_pid(item, entity, "ror")
+    if not label:
+        msg = f"the ror channel needs the name of {item.canonical_id}; the entity has none"
+        raise ValueError(msg)
+    if not ror:
+        msg = f"the ror channel needs the ROR id of {item.canonical_id}; the entity has none"
+        raise ValueError(msg)
+    correct = _display(item.chosen_value)
+    chosen = ", ".join(item.chosen) or "another source"
+    return (
+        "Summary of request: Modify the information in an existing ROR record\n"
+        "\n"
+        f"Name of organization: {label}\n"
+        f"ROR ID: https://ror.org/{ror}\n"
+        "Which part of the record needs to be changed?\n"
+        f"{item.field}\n"
+        "\n"
+        "Description of change:\n"
+        f"The ROR record lists {_display(item.values.get('ror'))} as {item.field}. "
+        f"{chosen} report(s) {correct}. Reported for {item.canonical_id}.\n"
+    )
+
+
+def _quickstatements(item: Discrepancy, entity: Canonical | None) -> str:
+    """QuickStatements lines that set the canonical value with references."""
+    qid = _entity_pid(item, entity, "wikidata")
+    if qid is None:
+        msg = (
+            "the wikidata channel needs the entity's Wikidata id, which the "
+            "discrepancy does not carry; pass entity="
+        )
+        raise ValueError(msg)
+    prop = _FIELD_PROPERTIES.get((item.kind, item.field))
+    if prop is None:
+        msg = f"no Wikidata property is mapped for the {item.kind.value} field {item.field!r}"
+        raise ValueError(msg)
+    correct = item.chosen_value
+    if correct is None:
+        msg = f"the wikidata channel needs a canonical value for {item.canonical_id}"
+        raise ValueError(msg)
+    values = correct if isinstance(correct, list) else [correct]
+
+    reference = []
+    for source in item.chosen:
+        if source_item := _WIKIDATA_ITEMS.get(source):
+            reference = ["S248", source_item]
+            break
+    today = datetime.now(UTC).strftime("%Y-%m-%d")
+    reference += ["S813", f"+{today}T00:00:00Z/11"]
+
+    lines = []
+    wrong = item.values.get("wikidata")
+    if (
+        wrong is not None
+        and isinstance(wrong, str)
+        and (prop not in _ITEM_PROPERTIES or _QID.fullmatch(wrong))
+    ):
+        lines.append(f"-{qid}\t{prop}\t{_qs_value(prop, wrong)}")
+    lines.extend(
+        f"{qid}\t{prop}\t{_qs_value(prop, value)}\t" + "\t".join(reference)
+        for value in values
+    )
+    return "\n".join(lines)
+
+
+def _qs_value(prop: str, value: Any) -> str:
+    """One value as the QuickStatements literal ``prop`` takes."""
+    if isinstance(value, str) and _QID.fullmatch(value):
+        return value
+    if isinstance(value, str) and prop in _ITEM_PROPERTIES:
+        msg = f"{prop} needs the Wikidata item id (Q...) of the value; got {value!r}"
+        raise ValueError(msg)
+    if isinstance(value, bool):
+        raise ValueError(f"{prop} does not take boolean values in QuickStatements")
+    if isinstance(value, int):
+        # A bare year becomes an inception/publication date at year precision.
+        return f"+{value}-01-01T00:00:00Z/9"
+    if isinstance(value, str):
+        escaped = (
+            value.replace("\\", "\\\\")
+            .replace('"', '\\"')
+            .replace("\n", "\\n")
+            .replace("\t", "\\t")
+        )
+        return f'"{escaped}"'
+    msg = f"{prop} cannot take the value {value!r} in QuickStatements"
+    raise ValueError(msg)
+
+
+def _openalex_ticket(item: Discrepancy, entity: Canonical | None) -> str:
+    """The four parts an OpenAlex ticket asks for: what, where, should, evidence."""
+    openalex_id = _entity_pid(item, entity, "openalex")
+    if openalex_id is not None:
+        where = f"https://openalex.org/{openalex_id}"
+    elif doi := _entity_pid(item, entity, "doi"):
+        where = f"https://doi.org/{doi}"
+    else:
+        where = item.canonical_id
+    others = "; ".join(
+        f"{source} says {_display(value)}"
+        for source, value in item.values.items()
+        if source != "openalex"
+    )
+    chosen = ", ".join(item.chosen) or "another source"
+    return (
+        f"What is wrong: {item.field} — OpenAlex says "
+        f"{_display(item.values.get('openalex'))}. Other sources disagree: {others}.\n"
+        f"Where: {where}\n"
+        f"What it should be: {_display(item.chosen_value)} (reported by {chosen}).\n"
+        f"Evidence: the {chosen} value above; the entity is {item.canonical_id}.\n"
+    )
+
+
+def _plain_text(item: Discrepancy, source: str, correction: Correction) -> str:
+    wrong = _display(item.values.get(source))
+    correct = _display(item.chosen_value)
+    chosen = ", ".join(item.chosen) or "another source"
+    where = f" Ask {correction.who}: {correction.url}." if correction.url else ""
+    return (
+        f"{item.field} of the {item.kind.value} {item.canonical_id}: "
+        f"{source} reports {wrong}, while the canonical record uses {correct} "
+        f"(from {chosen}).{where}"
+    )
+
+
+def correction_payload(
+    item: Discrepancy, entity: Canonical | None = None
+) -> dict[str, str]:
+    """Render one discrepancy as the payload of each channel it names.
+
+    One entry per dissenting source with a known channel, in the shape
+    that channel takes: a ``ror-community/ror-updates`` issue body for
+    ``ror``, QuickStatements lines (with ``stated in`` references) for
+    ``wikidata``, the four-part OpenAlex ticket draft (what is wrong,
+    where, what it should be, evidence) for ``openalex``, and a plain
+    human-readable paragraph for every other channel. Rendering only:
+    nothing is posted anywhere.
+
+    Args:
+        item: One discrepancy from :func:`discrepancies`.
+        entity: The fused entity the discrepancy came from, for the
+            channels that need identifiers the discrepancy does not
+            carry (the ROR id and name, the Wikidata item id, the
+            OpenAlex record id).
+
+    Raises:
+        ValueError: A channel needs data the arguments do not carry (see
+            the channel helpers above).
+    """
+    payloads: dict[str, str] = {}
+    for source, correction in item.fix_at.items():
+        if correction.format == "ror-issue":
+            payloads[source] = _ror_issue_body(item, entity)
+        elif correction.format == "wikidata":
+            payloads[source] = _quickstatements(item, entity)
+        elif correction.format == "openalex":
+            payloads[source] = _openalex_ticket(item, entity)
+        else:
+            payloads[source] = _plain_text(item, source, correction)
+    return payloads
+
+
 __all__ = [
     "CORRECTIONS",
     "Agreement",
     "Correction",
+    "CorrectionFormat",
     "Discrepancy",
     "agreement",
+    "correction_payload",
     "discrepancies",
     "to_csv",
     "to_markdown",

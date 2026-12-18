@@ -15,7 +15,6 @@ entry leaves this page only when it is done.
 | Ask response ids | `resolver.py:153-157`: when no stored body names the pid, `response_ids_for` attaches every response of the round to the ask row, so `not_found` rows of per-pid sources grow with the batch. |
 | Text comparator | `rules.py:64-72`: `compare_text` compares only the first value against the rest with a bare prefix match, so `"cat"` agrees with `"caterpillar"` and a conflict between later values is missed. |
 | Venue comparator | `work.py:104-117`: `compare_venues` ignores `VenueRef.issn_l`, so a venue that carries only an ISSN-L compares by name alone. |
-| Correction channels | `discrepancies.py:36-55`: the `CORRECTIONS` table lacks europepmc, opencitations, issn, doaj, nihreporter, ukrigtr, and nsfawards. |
 | Project funder fetch | `sources/project.py:69-90` and `107-139`: the OpenAlex fetch returns nothing for an award pid whose funder is outside `FUNDERS`, even when the pid carries `fundref:`, and the OpenAIRE fetch stops at the first non-empty page before the funder filter runs. |
 | Investigator dedup | `project.py:394-395`: `investigators` and `participants` union on `person_key` and `org_key`, so an entry with an ORCID or ROR and a name-only entry for the same person or organization both survive. |
 | Location URL key | `rules.py:136-140`: `url_key` treats `dx.doi.org/...` and `doi.org/...` as different keys, so the same link survives fusion twice. |
