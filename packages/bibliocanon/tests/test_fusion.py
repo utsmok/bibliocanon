@@ -17,6 +17,7 @@ from bibliocanon import (
     Work,
     WorkRef,
     WorkType,
+    discrepancies,
     explain,
     fuse,
 )
@@ -759,6 +760,55 @@ def test_sources_without_an_allowed_license_are_barred(make_record):
     assert isinstance(work, Work)
     assert work.title == "OpenAlex title"
     assert work.provenance["title"].chosen == ["openalex"]
+
+
+def test_comparison_only_everywhere_still_reports_provenance(make_record):
+    # With every source barred the field has no canonical value, but its
+    # provenance entry survives with an empty ``chosen``.
+    policy = FusionPolicy(comparison_only=frozenset({"openalex", "crossref"}))
+    (work,) = fuse(
+        [
+            make_record("openalex", "W1", same=[DOI], title="OpenAlex title"),
+            make_record("crossref", "c", same=[DOI], title="Crossref title"),
+        ],
+        policy=policy,
+    )
+    assert isinstance(work, Work)
+    assert work.title is None
+    entry = work.provenance["title"]
+    assert entry.chosen == []
+    assert entry.values == {"openalex": "OpenAlex title", "crossref": "Crossref title"}
+    assert entry.conflict is ConflictLevel.CONFLICT
+    # The disagreement reaches the discrepancy view.
+    (item,) = discrepancies([work], fields=["title"])
+    assert item.dissent == []
+    assert item.values == entry.values
+
+
+def test_followed_field_gets_provenance(make_record):
+    # ``source_type`` follows ``type``; its provenance names the record that
+    # won ``type`` and shows the other sources' own labels.
+    (work,) = fuse(
+        [
+            make_record(
+                "openalex", "W1", same=[DOI], type="preprint", source_type="preprint"
+            ),
+            make_record(
+                "crossref",
+                "c",
+                same=[DOI],
+                type="article",
+                source_type="journal-article",
+            ),
+        ]
+    )
+    assert isinstance(work, Work)
+    assert work.type is WorkType.ARTICLE
+    assert work.source_type == "journal-article"
+    entry = work.provenance["source_type"]
+    assert entry.chosen == ["crossref"]
+    assert entry.values == {"openalex": "preprint", "crossref": "journal-article"}
+    assert entry.conflict is ConflictLevel.NONE
 
 
 def test_rule_sentences_use_display_names():

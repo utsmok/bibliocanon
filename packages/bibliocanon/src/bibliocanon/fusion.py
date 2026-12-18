@@ -398,7 +398,19 @@ def _with_barred(
     if rule.strategy is not Strategy.AUTHORITY or rule.compare is None:
         return changed
     winner = next(iter(entry.chosen), None)
-    if winner is None or winner not in values:
+    if winner is None:
+        # No canonical winner: the conflict level still says how far the
+        # shown values disagree.
+        if not values:
+            return changed
+        typed = {
+            source: _validator(kind, name).validate_python(value)
+            for source, value in values.items()
+        }
+        return changed.model_copy(
+            update={"conflict": rule.compare(list(typed.values()))}
+        )
+    if winner not in values:
         return changed
     typed = {
         source: _validator(kind, name).validate_python(value)
@@ -452,9 +464,41 @@ def fuse_cluster(group: Cluster, policy: FusionPolicy | None = None) -> AnyEntit
             entry = _with_barred(entry, rule, group.kind, name, barred)
             fused[name] = value
             provenance[name] = entry
+        else:
+            # No canonical value: every donor is barred, or no source states
+            # the field. Barred values still get their provenance entry,
+            # with an empty ``chosen``.
+            entry = _with_barred(
+                FieldProvenance(strategy=rule.strategy, chosen=[], values={}),
+                rule,
+                group.kind,
+                name,
+                barred,
+            )
+            if entry.values:
+                provenance[name] = entry
     for name, rule in rules.items():
-        if rule.follows is not None and rule.follows in winners:
-            fused[name] = getattr(winners[rule.follows].facts, name)
+        if rule.follows is None or rule.follows not in winners:
+            continue
+        winner = winners[rule.follows]
+        value = getattr(winner.facts, name)
+        if value is None:
+            continue
+        fused[name] = value
+        values: dict[str, Any] = {}
+        for record in _sorted(field_records, policy, group.kind, name):
+            item = getattr(record.facts, name)
+            if item is not None:
+                values.setdefault(record.source, dump(item))
+        provenance[name] = _with_barred(
+            FieldProvenance(
+                strategy=rule.strategy, chosen=[winner.source], values=values
+            ),
+            rule,
+            group.kind,
+            name,
+            barred,
+        )
     record_ids: dict[str, list[str]] = {}
     metrics: dict[str, Any] = {}
     for record in records:
