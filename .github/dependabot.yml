@@ -1,0 +1,17 @@
+version: 2
+updates:
+  # CI workflows (.github/workflows).
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  # Python packages and the lockfile (uv workspace root).
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: weekly
+  # The dashboard SPA (Vite + React, npm).
+  - package-ecosystem: npm
+    directory: /packages/dashboard/frontend
+    schedule:
+      interval: weekly
