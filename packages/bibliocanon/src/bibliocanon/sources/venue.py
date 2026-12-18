@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from bibliofabric import NotFoundError
 from bibliofabric.crossref import CrossrefClient
 from bibliofabric.doaj import DoajClient
 from bibliofabric.issn import IssnClient
@@ -54,13 +55,13 @@ async def _fetch_issn(client: IssnClient, pids: list[Pid], timeout: float) -> Fe
             )
             try:
                 record = await client.records.get(member or pid.value)
-            except Exception:  # noqa: BLE001 - no record node is no answer
+            except NotFoundError:  # the Portal has no record node for it
                 return []
             return [PortalRecord(record=record, cluster=cluster)]
         record = await client.records.get(pid.value)
         try:
             cluster = await client.issn_l.get(record.issn_l or pid.value)
-        except Exception:  # noqa: BLE001 - the Portal has no ISSN-L for it
+        except NotFoundError:  # the Portal has no ISSN-L for it
             cluster = None
         return [PortalRecord(record=record, cluster=cluster)]
 

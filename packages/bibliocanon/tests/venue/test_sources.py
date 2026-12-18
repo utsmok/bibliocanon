@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from bibliofabric import APIError
 from bibliofabric.crossref import CrossrefClient, CrossrefSettings
 from bibliofabric.doaj import DoajClient, DoajSettings
 from bibliofabric.issn import IssnClient, IssnLRecord, IssnRecord, IssnSettings
@@ -61,6 +62,48 @@ async def test_issn_fetch_returns_record_and_cluster(httpx_mock) -> None:
     assert len(pairs) == 1
     assert pairs[0].record.issn == "0028-0836"
     assert pairs[0].cluster is not None
+
+
+async def test_issn_missing_record_is_no_answer_not_an_error(httpx_mock) -> None:
+    httpx_mock.add_response(status_code=404)
+    async with IssnClient(settings=settings(IssnSettings)) as client:
+        fetched = await _fetch_issn(client, [pid("issn:0000-0000")], TIMEOUT)
+    assert fetched.found == {}
+    assert fetched.errors == {}
+
+
+async def test_issn_missing_issn_l_keeps_the_record(httpx_mock) -> None:
+    payload = load("issn", "0028-0836")
+    httpx_mock.add_response(json=payload["record"])
+    # The ISSN-L miss and the client's record-route fallback both 404.
+    httpx_mock.add_response(status_code=404)
+    httpx_mock.add_response(status_code=404)
+    async with IssnClient(settings=settings(IssnSettings)) as client:
+        fetched = await _fetch_issn(client, [pid("issn:0028-0836")], TIMEOUT)
+    assert fetched.errors == {}
+    [pair] = fetched.found[pid("issn:0028-0836")]
+    assert pair.record.issn == "0028-0836"
+    assert pair.cluster is None
+
+
+async def test_issn_server_error_is_reported_not_swallowed(httpx_mock) -> None:
+    httpx_mock.add_response(status_code=500)
+    async with IssnClient(settings=settings(IssnSettings)) as client:
+        fetched = await _fetch_issn(client, [pid("issn:0028-0836")], TIMEOUT)
+    assert fetched.found == {}
+    [error] = fetched.errors.values()
+    assert isinstance(error, APIError)
+
+
+async def test_issn_l_server_error_is_reported_not_swallowed(httpx_mock) -> None:
+    payload = load("issn", "0028-0836")
+    httpx_mock.add_response(json=payload["record"])
+    httpx_mock.add_response(status_code=500)
+    async with IssnClient(settings=settings(IssnSettings)) as client:
+        fetched = await _fetch_issn(client, [pid("issn:0028-0836")], TIMEOUT)
+    assert fetched.found == {}
+    [error] = fetched.errors.values()
+    assert isinstance(error, APIError)
 
 
 async def test_crossref_404_is_no_answer_not_a_crash(httpx_mock) -> None:
