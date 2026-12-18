@@ -113,7 +113,8 @@ def _pin_value(entity: AnyEntity, pin: Pin) -> tuple[Any, list[str]] | None:
     """The value and chosen sources a pin sets on ``entity``, or ``None`` to skip it.
 
     A source pin skips when the field has no provenance or the source gave no
-    value. An explicit value must pass the canonical field's validation.
+    value. Either value must pass the canonical field's validation; provenance
+    holds JSON dumps, so a source value is validated back into its type.
     """
     spec = KINDS[entity.KIND]
     if pin.field in _INFRA_FIELDS or pin.field not in spec.canonical.model_fields:
@@ -122,15 +123,17 @@ def _pin_value(entity: AnyEntity, pin: Pin) -> tuple[Any, list[str]] | None:
         entry = entity.provenance.get(pin.field)
         if entry is None or pin.source not in entry.values:
             return None
-        return entry.values[pin.source], [pin.source]
+        raw, chosen = entry.values[pin.source], [pin.source]
+    else:
+        raw, chosen = pin.value, ["curator"]
     annotation = spec.canonical.model_fields[pin.field].annotation
     try:
         value = TypeAdapter(Any if annotation is None else annotation).validate_python(
-            pin.value
+            raw
         )
     except ValidationError:
         return None
-    return value, ["curator"]
+    return value, chosen
 
 
 def apply_pins[T: AnyEntity](entity: T, pins: Iterable[Pin]) -> T:

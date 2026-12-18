@@ -146,6 +146,14 @@ def test_apply_pins_sets_value_and_provenance(make_record):
     assert work.provenance["title"].pinned is False
 
 
+def test_a_source_pin_on_a_structured_field_restores_its_type(make_record):
+    """Provenance stores JSON dumps; the pinned value must be the model again."""
+    work = _work(fuse(_records(make_record)))
+    pinned = apply_pins(work, [_pin(work, field="authors", source="crossref")])
+    assert pinned.authors == [PersonRef(name="Ana Silva", given="Ana", family="Silva")]
+    assert pinned.provenance["authors"].chosen == ["crossref"]
+
+
 def test_fuse_applies_stored_pins(make_record, tmp_path):
     records = _records(make_record)
     work = _work(fuse(records))
