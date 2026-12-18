@@ -29,7 +29,7 @@ from ..schemas import (
     WhatIfRequest,
     WhatIfResponse,
 )
-from ..security import validate_oai_url
+from ..security import stored_body_response, validate_oai_url
 from . import services
 
 router = APIRouter(prefix="/api/canon", tags=["canon"])
@@ -187,15 +187,19 @@ async def get_record(
 
 @router.get("/responses/{response_id}", response_class=Response)
 async def get_response_body(response_id: int, request: Request) -> Response:
-    """A response a canon source returned, as received, with its content type."""
+    """A response a canon source returned, served only as a download.
+
+    The stored content type stays in the meta endpoint; the body never
+    goes out with it, so a stored HTML or SVG page cannot render in the
+    dashboard's origin.
+    """
     store = _canon(request).store
     try:
-        meta = store.response_meta(response_id)
+        store.response_meta(response_id)
     except ValueError as error:
         raise HTTPException(status_code=404, detail=str(error)) from None
-    return Response(
-        content=store.response_body(response_id) or b"",
-        media_type=meta.content_type or "application/octet-stream",
+    return stored_body_response(
+        store.response_body(response_id) or b"", f"response-{response_id}.bin"
     )
 
 

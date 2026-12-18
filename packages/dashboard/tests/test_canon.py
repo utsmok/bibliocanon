@@ -196,7 +196,7 @@ def test_record_links_its_raw_response(
     body_url = record["response"]["body_url"]
     assert body_url.startswith("/api/canon/responses/")
     body = client.get(body_url)
-    assert body.headers["content-type"].startswith("application/json")
+    assert body.headers["content-type"] == "application/octet-stream"
     assert DOI in body.text
     assert client.get("/api/canon/responses/999999").status_code == 404
 

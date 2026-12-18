@@ -169,8 +169,7 @@ export const RecordCard = memo(function RecordCard({ item, docs, onShowJson }: R
             <span aria-hidden>·</span>
             <a
               href={`/api/http/${item.http_id}`}
-              target="_blank"
-              rel="noreferrer"
+              download
               className="text-accent-text hover:underline"
             >
               response

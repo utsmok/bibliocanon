@@ -153,7 +153,7 @@ def test_run_history_and_delete(client: TestClient, httpx_mock: HTTPXMock) -> No
     meta = client.get(f"/api/http/{exchange['id']}/meta").json()
     assert meta == exchange
     body = client.get(exchange["body_url"])
-    assert body.headers["content-type"].startswith("application/json")
+    assert body.headers["content-type"] == "application/octet-stream"
     assert body.json()["id"] == WORK_1["id"]
 
     assert client.delete(f"/api/runs/{summary['id']}").status_code in (200, 204)

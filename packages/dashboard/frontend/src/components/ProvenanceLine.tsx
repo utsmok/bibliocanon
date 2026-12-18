@@ -78,7 +78,7 @@ function ExchangeList({ exchanges }: { exchanges: HttpExchange[] }) {
         <li key={exchange.id} className="flex flex-wrap items-center gap-x-2 font-mono">
           <span>{exchange.method}</span>
           <span className="text-accent-text">
-            <a href={exchange.body_url} target="_blank" rel="noreferrer">
+            <a href={exchange.body_url} download>
               {exchange.url}
             </a>
           </span>

@@ -154,7 +154,7 @@ function TraceRow({
           {ask.response_ids.map((id) => (
             <div key={id}>
               <span className="text-muted">Raw response </span>
-              <a href={`/api/canon/responses/${id}`} target="_blank" rel="noreferrer" className="text-accent-text hover:underline">
+              <a href={`/api/canon/responses/${id}`} download className="text-accent-text hover:underline">
                 /api/canon/responses/{id}
               </a>
             </div>

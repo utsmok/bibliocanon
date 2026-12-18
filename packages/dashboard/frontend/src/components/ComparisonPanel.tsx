@@ -203,7 +203,7 @@ function SourceRow({
       <span className="flex flex-col text-muted">
         {fetched !== undefined && fetched !== null && <span>{new Date(fetched).toLocaleDateString("en-GB")}</span>}
         {view?.response_id !== undefined && view?.response_id !== null && (
-          <a href={`/api/canon/responses/${view.response_id}`} target="_blank" rel="noreferrer" className="text-accent-text hover:underline">
+          <a href={`/api/canon/responses/${view.response_id}`} download className="text-accent-text hover:underline">
             Response
           </a>
         )}

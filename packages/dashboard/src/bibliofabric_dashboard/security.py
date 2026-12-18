@@ -228,3 +228,22 @@ def validate_oai_url(raw: str) -> None:
                     f"{address}, a link-local or cloud metadata address"
                 ),
             )
+
+
+def stored_body_response(body: bytes, filename: str) -> Response:
+    """Serve a stored response body as a download, never as a page.
+
+    A stored body keeps the content type its source sent, so serving it
+    as received would render an HTML or SVG body in the dashboard's
+    origin. It goes out as ``application/octet-stream`` with ``nosniff``
+    and an ``attachment`` disposition. The dashboard's own body viewer
+    fetches the bytes as text, which does not read the content type.
+    """
+    return Response(
+        content=body,
+        media_type="application/octet-stream",
+        headers={
+            "X-Content-Type-Options": "nosniff",
+            "Content-Disposition": f'attachment; filename="{filename}"',
+        },
+    )

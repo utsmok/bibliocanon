@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import socket
 from collections.abc import Generator
+from datetime import UTC, datetime
 from pathlib import Path
 
+import httpx
 import pytest
 from fastapi.testclient import TestClient
 from pytest_httpx import HTTPXMock
@@ -277,3 +279,54 @@ def test_cli_refuses_non_loopback_host_without_allow_remote(
     )
     assert exit_code == 2
     assert "--allow-remote" in capsys.readouterr().err
+
+
+# Stored body downloads
+
+
+def _html_response() -> httpx.Response:
+    """A stored source answer that a browser would render as a page."""
+    request = httpx.Request("GET", "https://example.org/works/1")
+    return httpx.Response(
+        200,
+        content=b"<html><body><script>alert(1)</script></body></html>",
+        headers={"content-type": "text/html; charset=utf-8"},
+        request=request,
+    )
+
+
+def test_stored_bodies_serve_as_safe_downloads(client: TestClient) -> None:
+    """Both body endpoints serve octet-stream downloads, never the source's type.
+
+    An HTML or SVG body served with its original content type would render
+    in the dashboard's origin.
+    """
+    app = client.app
+    [exchange_id] = app.state.services.cache.insert_http(
+        [
+            {
+                "client": "openalex",
+                "method": "GET",
+                "url": "https://example.org/works/1",
+                "status": 200,
+                "content_type": "text/html; charset=utf-8",
+                "body": b"<html><body>hi</body></html>",
+                "size": 26,
+                "duration_ms": 12.0,
+                "fetched_at": datetime.now(UTC),
+            }
+        ]
+    )
+    response_id = app.state.canon.store.add_response("openalex", _html_response())
+
+    for url, filename in (
+        (f"/api/http/{exchange_id}", f"exchange-{exchange_id}.bin"),
+        (f"/api/canon/responses/{response_id}", f"response-{response_id}.bin"),
+    ):
+        response = client.get(url)
+        assert response.status_code == 200, url
+        assert response.headers["content-type"] == "application/octet-stream", url
+        assert response.headers["x-content-type-options"] == "nosniff", url
+        assert response.headers["content-disposition"] == (
+            f'attachment; filename="{filename}"'
+        ), url
