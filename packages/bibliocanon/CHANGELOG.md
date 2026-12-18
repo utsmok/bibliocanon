@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-18
+
+### Fixed
+
+- `apply_pins` validates a source pin's value against the field's
+  annotation, like an explicit value. Before, a source pin on a structured
+  field such as a venue's `apc` stored the plain dict from provenance, and
+  reading the entity raised `AttributeError`.
+
 ## [0.4.0] - 2026-12-18
 
 ### Added
