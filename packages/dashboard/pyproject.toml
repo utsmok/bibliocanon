@@ -12,7 +12,7 @@ dependencies = [
     "bibliofabric>=0.20.0",
     "bibliocanon",
     "fastapi>=0.167.0",
-    "uvicorn>=0.56.0",
+    "uvicorn>=0.57.0",
     "duckdb>=2.0.0",
 ]
 
