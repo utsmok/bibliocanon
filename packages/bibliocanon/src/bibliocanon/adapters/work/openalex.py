@@ -90,7 +90,8 @@ LOCATION_KINDS: dict[str, LocationKind] = {
 
 
 def _links(work: Work) -> list[Link]:
-    """Every identifier of the work: its own ids are ``same``."""
+    """Every identifier of the work: its own ids are ``same``, its
+    ``related_works`` are ``related``."""
     links: dict[tuple[str, str], Link] = {}
     if (doi := Pid.of("doi", work.doi)) is not None:
         links[("doi", doi.value)] = Link(kind=LinkKind.SAME, pid=doi)
@@ -110,6 +111,12 @@ def _links(work: Work) -> list[Link]:
             links.setdefault(
                 ("arxiv", arxiv.value),
                 Link(kind=LinkKind.VERSION, pid=arxiv, relation="arxiv"),
+            )
+    for raw in work.related_works:
+        if (pid := Pid.of("openalex", raw)) is not None:
+            links.setdefault(
+                ("openalex", pid.value),
+                Link(kind=LinkKind.RELATED, pid=pid, relation="related_works"),
             )
     return list(links.values())
 

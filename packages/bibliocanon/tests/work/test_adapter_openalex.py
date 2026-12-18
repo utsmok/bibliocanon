@@ -227,6 +227,26 @@ def test_references_are_openalex_identified() -> None:
     assert facts.retraction_notice is None
 
 
+def test_related_works_become_links() -> None:
+    record_ = record("peerj.4375.json")
+    related = [link for link in record_.links if link.kind is LinkKind.RELATED]
+    assert {str(link.pid) for link in related} == {
+        "openalex:W2980172586",
+        "openalex:W2745347329",
+        "openalex:W7098458325",
+        "openalex:W2089123513",
+        "openalex:W6911180224",
+        "openalex:W2947429641",
+        "openalex:W4321102419",
+        "openalex:W1944943415",
+        "openalex:W6950559171",
+    }
+    assert all(link.relation == "related_works" for link in related)
+    # The work's own OpenAlex id stays a ``same`` link.
+    own = Pid(scheme="openalex", value="W2741809807")
+    assert next(link for link in record_.links if link.pid == own).kind is LinkKind.SAME
+
+
 def test_title_falls_back_to_display_name() -> None:
     payload = json.loads((FIXTURES / "adma.201806590.json").read_text())
     payload["title"] = None
