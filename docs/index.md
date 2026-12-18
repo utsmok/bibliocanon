@@ -102,6 +102,14 @@ so Crossref is asked only for Crossref DOIs and DataCite only for DataCite
 DOIs. Each client reads its usual settings, so the `OPENALEX_API_KEY`,
 `CROSSREF_MAILTO`, and ORCID credentials from your `.env` apply.
 
+The OpenAlex key deserves a note. Without one, OpenAlex meters unkeyed
+traffic at $0.10 per day per IP, and cursor paging past the first page of
+results is refused. A free key from https://openalex.org/settings/api raises
+the daily budget to $1 and lifts the paging limit. bibliocanon reads it
+through bibliofabric: `OpenAlexClient` resolves an explicit `api_key`
+argument first, then the `OPENALEX_API_KEY` environment variable (or the
+same name in your `.env`). Set it once and every source ask uses it.
+
 ## Find disagreements
 
 `Canon.discrepancies` lists every field on which the sources of an entity
@@ -233,6 +241,35 @@ never reused; the source is asked again. Without `max_age`, every resolve
 fetches as before. `Store.forget()` deletes stored asks, records,
 and the responses that nothing refers to anymore, filtered by `source`,
 `kind`, or `older_than`, and returns how many rows it removed.
+
+The store also answers questions offline. `Store.keys_linking(pid)` returns
+the record keys whose links carry one identifier, narrowed by link kind or
+entity kind; feed the keys back through `Store.records_by_keys()` to get the
+full records without touching the network:
+
+```python
+from bibliocanon import LinkKind, Pid, Store
+
+with Store("canon.sqlite") as store:
+    keys = store.keys_linking(Pid.of("doi", "10.1038/nature12373"), kind=LinkKind.SAME)
+    records = store.records_by_keys(keys)
+```
+
+By default every ask builds its clients through each source's own factory.
+Pass `clients=` to `Canon` or `Resolver` to control that: a source name
+mapped to a ready client is shared across every ask and is never closed by
+bibliocanon, and a name mapped to a zero-arg factory is built per ask. Use
+it for a per-user API key, an `add_response_listener` hook, or one shared
+paced client (a ready client keeps its rate limit between asks):
+
+```python
+from bibliofabric.openalex import OpenAlexClient
+
+client = OpenAlexClient()  # reads OPENALEX_API_KEY like any other ask
+
+async with Canon(store="canon.sqlite", clients={"openalex": client}) as canon:
+    await canon.works(dois)
+```
 
 ## Follow the trace
 

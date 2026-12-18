@@ -77,6 +77,13 @@ bibliocanon see them. A value that already existed in the environment before
 the dashboard started is shown as coming from the environment and is never
 written to `settings.json` unless you save it from the settings page.
 
+`OPENALEX_API_KEY` matters most for canon runs. OpenAlex meters unkeyed
+traffic at $0.10 per day per IP and refuses cursor paging past the first
+page; a free key from https://openalex.org/settings/api raises the daily
+budget to $1 and lifts that limit. Save the key on the settings page (or
+export it before starting the dashboard) and bibliocanon reads it through
+bibliofabric's OpenAlex settings in every source ask.
+
 ## Developing the frontend
 
 The frontend is a Vite + React 19 + TypeScript app in `packages/dashboard/frontend`:

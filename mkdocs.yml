@@ -53,6 +53,7 @@ nav:
   - Overview: index.md
   - Design: design.md
   - API reference: reference.md
+  - Dashboard: dashboard.md
   - Roadmap:
       - Canonical entity fusion architecture: roadmap/canonical-fusion.md
       - Deferred work: roadmap/deferred.md
