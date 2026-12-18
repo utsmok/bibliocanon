@@ -3,8 +3,10 @@
 import json
 import re
 from pathlib import Path
+from typing import Any
 
 from bibliofabric.crossref import CrossrefClient, CrossrefSettings
+from bibliofabric.doi import DoiClient, DoiSettings
 from pytest_httpx import HTTPXMock
 
 from bibliocanon import Canon, EntityKind, Store, Work
@@ -135,3 +137,49 @@ async def test_injected_client_keeps_its_listener_wiring(httpx_mock: HTTPXMock) 
             assert result.asks and result.asks[0].response_ids
         finally:
             await injected.aclose()
+
+
+async def test_two_asks_on_one_injected_client_store_each_response_once(
+    httpx_mock: HTTPXMock,
+) -> None:
+    _mock_crossref(httpx_mock, with_agency=False)
+    injected = CrossrefClient(settings=settings(CrossrefSettings))
+    with Store() as store:
+        resolver = Resolver(
+            EntityKind.WORK,
+            sources=["crossref"],
+            store=store,
+            route_by_agency=False,
+            clients={"crossref": injected},
+        )
+        try:
+            await resolver.resolve([pid(f"doi:{CROSSREF_DOI}")])
+            await resolver.resolve([pid(f"doi:{CROSSREF_DOI}")])
+            rows = list(store._db.execute("SELECT method, url, status FROM responses"))
+            # The second ask ran on a client without the first ask's capture
+            # listener, so every response is stored once, not duplicated.
+            assert len(rows) == len(httpx_mock.get_requests())
+            assert injected._response_listeners == []
+        finally:
+            await injected.aclose()
+
+
+async def test_agency_lookup_uses_an_injected_doi_client(
+    httpx_mock: HTTPXMock,
+) -> None:
+    _mock_crossref(httpx_mock, with_agency=True)
+    doi_client = DoiClient(settings=settings(DoiSettings))
+    agency_requests: list[Any] = []
+    doi_client.add_response_listener(agency_requests.append)
+    resolver = Resolver(
+        EntityKind.WORK, sources=["crossref"], clients={"doi.org": doi_client}
+    )
+    try:
+        [result] = await resolver.resolve([pid(f"doi:{CROSSREF_DOI}")])
+        assert result.routing == "agency"
+        # The registration-agency lookup ran on the injected client, not on
+        # a client the resolver built.
+        assert agency_requests
+        assert all("doi.org/ra" in str(request.url) for request in agency_requests)
+    finally:
+        await doi_client.aclose()

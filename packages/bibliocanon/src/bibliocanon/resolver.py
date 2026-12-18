@@ -50,13 +50,20 @@ _AGENCY_BACKOFF = 0.1
 """Seconds between agency lookup retries; each retry waits twice as long."""
 
 
+async def _agencies_of(client: Any, dois: list[str], timeout: float) -> list[Any]:
+    """The registration agencies of ``dois`` from a DoiClient-like ``client``."""
+    return await asyncio.wait_for(client.agencies(dois), timeout)
+
+
 type ClientLike = BaseApiClient | Callable[[], BaseApiClient]
 """One source's client: a built instance the caller owns, or a zero-arg
 factory the resolver builds and closes after each ask, like its default."""
 
 
 class SourceFailure(BaseModel):
-    """Why one source gave no answer for one identifier."""
+    """Why a source gave no answer for one identifier, or why part of one
+    answer is missing (a non-fatal note, as when one OpenCitations Index
+    route fails while the Meta row survives)."""
 
     source: str
     error_type: str
@@ -159,7 +166,8 @@ class Resolver:
 
     ``clients`` maps a source name to a ready client or a zero-arg factory,
     so a caller can use a per-user API key, attach response listeners, or
-    share one paced client between runs. The resolver never closes an
+    share one paced client between runs; the name ``doi.org`` swaps in the
+    client of the registration-agency lookup. The resolver never closes an
     injected client; factory-built and default clients are built per ask
     and closed, as before.
     """
@@ -202,12 +210,22 @@ class Resolver:
             return {}
         answers: list[Any] = []
         error: Exception | None = None
+        values = [pid.value for pid in dois]
+        entry = self._clients.get("doi.org")
+
+        async def lookup() -> list[Any]:
+            async with AsyncExitStack() as stack:
+                if isinstance(entry, BaseApiClient):
+                    client = entry
+                else:
+                    client = await stack.enter_async_context(
+                        entry() if entry is not None else DoiClient()
+                    )
+                return await _agencies_of(client, values, self._timeout)
+
         for attempt in range(1, _AGENCY_ATTEMPTS + 1):
             try:
-                async with DoiClient() as client:
-                    answers = await asyncio.wait_for(
-                        client.agencies([pid.value for pid in dois]), self._timeout
-                    )
+                answers = await lookup()
                 error = None
                 break
             except Exception as err:  # noqa: BLE001
@@ -260,9 +278,14 @@ class Resolver:
                         entry() if entry is not None else spec.client()
                     )
                 client.add_response_listener(capture)
-                # The timeout limits each request inside the fetch, so one
-                # slow request fails its own ids, never the whole ask.
-                fetched = await spec.fetch(client, pids, self._timeout)
+                try:
+                    # The timeout limits each request inside the fetch, so one
+                    # slow request fails its own ids, never the whole ask.
+                    fetched = await spec.fetch(client, pids, self._timeout)
+                finally:
+                    # An injected client lives across asks; without the
+                    # removal the next ask captures every response twice.
+                    client.remove_response_listener(capture)
         except Exception as error:  # noqa: BLE001
             fetched = Fetched(errors=dict.fromkeys(pids, error))
         duration_ms = int((datetime.now(UTC) - started_at).total_seconds() * 1000)
@@ -376,6 +399,12 @@ class Resolver:
                         started_at,
                     )
                     continue
+                for note in fetched.warnings.get(pid, []):
+                    # The source answered, but part of its answer failed:
+                    # its records stay, and the note names the broken part.
+                    failure = SourceFailure.of(spec.name, note)
+                    failures.setdefault(pid, []).append(failure)
+                    ask_failures.append(failure)
                 answered.setdefault(pid, []).append(spec.name)
                 triples: list[tuple[str, str, str]] = []
                 adapted_failed = False

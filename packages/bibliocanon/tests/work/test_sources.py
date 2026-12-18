@@ -133,6 +133,38 @@ async def test_opencitations_keeps_meta_when_index_fails(httpx_mock) -> None:
     [(answer, models)] = fetched.found.items()
     assert answer == pid("doi:10.1002/adma.201806590")
     assert models[0].meta is not None
+    assert models[0].citations == []
+    assert models[0].references == []
+    # The broken Index is a non-fatal note, one per failed route.
+    [notes] = fetched.warnings.values()
+    assert len(notes) == 2
+    assert all(isinstance(note, APIError) for note in notes)
+
+
+async def test_opencitations_notes_only_the_failed_index_side(httpx_mock) -> None:
+    httpx_mock.add_response(
+        url=re.compile(r"https://api\.opencitations\.net/meta/.*"),
+        json=[load("work/opencitations", "adma.201806590")],
+    )
+    httpx_mock.add_response(
+        url=re.compile(r"https://api\.opencitations\.net/index/.*/citations/.*"),
+        status_code=500,
+    )
+    httpx_mock.add_response(
+        url=re.compile(r"https://api\.opencitations\.net/index/.*/references/.*"),
+        json=load("work/opencitations", "adma-index-references"),
+    )
+    async with OpenCitationsClient(settings=settings(OpenCitationsSettings)) as client:
+        fetched = await _fetch_opencitations(
+            client, [pid("doi:10.1002/adma.201806590")], TIMEOUT
+        )
+    assert fetched.errors == {}
+    [(answer, models)] = fetched.found.items()
+    assert answer == pid("doi:10.1002/adma.201806590")
+    assert models[0].citations == []
+    assert models[0].references  # the answering side is kept
+    [note] = fetched.warnings[answer]
+    assert isinstance(note, APIError)
 
 
 SEARCH_URL = re.compile(

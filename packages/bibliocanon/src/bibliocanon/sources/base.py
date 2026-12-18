@@ -20,6 +20,8 @@ class Fetched:
 
     found: dict[Pid, list[Any]] = field(default_factory=dict)
     errors: dict[Pid, BaseException] = field(default_factory=dict)
+    warnings: dict[Pid, list[Exception]] = field(default_factory=dict)
+    """Non-fatal failures: the source answered, but part of its answer failed."""
 
 
 type Fetcher = Callable[[Any, list[Pid], float], Awaitable[Fetched]]

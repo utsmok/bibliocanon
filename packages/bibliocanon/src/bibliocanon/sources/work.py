@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+from collections.abc import Awaitable, Callable
 from itertools import batched
 from typing import Any
 
@@ -34,7 +35,15 @@ from ..adapters.work import (
     wikidata,
 )
 from ..model import EntityKind, Pid
-from .base import PER_PID_CONCURRENCY, Fetched, SourceSpec, batch, per_pid, scheme_of
+from .base import (
+    PER_PID_CONCURRENCY,
+    Fetched,
+    SourceSpec,
+    _within,
+    batch,
+    per_pid,
+    scheme_of,
+)
 
 KIND = EntityKind.WORK
 _DOI = frozenset({"doi"})
@@ -132,36 +141,57 @@ async def _fetch_opencitations(
 ) -> Fetched:
     """The Meta row of each DOI, wrapped with its Index references and citations.
 
-    Index serves citations and references on separate routes; one route
-    failing keeps the Meta row with the other side's answer empty, because
-    a broken Index must not erase the metadata OpenCitations did return.
+    Both Index routes are asked together; one route failing keeps the Meta
+    row with the other side's answer empty and adds a non-fatal failure
+    note (:attr:`Fetched.warnings`), because a broken Index must not erase
+    the metadata OpenCitations did return.
     """
+    result = Fetched()
+    gate = asyncio.Semaphore(PER_PID_CONCURRENCY)
 
-    async def one(pid: Pid) -> list[Any]:
-        rows = await client.meta.metadata(f"doi:{pid.value}")
-        if not rows:
+    async def side(
+        name: str, call: Callable[[str], Awaitable[list[Any]]], pid: Pid
+    ) -> list[Any] | Exception:
+        try:
+            return await _within(call(f"doi:{pid.value}"), timeout)
+        except NotFoundError:  # the Index holds no rows for this side
             return []
-        try:
-            citations = await client.index.citations(f"doi:{pid.value}")
-        except Exception:  # noqa: BLE001 - a failed side stays empty
-            logger.warning("OpenCitations citations lookup failed for %s", pid.value)
-            citations = []
-        try:
-            references = await client.index.references(f"doi:{pid.value}")
-        except Exception:  # noqa: BLE001 - a failed side stays empty
-            logger.warning("OpenCitations references lookup failed for %s", pid.value)
-            references = []
-        return [
+        except Exception as error:  # noqa: BLE001 - a failed side stays empty
+            logger.warning("OpenCitations %s lookup failed for %s", name, pid.value)
+            return error
+
+    async def one(pid: Pid) -> None:
+        async with gate:
+            try:
+                rows = await _within(client.meta.metadata(f"doi:{pid.value}"), timeout)
+            except NotFoundError:
+                return
+            except Exception as error:  # noqa: BLE001
+                result.errors[pid] = error
+                return
+            if not rows:
+                return
+            citations, references = await asyncio.gather(
+                side("citations", client.index.citations, pid),
+                side("references", client.index.references, pid),
+            )
+        notes = [
+            note for note in (citations, references) if isinstance(note, Exception)
+        ]
+        if notes:
+            result.warnings[pid] = notes
+        result.found[pid] = [
             opencitations.OpenCitationsWork(
                 meta=row,
-                citations=citations,
-                references=references,
+                citations=citations if isinstance(citations, list) else [],
+                references=references if isinstance(references, list) else [],
                 requested=pid.value,
             )
             for row in rows
         ]
 
-    return await per_pid(one, pids, timeout)
+    await asyncio.gather(*(one(pid) for pid in pids))
+    return result
 
 
 async def _fetch_arxiv(client: ArxivClient, pids: list[Pid], timeout: float) -> Fetched:
