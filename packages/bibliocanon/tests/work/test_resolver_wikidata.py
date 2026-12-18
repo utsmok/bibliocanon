@@ -47,7 +47,9 @@ async def test_work_from_wikidata_qid_expands_through_openalex(
     httpx_mock: HTTPXMock,
 ) -> None:
     httpx_mock.add_response(
-        url=re.compile(r"https://query\.wikidata\.org/sparql\?.*"),
+        # The work corpus lives on the scholarly endpoint since the
+        # 2025-05-09 WDQS graph split.
+        url=re.compile(r"https://query-scholarly\.wikidata\.org/sparql\?.*"),
         json=_sparql_answer(),
     )
     work = _fixture("work/openalex/peerj.4375.json")
@@ -60,6 +62,18 @@ async def test_work_from_wikidata_qid_expands_through_openalex(
     canon = Canon(sources={EntityKind.WORK: ["wikidata", "openalex"]})
     [result] = await canon.works(["wikidata:Q24663683"])
     entity = result.entity
+
+    # The QID query went to the scholarly WDQS endpoint.
+    sparql_requests = [
+        request
+        for request in httpx_mock.get_requests()
+        if request.url.path.endswith("/sparql")
+    ]
+    assert sparql_requests
+    assert all(
+        request.url.host == "query-scholarly.wikidata.org"
+        for request in sparql_requests
+    )
 
     assert isinstance(entity, Work)
     assert result.failures == []

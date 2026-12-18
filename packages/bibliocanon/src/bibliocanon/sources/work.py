@@ -23,6 +23,7 @@ from bibliofabric.openaire import OpenAireClient
 from bibliofabric.openalex import OpenAlexClient
 from bibliofabric.opencitations import OpenCitationsClient
 from bibliofabric.wikidata import WikidataClient
+from bibliofabric.wikidata.dialect import SPARQL_SCHOLARLY_BASE_URL
 
 from ..adapters.work import (
     arxiv,
@@ -246,6 +247,9 @@ async def _fetch_wikidata(
 ) -> Fetched:
     """Answer every QID with one SPARQL query over a ``VALUES`` clause.
 
+    Scholarly articles live on the scholarly WDQS endpoint since the
+    2025-05-09 graph split, so the spec's client points there.
+
     The query aggregates the work ids Wikidata holds per item, so the
     answer keys back to the queried QID: the DOI (P356), the PMID (P698),
     the PMCID (P932), the arXiv id (P818), and the OpenAlex id (P10283),
@@ -318,7 +322,7 @@ SPECS: tuple[SourceSpec, ...] = (
         "wikidata",
         KIND,
         frozenset({"wikidata"}),
-        WikidataClient,
+        lambda: WikidataClient(sparql_base_url=SPARQL_SCHOLARLY_BASE_URL),
         _fetch_wikidata,
         wikidata.to_record,
     ),
