@@ -7,8 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-18
+
 ### Added
 
+- Correction channels for Europe PMC, OpenCitations, the ISSN Portal,
+  DOAJ, NIH RePORTER, UKRI Gateway to Research, and NSF awards.
+  `Correction.format` names the payload shape each channel takes.
+- `correction_payload()` renders a discrepancy as the payload its channel
+  takes: a ROR curation issue, a QuickStatements edit with a `stated in`
+  reference, a four-part OpenAlex ticket, or a short paragraph.
+- `bibliocanon.edges` merges citation-edge claims from several sources and
+  rolls them up over version groups; `bibliocanon.versions` builds version
+  groups from `VERSION` cluster links; `bibliocanon.topics` groups topics
+  across schemes and computes association measures. These modules come
+  from journal-browser's prototypes.
+- `doi_map()` in the OpenAlex work adapter maps OpenAlex work ids to DOIs
+  in batches of 100.
+- `harvest()` takes `client=`, a ready client or a factory, and
+  `Canon.harvest` passes the `oai` entry of its `clients` mapping, so the
+  OAI-PMH harvest takes injected clients like every other source.
 - The store keeps the failures of each ask: fetch errors, adapter
   failures, and non-fatal notes. `StoredAsk.failures` returns them, and an
   answer served from the store reports the same notes as when it was
