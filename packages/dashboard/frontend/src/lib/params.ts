@@ -104,7 +104,8 @@ export function parseParamValue(param: ParamSpec, raw: string | undefined): Pars
         .split("\n")
         .map((line) => line.trim())
         .filter((line) => line.length > 0);
-      return lines.length > 0 ? { ok: true, value: lines } : { ok: false, error: "Required" };
+      if (lines.length > 0) return { ok: true, value: lines };
+      return param.required ? { ok: false, error: "Required" } : { ok: true, value: undefined };
     }
     case "json": {
       try {

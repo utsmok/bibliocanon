@@ -100,11 +100,13 @@ interface SourceChipProps {
   source: string;
   /** Marks the chip as filtered or selected. */
   active?: boolean;
+  /** Renders the two-letter source code instead of the full title. */
+  compact?: boolean;
   onClick?: () => void;
 }
 
 /** Source name with its 6px hue swatch; `data-source` powers the spotlight. */
-export function SourceChip({ source, active = false, onClick }: SourceChipProps) {
+export function SourceChip({ source, active = false, compact = false, onClick }: SourceChipProps) {
   const info = sourceInfo(source);
   const body = (
     <>
@@ -113,12 +115,19 @@ export function SourceChip({ source, active = false, onClick }: SourceChipProps)
         className="size-1.5 shrink-0 rounded-[2px]"
         style={{ background: info.hue }}
       />
-      {info.title}
+      {compact ? info.code : info.title}
     </>
   );
+  const compactProps = compact
+    ? { title: info.title, "aria-label": info.title }
+    : {};
   if (onClick === undefined) {
     return (
-      <span data-source={source} className="inline-flex items-center gap-1.5 text-label whitespace-nowrap">
+      <span
+        data-source={source}
+        className={`inline-flex items-center gap-1.5 whitespace-nowrap ${compact ? "font-mono text-micro font-semibold" : "text-label"}`}
+        {...compactProps}
+      >
         {body}
       </span>
     );
@@ -129,7 +138,8 @@ export function SourceChip({ source, active = false, onClick }: SourceChipProps)
       data-source={source}
       onClick={onClick}
       aria-pressed={active}
-      className={`inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--radius-small)] px-1.5 py-0.5 text-label whitespace-nowrap hover:bg-surface-muted ${active ? "bg-surface-muted font-medium" : ""}`}
+      className={`inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--radius-small)] px-1.5 py-0.5 whitespace-nowrap hover:bg-surface-muted ${compact ? "font-mono text-micro font-semibold" : "text-label"} ${active ? "bg-surface-muted font-medium" : ""}`}
+      {...compactProps}
     >
       {body}
     </button>

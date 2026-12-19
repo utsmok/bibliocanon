@@ -13,7 +13,7 @@ import { ErrorState } from "../../components/ErrorState";
 import { Button } from "../../components/Button";
 import { SourceRail } from "../../components/SourceRail";
 import { Skeleton } from "../../components/Skeleton";
-import { TabPanel, Tabs } from "../../components/Tabs";
+import { TabGroup, TabPanel, Tabs } from "../../components/Tabs";
 import { formatDuration } from "../../lib/format";
 import { groupAsksByRound, stripOrderOfRun } from "../../lib/canon";
 import { DiscrepancyMenu } from "./components/DiscrepancyMenu";
@@ -181,7 +181,7 @@ export default function CanonRun() {
           progressLine={progressLine}
         />
       ) : (
-        <>
+        <TabGroup>
           <Tabs label="Run views" param="tab" value={activeTab} onChange={() => undefined} tabs={tabs} />
           {activeTab === "entities" && (
             <TabPanel id="entities" active>
@@ -213,7 +213,7 @@ export default function CanonRun() {
               <RunTraceTab runId={runId} entityCount={runData.entity_count} mode={runData.mode} onOpenRecord={inspector.openRecord} />
             </TabPanel>
           )}
-        </>
+        </TabGroup>
       )}
       {inspector.panel}
       {!running && (

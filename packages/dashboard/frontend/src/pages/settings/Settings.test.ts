@@ -1,5 +1,7 @@
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { fieldChoices } from "./Settings";
+import { SettingInput, fieldChoices } from "./Settings";
 import { paramHint } from "../explore/components/ParamField";
 import type { SettingField } from "../../api/types";
 import type { ParamSpec } from "../../api/types";
@@ -43,5 +45,36 @@ describe("paramHint", () => {
 
   it("falls back to the boolean default hint", () => {
     expect(paramHint(param({ type: "boolean", default: true }), "")).toBe("Default on");
+  });
+});
+
+describe("SettingInput", () => {
+  it("forwards id and aria-describedby to every control branch", () => {
+    const cases: SettingField[] = [
+      field({ name: "token", type: "string", secret: true }),
+      field({ name: "flag", type: "boolean" }),
+      field({ name: "limit", type: "integer" }),
+      field({ name: "ratio", type: "number" }),
+      field({ name: "mode", type: "enum", choices: ["a", "b"] }),
+      field({ name: "tags", type: "string_list" }),
+      field({ name: "extra", type: "json" }),
+      field({ name: "since", type: "date" }),
+      field({ name: "label", type: "string" }),
+    ];
+
+    for (const spec of cases) {
+      const html = renderToStaticMarkup(
+        createElement(SettingInput, {
+          field: spec,
+          value: null,
+          isSet: false,
+          onChange: () => {},
+          id: `field-${spec.name}`,
+          "aria-describedby": `hint-${spec.name}`,
+        }),
+      );
+      expect(html).toContain(`id="field-${spec.name}"`);
+      expect(html).toContain(`aria-describedby="hint-${spec.name}"`);
+    }
   });
 });

@@ -1,9 +1,8 @@
 import { useMemo, useRef, useState } from "react";
-import { Columns3 } from "lucide-react";
+import { Check, Columns3 } from "lucide-react";
 import type { RunItem } from "../../../api/types";
-import { Checkbox } from "../../../components/Checkbox";
 import { EmptyState } from "../../../components/EmptyState";
-import { Popover } from "../../../components/Popover";
+import { Popover, handleMenuKeyDown } from "../../../components/Popover";
 import { VirtualRows } from "../../../components/VirtualRows";
 import { formatNumber } from "../../../lib/format";
 
@@ -115,17 +114,36 @@ export function ResultTable({ items, storageKey }: ResultTableProps) {
           align="end"
           className="max-h-80 w-64 overflow-y-auto"
         >
-          <ul role="menu" aria-label="Columns" className="flex flex-col">
-            {columns.map((column) => (
-              <li key={column.key} role="none">
-                <Checkbox
-                  label={column.key}
-                  checked={visible.includes(column.key)}
-                  onChange={() => toggleColumn(column.key)}
-                  className="w-full rounded-[var(--radius-small)] px-2 py-1 font-mono text-label hover:bg-surface-muted"
-                />
-              </li>
-            ))}
+          <ul
+            role="menu"
+            aria-label="Columns"
+            className="flex flex-col"
+            onKeyDown={(event) => handleMenuKeyDown(event, () => setPickerOpen(false), pickerAnchor)}
+          >
+            {columns.map((column) => {
+              const checked = visible.includes(column.key);
+              return (
+                <li key={column.key} role="none">
+                  <button
+                    type="button"
+                    role="menuitemcheckbox"
+                    aria-checked={checked}
+                    onClick={() => toggleColumn(column.key)}
+                    className="flex w-full cursor-pointer items-center gap-2 rounded-[var(--radius-small)] px-2 py-1 font-mono text-label hover:bg-surface-muted"
+                  >
+                    <span
+                      aria-hidden
+                      className={`inline-flex size-4 shrink-0 items-center justify-center rounded-[2px] border ${
+                        checked ? "border-accent bg-accent text-on-accent" : "border-control bg-surface"
+                      }`}
+                    >
+                      {checked && <Check size={12} />}
+                    </span>
+                    <span className="truncate">{column.key}</span>
+                  </button>
+                </li>
+              );
+            })}
           </ul>
         </Popover>
       </div>
@@ -142,7 +160,9 @@ export function ResultTable({ items, storageKey }: ResultTableProps) {
           tabIndex={0}
           className="h-[calc(100dvh-18rem)] min-h-64 overflow-auto rounded-[var(--radius-base)] border border-border bg-surface"
         >
-        <div role="row" className="sticky top-0 z-10 grid items-center border-b border-border bg-surface" style={{ gridTemplateColumns: template }}>
+        <div role="table" aria-label="Result table" className="h-full">
+        <div role="rowgroup" className="sticky top-0 z-10 bg-surface">
+        <div role="row" className="grid items-center border-b border-border" style={{ gridTemplateColumns: template }}>
           {shown.map((column) => {
             const active = sort?.key === column.key;
             return (
@@ -167,6 +187,7 @@ export function ResultTable({ items, storageKey }: ResultTableProps) {
             );
           })}
         </div>
+        </div>
         <VirtualRows
           items={sorted}
           estimateSize={33}
@@ -186,6 +207,7 @@ export function ResultTable({ items, storageKey }: ResultTableProps) {
             </div>
           )}
         />
+        </div>
         </div>
       )}
     </div>

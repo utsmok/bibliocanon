@@ -28,7 +28,7 @@ export function UnionMatrix({ items, sources, label }: UnionMatrixProps) {
         </div>
         {sources.map((source) => (
           <div key={source} role="columnheader" className="w-14 shrink-0 px-1 py-1.5 text-center">
-            <SourceChip source={source} />
+            <SourceChip source={source} compact />
           </div>
         ))}
         <div role="columnheader" className="w-28 shrink-0 px-2 py-1.5 text-right font-medium text-muted">

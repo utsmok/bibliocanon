@@ -1,5 +1,16 @@
+import { createContext, useContext, useId, type ReactNode } from "react";
 import { useSearchParams } from "react-router";
-import type { ReactNode } from "react";
+
+const TabGroupContext = createContext<string | null>(null);
+
+/**
+ * Generates one shared ID prefix for a `<Tabs>` bar and its sibling
+ * `<TabPanel>`s so multiple tab sets on the same page never collide.
+ */
+export function TabGroup({ children }: { children: ReactNode }) {
+  const prefix = useId();
+  return <TabGroupContext.Provider value={prefix}>{children}</TabGroupContext.Provider>;
+}
 
 export interface TabSpec {
   /** Tab id, stored in the URL when `param` is set. */
@@ -27,6 +38,7 @@ interface TabsProps {
  */
 export function Tabs({ tabs, value, onChange, label, param }: TabsProps) {
   const [, setSearchParams] = useSearchParams();
+  const groupPrefix = useContext(TabGroupContext);
 
   function select(id: string) {
     onChange(id);
@@ -52,7 +64,7 @@ export function Tabs({ tabs, value, onChange, label, param }: TabsProps) {
     if (next !== null) {
       event.preventDefault();
       select(tabs[next]!.id);
-      document.getElementById(tabId(tabs[next]!.id))?.focus();
+      document.getElementById(tabId(groupPrefix, tabs[next]!.id))?.focus();
     }
   }
 
@@ -61,11 +73,11 @@ export function Tabs({ tabs, value, onChange, label, param }: TabsProps) {
       {tabs.map((tab) => (
         <button
           key={tab.id}
-          id={tabId(tab.id)}
+          id={tabId(groupPrefix, tab.id)}
           type="button"
           role="tab"
           aria-selected={tab.id === value}
-          aria-controls={`${tab.id}-panel`}
+          aria-controls={panelId(groupPrefix, tab.id)}
           tabIndex={tab.id === value ? 0 : -1}
           onClick={() => select(tab.id)}
           className="tab-underline -mb-px flex cursor-pointer flex-none items-center gap-1.5 whitespace-nowrap border-b-2 border-transparent px-1 py-2 text-label font-medium text-muted hover:text-text aria-selected:border-accent aria-selected:text-text"
@@ -78,8 +90,12 @@ export function Tabs({ tabs, value, onChange, label, param }: TabsProps) {
   );
 }
 
-function tabId(id: string): string {
-  return `tab-${id}`;
+function tabId(prefix: string | null, id: string): string {
+  return prefix === null ? `tab-${id}` : `${prefix}-tab-${id}`;
+}
+
+function panelId(prefix: string | null, id: string): string {
+  return prefix === null ? `${id}-panel` : `${prefix}-${id}-panel`;
 }
 
 function formatCount(count: number): string {
@@ -96,8 +112,9 @@ interface TabPanelProps {
 
 /** The panel for one tab; inactive panels are hidden, not destroyed. */
 export function TabPanel({ id, active, children }: TabPanelProps) {
+  const groupPrefix = useContext(TabGroupContext);
   return (
-    <div id={`${id}-panel`} role="tabpanel" aria-labelledby={tabId(id)} hidden={!active}>
+    <div id={panelId(groupPrefix, id)} role="tabpanel" aria-labelledby={tabId(groupPrefix, id)} hidden={!active}>
       {children}
     </div>
   );

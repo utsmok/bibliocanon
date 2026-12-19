@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { Download } from "lucide-react";
 import { discrepanciesDownloadUrl } from "../../../lib/canon";
-import { Popover } from "../../../components/Popover";
+import { Popover, handleMenuKeyDown } from "../../../components/Popover";
 
 interface DiscrepancyMenuProps {
   runId: number;
@@ -32,7 +32,12 @@ export function DiscrepancyMenu({ runId, includeMinor }: DiscrepancyMenuProps) {
         Discrepancies
       </button>
       <Popover open={open} onClose={() => setOpen(false)} anchor={anchor} align="end" className="w-44">
-        <ul role="menu" aria-label="Discrepancy formats" className="flex flex-col">
+        <ul
+          role="menu"
+          aria-label="Discrepancy formats"
+          className="flex flex-col"
+          onKeyDown={(event) => handleMenuKeyDown(event, () => setOpen(false), anchor)}
+        >
           {formats.map((format) => (
             <li key={format.id} role="none">
               <a

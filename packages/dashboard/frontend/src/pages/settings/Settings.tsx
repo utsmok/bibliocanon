@@ -37,7 +37,7 @@ import { Input } from "../../components/Input";
 import { Select } from "../../components/Select";
 import { SkeletonRows } from "../../components/Skeleton";
 import { Table, TableWrap, Td, Th, Thead, Tr } from "../../components/DataTable";
-import { Tabs } from "../../components/Tabs";
+import { TabGroup, Tabs } from "../../components/Tabs";
 import { Textarea } from "../../components/Textarea";
 import { keyStatus } from "../explore/components/ClientList";
 
@@ -101,7 +101,7 @@ export default function Settings() {
       )}
       {settings.isPending && <SkeletonRows rows={4} />}
       {settings.data !== undefined && (
-        <>
+        <TabGroup>
           <Tabs
             label="Settings sections"
             param="tab"
@@ -119,7 +119,7 @@ export default function Settings() {
               <StorageSection />
             </div>
           )}
-        </>
+        </TabGroup>
       )}
     </section>
   );
@@ -332,23 +332,29 @@ function OriginBadge({ origin }: { origin: "settings" | "environment" | "default
   return <span className="rounded-full border border-border px-2 py-px text-micro text-muted">{label}</span>;
 }
 
-function SettingInput({
+export function SettingInput({
   field,
   value,
   isSet,
   onChange,
+  id,
+  "aria-describedby": ariaDescribedBy,
 }: {
   field: SettingField;
   value: unknown;
   /** A saved value exists on the server (never shown for a secret). */
   isSet: boolean;
   onChange: (value: unknown) => void;
+  id?: string;
+  "aria-describedby"?: string;
 }) {
   if (field.secret) {
     // An empty field means "leave as is"; typing replaces, Clear removes.
     return (
       <div className="flex items-center gap-2">
         <Input
+          id={id}
+          aria-describedby={ariaDescribedBy}
           type="password"
           autoComplete="new-password"
           className="min-w-0 flex-1"
@@ -368,6 +374,8 @@ function SettingInput({
     case "boolean":
       return (
         <Checkbox
+          id={id}
+          aria-describedby={ariaDescribedBy}
           label={humanize(field.name)}
           checked={value === true}
           onChange={(event) => onChange(event.target.checked)}
@@ -377,6 +385,8 @@ function SettingInput({
     case "number":
       return (
         <Input
+          id={id}
+          aria-describedby={ariaDescribedBy}
           type="number"
           value={value === null || value === undefined ? "" : String(value)}
           onChange={(event) =>
@@ -389,7 +399,12 @@ function SettingInput({
       const raw = value === null || value === undefined ? "" : String(value);
       const known = choices.includes(raw);
       return (
-        <Select value={raw} onChange={(event) => onChange(event.target.value === "" ? null : event.target.value)}>
+        <Select
+          id={id}
+          aria-describedby={ariaDescribedBy}
+          value={raw}
+          onChange={(event) => onChange(event.target.value === "" ? null : event.target.value)}
+        >
           <option value="">Not set</option>
           {!known && raw !== "" && <option value={raw}>{raw}</option>}
           {choices.map((choice) => (
@@ -403,6 +418,8 @@ function SettingInput({
     case "string_list":
       return (
         <Textarea
+          id={id}
+          aria-describedby={ariaDescribedBy}
           placeholder="One value per line"
           value={Array.isArray(value) ? (value as string[]).join("\n") : value === null || value === undefined ? "" : String(value)}
           onChange={(event) =>
@@ -417,6 +434,8 @@ function SettingInput({
     case "json":
       return (
         <Textarea
+          id={id}
+          aria-describedby={ariaDescribedBy}
           placeholder="JSON value"
           value={typeof value === "string" ? value : value === null || value === undefined ? "" : JSON.stringify(value)}
           onChange={(event) => {
@@ -433,6 +452,8 @@ function SettingInput({
     case "date":
       return (
         <Input
+          id={id}
+          aria-describedby={ariaDescribedBy}
           type="date"
           value={typeof value === "string" && value.length > 0 ? value : ""}
           onChange={(event) => onChange(event.target.value === "" ? null : event.target.value)}
@@ -441,6 +462,8 @@ function SettingInput({
     default:
       return (
         <Input
+          id={id}
+          aria-describedby={ariaDescribedBy}
           value={value === null || value === undefined ? "" : String(value)}
           onChange={(event) => onChange(event.target.value === "" ? null : event.target.value)}
         />

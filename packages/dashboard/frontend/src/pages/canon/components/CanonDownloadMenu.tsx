@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { Download } from "lucide-react";
-import { Popover } from "../../../components/Popover";
+import { Popover, handleMenuKeyDown } from "../../../components/Popover";
 
 interface CanonDownloadMenuProps {
   /** The canon run to export. */
@@ -43,7 +43,12 @@ export function CanonDownloadMenu({ runId, kind, entityIndex }: CanonDownloadMen
         Download
       </button>
       <Popover open={open} onClose={() => setOpen(false)} anchor={anchor} align="end" className="w-56">
-        <ul role="menu" aria-label="Canon export formats" className="flex flex-col">
+        <ul
+          role="menu"
+          aria-label="Canon export formats"
+          className="flex flex-col"
+          onKeyDown={(event) => handleMenuKeyDown(event, () => setOpen(false), anchor)}
+        >
           {formats.map((format) => (
             <li key={format.id} role="none">
               <a

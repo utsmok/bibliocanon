@@ -141,7 +141,11 @@ export interface paths {
         };
         /**
          * Get Body
-         * @description The response body as the source sent it, with its content type.
+         * @description The response body as the source sent it, served only as a download.
+         *
+         *     The stored content type stays in the meta endpoint; the body never
+         *     goes out with it, so a stored HTML or SVG page cannot render in the
+         *     dashboard's origin.
          */
         get: operations["get_body_api_http__exchange_id__get"];
         put?: never;
@@ -459,6 +463,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/canon/records": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Records
+         * @description List stored canon source records with optional filters and pagination.
+         */
+        get: operations["get_records_api_canon_records_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/canon/records/{source}/{kind}/{record_id}": {
         parameters: {
             query?: never;
@@ -479,6 +503,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/canon/aggregates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Aggregates
+         * @description Per-source record, ask, dismissal, and pin counts via DuckDB read-only SQL.
+         */
+        get: operations["get_aggregates_api_canon_aggregates_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/canon/responses/{response_id}": {
         parameters: {
             query?: never;
@@ -488,7 +532,11 @@ export interface paths {
         };
         /**
          * Get Response Body
-         * @description A response a canon source returned, as received, with its content type.
+         * @description A response a canon source returned, served only as a download.
+         *
+         *     The stored content type stays in the meta endpoint; the body never
+         *     goes out with it, so a stored HTML or SVG page cannot render in the
+         *     dashboard's origin.
          */
         get: operations["get_response_body_api_canon_responses__response_id__get"];
         put?: never;
@@ -687,6 +735,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/jobs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Jobs
+         * @description List in-flight and recently finished canon jobs, newest first.
+         */
+        get: operations["list_jobs_api_jobs_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/jobs/{job_id}/events": {
         parameters: {
             query?: never;
@@ -849,6 +917,60 @@ export interface components {
             misses: number;
         };
         /**
+         * CanonAggregates
+         * @description Aggregate counts across the canon store computed via DuckDB.
+         */
+        CanonAggregates: {
+            /** Sources */
+            sources: components["schemas"]["SourceAggregate"][];
+            /** Total Records */
+            total_records: number;
+            /** Total Asks */
+            total_asks: number;
+            /** Total Dismissals */
+            total_dismissals: number;
+            /** Total Pins */
+            total_pins: number;
+        };
+        /**
+         * CanonRecordList
+         * @description A filtered, paginated slice of stored canon source records.
+         */
+        CanonRecordList: {
+            /** Items */
+            items: components["schemas"]["CanonRecordSummary"][];
+            /** Total */
+            total: number;
+            /** Offset */
+            offset: number;
+            /** Limit */
+            limit: number;
+        };
+        /**
+         * CanonRecordSummary
+         * @description One stored canon source record in a paginated record listing.
+         */
+        CanonRecordSummary: {
+            /** Source */
+            source: string;
+            /** Kind */
+            kind: string;
+            /** Record Id */
+            record_id: string;
+            /**
+             * Fetched At
+             * Format: date-time
+             */
+            fetched_at: string;
+            /** Response Id */
+            response_id?: number | null;
+            /**
+             * Label
+             * @default
+             */
+            label: string;
+        };
+        /**
          * CanonRequest
          * @description Resolve identifiers of one kind into canonical entities.
          */
@@ -910,6 +1032,13 @@ export interface components {
             active_job_id?: string | null;
             /** Error */
             error?: string | null;
+            /**
+             * Offset
+             * @default 0
+             */
+            offset: number;
+            /** Limit */
+            limit?: number | null;
         };
         /**
          * CanonRunSummary
@@ -1492,6 +1621,23 @@ export interface components {
             canon_run_id: number;
         };
         /**
+         * JobSummary
+         * @description One in-memory canon job as listed by ``GET /api/jobs``.
+         */
+        JobSummary: {
+            /** Id */
+            id: string;
+            /** Label */
+            label: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "running" | "done" | "error";
+            /** Events Count */
+            events_count: number;
+        };
+        /**
          * JoinEdgeView
          * @description Two records joined because they share an identifier.
          */
@@ -1938,6 +2084,34 @@ export interface components {
             clients: components["schemas"]["ClientSettings"][];
         };
         /**
+         * SourceAggregate
+         * @description Per-source counts across the canon store.
+         */
+        SourceAggregate: {
+            /** Source */
+            source: string;
+            /**
+             * Records
+             * @default 0
+             */
+            records: number;
+            /**
+             * Asks
+             * @default 0
+             */
+            asks: number;
+            /**
+             * Dismissals
+             * @default 0
+             */
+            dismissals: number;
+            /**
+             * Pins
+             * @default 0
+             */
+            pins: number;
+        };
+        /**
          * SourceRecordView
          * @description One stored source record: its facts and the response it came from.
          */
@@ -2002,6 +2176,11 @@ export interface components {
             cache_db: string;
             /** Canon Db */
             canon_db: string;
+            /**
+             * Http Cache Db
+             * @default
+             */
+            http_cache_db: string;
         };
         /**
          * Suggestion
@@ -2721,7 +2900,10 @@ export interface operations {
     };
     get_run_api_canon_runs__run_id__get: {
         parameters: {
-            query?: never;
+            query?: {
+                limit?: number | null;
+                offset?: number;
+            };
             header?: never;
             path: {
                 run_id: number;
@@ -2877,6 +3059,42 @@ export interface operations {
             };
         };
     };
+    get_records_api_canon_records_get: {
+        parameters: {
+            query?: {
+                source?: string | null;
+                kind?: string | null;
+                q?: string | null;
+                pid?: string | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CanonRecordList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     get_record_api_canon_records__source___kind___record_id__get: {
         parameters: {
             query?: never;
@@ -2906,6 +3124,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_aggregates_api_canon_aggregates_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CanonAggregates"];
                 };
             };
         };
@@ -3273,6 +3511,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_jobs_api_jobs_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JobSummary"][];
                 };
             };
         };

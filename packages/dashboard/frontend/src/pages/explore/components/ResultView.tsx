@@ -10,7 +10,7 @@ import { InspectorPanel } from "../../../components/InspectorPanel";
 import { JsonView } from "../../../components/JsonView";
 import { ProvenanceLine } from "../../../components/ProvenanceLine";
 import { Skeleton } from "../../../components/Skeleton";
-import { TabPanel, Tabs } from "../../../components/Tabs";
+import { TabGroup, TabPanel, Tabs } from "../../../components/Tabs";
 import { VirtualRows } from "../../../components/VirtualRows";
 import { formatNumber } from "../../../lib/format";
 import { fetchItems, fetchModelSchema } from "../api";
@@ -176,7 +176,7 @@ export function ResultView({ run, clientTitle, docsUrl }: ResultViewProps) {
       </div>
 
       {listShape ? (
-        <>
+        <TabGroup>
           <Tabs
             label="Result views"
             param="view"
@@ -223,29 +223,31 @@ export function ResultView({ run, clientTitle, docsUrl }: ResultViewProps) {
             {view === "response" && <ResponseView exchanges={run.http} />}
           </TabPanel>
           {pagingBar}
-        </>
+        </TabGroup>
       ) : (
         <div className="flex flex-col gap-3">
           <div className="rounded-[var(--radius-base)] border border-border bg-surface px-3 py-4">
             <p className="text-title font-semibold break-all">{formatScalar(run.scalar)}</p>
           </div>
-          <Tabs
-            label="Result views"
-            param="view"
-            value={view}
-            onChange={() => {}}
-            tabs={[
-              { id: "json", label: "JSON" },
-              { id: "response", label: "Response", count: run.http.length },
-            ]}
-          />
-          <TabPanel id="json" active={view === "json"}>
-            {view === "json" && <JsonView value={run.scalar} initialDepth={2} />}
-          </TabPanel>
-          <TabPanel id="response" active={view === "response"}>
-            {view === "response" && <ResponseView exchanges={run.http} />}
-          </TabPanel>
-          {pagingBar}
+          <TabGroup>
+            <Tabs
+              label="Result views"
+              param="view"
+              value={view}
+              onChange={() => {}}
+              tabs={[
+                { id: "json", label: "JSON" },
+                { id: "response", label: "Response", count: run.http.length },
+              ]}
+            />
+            <TabPanel id="json" active={view === "json"}>
+              {view === "json" && <JsonView value={run.scalar} initialDepth={2} />}
+            </TabPanel>
+            <TabPanel id="response" active={view === "response"}>
+              {view === "response" && <ResponseView exchanges={run.http} />}
+            </TabPanel>
+            {pagingBar}
+          </TabGroup>
         </div>
       )}
 

@@ -82,7 +82,7 @@ function TraceRow({
       className="grid grid-cols-[10rem_minmax(12rem,1fr)_11rem_minmax(10rem,1fr)_4.5rem] items-center gap-2 border-b border-border py-1 text-label"
       onClick={expandable ? () => setOpen((previous) => !previous) : undefined}
     >
-      <span className="flex items-center gap-1.5" data-source={ask.source}>
+      <span role="cell" className="flex items-center gap-1.5" data-source={ask.source}>
         {expandable && (
           <button
             type="button"
@@ -104,16 +104,18 @@ function TraceRow({
         <span aria-hidden className="size-1.5 rounded-[2px]" style={{ background: info.hue }} />
         {info.title}
       </span>
-      <Tooltip content={ask.pids.join("\n")}>
-        <span className="block truncate font-mono text-label" title={undefined}>
-          {firstPid}
-          {restPids > 0 ? ` +${restPids}` : ""}
-        </span>
-      </Tooltip>
-      <span className={ask.failures.length > 0 ? "text-conflict" : ask.not_found.length === ask.pids.length && ask.not_found.length > 0 ? "text-muted" : ""}>
+      <span role="cell" className="min-w-0">
+        <Tooltip content={ask.pids.join("\n")}>
+          <span className="block truncate font-mono text-label" title={undefined}>
+            {firstPid}
+            {restPids > 0 ? ` +${restPids}` : ""}
+          </span>
+        </Tooltip>
+      </span>
+      <span role="cell" className={ask.failures.length > 0 ? "text-conflict" : ask.not_found.length === ask.pids.length && ask.not_found.length > 0 ? "text-muted" : ""}>
         {askOutcome(ask)}
       </span>
-      <span role="presentation" aria-label={axisLabel} className="relative h-4 min-w-24">
+      <span role="cell" aria-label={axisLabel} className="relative h-4 min-w-24">
         <span
           aria-hidden
           className={`absolute top-1/2 h-2 -translate-y-1/2 rounded-[2px] ${
@@ -125,7 +127,7 @@ function TraceRow({
           <span className="absolute right-0 top-1/2 -translate-y-1/2 text-micro text-muted">stored</span>
         )}
       </span>
-      <span className="text-right tabular-nums text-muted">{formatDuration(ask.duration_ms)}</span>
+      <span role="cell" className="text-right tabular-nums text-muted">{formatDuration(ask.duration_ms)}</span>
     </div>
   );
 
@@ -133,38 +135,40 @@ function TraceRow({
     <div role="rowgroup">
       {row}
       {open && expandable && (
-        <div className="mb-2 ml-4 flex flex-col gap-1 border-l border-border py-1 pl-3 text-label">
-          {Object.entries(ask.found).map(([pid, records]) =>
-            records.map((record) => {
-              const colon = record.indexOf(":");
-              const source = colon === -1 ? record : record.slice(0, colon);
-              const recordId = colon === -1 ? record : record.slice(colon + 1);
-              return (
-                <div key={record} className="flex items-center gap-2">
-                  <span className="text-muted">{pid} found</span>
-                  {onOpenRecord !== undefined && (
-                    <button type="button" className="text-accent-text hover:underline" onClick={() => onOpenRecord(source, recordId)}>
-                      {record}
-                    </button>
-                  )}
-                </div>
-              );
-            }),
-          )}
-          {ask.response_ids.map((id) => (
-            <div key={id}>
-              <span className="text-muted">Raw response </span>
-              <a href={`/api/canon/responses/${id}`} download className="text-accent-text hover:underline">
-                /api/canon/responses/{id}
-              </a>
-            </div>
-          ))}
-          {ask.failures.map((failure, index) => (
-            <div key={index} className="text-conflict">
-              {typeof failure.source === "string" ? `${failure.source}: ` : ""}
-              {typeof failure.message === "string" ? failure.message : String(failure.error_type ?? "failed")}
-            </div>
-          ))}
+        <div role="row">
+          <div role="cell" className="mb-2 ml-4 flex flex-col gap-1 border-l border-border py-1 pl-3 text-label">
+            {Object.entries(ask.found).map(([pid, records]) =>
+              records.map((record) => {
+                const colon = record.indexOf(":");
+                const source = colon === -1 ? record : record.slice(0, colon);
+                const recordId = colon === -1 ? record : record.slice(colon + 1);
+                return (
+                  <div key={record} className="flex items-center gap-2">
+                    <span className="text-muted">{pid} found</span>
+                    {onOpenRecord !== undefined && (
+                      <button type="button" className="text-accent-text hover:underline" onClick={() => onOpenRecord(source, recordId)}>
+                        {record}
+                      </button>
+                    )}
+                  </div>
+                );
+              }),
+            )}
+            {ask.response_ids.map((id) => (
+              <div key={id}>
+                <span className="text-muted">Raw response </span>
+                <a href={`/api/canon/responses/${id}`} download className="text-accent-text hover:underline">
+                  /api/canon/responses/{id}
+                </a>
+              </div>
+            ))}
+            {ask.failures.map((failure, index) => (
+              <div key={index} className="text-conflict">
+                {typeof failure.source === "string" ? `${failure.source}: ` : ""}
+                {typeof failure.message === "string" ? failure.message : String(failure.error_type ?? "failed")}
+              </div>
+            ))}
+          </div>
         </div>
       )}
     </div>

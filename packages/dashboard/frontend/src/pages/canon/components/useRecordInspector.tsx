@@ -5,6 +5,8 @@ export interface OpenRecord {
   source: string;
   kind: string;
   recordId: string;
+  /** All stored record IDs from this source, enabling a switcher when multiple exist. */
+  recordIds?: string[];
 }
 
 /**
@@ -15,11 +17,13 @@ export function useRecordInspector() {
   const [record, setRecord] = useState<OpenRecord | null>(null);
   const panel = record === null ? null : (
     <RecordInspector
-      key={`${record.source}:${record.recordId}`}
+      key={`${record.source}:${record.kind}`}
       onClose={() => setRecord(null)}
       source={record.source}
       kind={record.kind}
       recordId={record.recordId}
+      recordIds={record.recordIds}
+      onSelectRecord={(nextId) => setRecord((current) => (current === null ? null : { ...current, recordId: nextId }))}
     />
   );
   return { openRecord: setRecord, panel };

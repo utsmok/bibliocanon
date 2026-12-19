@@ -94,7 +94,7 @@ export function ComparisonPanel({
       {field.items.length > 0 ? (
         <UnionMatrix items={field.items} sources={order} label={`Sources that listed each ${humanize(field.name)} item`} />
       ) : (
-        <div role="table" aria-label={`Sources of ${field.label}`} className="flex flex-col">
+        <div className="flex flex-col">
           {field.pinned === true && (
             <div className="flex flex-wrap items-center gap-2 py-1.5 text-label">
               <span className="rounded-[var(--radius-pill)] border border-accent px-2 py-0.5 font-medium text-accent-text">
@@ -107,30 +107,32 @@ export function ComparisonPanel({
               )}
             </div>
           )}
-          {[...ruleOrder, ...restOrder].map((source) => (
-            <SourceRow
-              key={source}
-              source={source}
-              field={field}
-              kind={kind}
-              view={bySource.get(source)}
-              onOpenRecord={onOpenRecord}
-              onPin={onPin}
-              recordLimit={recordLimits?.get(source)}
-            />
-          ))}
-          {field.silent.map((source) => (
-            <SourceRow
-              key={source}
-              source={source}
-              field={field}
-              kind={kind}
-              view={bySource.get(source)}
-              onOpenRecord={onOpenRecord}
-              onPin={onPin}
-              recordLimit={recordLimits?.get(source)}
-            />
-          ))}
+          <div role="table" aria-label={`Sources of ${field.label}`} className="flex flex-col">
+            {[...ruleOrder, ...restOrder].map((source) => (
+              <SourceRow
+                key={source}
+                source={source}
+                field={field}
+                kind={kind}
+                view={bySource.get(source)}
+                onOpenRecord={onOpenRecord}
+                onPin={onPin}
+                recordLimit={recordLimits?.get(source)}
+              />
+            ))}
+            {field.silent.map((source) => (
+              <SourceRow
+                key={source}
+                source={source}
+                field={field}
+                kind={kind}
+                view={bySource.get(source)}
+                onOpenRecord={onOpenRecord}
+                onPin={onPin}
+                recordLimit={recordLimits?.get(source)}
+              />
+            ))}
+          </div>
           {absent.length > 0 && (
             <div className="flex flex-wrap items-center gap-1 border-b border-border py-1.5 text-label text-muted">
               No record from:
@@ -182,11 +184,11 @@ function SourceRow({
       data-source={source}
       className="grid grid-cols-[1.5rem_9rem_minmax(14rem,1fr)_7rem_6rem_3.5rem_auto] items-start gap-2 border-b border-border py-1.5 text-label"
     >
-      <span className="pt-0.5">
+      <span role="cell" className="pt-0.5">
         <SourceMark source={source} state={state} />
       </span>
-      <span className="font-medium">{info.title}</span>
-      <span className="flex min-w-0 flex-col gap-0.5">
+      <span role="cell" className="font-medium">{info.title}</span>
+      <span role="cell" className="flex min-w-0 flex-col gap-0.5">
         <FieldValue value={field.values[source]} name={field.name} />
         {fixHref !== null && (
           <a href={fixHref} target="_blank" rel="noreferrer" className="text-micro text-accent-text hover:underline">
@@ -197,10 +199,10 @@ function SourceRow({
           <span className="text-micro text-muted">Report at {fix.who}</span>
         )}
       </span>
-      <span className={state === "minor" ? "text-minor" : state === "conflict" ? "text-conflict" : state === "chosen" ? "text-accent-text" : "text-muted"}>
+      <span role="cell" className={state === "minor" ? "text-minor" : state === "conflict" ? "text-conflict" : state === "chosen" ? "text-accent-text" : "text-muted"}>
         {STATE_WORDS[state]}
       </span>
-      <span className="flex flex-col text-muted">
+      <span role="cell" className="flex flex-col text-muted">
         {fetched !== undefined && fetched !== null && <span>{new Date(fetched).toLocaleDateString("en-GB")}</span>}
         {view?.response_id !== undefined && view?.response_id !== null && (
           <a href={`/api/canon/responses/${view.response_id}`} download className="text-accent-text hover:underline">
@@ -208,7 +210,7 @@ function SourceRow({
           </a>
         )}
       </span>
-      <span className="flex flex-col items-end">
+      <span role="cell" className="flex flex-col items-end">
         {shownRecords.map((recordId, index) => (
           <button
             key={recordId}
@@ -222,7 +224,7 @@ function SourceRow({
         {unusedRecords > 0 && <span className="text-micro text-muted">{unusedRecords} more records not used</span>}
       </span>
       {onPin !== undefined && state !== "chosen" && hasValue && (
-        <span className="justify-self-end">
+        <span role="cell" className="justify-self-end">
           <Button variant="ghost" size="sm" onClick={() => onPin(field.name, source)}>
             Use this value
           </Button>

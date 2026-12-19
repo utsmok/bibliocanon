@@ -19,7 +19,7 @@ import { Input } from "../../components/Input";
 import { SkeletonRows } from "../../components/Skeleton";
 import { Table, TableWrap, Td, Th, Thead, Tr } from "../../components/DataTable";
 import { RelativeTime } from "../../components/RelativeTime";
-import { TabPanel, Tabs } from "../../components/Tabs";
+import { TabGroup, TabPanel, Tabs } from "../../components/Tabs";
 
 /** Past client runs and canon runs, newest first. */
 export default function History() {
@@ -34,22 +34,24 @@ export default function History() {
           Every client call and canon resolution the dashboard has made.
         </p>
       </header>
-      <Tabs
-        label="History views"
-        param="tab"
-        value={tab}
-        onChange={() => {}}
-        tabs={[
-          { id: "client", label: "Client runs" },
-          { id: "canon", label: "Canon runs" },
-        ]}
-      />
-      <TabPanel id="client" active={tab === "client"}>
-        {tab === "client" && <ClientRuns />}
-      </TabPanel>
-      <TabPanel id="canon" active={tab === "canon"}>
-        {tab === "canon" && <CanonRunsTable />}
-      </TabPanel>
+      <TabGroup>
+        <Tabs
+          label="History views"
+          param="tab"
+          value={tab}
+          onChange={() => {}}
+          tabs={[
+            { id: "client", label: "Client runs" },
+            { id: "canon", label: "Canon runs" },
+          ]}
+        />
+        <TabPanel id="client" active={tab === "client"}>
+          {tab === "client" && <ClientRuns />}
+        </TabPanel>
+        <TabPanel id="canon" active={tab === "canon"}>
+          {tab === "canon" && <CanonRunsTable />}
+        </TabPanel>
+      </TabGroup>
     </section>
   );
 }

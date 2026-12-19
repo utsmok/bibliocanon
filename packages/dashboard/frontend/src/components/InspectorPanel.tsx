@@ -8,6 +8,28 @@ interface InspectorPanelProps {
   children: ReactNode;
 }
 
+export const INSPECTOR_DESKTOP_QUERY = "(min-width: 1280px)";
+
+/**
+ * Re-open `dialog` in modal or non-modal mode when crossing the desktop
+ * breakpoint, setting `switchingRef.current` so the close event does not
+ * dismiss the panel.
+ */
+export function switchInspectorMode(
+  dialog: Pick<HTMLDialogElement, "open" | "close" | "show" | "showModal">,
+  desktop: boolean,
+  switchingRef: { current: boolean },
+): void {
+  if (!dialog.open) return;
+  switchingRef.current = true;
+  dialog.close();
+  if (desktop) {
+    dialog.show();
+  } else {
+    dialog.showModal();
+  }
+}
+
 /**
  * The record inspector: a non-modal right panel from 1280px, a modal
  * bottom sheet below that. Escape closes it and focus returns to the
@@ -17,20 +39,34 @@ export function InspectorPanel({ open, onClose, title, children }: InspectorPane
   const id = useId();
   const ref = useRef<HTMLDialogElement>(null);
   const openerRef = useRef<HTMLElement | null>(null);
+  const switchingRef = useRef(false);
 
   useEffect(() => {
     const dialog = ref.current;
     if (dialog === null) return;
     if (open) {
       openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-      if (window.matchMedia("(min-width: 1280px)").matches) {
+      if (window.matchMedia(INSPECTOR_DESKTOP_QUERY).matches) {
         dialog.show();
       } else {
         dialog.showModal();
       }
     } else if (dialog.open) {
+      switchingRef.current = false;
       dialog.close();
     }
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const dialog = ref.current;
+    if (dialog === null) return;
+    const media = window.matchMedia(INSPECTOR_DESKTOP_QUERY);
+    const onChange = (event: MediaQueryListEvent) => {
+      switchInspectorMode(dialog, event.matches, switchingRef);
+    };
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
   }, [open]);
 
   useEffect(() => {
@@ -43,6 +79,10 @@ export function InspectorPanel({ open, onClose, title, children }: InspectorPane
       onClose();
     };
     const onClosed = () => {
+      if (switchingRef.current) {
+        switchingRef.current = false;
+        return;
+      }
       onClose();
       openerRef.current?.focus();
       openerRef.current = null;

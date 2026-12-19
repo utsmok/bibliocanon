@@ -93,7 +93,7 @@ export function Tr({
   return (
     <tr
       onClick={onClick}
-      className={onClick ? "cursor-pointer hover:bg-surface-muted" : className}
+      className={onClick ? `cursor-pointer hover:bg-surface-muted ${className}`.trim() : className}
     >
       {children}
     </tr>

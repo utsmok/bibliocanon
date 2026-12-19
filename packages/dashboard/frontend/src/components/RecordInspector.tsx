@@ -6,7 +6,7 @@ import { InspectorPanel } from "./InspectorPanel";
 import { JsonView } from "./JsonView";
 import { ProvenanceLine } from "./ProvenanceLine";
 import { Skeleton } from "./Skeleton";
-import { TabPanel, Tabs } from "./Tabs";
+import { TabGroup, TabPanel, Tabs } from "./Tabs";
 import { PidLink } from "./IdentifierLink";
 import { sourceInfo } from "../lib/sources";
 
@@ -15,8 +15,50 @@ interface RecordInspectorProps {
   source: string;
   kind: string;
   recordId: string;
+  /** All stored record IDs from this source; shows a switcher when more than one exists. */
+  recordIds?: string[];
+  /** Switches the active record ID inside the open inspector panel. */
+  onSelectRecord?: (recordId: string) => void;
   /** The source's documentation page, shown by the provenance line. */
   docsUrl?: string;
+}
+
+/** Record switcher rendered inside RecordInspector when a source has multiple records. */
+export function RecordSwitcher({
+  source,
+  recordId,
+  recordIds,
+  onSelectRecord,
+}: {
+  source: string;
+  recordId: string;
+  recordIds: string[];
+  onSelectRecord: (recordId: string) => void;
+}) {
+  if (recordIds.length <= 1) return null;
+  return (
+    <nav aria-label={`Records from ${sourceInfo(source).title}`} className="flex flex-wrap items-center gap-1.5">
+      <span className="text-micro text-muted">Record:</span>
+      {recordIds.map((id, index) => {
+        const selected = id === recordId;
+        return (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={selected}
+            onClick={() => onSelectRecord(id)}
+            className={`cursor-pointer rounded-[var(--radius-small)] border px-2 py-0.5 font-mono text-micro ${
+              selected
+                ? "border-accent bg-accent/10 font-medium text-accent-text"
+                : "border-border bg-surface text-muted hover:bg-surface-muted hover:text-text"
+            }`}
+          >
+            {index + 1} · {id}
+          </button>
+        );
+      })}
+    </nav>
+  );
 }
 
 /**
@@ -25,57 +67,77 @@ interface RecordInspectorProps {
  * the stored model JSON, and the record's links. The parent mounts it only
  * while a record is open.
  */
-export function RecordInspector({ onClose, source, kind, recordId, docsUrl }: RecordInspectorProps) {
+export function RecordInspector({
+  onClose,
+  source,
+  kind,
+  recordId,
+  recordIds,
+  onSelectRecord,
+  docsUrl,
+}: RecordInspectorProps) {
   const [tab, setTab] = useState("facts");
   const record = useCanonRecord(source, kind, recordId);
   const title = `${sourceInfo(source).title} ${recordId}`;
 
   return (
     <InspectorPanel open onClose={onClose} title={title}>
-      {record.isPending ? (
-        <div className="flex flex-col gap-2">
-          <Skeleton className="h-4 w-72" />
-          <Skeleton className="h-40 w-full" />
-        </div>
-      ) : record.isError ? (
-        <ErrorState problem="The record could not be loaded" error={record.error} onRetry={() => void record.refetch()} />
-      ) : record.data === undefined ? null : (
-        <div className="flex flex-col gap-3">
-          <ProvenanceLine
-            source={record.data.source}
-            docsUrl={docsUrl}
-            call={record.data.record_id}
-            fetchedAt={record.data.fetched_at}
-            http={record.data.response === null ? [] : [record.data.response]}
+      <div className="flex flex-col gap-3">
+        {recordIds !== undefined && recordIds.length > 1 && onSelectRecord !== undefined && (
+          <RecordSwitcher
+            source={source}
+            recordId={recordId}
+            recordIds={recordIds}
+            onSelectRecord={onSelectRecord}
           />
-          <Tabs
-            label="Record views"
-            value={tab}
-            onChange={setTab}
-            tabs={[
-              { id: "facts", label: "Facts" },
-              { id: "record", label: "Source record" },
-              { id: "links", label: "Links" },
-            ]}
-          />
-          <TabPanel id="facts" active={tab === "facts"}>
-            <FieldList data={record.data.facts} hideEmpty />
-          </TabPanel>
-          <TabPanel id="record" active={tab === "record"}>
-            {/* The API serializes an absent payload as JSON null. */}
-            {record.data.payload == null ? (
-              <p className="text-label text-muted">
-                This record has no stored model JSON; the facts above are all the dashboard keeps.
-              </p>
-            ) : (
-              <JsonView value={record.data.payload} />
-            )}
-          </TabPanel>
-          <TabPanel id="links" active={tab === "links"}>
-            <LinkTable links={record.data.links} />
-          </TabPanel>
-        </div>
-      )}
+        )}
+        {record.isPending ? (
+          <div className="flex flex-col gap-2">
+            <Skeleton className="h-4 w-72" />
+            <Skeleton className="h-40 w-full" />
+          </div>
+        ) : record.isError ? (
+          <ErrorState problem="The record could not be loaded" error={record.error} onRetry={() => void record.refetch()} />
+        ) : record.data === undefined ? null : (
+          <>
+            <ProvenanceLine
+              source={record.data.source}
+              docsUrl={docsUrl}
+              call={record.data.record_id}
+              fetchedAt={record.data.fetched_at}
+              http={record.data.response === null ? [] : [record.data.response]}
+            />
+            <TabGroup>
+              <Tabs
+                label="Record views"
+                value={tab}
+                onChange={setTab}
+                tabs={[
+                  { id: "facts", label: "Facts" },
+                  { id: "record", label: "Source record" },
+                  { id: "links", label: "Links" },
+                ]}
+              />
+              <TabPanel id="facts" active={tab === "facts"}>
+                <FieldList data={record.data.facts} hideEmpty />
+              </TabPanel>
+              <TabPanel id="record" active={tab === "record"}>
+                {/* The API serializes an absent payload as JSON null. */}
+                {record.data.payload == null ? (
+                  <p className="text-label text-muted">
+                    This record has no stored model JSON; the facts above are all the dashboard keeps.
+                  </p>
+                ) : (
+                  <JsonView value={record.data.payload} />
+                )}
+              </TabPanel>
+              <TabPanel id="links" active={tab === "links"}>
+                <LinkTable links={record.data.links} />
+              </TabPanel>
+            </TabGroup>
+          </>
+        )}
+      </div>
     </InspectorPanel>
   );
 }

@@ -6,7 +6,7 @@ import { errorMessage } from "../../api/client";
 import { ErrorState } from "../../components/ErrorState";
 import { Skeleton } from "../../components/Skeleton";
 import { SourceRail } from "../../components/SourceRail";
-import { TabPanel, Tabs } from "../../components/Tabs";
+import { TabGroup, TabPanel, Tabs } from "../../components/Tabs";
 import { CopyButton } from "../../components/CopyButton";
 import { IdentifierLink } from "../../components/IdentifierLink";
 import { TraceWaterfall } from "../../components/TraceWaterfall";
@@ -124,6 +124,11 @@ export default function CanonEntity() {
     deletePin.mutate(pinId);
   }
 
+  function openEntityRecord(source: string, kind: string, recordId: string) {
+    const recordIds = view.sources.find((entry) => entry.source === source)?.record_ids;
+    inspector.openRecord({ source, kind, recordId, recordIds });
+  }
+
   return (
     <div className="flex flex-col gap-4">
       <nav aria-label="Breadcrumb" className="text-label text-muted">
@@ -216,8 +221,9 @@ export default function CanonEntity() {
         animate={justFinished}
         onSelect={(source) => {
           const viewSource = view.sources.find((entry) => entry.source === source);
-          const recordId = viewSource?.record_ids[0];
-          if (recordId !== undefined) inspector.openRecord({ source, kind: view.kind, recordId });
+          const recordIds = viewSource?.record_ids ?? [];
+          const recordId = recordIds[0];
+          if (recordId !== undefined) inspector.openRecord({ source, kind: view.kind, recordId, recordIds });
         }}
         sources={view.sources.map((entry) => ({
           source: entry.source,
@@ -228,69 +234,77 @@ export default function CanonEntity() {
         }))}
       />
 
-      <Tabs
-        label="Entity views"
-        value={tab}
-        onChange={switchTab}
-        tabs={[
-          { id: "overview", label: "Overview" },
-          { id: "fields", label: "Fields", count: view.fields.length },
-          { id: "sources", label: "Sources" },
-          { id: "identity", label: "Identity" },
-          { id: "trace", label: "Trace" },
-          { id: "json", label: "JSON" },
-        ]}
-      />
+      <TabGroup>
+        <Tabs
+          label="Entity views"
+          value={tab}
+          onChange={switchTab}
+          tabs={[
+            { id: "overview", label: "Overview" },
+            { id: "fields", label: "Fields", count: view.fields.length },
+            { id: "sources", label: "Sources" },
+            { id: "identity", label: "Identity" },
+            { id: "trace", label: "Trace" },
+            { id: "json", label: "JSON" },
+          ]}
+        />
 
-      <TabPanel id="overview" active={tab === "overview"}>
-        {tab === "overview" && (
-          <OverviewTab view={view} onOpenRecord={(source, recordId, kind) => inspector.openRecord({ source, kind, recordId })} onReviewConflicts={reviewConflicts} />
-        )}
-      </TabPanel>
-      <TabPanel id="fields" active={tab === "fields"}>
-        {tab === "fields" && (
-          <FieldsTab
-            entity={view}
-            order={order}
-            animate={justFinished}
-            openField={searchParams.get("field")}
-            initialFilter={searchParams.get("filter") ?? undefined}
-            onOpenRecord={inspector.openRecord}
-            onPin={pinField}
-            onUnpin={unpinField}
-            recordLimits={recordLimits}
-          />
-        )}
-      </TabPanel>
-      <TabPanel id="sources" active={tab === "sources"}>
-        {tab === "sources" && <SourcesTab entity={view} order={order} />}
-      </TabPanel>
-      <TabPanel id="identity" active={tab === "identity"}>
-        {tab === "identity" && <IdentityTab entity={view} onOpenRecord={(source, recordId) => inspector.openRecord({ source, kind: view.kind, recordId })} />}
-      </TabPanel>
-      <TabPanel id="trace" active={tab === "trace"}>
-        {tab === "trace" && (
-          <div className="overflow-x-auto pb-1">
-            <TraceWaterfall
-              asks={view.asks}
-              onOpenRecord={(source, recordId) => inspector.openRecord({ source, kind: view.kind, recordId })}
+        <TabPanel id="overview" active={tab === "overview"}>
+          {tab === "overview" && (
+            <OverviewTab view={view} onOpenRecord={(source, recordId, kind) => openEntityRecord(source, kind, recordId)} onReviewConflicts={reviewConflicts} />
+          )}
+        </TabPanel>
+        <TabPanel id="fields" active={tab === "fields"}>
+          {tab === "fields" && (
+            <FieldsTab
+              entity={view}
+              order={order}
+              animate={justFinished}
+              openField={searchParams.get("field")}
+              initialFilter={searchParams.get("filter") ?? undefined}
+              onOpenRecord={(record) => openEntityRecord(record.source, record.kind, record.recordId)}
+              onPin={pinField}
+              onUnpin={unpinField}
+              recordLimits={recordLimits}
             />
-          </div>
-        )}
-      </TabPanel>
-      <TabPanel id="json" active={tab === "json"}>
-        {tab === "json" && (
-          <div className="flex flex-col gap-2">
-            <p className="flex items-center gap-2 text-label text-muted">
-              <CopyButton value={JSON.stringify(view.entity, null, 2)} label="Copy JSON" />
-              <Link to={`/canon/runs/${runId}?tab=discrepancies`} className="text-accent-text hover:underline">
-                This run's discrepancies
-              </Link>
-            </p>
-            <JsonView value={view.entity} initialDepth={2} />
-          </div>
-        )}
-      </TabPanel>
+          )}
+        </TabPanel>
+        <TabPanel id="sources" active={tab === "sources"}>
+          {tab === "sources" && (
+            <SourcesTab
+              entity={view}
+              order={order}
+              onOpenRecord={(source, recordId) => openEntityRecord(source, view.kind, recordId)}
+            />
+          )}
+        </TabPanel>
+        <TabPanel id="identity" active={tab === "identity"}>
+          {tab === "identity" && <IdentityTab entity={view} onOpenRecord={(source, recordId) => openEntityRecord(source, view.kind, recordId)} />}
+        </TabPanel>
+        <TabPanel id="trace" active={tab === "trace"}>
+          {tab === "trace" && (
+            <div className="overflow-x-auto pb-1">
+              <TraceWaterfall
+                asks={view.asks}
+                onOpenRecord={(source, recordId) => openEntityRecord(source, view.kind, recordId)}
+              />
+            </div>
+          )}
+        </TabPanel>
+        <TabPanel id="json" active={tab === "json"}>
+          {tab === "json" && (
+            <div className="flex flex-col gap-2">
+              <p className="flex items-center gap-2 text-label text-muted">
+                <CopyButton value={JSON.stringify(view.entity, null, 2)} label="Copy JSON" />
+                <Link to={`/canon/runs/${runId}?tab=discrepancies`} className="text-accent-text hover:underline">
+                  This run's discrepancies
+                </Link>
+              </p>
+              <JsonView value={view.entity} initialDepth={2} />
+            </div>
+          )}
+        </TabPanel>
+      </TabGroup>
       {inspector.panel}
       {(createPin.isError || deletePin.isError) && (
         <p role="alert" className="text-micro text-conflict">

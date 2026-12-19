@@ -10,9 +10,12 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 const variantClasses: Record<NonNullable<ButtonProps["variant"]>, string> = {
   primary:
     "bg-accent text-on-accent hover:bg-accent-hover disabled:hover:bg-accent border border-transparent",
-  secondary: "bg-surface text-text border-control hover:bg-surface-muted border",
-  ghost: "bg-transparent text-text hover:bg-surface-muted border border-transparent",
-  link: "bg-transparent text-accent-text hover:underline border border-transparent px-1",
+  secondary:
+    "bg-surface text-text border-control hover:bg-surface-muted disabled:hover:bg-surface border",
+  ghost:
+    "bg-transparent text-text hover:bg-surface-muted disabled:hover:bg-transparent border border-transparent",
+  link:
+    "bg-transparent text-accent-text hover:underline disabled:hover:no-underline border border-transparent px-1",
 };
 
 /** The one button component: variant and size cover every button in the app. */
@@ -27,7 +30,7 @@ export function Button({
   return (
     <button
       type={type}
-      className={`inline-flex items-center justify-center gap-1.5 rounded-[var(--radius-base)] font-medium whitespace-nowrap transition-colors duration-150 disabled:opacity-50 disabled:pointer-events-none ${height} ${variantClasses[variant]} ${className}`}
+      className={`inline-flex items-center justify-center gap-1.5 rounded-[var(--radius-base)] font-medium whitespace-nowrap transition-colors duration-150 disabled:opacity-50 ${height} ${variantClasses[variant]} ${className}`}
       {...rest}
     />
   );

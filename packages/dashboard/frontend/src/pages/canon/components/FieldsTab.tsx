@@ -229,82 +229,88 @@ function FieldRow({
   const union = field.items.length > 0;
   const describedBy = open ? `field-desc-${field.name}` : undefined;
   return (
-    <div id={`field-row-${field.name}`} className={`${ROW_GRID} border-b border-border px-1 py-2 text-label last:border-b-0`}>
-      {/* The row's toggle is the field name alone, so links and buttons in
-          the value cell are not nested inside a button. */}
-      <button
-        type="button"
-        ref={rowRef}
-        aria-expanded={open}
-        aria-describedby={describedBy}
-        onClick={onToggle}
-        onKeyDown={onKeyDown}
-        className="cursor-pointer text-left font-medium hover:text-accent-text focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
-      >
-        {field.label !== "" ? field.label : humanize(field.name)}
-      </button>
-      <span className="min-w-0 text-body">
-        <FieldValue value={field.value} name={field.name} />
-      </span>
-      <span className="inline-flex flex-wrap items-center gap-0.5 pt-0.5">
-        <AgreementStrip
-          animate={animate}
-          entries={strip}
-          labels={Object.fromEntries(
-            strip
-              .map((entry) => [
-                entry.source,
-                union && entry.state === "agree"
-                  ? "listed the item"
-                  : entry.state === "agree"
-                    ? "agrees"
-                    : "",
-              ])
-              .filter(([, label]) => label !== ""),
-          )}
-        />
-      </span>
-      <span className="flex flex-col items-end gap-1 text-right">
-        {field.conflict === "conflict" ? (
-          <span className="font-medium text-conflict">Conflict</span>
-        ) : field.conflict === "minor" ? (
-          <span className="font-medium text-minor">Minor</span>
-        ) : union && new Set(field.items.flatMap((item) => item.sources)).size > 1 ? (
-          <span className="text-muted">Union of {new Set(field.items.flatMap((item) => item.sources)).size}</span>
-        ) : null}
-        {field.pinned === true && (
-          <span className="inline-flex items-center gap-1">
-            <span className="rounded-[var(--radius-pill)] border border-accent px-2 py-0.5 text-micro font-medium text-accent-text">
-              Pinned
-            </span>
-            {onUnpin !== undefined && field.pin_id != null && (
-              <Button variant="ghost" size="sm" onClick={() => onUnpin(field.name, field.pin_id!)}>
-                Remove pin
-              </Button>
+    <div role="rowgroup" className="border-b border-border last:border-b-0">
+      <div id={`field-row-${field.name}`} role="row" className={`${ROW_GRID} px-1 py-2 text-label`}>
+        {/* The row's toggle is the field name alone, so links and buttons in
+            the value cell are not nested inside a button. */}
+        <div role="cell">
+          <button
+            type="button"
+            ref={rowRef}
+            aria-expanded={open}
+            aria-describedby={describedBy}
+            onClick={onToggle}
+            onKeyDown={onKeyDown}
+            className="cursor-pointer text-left font-medium hover:text-accent-text focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
+          >
+            {field.label !== "" ? field.label : humanize(field.name)}
+          </button>
+        </div>
+        <span role="cell" className="min-w-0 text-body">
+          <FieldValue value={field.value} name={field.name} />
+        </span>
+        <span role="cell" className="inline-flex flex-wrap items-center gap-0.5 pt-0.5">
+          <AgreementStrip
+            animate={animate}
+            entries={strip}
+            labels={Object.fromEntries(
+              strip
+                .map((entry) => [
+                  entry.source,
+                  union && entry.state === "agree"
+                    ? "listed the item"
+                    : entry.state === "agree"
+                      ? "agrees"
+                      : "",
+                ])
+                .filter(([, label]) => label !== ""),
             )}
-          </span>
-        )}
-      </span>
+          />
+        </span>
+        <span role="cell" className="flex flex-col items-end gap-1 text-right">
+          {field.conflict === "conflict" ? (
+            <span className="font-medium text-conflict">Conflict</span>
+          ) : field.conflict === "minor" ? (
+            <span className="font-medium text-minor">Minor</span>
+          ) : union && new Set(field.items.flatMap((item) => item.sources)).size > 1 ? (
+            <span className="text-muted">Union of {new Set(field.items.flatMap((item) => item.sources)).size}</span>
+          ) : null}
+          {field.pinned === true && (
+            <span className="inline-flex items-center gap-1">
+              <span className="rounded-[var(--radius-pill)] border border-accent px-2 py-0.5 text-micro font-medium text-accent-text">
+                Pinned
+              </span>
+              {onUnpin !== undefined && field.pin_id != null && (
+                <Button variant="ghost" size="sm" onClick={() => onUnpin(field.name, field.pin_id!)}>
+                  Remove pin
+                </Button>
+              )}
+            </span>
+          )}
+        </span>
+      </div>
       {open && (
-        <div className="col-span-full">
-          <div className="pr-1 pl-[calc(13rem+0.75rem)]">
-            <p id={`field-desc-${field.name}`} className="text-micro text-muted">
-              {field.description ?? ""}
-            </p>
-            {/* The comparison panel has a fixed minimum width; it scrolls
-                here instead of stretching the page. */}
-            <div className="overflow-x-auto pb-1">
-              <ComparisonPanel
-                field={field}
-                sources={entity.sources}
-                order={order}
-                kind={entity.kind}
-                onOpenRecord={onOpenRecord}
-                onOpenField={onOpenField}
-                onPin={onPin}
-                onUnpin={onUnpin}
-                recordLimits={recordLimits}
-              />
+        <div role="row">
+          <div role="cell" className="px-1 pb-2">
+            <div className="pr-1 pl-[calc(13rem+0.75rem)]">
+              <p id={`field-desc-${field.name}`} className="text-micro text-muted">
+                {field.description ?? ""}
+              </p>
+              {/* The comparison panel has a fixed minimum width; it scrolls
+                  here instead of stretching the page. */}
+              <div className="overflow-x-auto pb-1">
+                <ComparisonPanel
+                  field={field}
+                  sources={entity.sources}
+                  order={order}
+                  kind={entity.kind}
+                  onOpenRecord={onOpenRecord}
+                  onOpenField={onOpenField}
+                  onPin={onPin}
+                  onUnpin={onUnpin}
+                  recordLimits={recordLimits}
+                />
+              </div>
             </div>
           </div>
         </div>

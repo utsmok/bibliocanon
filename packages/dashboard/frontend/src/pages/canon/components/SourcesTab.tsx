@@ -10,6 +10,8 @@ import { SourceChip } from "../../../components/SourceMark";
 interface SourcesTabProps {
   entity: EntityView;
   order: string[];
+  /** Opens the record inspector for a specific stored record of a source. */
+  onOpenRecord?: (source: string, recordId: string) => void;
 }
 
 /**
@@ -17,7 +19,7 @@ interface SourcesTabProps {
  * own value; the chosen cell carries a 2px orange left border. Scrolls
  * horizontally inside the panel, never the page.
  */
-export function SourcesTab({ entity, order }: SourcesTabProps) {
+export function SourcesTab({ entity, order, onOpenRecord }: SourcesTabProps) {
   const rows = useMemo(() => filterFields(entity.fields, "all", "", true), [entity.fields]);
 
   if (rows.length === 0) {
@@ -37,6 +39,7 @@ export function SourcesTab({ entity, order }: SourcesTabProps) {
           </div>
           {order.map((source) => {
             const view = entity.sources.find((entry) => entry.source === source);
+            const recordIds = view?.record_ids ?? [];
             return (
               <div key={source} role="columnheader" data-source={source} className="w-56 shrink-0 border-l border-border px-2 py-1.5">
                 <span
@@ -45,11 +48,26 @@ export function SourcesTab({ entity, order }: SourcesTabProps) {
                   style={{ background: sourceInfo(source).hue }}
                 />
                 <SourceChip source={source} />
-                <div className="mt-0.5 text-micro text-muted">
-                  {view?.record_ids[0] ?? ""}
+                <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-micro text-muted">
+                  {recordIds.map((recordId) =>
+                    onOpenRecord !== undefined ? (
+                      <button
+                        key={recordId}
+                        type="button"
+                        onClick={() => onOpenRecord(source, recordId)}
+                        className="cursor-pointer truncate font-mono text-accent-text hover:underline"
+                      >
+                        {recordId}
+                      </button>
+                    ) : (
+                      <span key={recordId} className="truncate font-mono">
+                        {recordId}
+                      </span>
+                    ),
+                  )}
                   {view?.fetched_at != null && (
                     <>
-                      {" · "}
+                      {recordIds.length > 0 && <span aria-hidden>·</span>}
                       <RelativeTime date={view.fetched_at} />
                     </>
                   )}

@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { Download, TriangleAlert } from "lucide-react";
-import { Popover } from "./Popover";
+import { Popover, handleMenuKeyDown } from "./Popover";
 
 const FORMATS = [
   { id: "json", label: "JSON" },
@@ -34,7 +34,12 @@ export function DownloadMenu({ runId }: DownloadMenuProps) {
         Download
       </button>
       <Popover open={open} onClose={() => setOpen(false)} anchor={buttonRef} align="end" className="w-48">
-        <ul role="menu" aria-label="Download formats" className="flex flex-col">
+        <ul
+          role="menu"
+          aria-label="Download formats"
+          className="flex flex-col"
+          onKeyDown={(event) => handleMenuKeyDown(event, () => setOpen(false), buttonRef)}
+        >
           {FORMATS.map((format) => (
             <li key={format.id} role="none">
               <a

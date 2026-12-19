@@ -95,6 +95,10 @@ describe("parseParamValue", () => {
       value: ["a", "b", "c"],
     });
     expect(parseParamValue(param({ name: "l", type: "string_list" }), "  \n ")).toEqual({
+      ok: true,
+      value: undefined,
+    });
+    expect(parseParamValue(param({ name: "l", type: "string_list", required: true }), "  \n ")).toEqual({
       ok: false,
       error: "Required",
     });

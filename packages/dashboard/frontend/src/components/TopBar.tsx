@@ -26,11 +26,11 @@ function navActive(to: string, pathname: string): boolean {
 export function TopBar() {
   const { pathname } = useLocation();
   return (
-    <header className="sticky top-0 z-40 flex h-12 items-center gap-4 bg-navy px-4 text-[color:var(--color-navy-ink)]">
+    <header className="sticky top-0 z-40 flex min-h-12 flex-wrap items-center gap-x-3 gap-y-1.5 bg-navy px-4 py-1.5 text-[color:var(--color-navy-ink)] xl:h-12 xl:flex-nowrap xl:gap-x-4 xl:py-0">
       <Link to="/" className="font-[family-name:var(--font-display)] text-label font-bold tracking-[-0.025em] whitespace-nowrap">
         bibliofabric
       </Link>
-      <nav aria-label="Main" className="flex items-center gap-1">
+      <nav aria-label="Main" className="flex flex-wrap items-center gap-0.5 sm:gap-1">
         {NAV.map((item) => {
           const active = navActive(item.to, pathname);
           return (
@@ -45,9 +45,11 @@ export function TopBar() {
           );
         })}
       </nav>
-      <div className="ml-auto flex min-w-0 flex-1 items-center justify-end gap-3">
-        <IdentifierBox />
+      <div className="ml-auto flex items-center xl:order-last xl:ml-0">
         <ThemeToggle />
+      </div>
+      <div className="order-last w-full min-w-0 xl:order-none xl:ml-auto xl:flex xl:flex-1 xl:justify-end">
+        <IdentifierBox />
       </div>
     </header>
   );
@@ -125,7 +127,7 @@ function IdentifierBox() {
   }
 
   return (
-    <div ref={boxRef} className="relative w-full max-w-md">
+    <div ref={boxRef} className="relative w-full xl:max-w-md">
       <form onSubmit={submit} className="flex min-w-0 items-center gap-2" role="search">
         <div className="relative min-w-0 flex-1">
           <Search size={14} aria-hidden className="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-[color:var(--night-fog)]" />
