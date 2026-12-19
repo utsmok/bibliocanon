@@ -57,6 +57,9 @@ def _openalex_key(value: str) -> str:
 _QID_SHAPE = re.compile(r"^Q\d+$")
 _ISNI_SHAPE = re.compile(r"^\d{15}[\dX]$")
 _RESEARCHERID_SHAPE = re.compile(r"^[A-Z]{1,5}-\d{4}-\d{4}$")
+_GND_SHAPE = re.compile(
+    r"^(?:1[0123]?\d{7}[\dX]|[47]\d{6}-\d|[1-9]\d{0,7}-[\dX]|3\d{7}[\dX])$"
+)
 
 
 def _compact_isni(value: str) -> str:
@@ -88,7 +91,7 @@ _NORMALIZERS: dict[
     "isni": (_compact_isni, _ISNI_SHAPE),
     "researcherid": (_upper, _RESEARCHERID_SHAPE),
     "wikidata": (normalize_wikidata_qid, _QID_SHAPE),
-    "gnd": (normalize_gnd, None),
+    "gnd": (normalize_gnd, _GND_SHAPE),
     "viaf": (normalize_viaf, _DIGITS),
     "lei": (normalize_lei, None),
     "raid": (normalize_raid, None),

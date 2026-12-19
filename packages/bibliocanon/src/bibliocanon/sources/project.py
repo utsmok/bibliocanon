@@ -75,17 +75,18 @@ async def _fetch_openaire(
         funder, code = _award_parts(pid)
         if code is None or funder is None:
             return []
-        results: list[Any] = []
         for variant in _code_variants(code):
             page = await client.projects.search(
                 filters=ProjectsFilters(code=variant), page_size=5
             )
-            if page.results:
-                results = page.results
-                break
-        return [
-            project for project in results if _openaire_funder_code(project) == funder
-        ]
+            matches = [
+                project
+                for project in page.results
+                if _openaire_funder_code(project) == funder
+            ]
+            if matches:
+                return matches
+        return []
 
     return await per_pid(one, pids, timeout)
 
@@ -115,15 +116,28 @@ async def _fetch_openalex(
             )
             return [award for award in page.results if Pid.of("doi", award.doi) == pid]
         funder, code = _award_parts(pid)
-        entry = next((f for f in FUNDERS if f.code == funder), None)
-        if code is None or funder is None or entry is None or not entry.fundrefs:
+        if code is None or funder is None:
             return []
-        page = await client.awards.search(
-            filters=AwardsFilters(
+        entry = next((f for f in FUNDERS if f.code == funder), None)
+        if entry is not None and entry.fundrefs:
+            filters = AwardsFilters(
                 funder_award_id=code, funder_doi=list(entry.fundrefs)
-            ),
-            page_size=5,
-        )
+            )
+        elif funder.startswith("fundref:"):
+            suffix = funder.removeprefix("fundref:")
+            if not suffix:
+                return []
+            filters = AwardsFilters(
+                funder_award_id=code, funder_doi=f"10.13039/{suffix}"
+            )
+        elif funder.startswith("ror:"):
+            ror_id = funder.removeprefix("ror:")
+            if not ror_id:
+                return []
+            filters = AwardsFilters(funder_award_id=code, funder_ror=ror_id)
+        else:
+            return []
+        page = await client.awards.search(filters=filters, page_size=5)
         return [
             award
             for award in page.results

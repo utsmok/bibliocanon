@@ -13,7 +13,8 @@ import json
 import sqlite3
 import threading
 import zlib
-from collections.abc import Iterable
+from collections.abc import Generator, Iterable
+from contextlib import contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 from types import TracebackType
@@ -174,11 +175,11 @@ class Store:
             self._db.execute(
                 "ALTER TABLE responses ADD COLUMN size INTEGER NOT NULL DEFAULT 0"
             )
+            self._db.execute("UPDATE responses SET size = length(body) WHERE size = 0")
         if "compressed" not in columns:
             self._db.execute(
                 "ALTER TABLE responses ADD COLUMN compressed INTEGER NOT NULL DEFAULT 0"
             )
-        self._db.execute("UPDATE responses SET size = length(body) WHERE size = 0")
         ask_columns = {row[1] for row in self._db.execute("PRAGMA table_info(asks)")}
         if "failures" not in ask_columns:
             self._db.execute(
@@ -207,12 +208,27 @@ class Store:
         with self._lock:
             self._db.commit()
 
-    def add_response(self, source: str, response: httpx.Response) -> int:
+    @contextmanager
+    def transaction(self) -> Generator[Self]:
+        """Group writes under the store lock into one commit; roll back on error."""
+        with self._lock:
+            try:
+                yield self
+            except BaseException:
+                self._db.rollback()
+                raise
+            else:
+                self._db.commit()
+
+    def add_response(
+        self, source: str, response: httpx.Response, *, commit: bool = True
+    ) -> int:
         """Store one HTTP response body as received; return its row id.
 
         A streamed response that is still unread is stored with an empty
         body. The URL is stored with credential query parameters redacted,
-        and the body is stored compressed.
+        and the body is stored compressed. Pass ``commit=False`` to batch
+        writes inside :meth:`transaction`.
         """
         try:
             body = response.content
@@ -234,6 +250,8 @@ class Store:
                     datetime.now(UTC).isoformat(),
                 ),
             )
+            if commit:
+                self._db.commit()
             row_id = cursor.lastrowid
             if row_id is None:
                 raise RuntimeError(
@@ -495,8 +513,13 @@ class Store:
                     sources.setdefault(src, {})[table] = int(count)
         return {**tables, "sources": sources}
 
-    def add_records(self, records: Iterable[SourceRecord]) -> None:
-        """Insert or replace records together with their links."""
+    def add_records(
+        self, records: Iterable[SourceRecord], *, commit: bool = True
+    ) -> None:
+        """Insert or replace records together with their links.
+
+        Pass ``commit=False`` to batch writes inside :meth:`transaction`.
+        """
         with self._lock:
             for record in records:
                 key = (record.source, str(record.kind), record.record_id)
@@ -530,7 +553,8 @@ class Store:
                         for link in record.links
                     ],
                 )
-            self._db.commit()
+            if commit:
+                self._db.commit()
 
     def _record_links(self, source: str, entity: str, record_id: str) -> list[Link]:
         """Load the links of one record through the ``links_record`` index."""

@@ -16,9 +16,11 @@ from __future__ import annotations
 import asyncio
 import logging
 from collections.abc import Callable, Iterable, Mapping, Sequence
-from contextlib import AsyncExitStack
+from contextlib import AsyncExitStack, nullcontext, suppress
+from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 from typing import Any, Literal
+from urllib.parse import unquote
 
 import httpx
 from bibliofabric import BaseApiClient
@@ -90,31 +92,55 @@ class Resolution(BaseModel):
     """The asks that involved an identifier of the resolved entity (or of the query)."""
 
 
+@dataclass
+class _RunState:
+    """Per-call mutable state so concurrent runs on one Resolver don't collide."""
+
+    asks: list[Ask] = field(default_factory=list)
+    routing: Literal["agency", "all-sources"] = "agency"
+    routing_error: str | None = None
+
+
 class _Capture:
-    """Keeps the responses of one source's client, in the store when there is one."""
+    """Buffers the responses of one source's client until the round flushes them."""
 
     def __init__(self, source: str, store: Store | None) -> None:
         self.source = source
         self.store = store
+        self.responses: list[httpx.Response] = []
         self.ids: list[int] = []
         self.bodies: list[tuple[int, str]] = []
+        self.urls: list[tuple[int, str]] = []
 
     def __call__(self, response: httpx.Response) -> None:
         if self.store is None:
             return
-        response_id = self.store.add_response(self.source, response)
-        self.ids.append(response_id)
-        if response.is_success:
-            self.bodies.append((response_id, response.text.lower()))
+        self.responses.append(response)
+
+    def flush(self) -> None:
+        """Insert buffered responses into the store and index their bodies and URLs."""
+        if self.store is None:
+            return
+        for response in self.responses:
+            response_id = self.store.add_response(self.source, response, commit=False)
+            self.ids.append(response_id)
+            self.urls.append((response_id, unquote(str(response.request.url)).lower()))
+            if response.is_success:
+                with suppress(httpx.ResponseNotRead):
+                    self.bodies.append((response_id, response.text.lower()))
+        self.responses.clear()
 
     def response_for(self, pid: Pid) -> int | None:
-        """Return the id of the first successful response whose body mentions ``pid``."""
+        """Return the id of the first response matching ``pid`` by body, then URL."""
         needle = pid.value.lower()
-        return next((rid for rid, body in self.bodies if needle in body), None)
+        by_body = next((rid for rid, body in self.bodies if needle in body), None)
+        if by_body is not None:
+            return by_body
+        return next((rid for rid, url in self.urls if needle in url), None)
 
     def response_ids_for(self, pid: Pid) -> list[int]:
         """The response ids to attach to one pid's ask row: the response that
-        answered it, or every response of the source when no body names it."""
+        answered it, or every response of the source when neither body nor URL names it."""
         found = self.response_for(pid)
         return [found] if found is not None else list(self.ids)
 
@@ -158,11 +184,8 @@ class Resolver:
         self._on_ask = on_ask
         self._max_age = max_age
         self._clients = dict(clients) if clients else {}
-        self._asks: list[Ask] = []
-        self._routing: Literal["agency", "all-sources"] = "agency"
-        self._routing_error: str | None = None
 
-    async def _agencies(self, pids: list[Pid]) -> dict[Pid, str]:
+    async def _agencies(self, pids: list[Pid], state: _RunState) -> dict[Pid, str]:
         dois = [pid for pid in pids if pid.scheme == "doi"]
         if (
             not dois
@@ -201,8 +224,8 @@ class Resolver:
                 _AGENCY_ATTEMPTS,
                 message,
             )
-            self._routing = "all-sources"
-            self._routing_error = message
+            state.routing = "all-sources"
+            state.routing_error = message
             return {}
         agencies: dict[Pid, str] = {}
         for answer in answers:
@@ -312,6 +335,8 @@ class Resolver:
         failures: dict[Pid, list[SourceFailure]],
         answered: dict[Pid, list[str]],
         round_no: int,
+        state: _RunState,
+        initial_records: Sequence[SourceRecord] = (),
     ) -> None:
         plan = {
             spec.name: [
@@ -329,7 +354,8 @@ class Resolver:
             for spec in self._specs
         }
         agencies = await self._agencies(
-            [pid for pids_ in candidates.values() for pid in pids_]
+            [pid for pids_ in candidates.values() for pid in pids_],
+            state,
         )
         fresh_plans = {
             spec.name: self._wanted(spec, candidates[spec.name], agencies)
@@ -340,119 +366,135 @@ class Resolver:
         )
         fetched_at = datetime.now(UTC)
         seen = {record.key for record in records}
-        for spec, (fetched, capture, started_at, duration_ms) in zip(
-            self._specs, outcomes, strict=True
-        ):
-            fresh = fresh_plans[spec.name]
-            found: dict[str, list[str]] = {}
-            ask_failures: list[SourceFailure] = []
-            ask_not_found: list[Pid] = []
-            for pid in fresh:
-                asked[spec.name].add(pid)
-                pid_failures: list[SourceFailure] = []
-                error = fetched.errors.get(pid)
-                if error is not None:
-                    failure = SourceFailure.of(spec.name, error)
-                    failures.setdefault(pid, []).append(failure)
-                    ask_failures.append(failure)
-                    pid_failures.append(failure)
-                    self._persist(
-                        spec,
-                        pid,
-                        "failed",
-                        [],
-                        capture.ids,
-                        started_at,
-                        pid_failures,
-                    )
-                    continue
-                for note in fetched.warnings.get(pid, []):
-                    # The source answered, but part of its answer failed:
-                    # its records stay, and the note names the broken part.
-                    failure = SourceFailure.of(spec.name, note)
-                    failures.setdefault(pid, []).append(failure)
-                    ask_failures.append(failure)
-                    pid_failures.append(failure)
-                answered.setdefault(pid, []).append(spec.name)
-                triples: list[tuple[str, str, str]] = []
-                adapted_failed = False
-                for model in fetched.found.get(pid, []):
-                    record = self._adapt(
-                        spec, model, fetched_at, capture.response_for(pid)
-                    )
-                    if isinstance(record, SourceFailure):
-                        failures.setdefault(pid, []).append(record)
-                        ask_failures.append(record)
-                        pid_failures.append(record)
-                        adapted_failed = True
-                    elif record.kind is self.kind:
-                        triples.append(
-                            (record.source, str(record.kind), record.record_id)
+        new_records = list(initial_records)
+        round_asks: list[Ask] = []
+        with self._store.transaction() if self._store is not None else nullcontext():
+            for _, capture, _, _ in outcomes:
+                capture.flush()
+            for spec, (fetched, capture, started_at, duration_ms) in zip(
+                self._specs, outcomes, strict=True
+            ):
+                fresh = fresh_plans[spec.name]
+                found: dict[str, list[str]] = {}
+                ask_failures: list[SourceFailure] = []
+                ask_not_found: list[Pid] = []
+                for pid in fresh:
+                    asked[spec.name].add(pid)
+                    pid_failures: list[SourceFailure] = []
+                    error = fetched.errors.get(pid)
+                    if error is not None:
+                        failure = SourceFailure.of(spec.name, error)
+                        failures.setdefault(pid, []).append(failure)
+                        ask_failures.append(failure)
+                        pid_failures.append(failure)
+                        self._persist(
+                            spec,
+                            pid,
+                            "failed",
+                            [],
+                            capture.ids,
+                            started_at,
+                            pid_failures,
                         )
-                        if record.key not in seen:
-                            seen.add(record.key)
-                            records.append(record)
-                if triples:
-                    found[f"{pid.scheme}:{pid.value}"] = [
-                        f"{source}:{record_id}" for source, _, record_id in triples
-                    ]
-                    self._persist(
+                        continue
+                    for note in fetched.warnings.get(pid, []):
+                        # The source answered, but part of its answer failed:
+                        # its records stay, and the note names the broken part.
+                        failure = SourceFailure.of(spec.name, note)
+                        failures.setdefault(pid, []).append(failure)
+                        ask_failures.append(failure)
+                        pid_failures.append(failure)
+                    answered.setdefault(pid, []).append(spec.name)
+                    triples: list[tuple[str, str, str]] = []
+                    adapted_failed = False
+                    for model in fetched.found.get(pid, []):
+                        record = self._adapt(
+                            spec, model, fetched_at, capture.response_for(pid)
+                        )
+                        if isinstance(record, SourceFailure):
+                            failures.setdefault(pid, []).append(record)
+                            ask_failures.append(record)
+                            pid_failures.append(record)
+                            adapted_failed = True
+                        elif record.kind is self.kind:
+                            triples.append(
+                                (record.source, str(record.kind), record.record_id)
+                            )
+                            if record.key not in seen:
+                                seen.add(record.key)
+                                records.append(record)
+                                new_records.append(record)
+                    if triples:
+                        found[f"{pid.scheme}:{pid.value}"] = [
+                            f"{source}:{record_id}" for source, _, record_id in triples
+                        ]
+                        self._persist(
+                            spec,
+                            pid,
+                            "found",
+                            triples,
+                            capture.response_ids_for(pid),
+                            started_at,
+                            pid_failures,
+                        )
+                    elif adapted_failed:
+                        # The source answered, but its adapter broke; a retry may
+                        # succeed, so this is a failure, never a cached absence.
+                        self._persist(
+                            spec,
+                            pid,
+                            "failed",
+                            [],
+                            capture.ids,
+                            started_at,
+                            pid_failures,
+                        )
+                    else:
+                        ask_not_found.append(pid)
+                        self._persist(
+                            spec,
+                            pid,
+                            "not_found",
+                            [],
+                            capture.response_ids_for(pid),
+                            started_at,
+                            pid_failures,
+                        )
+                if fresh or capture.ids:
+                    round_asks.append(
+                        Ask(
+                            round=round_no,
+                            source=spec.name,
+                            pids=fresh,
+                            found=found,
+                            not_found=ask_not_found,
+                            failures=ask_failures,
+                            started_at=started_at,
+                            duration_ms=duration_ms,
+                            response_ids=list(capture.ids),
+                        )
+                    )
+                if cached_plans[spec.name]:
+                    round_asks.append(
+                        self._cached_ask(spec, round_no, cached_plans[spec.name])
+                    )
+                    self._apply_cached(
                         spec,
-                        pid,
-                        "found",
-                        triples,
-                        capture.response_ids_for(pid),
-                        started_at,
-                        pid_failures,
+                        cached_plans[spec.name],
+                        asked,
+                        records,
+                        answered,
+                        seen,
+                        failures,
                     )
-                elif adapted_failed:
-                    # The source answered, but its adapter broke; a retry may
-                    # succeed, so this is a failure, never a cached absence.
-                    self._persist(
-                        spec, pid, "failed", [], capture.ids, started_at, pid_failures
-                    )
-                else:
-                    ask_not_found.append(pid)
-                    self._persist(
-                        spec,
-                        pid,
-                        "not_found",
-                        [],
-                        capture.response_ids_for(pid),
-                        started_at,
-                        pid_failures,
-                    )
-            if fresh or capture.ids:
-                self._record_ask(
-                    Ask(
-                        round=round_no,
-                        source=spec.name,
-                        pids=fresh,
-                        found=found,
-                        not_found=ask_not_found,
-                        failures=ask_failures,
-                        started_at=started_at,
-                        duration_ms=duration_ms,
-                        response_ids=list(capture.ids),
-                    )
-                )
-            if cached_plans[spec.name]:
-                self._record_ask(
-                    self._cached_ask(spec, round_no, cached_plans[spec.name])
-                )
-                self._apply_cached(
-                    spec,
-                    cached_plans[spec.name],
-                    asked,
-                    records,
-                    answered,
-                    seen,
-                    failures,
-                )
+            if self._store is not None and new_records:
+                self._store.add_records(new_records, commit=False)
+        for ask in round_asks:
+            self._record_ask(ask, state)
 
-    def _record_ask(self, ask: Ask) -> None:
+    def _record_ask(self, ask: Ask, state: _RunState) -> None:
         """Publish a finished ask to the callback and the trace."""
-        self._asks.append(ask)
+        state.asks.append(ask)
         if self._on_ask is not None:
             self._on_ask(ask)
 
@@ -469,9 +511,8 @@ class Resolver:
         """Store the outcome of one fresh ask of ``spec`` for ``pid``, with
         the failures the ask carried.
 
-        The row is written without committing: the store commits once the
-        records it names are added, so a cache can never name missing
-        records (see :meth:`_collect`).
+        The row is written without committing: the caller's round transaction
+        commits it together with the responses and records it names.
         """
         if self._store is None:
             return
@@ -522,29 +563,37 @@ class Resolver:
 
     async def _collect(
         self, requested: list[Pid], records: list[SourceRecord]
-    ) -> tuple[dict[Pid, list[SourceFailure]], dict[Pid, list[str]]]:
+    ) -> tuple[dict[Pid, list[SourceFailure]], dict[Pid, list[str]], _RunState]:
         asked: dict[str, set[Pid]] = {spec.name: set() for spec in self._specs}
         failures: dict[Pid, list[SourceFailure]] = {}
         answered: dict[Pid, list[str]] = {}
-        self._asks = []
-        self._routing = "agency"
-        self._routing_error = None
+        state = _RunState()
+        initial = list(records)
         pending = requested
+        ran = False
         for round_no in range(1, self._rounds + 1):
             if not pending:
                 break
-            await self._round(pending, asked, records, failures, answered, round_no)
+            ran = True
+            await self._round(
+                pending,
+                asked,
+                records,
+                failures,
+                answered,
+                round_no,
+                state,
+                initial_records=initial if round_no == 1 else (),
+            )
             for name, pids in self._revealed(records).items():
                 # A source never gets asked again for ids its own records
                 # already answered with.
                 asked[name] |= pids
             pending = self._expansion(records, requested, asked)
-        if self._store is not None:
-            # One commit for every response, ask row, and record of this run:
-            # the asks land together with the records they name.
-            self._store.add_records(records)
-            self._store.commit()
-        return failures, answered
+        if not ran and initial and self._store is not None:
+            with self._store.transaction():
+                self._store.add_records(initial, commit=False)
+        return failures, answered, state
 
     def _revealed(self, records: list[SourceRecord]) -> dict[str, set[Pid]]:
         """Identifiers each source's own records hold, by source name."""
@@ -574,7 +623,7 @@ class Resolver:
         """Return one :class:`Resolution` per distinct requested identifier, in input order."""
         requested = list(dict.fromkeys(ids))
         records: list[SourceRecord] = []
-        failures, answered = await self._collect(requested, records)
+        failures, answered, state = await self._collect(requested, records)
         entities: dict[Pid, AnyEntity] = {}
         for group in cluster(records):
             entity = fuse_cluster(group, self._policy)
@@ -596,9 +645,9 @@ class Resolver:
                         )
                     ),
                     failures=[f for p in asked_pids for f in failures.get(p, [])],
-                    routing=self._routing,
-                    routing_error=self._routing_error,
-                    asks=[ask for ask in self._asks if set(ask.pids) & set(asked_pids)],
+                    routing=state.routing,
+                    routing_error=state.routing_error,
+                    asks=[ask for ask in state.asks if set(ask.pids) & set(asked_pids)],
                 )
             )
         return results

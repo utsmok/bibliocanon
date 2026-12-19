@@ -43,12 +43,27 @@ class _StoreCapture:
         self.ids.append(self.store.add_response(SOURCE, response))
 
     def latest(self) -> int | None:
-        """The id of the response that produced the page being walked."""
+        """The id of the response that produced the answer being walked."""
         return self.ids[-1] if self.ids else None
 
-    def first(self) -> int | None:
-        """The id of the ``Identify`` response."""
-        return self.ids[0] if self.ids else None
+
+async def _open_client(
+    stack: AsyncExitStack,
+    endpoint: str,
+    client: ClientLike | None,
+    capture: _StoreCapture | None,
+) -> BaseApiClient:
+    if client is None:
+        http = await stack.enter_async_context(_client(endpoint))
+    elif isinstance(client, BaseApiClient):
+        http = client  # the caller owns it and closes it
+    else:
+        http = await stack.enter_async_context(client())
+    if capture is not None:
+        http.add_response_listener(capture)
+        # A reused client must not keep this harvest's listener (BC-1).
+        stack.callback(http.remove_response_listener, capture)
+    return http
 
 
 def _client(endpoint: str) -> BaseApiClient:
@@ -118,21 +133,13 @@ async def harvest(
 
     records: list[SourceRecord] = []
     async with AsyncExitStack() as stack:
-        if client is None:
-            http = await stack.enter_async_context(_client(endpoint))
-        elif isinstance(client, BaseApiClient):
-            http = client  # the caller owns it and closes it
-        else:
-            http = await stack.enter_async_context(client())
-        if capture is not None:
-            http.add_response_listener(capture)
-            # A reused client must not keep this harvest's listener (BC-1).
-            stack.callback(http.remove_response_listener, capture)
+        http = await _open_client(stack, endpoint, client, capture)
         resource = OaiPmhResource(http, endpoint=endpoint)
         fetched_at = datetime.now(UTC)
         identify = await resource.identify()
+        identify_id = capture.latest() if capture is not None else None
         venue = oai_venue(identify, endpoint=endpoint, fetched_at=fetched_at)
-        venue.response_id = capture.first() if capture is not None else None
+        venue.response_id = identify_id
         records.append(venue)
         repository = (
             identify.identify.repository_name if identify.identify is not None else None
@@ -160,17 +167,28 @@ async def harvest(
 
 
 async def get_records(
-    endpoint: str, identifiers: list[str], *, metadata_prefix: str = "oai_dc"
+    endpoint: str,
+    identifiers: list[str],
+    *,
+    metadata_prefix: str = "oai_dc",
+    store: Store | None = None,
+    client: ClientLike | None = None,
 ) -> list[SourceRecord]:
     """Fetch the named records via ``GetRecord``.
 
     ``metadata_prefix`` works as in :func:`harvest`. Unknown identifiers,
     deleted records, and records whose adapter raises are logged and
-    skipped, so the result can be shorter than ``identifiers``.
+    skipped, so the result can be shorter than ``identifiers``. With a
+    ``store``, every HTTP response goes in and each record keeps the id of
+    the response that carried it. ``client`` swaps the harvest client (a
+    ready client the caller closes, or a zero-arg factory built per call);
+    without it the client comes from the ``OAI_`` settings.
     """
+    capture = _StoreCapture(store) if store is not None else None
     records: list[SourceRecord] = []
-    async with _client(endpoint) as client:
-        resource = OaiPmhResource(client, endpoint=endpoint)
+    async with AsyncExitStack() as stack:
+        http = await _open_client(stack, endpoint, client, capture)
+        resource = OaiPmhResource(http, endpoint=endpoint)
         fetched_at = datetime.now(UTC)
         for identifier in identifiers:
             try:
@@ -183,6 +201,7 @@ async def get_records(
                 continue
             record = _source_record(answer.record, fetched_at, None)
             if record is not None:
+                record.response_id = capture.latest() if capture is not None else None
                 records.append(record)
     return records
 

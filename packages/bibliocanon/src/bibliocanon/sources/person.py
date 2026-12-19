@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import re
 from typing import Any
 
 from bibliofabric.openaire import OpenAireClient
@@ -64,6 +65,8 @@ WHERE {{
 
 _PROPERTY_KEYS = "VALUES ?key {{ {values} }}\n  ?item wdt:{property} ?key"
 _QID_KEYS = "VALUES ?item {{ {values} }}\n  BIND(?item AS ?key)"
+_QID_SHAPE = re.compile(r"^Q\d+$")
+_WIKIDATA_CHUNK = 100
 
 # The OpenAlex OR filter holds at most 100 values; stay well below it.
 _OPENALEX_CHUNK = 50
@@ -170,46 +173,70 @@ def _by_scheme(pids: list[Pid]) -> list[tuple[str, list[Pid]]]:
     return list(by_scheme.items())
 
 
+def _sparql_escape(value: str) -> str:
+    """Escape backslashes and double quotes for a SPARQL string literal."""
+    return value.replace("\\", "\\\\").replace('"', '\\"')
+
+
 async def _fetch_wikidata(
     client: WikidataClient, pids: list[Pid], timeout: float
 ) -> Fetched:
-    """One SPARQL query per lookup scheme, over a VALUES list of its values."""
+    """Chunked SPARQL queries per lookup scheme, with per-chunk error isolation."""
     result = Fetched()
 
-    async def run(scheme: str, group: list[Pid]) -> None:
+    async def run(scheme: str, chunk: list[Pid]) -> None:
         if scheme == "wikidata":
-            keys = _QID_KEYS.format(values=" ".join(f"wd:{pid.value}" for pid in group))
+            valid: list[Pid] = []
+            for pid in chunk:
+                if _QID_SHAPE.fullmatch(pid.value):
+                    valid.append(pid)
+                else:
+                    result.errors[pid] = ValueError(
+                        f"Invalid Wikidata QID: {pid.value!r}"
+                    )
+            if not valid:
+                return
+            chunk = valid
+            keys = _QID_KEYS.format(values=" ".join(f"wd:{pid.value}" for pid in chunk))
         elif (property := _WIKIDATA_PROPERTY.get(scheme)) is not None:
             keys = _PROPERTY_KEYS.format(
-                values=" ".join(f'"{pid.value}"' for pid in group),
+                values=" ".join(f'"{_sparql_escape(pid.value)}"' for pid in chunk),
                 property=property,
             )
         else:
             logger.debug("no Wikidata property to look %s values up by", scheme)
             return
         query = _WIKIDATA_QUERY.format(keys=keys)
-        answer = await _within(client.sparql.query(query), timeout)
-        rows = answer.results.bindings if answer.results is not None else []
-        wanted = {pid.value: pid for pid in group}
-        by_item: dict[tuple[str, str], list[Any]] = {}
-        for row in rows:
-            key = row.get("key")
-            item = row.get("item")
-            if key is None or item is None:
-                continue
-            value = key.value
-            if scheme == "wikidata":
-                value = value.rsplit("/", 1)[-1]
-            pid = wanted.get(value)
-            if pid is None:
-                continue
-            by_item.setdefault((pid.value, item.value), []).append(row)
-        for (value, _), item_rows in by_item.items():
-            person = wikidata.person_from_rows(item_rows)
-            if person is not None:
-                result.found.setdefault(wanted[value], []).append(person)
+        try:
+            answer = await _within(client.sparql.query(query), timeout)
+            rows = answer.results.bindings if answer.results is not None else []
+            wanted = {pid.value: pid for pid in chunk}
+            by_item: dict[tuple[str, str], list[Any]] = {}
+            for row in rows:
+                key = row.get("key")
+                item = row.get("item")
+                if key is None or item is None:
+                    continue
+                value = key.value
+                if scheme == "wikidata":
+                    value = value.rsplit("/", 1)[-1]
+                pid = wanted.get(value)
+                if pid is None:
+                    continue
+                by_item.setdefault((pid.value, item.value), []).append(row)
+            for (value, _), item_rows in by_item.items():
+                person = wikidata.person_from_rows(item_rows)
+                if person is not None:
+                    result.found.setdefault(wanted[value], []).append(person)
+        except Exception as error:  # noqa: BLE001
+            result.errors.update(dict.fromkeys(chunk, error))
 
-    await asyncio.gather(*(run(scheme, group) for scheme, group in _by_scheme(pids)))
+    tasks = [
+        run(scheme, group[start : start + _WIKIDATA_CHUNK])
+        for scheme, group in _by_scheme(pids)
+        for start in range(0, len(group), _WIKIDATA_CHUNK)
+    ]
+    await asyncio.gather(*tasks)
     return result
 
 
