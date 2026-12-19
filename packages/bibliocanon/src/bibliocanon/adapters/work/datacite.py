@@ -190,14 +190,7 @@ def _venue(model: DataCiteDoi) -> VenueRef | None:
         if (identifier_type or "").upper() == "ISSN"
         and (pid := Pid.of("issn", raw)) is not None
     ]
-    pages = _pages(container.firstPage, container.lastPage)
-    if (
-        name is None
-        and not issns
-        and pages is None
-        and container.volume is None
-        and container.issue is None
-    ):
+    if name is None and not issns:
         return None
     return VenueRef(name=name, issns=issns)
 
@@ -215,7 +208,11 @@ def _author(creator: Creator) -> PersonRef | None:
     )
     if name is None:
         return None
-    if not given and not family:
+    if (
+        not given
+        and not family
+        and (creator.nameType or "").casefold() != "organizational"
+    ):
         given, family = split_name(name)
     orcid = next(
         (
@@ -254,9 +251,17 @@ def _org(affiliation: Affiliation) -> OrgRef | None:
 def _licenses(model: DataCiteDoi) -> list[License] | None:
     licenses: dict[str, License] = {}
     for rights in model.rightsList:
-        license = license_of(
-            rights.rightsIdentifier or rights.rights or rights.rightsUri
+        raw = next(
+            (
+                value.strip()
+                for value in (rights.rightsIdentifier, rights.rightsUri, rights.rights)
+                if value and value.strip()
+            ),
+            None,
         )
+        if raw is None or raw.casefold().startswith("info:eu-repo/"):
+            continue
+        license = license_of(raw)
         if license is not None:
             licenses.setdefault(license.key, license)
     return list(licenses.values()) or None

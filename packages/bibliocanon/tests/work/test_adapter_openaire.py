@@ -216,11 +216,14 @@ def test_instances_become_locations() -> None:
     assert arxiv.host == "arXiv.org e-Print Archive"
     assert arxiv.is_oa is True
 
-    pmc = locations["http://dx.doi.org/10.1038/s41467-019-10468-7"]
-    assert pmc.kind is LocationKind.REPOSITORY
-    assert pmc.host == "PubMed Central"
-    assert pmc.license is None
-    assert pmc.is_oa is True
+    # dx.doi.org collapses onto the earlier https://doi.org/ entry for the same DOI.
+    assert "http://dx.doi.org/10.1038/s41467-019-10468-7" not in locations
+    doi = locations["https://doi.org/10.1038/s41467-019-10468-7"]
+    assert doi.kind is LocationKind.PUBLISHER
+    assert doi.host == "Nature Communications"
+    assert doi.license is not None
+    assert doi.license.raw == "CC BY"
+    assert doi.is_oa is True
 
     unknown = locations["https://dx.doi.org/10.48550/arxiv.1902.06646"]
     assert unknown.kind is LocationKind.REPOSITORY

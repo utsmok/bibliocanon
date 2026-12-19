@@ -172,19 +172,7 @@ def _venue(model: ResearchProduct) -> VenueRef | None:
         if (pid := Pid.of("issn", raw)) is not None
     ]
     issn_l = Pid.of("issn", container.issn_linking)
-    pages = (
-        f"{container.sp}-{container.ep}"
-        if container.sp and container.ep
-        else container.sp or container.ep
-    )
-    if (
-        name is None
-        and not issns
-        and issn_l is None
-        and pages is None
-        and container.vol is None
-        and container.iss is None
-    ):
+    if name is None and not issns and issn_l is None:
         return None
     return VenueRef(
         name=name,

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from datetime import datetime
 
 from bibliofabric.europepmc.models import Article, Author
@@ -80,12 +81,15 @@ def _type(rec: Article) -> tuple[WorkType, str | None]:
     return WorkType.OTHER, labels[0] if labels else None
 
 
+_YEAR_RE = re.compile(r"\d{4}", re.ASCII)
+
+
 def _issued(rec: Article) -> PartialDate | None:
     """The print date of ``journalInfo``, else the ``pubYear`` alone."""
     info = rec.journal_info
     if info is not None and (date := PartialDate.parse(info.print_publication_date)):
         return date
-    if rec.pub_year and rec.pub_year.strip().isdigit():
+    if rec.pub_year and _YEAR_RE.fullmatch(rec.pub_year.strip()):
         return PartialDate(year=int(rec.pub_year.strip()))
     return None
 

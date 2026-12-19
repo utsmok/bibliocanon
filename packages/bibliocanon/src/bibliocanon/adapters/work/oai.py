@@ -47,7 +47,7 @@ TYPES: dict[str, WorkType] = {
     "info:eu-repo/semantics/bachelorthesis": WorkType.DISSERTATION,
     "info:eu-repo/semantics/book": WorkType.BOOK,
     "info:eu-repo/semantics/bookpart": WorkType.CHAPTER,
-    "info:eu-repo/semantics/conferenceobject": WorkType.PROCEEDINGS,
+    "info:eu-repo/semantics/conferenceobject": WorkType.PROCEEDINGS_ARTICLE,
     "info:eu-repo/semantics/contributiontoperiodical": WorkType.ARTICLE,
     "info:eu-repo/semantics/dataset": WorkType.DATASET,
     "info:eu-repo/semantics/doctoralthesis": WorkType.DISSERTATION,
@@ -293,7 +293,7 @@ def _keywords(values: list[str]) -> list[str] | None:
     keywords: list[str] = []
     for raw in values:
         for text in _split_keywords(clean_text(raw) or ""):
-            if text not in keywords:
+            if text and text not in keywords:
                 keywords.append(text)
     return keywords or None
 
@@ -301,9 +301,12 @@ def _keywords(values: list[str]) -> list[str] | None:
 def _split_keywords(name: str) -> list[str]:
     """``;``-joined keyword lists split into their terms; a value without a
     separator stays one keyword."""
-    if ";" not in name:
-        return [name]
-    return [text for part in name.split(";") if (text := part.strip())]
+    cleaned = name.strip()
+    if not cleaned:
+        return []
+    if ";" not in cleaned:
+        return [cleaned]
+    return [text for part in cleaned.split(";") if (text := part.strip())]
 
 
 def _locations(
@@ -311,6 +314,8 @@ def _locations(
     repository: str | None,
     version: str | None,
     license: License | None,
+    *,
+    is_oa: bool | None = None,
 ) -> list[Location] | None:
     """The plain landing and full-text URLs as repository locations.
 
@@ -331,6 +336,7 @@ def _locations(
             host=repository,
             version=version,
             license=license,
+            is_oa=is_oa,
         )
         locations.setdefault(url_key(location.url), location)
     return list(locations.values()) or None
@@ -454,6 +460,8 @@ def oai_work(
     has_venue = name is not None or bool(issns)
     licenses = _licenses(dc.rights)
     license = location_license(licenses)
+    oa_status = _oa_status(dc.rights)
+    is_oa = True if oa_status is not None else None
     facts = WorkFacts(
         title=clean_text(dc.title[0]) if dc.title else None,
         type=work_type,
@@ -466,9 +474,9 @@ def oai_work(
         authors=_authors(dc.creator),
         keywords=_keywords(dc.subject),
         licenses=licenses,
-        locations=_locations(dc.identifier, repository, version, license),
-        is_oa=True if _oa_status(dc.rights) is not None else None,
-        metrics=SourceMetrics(oa_status=_oa_status(dc.rights)),
+        locations=_locations(dc.identifier, repository, version, license, is_oa=is_oa),
+        is_oa=is_oa,
+        metrics=SourceMetrics(oa_status=oa_status),
     )
     return SourceRecord(
         source=SOURCE,

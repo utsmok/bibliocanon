@@ -10,8 +10,9 @@ is one project.
 from __future__ import annotations
 
 import re
+from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import Annotated, ClassVar, Literal
+from typing import TYPE_CHECKING, Annotated, Any, ClassVar, Literal
 
 from pydantic import BaseModel
 
@@ -20,13 +21,17 @@ from .model import (
     Canonical,
     EntityKind,
     Facts,
+    FieldProvenance,
     OrgRef,
     PartialDate,
     PersonRef,
     Pid,
+    Strategy,
     Topic,
+    dump,
 )
 from .rules import (
+    FusionPolicy,
     authority,
     compare_amounts,
     compare_dates,
@@ -35,12 +40,14 @@ from .rules import (
     compare_orgs,
     compare_text,
     compare_urls,
-    org_key,
-    person_key,
+    custom,
     topic_key,
     union,
 )
 from .vocab import award_key, text_key
+
+if TYPE_CHECKING:
+    from .record import SourceRecord
 
 
 @dataclass(frozen=True)
@@ -374,6 +381,144 @@ class ProjectMetrics(BaseModel):
     works_count: int | None = None
 
 
+def _project_facts(record: SourceRecord) -> ProjectFacts:
+    facts = record.facts
+    if not isinstance(facts, ProjectFacts):
+        raise TypeError(f"{record.source} record {record.record_id} is not a project")
+    return facts
+
+
+def _same_org_ref(left: OrgRef, right: OrgRef) -> bool:
+    if left.ror is not None and right.ror is not None:
+        return left.ror == right.ror
+    left_name, right_name = text_key(left.name), text_key(right.name)
+    return bool(left_name) and left_name == right_name
+
+
+def _merge_org_ref(known: OrgRef, other: OrgRef) -> OrgRef:
+    return OrgRef(
+        name=known.name or other.name,
+        ror=known.ror or other.ror,
+        country=known.country or other.country,
+    )
+
+
+def _merge_affiliations(target: list[OrgRef], extra: Sequence[OrgRef]) -> list[OrgRef]:
+    merged = list(target)
+    for org in extra:
+        for index, known in enumerate(merged):
+            if _same_org_ref(known, org):
+                merged[index] = _merge_org_ref(known, org)
+                break
+        else:
+            merged.append(org)
+    return merged
+
+
+def _same_person_ref(left: PersonRef, right: PersonRef) -> bool:
+    if left.orcid is not None and right.orcid is not None:
+        return left.orcid == right.orcid
+    left_name, right_name = text_key(left.name), text_key(right.name)
+    return bool(left_name) and left_name == right_name
+
+
+def _merge_person_ref(known: PersonRef, other: PersonRef) -> PersonRef:
+    orcid = known.orcid or other.orcid
+    if known.orcid is not None:
+        orcid_pending = known.orcid_pending
+        orcid_sources = list(known.orcid_sources)
+    else:
+        orcid_pending = other.orcid_pending
+        orcid_sources = list(other.orcid_sources)
+    return PersonRef(
+        name=known.name or other.name,
+        given=known.given or other.given,
+        family=known.family or other.family,
+        orcid=orcid,
+        orcid_pending=orcid_pending,
+        affiliations=_merge_affiliations(known.affiliations, other.affiliations),
+        orcid_sources=orcid_sources,
+    )
+
+
+def fuse_investigators(
+    records: Sequence[SourceRecord], policy: FusionPolicy, name: str
+) -> tuple[list[PersonRef] | None, FieldProvenance | None]:
+    """Merge investigators, folding name-only entries into ORCID-bearing ones."""
+    ordered = sorted(
+        records, key=lambda record: policy.rank(EntityKind.PROJECT, name, record.source)
+    )
+    merged: list[PersonRef] = []
+    values: dict[str, Any] = {}
+    contributors: list[str] = []
+    for record in ordered:
+        items = _project_facts(record).investigators or []
+        if not items:
+            continue
+        dumped = [dump(item) for item in items]
+        if record.source in values:
+            for entry in dumped:
+                if entry not in values[record.source]:
+                    values[record.source].append(entry)
+        else:
+            values[record.source] = dumped
+        added = False
+        for item in items:
+            for index, known in enumerate(merged):
+                if _same_person_ref(known, item):
+                    merged[index] = _merge_person_ref(known, item)
+                    break
+            else:
+                merged.append(item.model_copy(deep=True))
+                added = True
+        if added or record.source not in contributors:
+            contributors.append(record.source)
+    if not merged:
+        return None, None
+    return merged, FieldProvenance(
+        strategy=Strategy.UNION, chosen=list(dict.fromkeys(contributors)), values=values
+    )
+
+
+def fuse_participants(
+    records: Sequence[SourceRecord], policy: FusionPolicy, name: str
+) -> tuple[list[OrgRef] | None, FieldProvenance | None]:
+    """Merge participants, folding name-only entries into ROR-bearing ones."""
+    ordered = sorted(
+        records, key=lambda record: policy.rank(EntityKind.PROJECT, name, record.source)
+    )
+    merged: list[OrgRef] = []
+    values: dict[str, Any] = {}
+    contributors: list[str] = []
+    for record in ordered:
+        items = _project_facts(record).participants or []
+        if not items:
+            continue
+        dumped = [dump(item) for item in items]
+        if record.source in values:
+            for entry in dumped:
+                if entry not in values[record.source]:
+                    values[record.source].append(entry)
+        else:
+            values[record.source] = dumped
+        added = False
+        for item in items:
+            for index, known in enumerate(merged):
+                if _same_org_ref(known, item):
+                    merged[index] = _merge_org_ref(known, item)
+                    break
+            else:
+                merged.append(item)
+                added = True
+        if added or record.source not in contributors:
+            contributors.append(record.source)
+    if not merged:
+        return None, None
+    return merged, FieldProvenance(
+        strategy=Strategy.UNION, chosen=list(dict.fromkeys(contributors)), values=values
+    )
+
+
 class ProjectCore(BaseModel):
     """Fields that fusion chooses or merges across sources; every field is optional."""
 
@@ -391,8 +536,12 @@ class ProjectCore(BaseModel):
     amount_usd: Annotated[Amount | None, authority(compare_amounts)] = None
     """The awarded sum converted to US dollars, when the source converts it."""
     topics: Annotated[list[Topic] | None, union(topic_key)] = None
-    investigators: Annotated[list[PersonRef] | None, union(person_key)] = None
-    participants: Annotated[list[OrgRef] | None, union(org_key)] = None
+    investigators: Annotated[
+        list[PersonRef] | None, custom(Strategy.UNION, fuse_investigators)
+    ] = None
+    participants: Annotated[
+        list[OrgRef] | None, custom(Strategy.UNION, fuse_participants)
+    ] = None
     abstract: Annotated[str | None, authority(compare_never)] = None
     keywords: Annotated[list[str] | None, union(text_key)] = None
     url: Annotated[str | None, authority(compare_urls)] = None

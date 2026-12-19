@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Hashable, Iterable, Sequence
 from enum import StrEnum
+from itertools import combinations
 from typing import TYPE_CHECKING, Annotated, Any, ClassVar, Literal
 
 from pydantic import BaseModel, computed_field
@@ -25,7 +26,7 @@ from .model import (
     VenueRef,
     dump,
 )
-from .project import funder_code
+from .project import award_code, funder_code
 from .rules import (
     ANY_TRUE,
     FusionPolicy,
@@ -107,10 +108,13 @@ def compare_venues(values: list[VenueRef]) -> ConflictLevel:
     OpenAlex names the venue of many Springer chapters "Springer eBooks"
     where Crossref gives the book title, so names alone cannot convict.
     """
-    with_issns = [set(venue.issns) for venue in values if venue.issns]
+    with_issns = [
+        issns
+        for venue in values
+        if (issns := {*venue.issns, *([venue.issn_l] if venue.issn_l else [])})
+    ]
     if len(with_issns) > 1:
-        first = with_issns[0]
-        if any(not first & other for other in with_issns[1:]):
+        if any(not left & right for left, right in combinations(with_issns, 2)):
             return ConflictLevel.CONFLICT
         return ConflictLevel.NONE
     names = [venue.name for venue in values if venue.name]
@@ -445,7 +449,7 @@ def _funder_keys(funding: Funding) -> set[str]:
 
 
 def _funder_codes(funding: Funding) -> set[str]:
-    """The Funder Registry codes of the funder ids, bridging id schemes.
+    """The Funder Registry codes of the funder ids (else the name), bridging id schemes.
 
     Crossref names a funder by its FundRef DOI and OpenAlex by its ROR id;
     :func:`~bibliocanon.project.funder_code` maps both to one code.
@@ -460,7 +464,24 @@ def _funder_codes(funding: Funding) -> set[str]:
             continue
         if code is not None:
             codes.add(code)
+    if not codes and funding.funder_name:
+        code = funder_code(name=funding.funder_name)
+        if code is not None:
+            codes.add(code)
     return codes
+
+
+def _award_keys(funding: Funding) -> set[str | None]:
+    if funding.award is None:
+        return {None}
+    keys: set[str | None] = set()
+    for code in _funder_codes(funding):
+        normalized = award_code(code, funding.award)
+        if normalized is not None:
+            keys.add(normalized.casefold())
+    if not keys:
+        keys.add(award_key(funding.award))
+    return keys
 
 
 def _same_funder(left: Funding, right: Funding) -> bool:
@@ -490,12 +511,12 @@ def fuse_funding(
         values.setdefault(record.source, [dump(item) for item in items])
         contributors.append(record.source)
         for item in items:
-            key = award_key(item.award)
+            item_keys = _award_keys(item)
             match = next(
                 (
                     known
                     for known in merged
-                    if award_key(known.award) == key and _same_funder(known, item)
+                    if _award_keys(known) & item_keys and _same_funder(known, item)
                 ),
                 None,
             )

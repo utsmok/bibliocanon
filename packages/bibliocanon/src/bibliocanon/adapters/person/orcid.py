@@ -80,18 +80,30 @@ def _own_links(record: OrcidRecord) -> list[Link]:
     return list(links.values())
 
 
+_YEAR_RE = re.compile(r"\d{4}", re.ASCII)
+_MONTH_DAY_RE = re.compile(r"\d{1,2}", re.ASCII)
+
+
+def _parse_int(raw: str | None, pattern: re.Pattern[str]) -> int | None:
+    if raw is None:
+        return None
+    text = raw.strip()
+    return int(text) if pattern.fullmatch(text) else None
+
+
 def _date(fuzzy: dict | None) -> PartialDate | None:
     if not isinstance(fuzzy, dict):
         return None
-    year = _text(fuzzy.get("year"))
+    year = _parse_int(_text(fuzzy.get("year")), _YEAR_RE)
     if year is None:
         return None
-    month, day = _text(fuzzy.get("month")), _text(fuzzy.get("day"))
-    return PartialDate(
-        year=int(year),
-        month=int(month) if month else None,
-        day=int(day) if day and month else None,
-    )
+    month = _parse_int(_text(fuzzy.get("month")), _MONTH_DAY_RE)
+    if month is not None and not 1 <= month <= 12:  # noqa: PLR2004
+        month = None
+    day = _parse_int(_text(fuzzy.get("day")), _MONTH_DAY_RE) if month else None
+    if day is not None and not 1 <= day <= 31:  # noqa: PLR2004
+        day = None
+    return PartialDate(year=year, month=month, day=day)
 
 
 def _org(organization: dict) -> OrgRef:
@@ -215,8 +227,8 @@ def _works(record: OrcidRecord) -> list[WorkRef] | None:
             )
             scheme = (external.type or "").strip().lower()
             if scheme == "doi":
-                pid = Pid.of("doi", value)
-                doi = pid.value if pid is not None else None
+                if doi is None and (pid := Pid.of("doi", value)) is not None:
+                    doi = pid.value
             elif scheme in _WORK_ID_SCHEMES:
                 pid = Pid.of(scheme, value)
                 if pid is not None:
@@ -228,10 +240,8 @@ def _works(record: OrcidRecord) -> list[WorkRef] | None:
                 ids=ids,
                 title=clean_text(summary.title.text if summary.title else None),
                 year=(
-                    int(year)
-                    if date is not None
-                    and date.year is not None
-                    and (year := date.year.text)
+                    _parse_int(date.year.text, _YEAR_RE)
+                    if date is not None and date.year is not None
                     else None
                 ),
                 venue=clean_text(

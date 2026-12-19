@@ -157,12 +157,16 @@ def funder_to_record(
     ids = model.ids
     links = _ids(model, ids, same_ror=False)
     fundref_seen: set[str] = set()
-    for raw in ((ids.doi if ids else None), (ids.crossref if ids else None)):
+    for field_name, raw in (
+        ("doi", ids.doi if ids else None),
+        ("crossref", ids.crossref if ids else None),
+    ):
         if raw is None:
             continue
-        text = str(raw)
-        doi = text if text.startswith("10.13039/") else None
-        pid = Pid(scheme="doi", value=doi) if doi else Pid.of("doi", text)
+        text = str(raw).strip()
+        if field_name == "crossref" and text.isascii() and text.isdigit():
+            text = f"10.13039/{text}"
+        pid = Pid.of("doi", text)
         if pid is None or not pid.is_fundref or pid.value in fundref_seen:
             continue
         fundref_seen.add(pid.value)

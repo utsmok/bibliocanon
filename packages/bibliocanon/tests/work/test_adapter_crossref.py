@@ -9,7 +9,7 @@ from bibliofabric.crossref import Work
 from bibliofabric.crossref.unwrapper import CrossrefUnwrapper
 
 from bibliocanon.adapters.work import crossref
-from bibliocanon.model import LinkKind, PartialDate, Pid
+from bibliocanon.model import LinkKind, OrgRef, PartialDate, Pid
 from bibliocanon.record import SourceRecord
 from bibliocanon.work import LocationKind, SourceMetrics, WorkFacts, WorkType
 
@@ -289,8 +289,10 @@ def test_peerj_locations_skip_machine_links() -> None:
     for location in locations:
         assert location.kind is LocationKind.PUBLISHER
         assert location.host == "PeerJ"
-        assert location.primary is True
+        assert location.host_org == OrgRef(name="PeerJ")
         assert location.pdf is False
+    assert locations[0].primary is None
+    assert locations[1].primary is True
 
 
 def test_peerj_licenses_references_and_funding() -> None:

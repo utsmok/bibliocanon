@@ -69,8 +69,7 @@ def texts_agree(left: str, right: str) -> bool:
 
 def compare_text(values: list[Any]) -> ConflictLevel:
     """Titles and other texts: equal or prefix after normalization agrees."""
-    first = values[0]
-    agree = all(texts_agree(first, other) for other in values[1:])
+    agree = all(texts_agree(a, b) for a, b in combinations(values, 2))
     return ConflictLevel.NONE if agree else ConflictLevel.CONFLICT
 
 
@@ -133,10 +132,14 @@ def follows(other: str) -> Rule:
     return Rule(Strategy.AUTHORITY, follows=other)
 
 
+_DOI_RESOLVER = re.compile(r"^(?:dx|hx)\.doi\.org(?=/|$)")
+
+
 def url_key(url: str) -> str:
     """Compare URLs without scheme, ``www.``, case, or a trailing slash."""
     text = url.strip().casefold()
     text = re.sub(r"^[a-z]+://", "", text).removeprefix("www.")
+    text = _DOI_RESOLVER.sub("doi.org", text)
     return text.rstrip("/")
 
 
@@ -229,6 +232,7 @@ DEFAULT_ORDER: dict[EntityKind, tuple[str, ...]] = {
         "europepmc",
         "opencitations",
         "oai",
+        "retraction_watch",
     ),
     EntityKind.PERSON: ("orcid", "openaire", "openalex", "wikidata"),
     EntityKind.ORGANIZATION: ("ror", "crossref", "openalex", "openaire", "wikidata"),
@@ -325,6 +329,7 @@ SOURCE_NAMES: dict[str, str] = {
     "nihreporter": "NIH RePORTER",
     "ukrigtr": "UKRI Gateway to Research",
     "nsfawards": "NSF Awards",
+    "retraction_watch": "Retraction Watch",
 }
 """Display names for rule sentences and reports; keys are source ids."""
 
@@ -350,6 +355,7 @@ SOURCE_LICENSES: dict[str, str | None] = {
     "issn": None,
     "oai": None,
     "ukrigtr": None,
+    "retraction_watch": None,
 }
 """The data license each source documents for its records, SPDX where one exists.
 

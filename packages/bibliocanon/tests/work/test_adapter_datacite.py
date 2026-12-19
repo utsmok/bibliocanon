@@ -153,11 +153,8 @@ def test_dataverse_dataset_with_handle_and_year_only_issue_date() -> None:
     assert facts.publisher == "DataverseNL"
 
     assert facts.licenses is not None
-    assert {license.raw for license in facts.licenses} == {
-        "info:eu-repo/semantics/openAccess",
-        "cc0-1.0",
-    }
-    cc0 = facts.licenses[1]
+    assert {license.raw for license in facts.licenses} == {"cc0-1.0"}
+    cc0 = facts.licenses[0]
     assert cc0.spdx == "CC0-1.0"
     assert cc0.family == "cc0"
 

@@ -222,10 +222,18 @@ def _locations(model: Work) -> list[Location] | None:
     publisher; a ``link`` entry serves readers unless its intended
     application is text mining or similarity checking.
     """
+    host = clean_text(model.container_title[0] if model.container_title else None)
     publisher = clean_text(model.publisher)
+    host_org = OrgRef(name=publisher) if publisher is not None else None
     locations: dict[str, Location] = {}
 
-    def put(url: str | None, *, pdf: bool = False, version: str | None = None) -> None:
+    def put(
+        url: str | None,
+        *,
+        pdf: bool = False,
+        version: str | None = None,
+        primary: bool | None = None,
+    ) -> None:
         if not url:
             return
         key = url_key(url)
@@ -235,16 +243,23 @@ def _locations(model: Work) -> list[Location] | None:
                 url=url,
                 pdf=pdf,
                 kind=LocationKind.PUBLISHER,
-                host=publisher,
+                host=host,
+                host_org=host_org,
                 version=version,
-                primary=True,
+                primary=primary,
             )
-        elif pdf:
-            found.pdf = True
+        else:
+            if pdf:
+                found.pdf = True
+            if primary:
+                found.primary = True
 
     put(model.url)
     if model.resource is not None:
-        put(model.resource.primary.url if model.resource.primary else None)
+        put(
+            model.resource.primary.url if model.resource.primary else None,
+            primary=True,
+        )
     for link in model.link:
         application = link.intended_application or ""
         if application.lower() in NON_READER_APPLICATIONS:

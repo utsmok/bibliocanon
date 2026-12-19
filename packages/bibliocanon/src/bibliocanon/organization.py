@@ -60,17 +60,30 @@ _SHORT_ACRONYM = 10
 """A short value reads as an acronym even when it carries spaces (``U PENN``)."""
 
 
+def _looks_like_acronym(value: str) -> bool:
+    if len(value) > _SHORT_ACRONYM:
+        return False
+    letters = [char for char in value if char.isalpha()]
+    if not letters:
+        return False
+    upper = sum(1 for char in letters if char.isupper())
+    return upper * 2 > len(letters)
+
+
+def _domain_key(domain: str) -> str:
+    return domain.strip().lower().rstrip(".")
+
+
 def split_acronyms(
     candidates: Sequence[str], *, names: Sequence[str | None]
 ) -> tuple[list[str], list[str]]:
     """Split candidate short names into acronyms and extra names.
 
     A value is an acronym when it does not repeat one of ``names`` (compared
-    casefolded) and reads like one: no whitespace, or short enough to be a
-    compression rather than a second spelling. Everything else is a label in
-    its own right and belongs with the other names; OpenAIRE's
-    ``legalShortName`` is often the full legal name, and Wikidata's P1813
-    sometimes spells the institution out.
+    casefolded) and looks like one: at most :data:`_SHORT_ACRONYM` characters
+    and mostly uppercase. Everything else is a label in its own right and
+    belongs with the other names; OpenAIRE's ``legalShortName`` is often the
+    full legal name, and Wikidata's P1813 sometimes spells the institution out.
     """
     known = {name.strip().casefold() for name in names if name}
     acronyms: list[str] = []
@@ -78,7 +91,7 @@ def split_acronyms(
     for value in dict.fromkeys(candidate.strip() for candidate in candidates):
         if not value:
             continue
-        if value.casefold() in known or (" " in value and len(value) > _SHORT_ACRONYM):
+        if value.casefold() in known or not _looks_like_acronym(value):
             extra_names.append(value)
         else:
             acronyms.append(value)
@@ -102,7 +115,7 @@ class OrganizationCore(BaseModel):
     """The state or province, as the source spells it (``Overijssel``)."""
     latitude: Annotated[float | None, authority(compare_coords)] = None
     longitude: Annotated[float | None, authority(compare_coords)] = None
-    domains: Annotated[list[str] | None, union(text_key)] = None
+    domains: Annotated[list[str] | None, union(_domain_key)] = None
     """The internet domains of the organization's own web addresses (``utwente.nl``)."""
     topics: Annotated[list[Topic] | None, union(topic_key)] = None
     """Terms from controlled schemes: OpenAlex topics and their fields."""

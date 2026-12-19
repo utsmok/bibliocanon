@@ -227,6 +227,7 @@ async def test_hal_subjects_and_locations(httpx_mock) -> None:
             kind=LocationKind.REPOSITORY,
             host="HAL",
             license=license,
+            is_oa=True,
         ),
         Location(
             url=f"{base}v1/document",
@@ -234,6 +235,7 @@ async def test_hal_subjects_and_locations(httpx_mock) -> None:
             kind=LocationKind.REPOSITORY,
             host="HAL",
             license=license,
+            is_oa=True,
         ),
         Location(
             url=(
@@ -244,6 +246,7 @@ async def test_hal_subjects_and_locations(httpx_mock) -> None:
             kind=LocationKind.REPOSITORY,
             host="HAL",
             license=license,
+            is_oa=True,
         ),
     ]
 
