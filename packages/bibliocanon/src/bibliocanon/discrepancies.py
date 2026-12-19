@@ -106,6 +106,10 @@ CORRECTIONS: dict[str, Correction] = {
         who="the Research.gov team (rgov@nsf.gov)",
         url="https://resources.research.gov/common/robohelp/public/WebHelp/Frequently_Asked_Questions.htm",
     ),
+    "retraction_watch": Correction(
+        who="Retraction Watch, via its corrections contact",
+        url="https://retractionwatch.com/",
+    ),
 }
 """Where each source takes corrections, from the sources' own documentation."""
 

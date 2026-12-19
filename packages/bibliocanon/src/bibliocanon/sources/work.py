@@ -9,13 +9,15 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from collections.abc import Awaitable, Callable
+from collections.abc import Awaitable, Callable, Mapping, Sequence
+from datetime import datetime
 from itertools import batched
 from typing import Any
 
-from bibliofabric import NotFoundError
+from bibliofabric import BaseApiClient, BaseApiSettings, NotFoundError
 from bibliofabric.arxiv import ArxivClient
 from bibliofabric.crossref import CrossrefClient
+from bibliofabric.crossref.retraction_watch import RetractionWatchRecord
 from bibliofabric.datacite import DataCiteClient
 from bibliofabric.europepmc import EuropePmcClient
 from bibliofabric.ids import normalize_doi
@@ -33,9 +35,11 @@ from ..adapters.work import (
     openaire,
     openalex,
     opencitations,
+    retraction_watch,
     wikidata,
 )
 from ..model import EntityKind, Pid
+from ..record import SourceRecord
 from .base import (
     PER_PID_CONCURRENCY,
     Fetched,
@@ -328,4 +332,57 @@ SPECS: tuple[SourceSpec, ...] = (
     ),
 )
 
-__all__ = ["KIND", "SPECS"]
+
+def _adapt_retraction_watch(
+    model: RetractionWatchRecord,
+    *,
+    fetched_at: datetime,
+    response_id: int | None = None,
+) -> SourceRecord:
+    record = retraction_watch.to_record(
+        model, fetched_at=fetched_at, response_id=response_id
+    )
+    if record is None:
+        raise ValueError("Retraction Watch row is not a valid retraction")
+    return record
+
+
+def retraction_watch_source(
+    index: Mapping[str | None, Sequence[RetractionWatchRecord]],
+) -> SourceSpec:
+    """Build an opt-in offline ``SourceSpec`` backed by a Retraction Watch index.
+
+    Not registered as a default source so resolving a work never downloads the
+    bulk CSV automatically.
+    """
+
+    async def fetch(_client: Any, pids: list[Pid], _timeout: float) -> Fetched:
+        result = Fetched()
+        for pid in pids:
+            if pid.scheme != "doi":
+                continue
+            rows = [
+                row
+                for row in index.get(pid.value, ())
+                if (row.retraction_nature or "").strip().casefold() == "retraction"
+                and Pid.of("doi", row.original_paper_doi) is not None
+            ]
+            if rows:
+                result.found[pid] = rows
+        return result
+
+    return SourceSpec(
+        retraction_watch.SOURCE,
+        KIND,
+        _DOI,
+        lambda: BaseApiClient(
+            base_url="https://api.crossref.org",
+            settings=BaseApiSettings(),
+        ),
+        fetch,
+        _adapt_retraction_watch,
+        default=False,
+    )
+
+
+__all__ = ["KIND", "SPECS", "retraction_watch_source"]

@@ -13,6 +13,7 @@ of any kind.
 """
 
 from .adapters.work.openalex import bare_openalex_id, doi_map
+from .affiliations import AffiliationSuggestion, suggest_affiliation_rors
 from .canon import Canon, pid_for
 from .curation import (
     Dismissal,
@@ -82,6 +83,12 @@ from .organization import (
 from .person import Person, PersonFacts
 from .project import FUNDERS, Funder, Project, ProjectFacts, award_pid
 from .record import KINDS, AnyEntity, AnyFacts, SourceRecord
+from .references import (
+    CheckedReference,
+    ReferenceCheckIssue,
+    ReferenceCheckStatus,
+    check_work_references,
+)
 from .resolver import Ask, ClientLike, Resolution, Resolver, SourceFailure
 from .rules import DEFAULT_FIELD_ORDER, DEFAULT_ORDER, FusionPolicy
 from .sources import SOURCES, SourceSpec
@@ -122,11 +129,13 @@ __all__ = [
     "TopicPair",
     "VersionGroup",
     "Affiliation",
+    "AffiliationSuggestion",
     "Agreement",
     "Amount",
     "AnyEntity",
     "AnyFacts",
     "Ask",
+    "CheckedReference",
     "ClientLike",
     "Canon",
     "Canonical",
@@ -171,6 +180,8 @@ __all__ = [
     "ProjectFacts",
     "Resolution",
     "Resolver",
+    "ReferenceCheckIssue",
+    "ReferenceCheckStatus",
     "ResponseMeta",
     "RuleInfo",
     "SourceFailure",
@@ -194,6 +205,7 @@ __all__ = [
     "award_pid",
     "bare_openalex_id",
     "canonical_id",
+    "check_work_references",
     "cluster",
     "coassignment_counts",
     "compare_fusions",
@@ -212,6 +224,7 @@ __all__ = [
     "pid_for",
     "rollup_edges",
     "spearman",
+    "suggest_affiliation_rors",
     "term_key",
     "to_bibtex",
     "to_bibtex_many",

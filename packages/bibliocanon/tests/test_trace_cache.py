@@ -300,6 +300,65 @@ async def test_harvest_stores_responses_and_response_ids(httpx_mock: HTTPXMock) 
         assert store.stats()["responses"] == 2
 
 
+async def test_harvest_multipage_resumption_token_response_ids(
+    httpx_mock: HTTPXMock,
+) -> None:
+    identify = (OAI_FIXTURES / "hal-identify.xml").read_text()
+    page1 = (
+        "<OAI-PMH xmlns='http://www.openarchives.org/OAI/2.0/' "
+        "xmlns:oai_dc='http://www.openarchives.org/OAI/2.0/oai_dc/' "
+        "xmlns:dc='http://purl.org/dc/elements/1.1/'>"
+        "<responseDate>2026-12-19T00:00:00Z</responseDate>"
+        "<request verb='ListRecords'>https://example.org/oai</request>"
+        "<ListRecords>"
+        "<record><header><identifier>oai:test:1</identifier>"
+        "<datestamp>2024-01-01</datestamp></header>"
+        "<metadata><oai_dc:dc><dc:title>Page One Work</dc:title></oai_dc:dc></metadata>"
+        "</record>"
+        "<resumptionToken>tok-page-2</resumptionToken>"
+        "</ListRecords></OAI-PMH>"
+    )
+    page2 = (
+        "<OAI-PMH xmlns='http://www.openarchives.org/OAI/2.0/' "
+        "xmlns:oai_dc='http://www.openarchives.org/OAI/2.0/oai_dc/' "
+        "xmlns:dc='http://purl.org/dc/elements/1.1/'>"
+        "<responseDate>2026-12-19T00:00:01Z</responseDate>"
+        "<request verb='ListRecords'>https://example.org/oai</request>"
+        "<ListRecords>"
+        "<record><header><identifier>oai:test:2</identifier>"
+        "<datestamp>2024-01-02</datestamp></header>"
+        "<metadata><oai_dc:dc><dc:title>Page Two Work</dc:title></oai_dc:dc></metadata>"
+        "</record>"
+        "<resumptionToken/>"
+        "</ListRecords></OAI-PMH>"
+    )
+    httpx_mock.add_response(
+        url=re.compile(rf"{ENDPOINT}\?verb=Identify$"), text=identify
+    )
+    httpx_mock.add_response(
+        url=re.compile(rf"{ENDPOINT}\?verb=ListRecords&metadataPrefix=oai_dc$"),
+        text=page1,
+    )
+    httpx_mock.add_response(
+        url=re.compile(rf"{ENDPOINT}\?verb=ListRecords&resumptionToken=tok-page-2$"),
+        text=page2,
+    )
+    with Store() as store:
+        records = await harvest(ENDPOINT, store=store)
+        assert store.stats()["responses"] == 3
+        venue = next(r for r in records if r.kind is EntityKind.VENUE)
+        works = {r.record_id: r for r in records if r.kind is EntityKind.WORK}
+        assert set(works) == {"oai:test:1", "oai:test:2"}
+        assert venue.response_id is not None
+        assert works["oai:test:1"].response_id is not None
+        assert works["oai:test:2"].response_id is not None
+        assert venue.response_id != works["oai:test:1"].response_id
+        assert works["oai:test:1"].response_id != works["oai:test:2"].response_id
+        assert store.response_body(venue.response_id) == identify.encode()
+        assert store.response_body(works["oai:test:1"].response_id) == page1.encode()
+        assert store.response_body(works["oai:test:2"].response_id) == page2.encode()
+
+
 async def test_adapter_failure_is_never_cached_as_not_found(
     httpx_mock: HTTPXMock, monkeypatch: pytest.MonkeyPatch
 ) -> None:

@@ -19,11 +19,19 @@ from __future__ import annotations
 
 import re
 from collections.abc import Callable, Iterable, Mapping, Sequence
+from contextlib import AsyncExitStack
 from datetime import timedelta
 from pathlib import Path
 from types import TracebackType
 from typing import Self, TypeVar
 
+from bibliofabric import BaseApiClient
+from bibliofabric.crossref import CrossrefClient
+from bibliofabric.doi import DoiClient
+from bibliofabric.openalex import OpenAlexClient
+from bibliofabric.ror import RorClient
+
+from .affiliations import AffiliationSuggestion, suggest_affiliation_rors
 from .discrepancies import Discrepancy, discrepancies
 from .fusion import fuse
 from .harvest import harvest
@@ -32,6 +40,7 @@ from .organization import Organization
 from .person import Person
 from .project import Project, award_pid
 from .record import KINDS, AnyEntity, SourceRecord
+from .references import CheckedReference, check_work_references
 from .resolver import Ask, ClientLike, Resolution, Resolver
 from .rules import FusionPolicy
 from .store import Store
@@ -55,6 +64,8 @@ _HOSTS: dict[str, str] = {
     "d-nb.info": "gnd",
     "portal.issn.org": "issn",
     "pubmed.ncbi.nlm.nih.gov": "pmid",
+    "raid.org": "raid",
+    "raid.org.au": "raid",
 }
 _ARXIV = re.compile(r"^\d{4}\.\d{4,5}(v\d+)?$")
 _URL = re.compile(r"^https?://(?:www\.)?([^/]+)/(.+)$", re.IGNORECASE)
@@ -321,6 +332,81 @@ class Canon:
         return discrepancies(
             entities, include_minor=include_minor, fields=fields, sources=sources
         )
+
+    async def suggest_affiliation_rors(
+        self,
+        entities: Iterable[Canonical],
+        *,
+        concurrency: int = 4,
+    ) -> list[AffiliationSuggestion]:
+        """Suggest ROR ids for unlinked affiliations in ``entities``."""
+        raw = (self._clients or {}).get("ror")
+        if raw is None:
+            return await suggest_affiliation_rors(entities, concurrency=concurrency)
+        if isinstance(raw, BaseApiClient):
+            if not isinstance(raw, RorClient):
+                msg = (
+                    f"clients['ror'] must be a RorClient or factory, "
+                    f"got {type(raw).__name__}"
+                )
+                raise TypeError(msg)
+            return await suggest_affiliation_rors(
+                entities, client=raw, concurrency=concurrency
+            )
+        async with raw() as built:
+            if not isinstance(built, RorClient):
+                msg = (
+                    f"clients['ror'] factory must return RorClient, "
+                    f"got {type(built).__name__}"
+                )
+                raise TypeError(msg)
+            return await suggest_affiliation_rors(
+                entities, client=built, concurrency=concurrency
+            )
+
+    async def check_references(
+        self,
+        work: Work,
+        *,
+        concurrency: int = 4,
+    ) -> list[CheckedReference]:
+        """Verify ``work.references`` using Crossref, OpenAlex, and doi.org."""
+        clients = self._clients or {}
+        async with AsyncExitStack() as stack:
+
+            async def _get(
+                name: str, expected: type[CrossrefClient | OpenAlexClient | DoiClient]
+            ) -> BaseApiClient | None:
+                raw = clients.get(name)
+                if raw is None:
+                    return None
+                if isinstance(raw, BaseApiClient):
+                    if not isinstance(raw, expected):
+                        msg = (
+                            f"clients[{name!r}] must be {expected.__name__} "
+                            f"or a factory, got {type(raw).__name__}"
+                        )
+                        raise TypeError(msg)
+                    return raw
+                built = await stack.enter_async_context(raw())
+                if not isinstance(built, expected):
+                    msg = (
+                        f"clients[{name!r}] factory must return "
+                        f"{expected.__name__}, got {type(built).__name__}"
+                    )
+                    raise TypeError(msg)
+                return built
+
+            crossref = await _get("crossref", CrossrefClient)
+            openalex = await _get("openalex", OpenAlexClient)
+            doi = await _get("doi.org", DoiClient)
+            return await check_work_references(
+                work,
+                crossref=crossref if isinstance(crossref, CrossrefClient) else None,
+                openalex=openalex if isinstance(openalex, OpenAlexClient) else None,
+                doi=doi if isinstance(doi, DoiClient) else None,
+                concurrency=concurrency,
+            )
 
 
 __all__ = ["Canon", "pid_for"]

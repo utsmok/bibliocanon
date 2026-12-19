@@ -15,9 +15,19 @@ import unicodedata
 from collections.abc import Iterable
 from typing import Any
 
-from .model import Canonical, EntityKind, PartialDate
+from bibliofabric.export import (
+    ExportAuthor,
+    ExportRecord,
+    ExportVenue,
+    WorkType as ExportWorkType,
+    as_record,
+    as_venue,
+)
+
+from .model import Canonical, EntityKind, PartialDate, PersonRef
 from .project import Project
 from .record import AnyEntity
+from .venue import Venue
 from .work import Work, WorkType
 
 _CSL_TYPES: dict[WorkType, str] = {
@@ -120,18 +130,39 @@ def to_csl_json(work: Work) -> dict[str, Any]:
     return item
 
 
+_BIBTEX_ESCAPE_MAP: dict[str, str] = {
+    "\\": r"\textbackslash{}",
+    "{": r"\{",
+    "}": r"\}",
+    "&": r"\&",
+    "%": r"\%",
+    "$": r"\$",
+    "#": r"\#",
+    "_": r"\_",
+    "^": r"\^{}",
+    "~": r"\textasciitilde{}",
+}
+_BIBTEX_ESCAPE_RE = re.compile(r"[\\{}&%$#_^~]")
+
+
 def _bibtex_escape(value: str) -> str:
-    return re.sub(r"([&%$#_{}])", r"\\\1", value)
+    return _BIBTEX_ESCAPE_RE.sub(
+        lambda match: _BIBTEX_ESCAPE_MAP[match.group(0)], value
+    )
 
 
 #: Fields BibTeX and biblatex read verbatim; escaping their contents breaks
 #: the identifier or the link.
 _VERBATIM_FIELDS = frozenset({"doi", "url"})
 
+#: Fields formatted with their own escaping (such as braced corporate authors).
+_PREESCAPED_FIELDS = frozenset({"author"})
+
 
 def _bibtex_pages(pages: str) -> str:
     """A page range with one doubled dash, keeping ranges already written so."""
-    return re.sub(r"-+", "-", pages).replace("-", "--")
+    normalized = pages.replace("\u2013", "-")
+    return re.sub(r"-+", "-", normalized).replace("-", "--")
 
 
 def _cite_key(work: Work) -> str:
@@ -140,15 +171,46 @@ def _cite_key(work: Work) -> str:
         unicodedata.normalize("NFKD", family).encode("ascii", "ignore").decode()
     )
     stem = re.sub(r"[^A-Za-z]", "", ascii_family).lower() or "anon"
-    word = next(
-        (w for w in re.findall(r"[A-Za-z]+", work.title or "") if len(w) > 3),  # noqa: PLR2004
-        "",
-    ).lower()
+    ascii_title = (
+        unicodedata.normalize("NFKD", work.title or "")
+        .encode("ascii", "ignore")
+        .decode()
+    )
+    words = re.findall(r"[A-Za-z]+", ascii_title)
+    word = next((w for w in words if len(w) > 3), words[0] if words else "").lower()  # noqa: PLR2004
     return f"{stem}{work.year or ''}{word}"
 
 
-def to_bibtex(work: Work) -> str:
-    """Return the work as one BibTeX entry; the key is family name, year, and first title word."""
+def _bijective_suffix(index: int) -> str:
+    """Return a bijective base-26 suffix: 0 -> 'a', 25 -> 'z', 26 -> 'aa'."""
+    chars: list[str] = []
+    n = index + 1
+    while n > 0:
+        n, rem = divmod(n - 1, 26)
+        chars.append(chr(ord("a") + rem))
+    return "".join(reversed(chars))
+
+
+def _dedupe_cite_key(key: str, used: set[str]) -> str:
+    if key not in used:
+        used.add(key)
+        return key
+    index = 0
+    while (candidate := f"{key}{_bijective_suffix(index)}") in used:
+        index += 1
+    used.add(candidate)
+    return candidate
+
+
+def _format_bibtex_author(person: PersonRef) -> str:
+    if person.family and person.given:
+        return _bibtex_escape(f"{person.family}, {person.given}")
+    if person.family:
+        return _bibtex_escape(person.family)
+    return f"{{{_bibtex_escape(person.name)}}}"
+
+
+def _render_bibtex(work: Work, cite_key: str) -> str:
     entry_type = _BIBTEX_TYPES.get(work.type or WorkType.OTHER, "misc")
     venue = work.venue.name if work.venue else None
     venue_field = {
@@ -156,13 +218,15 @@ def to_bibtex(work: Work) -> str:
         "incollection": "booktitle",
         "inproceedings": "booktitle",
     }.get(entry_type, "howpublished")
+    issn = (
+        work.venue.issn_l or (work.venue.issns[0] if work.venue.issns else None)
+        if work.venue
+        else None
+    )
     fields: dict[str, str | None] = {
         "title": _full_title(work),
         "author": " and ".join(
-            f"{person.family}, {person.given}"
-            if person.family and person.given
-            else person.name
-            for person in work.authors or []
+            _format_bibtex_author(person) for person in work.authors or []
         )
         or None,
         venue_field: venue,
@@ -172,21 +236,142 @@ def to_bibtex(work: Work) -> str:
         "pages": _bibtex_pages(work.pages) if work.pages else None,
         "publisher": work.publisher,
         "doi": work.pid("doi"),
-        "issn": work.venue.issn_l if work.venue else None,
+        "issn": issn,
         "url": _url(work),
         "keywords": ", ".join(work.keywords) if work.keywords else None,
     }
     body = ",\n".join(
-        f"  {name} = {{{value if name in _VERBATIM_FIELDS else _bibtex_escape(value)}}}"
+        f"  {name} = {{{value if name in _VERBATIM_FIELDS or name in _PREESCAPED_FIELDS else _bibtex_escape(value)}}}"
         for name, value in fields.items()
         if value
     )
-    return f"@{entry_type}{{{_cite_key(work)},\n{body}\n}}\n"
+    return f"@{entry_type}{{{cite_key},\n{body}\n}}"
+
+
+def to_bibtex(work: Work) -> str:
+    """Return the work as one BibTeX entry; the key is family name, year, and first title word."""
+    return f"{_render_bibtex(work, _cite_key(work))}\n"
 
 
 def to_bibtex_many(works: Iterable[Work]) -> str:
-    """Return the works as BibTeX entries, one after another."""
-    return "".join(to_bibtex(work) for work in works)
+    """Return the works as BibTeX entries, deduplicating colliding citation keys."""
+    used: set[str] = set()
+    entries = [
+        _render_bibtex(work, _dedupe_cite_key(_cite_key(work), used)) for work in works
+    ]
+    return "\n\n".join(entries) + ("\n" if entries else "")
+
+
+_EXPORT_TYPES: dict[WorkType, ExportWorkType] = {
+    WorkType.ARTICLE: "article",
+    WorkType.REVIEW: "article",
+    WorkType.EDITORIAL: "article",
+    WorkType.LETTER: "article",
+    WorkType.ERRATUM: "article",
+    WorkType.PREPRINT: "preprint",
+    WorkType.BOOK: "book",
+    WorkType.CHAPTER: "chapter",
+    WorkType.PROCEEDINGS: "book",
+    WorkType.PROCEEDINGS_ARTICLE: "conference-paper",
+    WorkType.DISSERTATION: "thesis",
+    WorkType.REPORT: "report",
+    WorkType.DATASET: "dataset",
+    WorkType.SOFTWARE: "software",
+    WorkType.PEER_REVIEW: "other",
+    WorkType.OTHER: "other",
+}
+
+
+def _split_export_pages(pages: str | None) -> tuple[str | None, str | None]:
+    if not pages:
+        return None, None
+    normalized = re.sub(r"-+", "-", pages.replace("\u2013", "-").replace("\u2014", "-"))
+    first, sep, last = normalized.strip().partition("-")
+    if not sep:
+        return first.strip() or None, None
+    return first.strip() or None, last.strip() or None
+
+
+def _export_license(work: Work) -> str | None:
+    for location in work.locations or ():
+        if location.license is not None:
+            return location.license.spdx or location.license.raw
+    for license_item in work.licenses or ():
+        return license_item.spdx or license_item.raw
+    return None
+
+
+def _work_issns(work: Work) -> tuple[str, ...]:
+    if work.venue is None:
+        return ()
+    seen: dict[str, None] = {}
+    for issn in (work.venue.issn_l, *(work.venue.issns or ())):
+        if issn:
+            seen[issn] = None
+    return tuple(seen)
+
+
+@as_record.register(Work)
+def _work_as_export_record(work: Work) -> ExportRecord:
+    first_page, last_page = _split_export_pages(work.pages)
+    issued = work.issued or work.published_online or work.published_print
+    authors = tuple(
+        ExportAuthor(
+            name=person.name,
+            family=person.family,
+            given=person.given,
+            orcid=person.orcid,
+            affiliations=tuple(org.name for org in person.affiliations if org.name),
+        )
+        for person in work.authors or ()
+    )
+    references = tuple(
+        value
+        for ref in work.references or ()
+        if (value := ref.doi or ref.title or ref.raw) is not None
+    )
+    funders = tuple(
+        dict.fromkeys(
+            funding.funder_name for funding in work.funding or () if funding.funder_name
+        )
+    )
+    return ExportRecord(
+        title=_full_title(work),
+        type=_EXPORT_TYPES.get(work.type or WorkType.OTHER, "other"),
+        authors=authors,
+        year=work.year,
+        date=str(issued) if issued is not None else None,
+        venue=work.venue.name if work.venue else None,
+        volume=work.volume,
+        issue=work.issue,
+        first_page=first_page,
+        last_page=last_page,
+        publisher=work.publisher,
+        doi=work.pid("doi"),
+        url=_url(work),
+        issns=_work_issns(work),
+        pmid=work.pid("pmid"),
+        arxiv_id=work.pid("arxiv"),
+        abstract=work.abstract,
+        keywords=tuple(work.keywords or ()),
+        language=work.language,
+        license=_export_license(work),
+        references=references,
+        funders=funders,
+        source="bibliocanon",
+        source_id=work.canonical_id,
+    )
+
+
+@as_venue.register(Venue)
+def _venue_as_export_venue(venue: Venue) -> ExportVenue:
+    return ExportVenue(
+        title=venue.name or venue.canonical_id,
+        issn_l=venue.issn_l,
+        issns=tuple(venue.issns or ()),
+        publisher=venue.publisher,
+        url=venue.homepage,
+    )
 
 
 def to_csl_json_many(works: Iterable[Work]) -> list[dict[str, Any]]:
@@ -194,7 +379,7 @@ def to_csl_json_many(works: Iterable[Work]) -> list[dict[str, Any]]:
     return [to_csl_json(work) for work in works]
 
 
-SKG_IF_CONTEXT = "https://w3id.org/skg-if/context/skg-if.json"
+SKG_IF_CONTEXT = "https://w3id.org/skg-if/context/1.1.0/skg-if.json"
 """The context URL every SKG-IF JSON-LD document names in ``@context``."""
 
 _PRODUCT_TYPES: dict[WorkType, str] = {

@@ -255,7 +255,7 @@ def test_skg_if_document(make_record):
     records = _records(make_record)
     work = _work(fuse(records))
     doc = to_skg_if([work])
-    assert doc["@context"] == "https://w3id.org/skg-if/context/skg-if.json"
+    assert doc["@context"] == "https://w3id.org/skg-if/context/1.1.0/skg-if.json"
     assert len(doc["@graph"]) == 1
     (product,) = doc["@graph"]
     assert product["entity_type"] == "product"

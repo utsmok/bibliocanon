@@ -4,11 +4,23 @@ import json
 from datetime import UTC, datetime
 from pathlib import Path
 
+import pytest
 from bibliofabric.crossref.models import Work
 from bibliofabric.nihreporter.models import Project as NihProject
 from bibliofabric.nsfawards.models import Award as NsfAward
 from bibliofabric.openaire.models.project import Project as OpenAireProject
 from bibliofabric.openalex.models.award import Award
+from bibliofabric.raid import Raid
+from bibliofabric.raid.models.raid import (
+    AlternateUrl,
+    Description,
+    Keyword,
+    Organisation,
+    ProjectDate,
+    RaidIdentifier,
+    Subject,
+    Title,
+)
 from bibliofabric.ukrigtr.models.v3 import V3Award
 from bibliofabric.ukrigtr.v3unwrapper import GtrV3Unwrapper
 
@@ -18,6 +30,7 @@ from bibliocanon.adapters.project import (
     nsfawards,
     openaire,
     openalex,
+    raid,
     ukrigtr,
 )
 from bibliocanon.adapters.project._shared import dates
@@ -332,3 +345,63 @@ def test_a_partial_end_in_the_start_year_is_kept() -> None:
         PartialDate(year=2024, month=9),
     )
     assert dates(start, PartialDate(year=2023, month=12)) == (start, None)
+
+
+def test_raid_project_record() -> None:
+    model = Raid(
+        identifier=RaidIdentifier(id="https://raid.org/10.26259/488751"),
+        title=[Title(text="   "), Title(text="  Open Research Graph  ")],
+        description=[Description(text="Connecting research projects.")],
+        date=ProjectDate(startDate="2023-01-01", endDate="2026-12-31"),
+        organisation=[
+            Organisation(id="https://ror.org/006hf6230"),
+            Organisation(id="not-a-ror"),
+        ],
+        subject=[
+            Subject(
+                keyword=[
+                    Keyword(text="metadata"),
+                    Keyword(text="metadata"),
+                    Keyword(text="  "),
+                    Keyword(text="graphs"),
+                ]
+            )
+        ],
+        alternate_url=[
+            AlternateUrl(url="  "),
+            AlternateUrl(url="https://example.org/project"),
+        ],
+    )
+    record = raid.to_record(model, fetched_at=FETCHED_AT, response_id=3)
+
+    assert record.source == "raid"
+    assert record.record_id == "10.26259/488751"
+    assert record.response_id == 3
+    assert same(record) == {("raid", "10.26259/488751")}
+
+    facts = facts_of(record)
+    assert facts.title == "Open Research Graph"
+    assert facts.abstract == "Connecting research projects."
+    assert facts.start == date(2023, 1, 1)
+    assert facts.end == date(2026, 12, 31)
+    assert facts.participants is not None
+    assert [org.ror for org in facts.participants] == ["006hf6230"]
+    assert facts.keywords == ["graphs", "metadata"]
+    assert facts.url == "https://example.org/project"
+
+
+def test_raid_without_identifier_raises() -> None:
+    with pytest.raises(ValueError, match="without an identifier"):
+        raid.to_record(Raid(), fetched_at=FETCHED_AT)
+
+
+def test_pid_for_raid_urls() -> None:
+    from bibliocanon.canon import pid_for  # noqa: PLC0415
+    from bibliocanon.model import EntityKind  # noqa: PLC0415
+
+    assert pid_for(EntityKind.PROJECT, "https://raid.org/10.26259/488751") == Pid(
+        scheme="raid", value="10.26259/488751"
+    )
+    assert pid_for(EntityKind.PROJECT, "https://raid.org.au/10.26259/488751") == Pid(
+        scheme="raid", value="10.26259/488751"
+    )
