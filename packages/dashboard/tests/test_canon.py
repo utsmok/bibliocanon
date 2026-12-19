@@ -227,3 +227,24 @@ def test_second_resolve_reuses_stored_answers(
     assert detail.status_code == 404
     again = client.delete(f"/api/canon/runs/{started['canon_run_id']}")
     assert again.status_code == 404
+
+
+def test_pooled_clients_reused_across_jobs(
+    client: TestClient, httpx_mock: HTTPXMock
+) -> None:
+    """Two canon jobs borrow the same pool clients, which stay open after a job."""
+    pool = client.app.state.services.pool
+    _resolve(client, httpx_mock, wrong_title=False)
+    requests_after_first = len(httpx_mock.get_requests())
+    borrowed = {name: pool._clients[name] for name in ("crossref", "openalex", "doi")}
+    # The httpx client under each bibliofabric client still accepts requests.
+    assert all(not was._http_client.is_closed for was in borrowed.values())
+
+    started = client.post(
+        "/api/canon/resolve", json={"kind": "work", "ids": [DOI], "refresh": True}
+    ).json()
+    await_status(client, started["canon_run_id"], "done")
+    assert len(httpx_mock.get_requests()) > requests_after_first
+    for name, was in borrowed.items():
+        assert pool._clients[name] is was
+        assert not was._http_client.is_closed

@@ -19,8 +19,8 @@ import json
 import logging
 import sqlite3
 import zlib
-from collections.abc import Collection, Iterable
-from contextlib import suppress
+from collections.abc import Collection, Iterable, Mapping, Sequence
+from contextlib import AsyncExitStack, suppress
 from datetime import UTC, datetime, timedelta
 from functools import cache
 from pathlib import Path
@@ -38,6 +38,7 @@ from bibliocanon import (
     EntityKind,
     Pid,
     SourceRecord,
+    SourceSpec,
     Strategy,
     agreement,
     apply_pins,
@@ -65,7 +66,8 @@ from bibliocanon.store import ResponseMeta, Store
 from bibliocanon.work import Work
 
 from .jobs import Job, JobRegistry
-from .pool import redact_url
+from .pool import ClientPool, redact_url
+from .registry import find_client_class
 from .schemas import (
     AskView,
     CacheBucket,
@@ -646,8 +648,9 @@ class CanonService:
     connection stay open for the app's lifetime.
     """
 
-    def __init__(self, db_path: str | Path) -> None:
+    def __init__(self, db_path: str | Path, pool: ClientPool | None = None) -> None:
         self.store = Store(db_path)
+        self._pool = pool
         # check_same_thread=False: routes call from worker threads; every
         # access stays behind the store's lock and FastAPI's event loop.
         self.db = sqlite3.connect(str(db_path), check_same_thread=False)
@@ -760,6 +763,50 @@ class CanonService:
 
     # -- jobs ----------------------------------------------------------------
 
+    async def _pooled_clients(
+        self,
+        stack: AsyncExitStack,
+        kinds: Iterable[EntityKind],
+        sources: Mapping[EntityKind, Sequence[str]],
+    ) -> dict[str, Any]:
+        """The pool's clients for the sources the job's resolvers may ask.
+
+        Each borrowed client stays open for the job; it closes with the pool,
+        so the rate limiter state survives across jobs. A source is left out
+        when its spec builds a different client than the catalog's module
+        client (works ask the scholarly Wikidata endpoint), and when the
+        catalog has no client for it at all; the resolver then builds and
+        closes its own per ask.
+        """
+        if self._pool is None:
+            return {}
+        askers: dict[str, list[SourceSpec]] = {}
+        for kind in kinds:
+            known = SOURCES[kind]
+            names = sources.get(kind)
+            specs = (
+                [known[name] for name in names]
+                if names is not None
+                else [spec for spec in known.values() if spec.default]
+            )
+            for spec in specs:
+                askers.setdefault(spec.name, []).append(spec)
+        clients: dict[str, Any] = {}
+        for name, specs in askers.items():
+            try:
+                client_cls = find_client_class(name)[1]
+            except LookupError:
+                continue
+            if all(spec.client is client_cls for spec in specs):
+                clients[name] = await stack.enter_async_context(self._pool.borrow(name))
+        if any(spec.agencies for specs in askers.values() for spec in specs):
+            # The resolver routes DOIs through this one; the pool's module
+            # is ``doi``, the resolver's mapping key is ``doi.org``.
+            clients["doi.org"] = await stack.enter_async_context(
+                self._pool.borrow("doi")
+            )
+        return clients
+
     def _source_map(self, settings: CanonSettings) -> dict[EntityKind, list[str]]:
         """The settings' source names per kind, validated against the registry."""
         sources: dict[EntityKind, list[str]] = {}
@@ -824,35 +871,40 @@ class CanonService:
 
         async def work() -> dict[str, Any]:
             job.emit("progress", {"done": 0, "total": len(wanted), "phase": "asking"})
-            canon = Canon(
-                store=self.store,
-                max_age=max_age,
-                rounds=settings.rounds,
-                timeout=settings.timeout,
-                sources=sources or None,
-                on_ask=on_ask,
-            )
-            try:
-                resolutions = await canon.resolve(kind, ids)
-                job.emit(
-                    "progress",
-                    {
-                        "done": len(wanted),
-                        "total": len(wanted),
-                        "phase": "storing",
-                    },
+            async with AsyncExitStack() as stack:
+                clients = await self._pooled_clients(stack, (kind,), sources)
+                canon = Canon(
+                    store=self.store,
+                    max_age=max_age,
+                    rounds=settings.rounds,
+                    timeout=settings.timeout,
+                    sources=sources or None,
+                    on_ask=on_ask,
+                    clients=clients,
                 )
-                self._store_result(
-                    run_id, [item.model_dump(mode="json") for item in resolutions]
-                )
-            except asyncio.CancelledError:
-                self._store_result(run_id, [], error="cancelled")
-                raise
-            except Exception as error:
-                self._store_result(run_id, [], error=str(error) or type(error).__name__)
-                raise
-            finally:
-                self._active_jobs.pop(run_id, None)
+                try:
+                    resolutions = await canon.resolve(kind, ids)
+                    job.emit(
+                        "progress",
+                        {
+                            "done": len(wanted),
+                            "total": len(wanted),
+                            "phase": "storing",
+                        },
+                    )
+                    self._store_result(
+                        run_id, [item.model_dump(mode="json") for item in resolutions]
+                    )
+                except asyncio.CancelledError:
+                    self._store_result(run_id, [], error="cancelled")
+                    raise
+                except Exception as error:
+                    self._store_result(
+                        run_id, [], error=str(error) or type(error).__name__
+                    )
+                    raise
+                finally:
+                    self._active_jobs.pop(run_id, None)
             return {"canon_run_id": run_id}
 
         self.jobs.submit(job, work())
@@ -880,44 +932,51 @@ class CanonService:
                 job.emit("ask", _ask_view(ask).model_dump(mode="json"))
                 job.emit("progress", {"done": 0, "total": 1, "phase": "enriching"})
 
-            canon = Canon(
-                store=self.store,
-                rounds=settings.rounds,
-                timeout=settings.timeout,
-                sources=sources or None,
-                on_ask=on_ask,
-                max_age=max_age,
-            )
-            try:
-                entities = await canon.harvest(
-                    request.endpoint,
-                    metadata_prefix=request.metadata_prefix,
-                    set_spec=request.set_spec,
-                    from_date=request.from_date,
-                    until=request.until,
-                    limit=request.limit,
-                    enrich=request.enrich,
+            # OAI harvests hold work records plus the repository's venue.
+            enrich_kinds = (EntityKind.WORK, EntityKind.VENUE) if request.enrich else ()
+            async with AsyncExitStack() as stack:
+                clients = await self._pooled_clients(stack, enrich_kinds, sources)
+                canon = Canon(
+                    store=self.store,
+                    rounds=settings.rounds,
+                    timeout=settings.timeout,
+                    sources=sources or None,
+                    on_ask=on_ask,
+                    max_age=max_age,
+                    clients=clients,
                 )
-                job.emit("progress", {"done": 1, "total": 1, "phase": "storing"})
-                resolutions = [
-                    {
-                        "query": None,
-                        "entity": entity.model_dump(mode="json"),
-                        "sources_answered": list(entity.records),
-                        "failures": [],
-                        "asks": [],
-                    }
-                    for entity in entities
-                ]
-                self._store_result(run_id, resolutions)
-            except asyncio.CancelledError:
-                self._store_result(run_id, [], error="cancelled")
-                raise
-            except Exception as error:
-                self._store_result(run_id, [], error=str(error) or type(error).__name__)
-                raise
-            finally:
-                self._active_jobs.pop(run_id, None)
+                try:
+                    entities = await canon.harvest(
+                        request.endpoint,
+                        metadata_prefix=request.metadata_prefix,
+                        set_spec=request.set_spec,
+                        from_date=request.from_date,
+                        until=request.until,
+                        limit=request.limit,
+                        enrich=request.enrich,
+                    )
+                    job.emit("progress", {"done": 1, "total": 1, "phase": "storing"})
+                    resolutions = [
+                        {
+                            "query": None,
+                            "entity": entity.model_dump(mode="json"),
+                            "sources_answered": list(entity.records),
+                            "failures": [],
+                            "asks": [],
+                        }
+                        for entity in entities
+                    ]
+                    self._store_result(run_id, resolutions)
+                except asyncio.CancelledError:
+                    self._store_result(run_id, [], error="cancelled")
+                    raise
+                except Exception as error:
+                    self._store_result(
+                        run_id, [], error=str(error) or type(error).__name__
+                    )
+                    raise
+                finally:
+                    self._active_jobs.pop(run_id, None)
             return {"canon_run_id": run_id}
 
         self.jobs.submit(job, work())

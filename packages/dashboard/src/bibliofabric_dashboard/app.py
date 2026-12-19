@@ -147,7 +147,7 @@ async def _lifespan(app: FastAPI) -> AsyncGenerator[None]:
     settings_store = SettingsStore(data_dir)
     settings_store.load()
     pool = ClientPool()
-    canon = CanonService(paths.canon_db)
+    canon = CanonService(paths.canon_db, pool)
     app.state.canon = canon
     app.state.services = Services(
         data_dir=data_dir,
