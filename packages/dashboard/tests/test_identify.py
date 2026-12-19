@@ -63,3 +63,30 @@ def test_no_identifier(client: TestClient) -> None:
     assert response.status_code == 200
     assert response.json()["scheme"] is None
     assert response.json()["suggestions"] == []
+
+
+def test_raid_detected_before_doi_as_project(client: TestClient) -> None:
+    for text in (
+        "https://raid.org/10.26259/abcd1234",
+        "https://raid.org.au/10.26259/abcd1234",
+        "raid:https://raid.org/10.26259/abcd1234",
+    ):
+        response = client.post("/api/identify", json={"text": text})
+        assert response.status_code == 200
+        body = response.json()
+        assert body["scheme"] == "raid", text
+        canon = next(s for s in body["suggestions"] if s["action"] == "canon")
+        assert canon["kind"] == "project"
+        assert canon["pid"] == "raid:10.26259/abcd1234"
+
+
+def test_award_patterns_detected_as_project(client: TestClient) -> None:
+    ec = client.post("/api/identify", json={"text": "award:EC/101057699"}).json()
+    assert ec["scheme"] == "award"
+    assert ec["suggestions"][0]["kind"] == "project"
+    assert ec["suggestions"][0]["pid"] == "award:EC/101057699"
+
+    nih = client.post("/api/identify", json={"text": "NIH/5R01CA258298-05"}).json()
+    assert nih["scheme"] == "award"
+    assert nih["suggestions"][0]["kind"] == "project"
+    assert nih["suggestions"][0]["pid"] == "award:NIH/R01CA258298"

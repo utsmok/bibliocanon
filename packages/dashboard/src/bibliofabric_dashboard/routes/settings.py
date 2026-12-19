@@ -22,7 +22,7 @@ from ..schemas import (
     SettingValue,
     ValueOrigin,
 )
-from ..security import validate_oai_url
+from ..security import UnsafeEndpointError, safe_async_transport, validate_oai_url
 from ..settings import SettingsStore
 from . import services
 
@@ -84,7 +84,12 @@ async def test_oai_repository(repository: OaiRepository) -> OaiTestResult:
     """Run the OAI Identify verb against one repository endpoint."""
     await asyncio.to_thread(validate_oai_url, repository.endpoint)
     try:
-        async with httpx.AsyncClient(timeout=15.0, follow_redirects=False) as client:
+        async with httpx.AsyncClient(
+            timeout=15.0,
+            follow_redirects=False,
+            trust_env=False,
+            transport=safe_async_transport(),
+        ) as client:
             response = await _oai_get(client, repository.endpoint, {"verb": "Identify"})
         response.raise_for_status()
         root = ET.fromstring(response.content)
@@ -105,6 +110,8 @@ async def test_oai_repository(repository: OaiRepository) -> OaiTestResult:
             earliest_datestamp=identify.findtext("{*}earliestDatestamp"),
             granularity=identify.findtext("{*}granularity"),
         )
+    except UnsafeEndpointError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from None
     except (httpx.HTTPError, ET.ParseError) as error:
         return _oai_result(ok=False, error=f"{type(error).__name__}: {error}")
 

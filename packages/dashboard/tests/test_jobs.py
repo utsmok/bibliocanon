@@ -7,8 +7,15 @@ import time
 from collections.abc import AsyncIterator
 
 from fastapi.sse import ServerSentEvent
+from fastapi.testclient import TestClient
 
-from bibliofabric_dashboard.jobs import KEEP_SECONDS, JobRegistry
+from bibliofabric_dashboard.jobs import (
+    KEEP_SECONDS,
+    MAX_INFLIGHT_CANON_JOBS,
+    JobRegistry,
+)
+
+from .conftest import app_of
 
 
 async def _collect(follow: AsyncIterator[ServerSentEvent]) -> list[ServerSentEvent]:
@@ -95,3 +102,32 @@ async def test_aclose_cancels_running_jobs() -> None:
     assert job.task is not None
     assert job.task.cancelled()
     assert job.done
+
+
+async def test_emit_discards_finished_notify_tasks() -> None:
+    registry = JobRegistry()
+    job = registry.create("notify-test")
+    for idx in range(5):
+        job.emit("progress", {"step": idx})
+    await asyncio.sleep(0.05)
+    assert job._notify_tasks == set()
+
+
+def test_list_jobs_and_inflight_cap(client: TestClient) -> None:
+    canon = app_of(client).state.canon
+    assert client.portal is not None
+    for idx in range(MAX_INFLIGHT_CANON_JOBS):
+        client.portal.call(canon.jobs.create, f"job-{idx}")
+
+    listed = client.get("/api/jobs")
+    assert listed.status_code == 200
+    rows = listed.json()
+    assert len(rows) == MAX_INFLIGHT_CANON_JOBS
+    assert all(row["status"] == "running" for row in rows)
+    assert all(row["events_count"] == 0 for row in rows)
+
+    rejected = client.post(
+        "/api/canon/resolve",
+        json={"kind": "work", "ids": ["10.1038/nature12373"]},
+    )
+    assert rejected.status_code == 429

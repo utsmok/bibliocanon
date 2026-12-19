@@ -301,6 +301,7 @@ class StoragePaths(BaseModel):
     settings_file: str
     cache_db: str
     canon_db: str
+    http_cache_db: str = ""
 
 
 class SettingsView(BaseModel):
@@ -431,6 +432,15 @@ class JobStarted(BaseModel):
     canon_run_id: int
 
 
+class JobSummary(BaseModel):
+    """One in-memory canon job as listed by ``GET /api/jobs``."""
+
+    id: str
+    label: str
+    status: Literal["running", "done", "error"]
+    events_count: int
+
+
 class CanonRunSummary(BaseModel):
     """One canon resolution or harvest as the history lists it."""
 
@@ -528,6 +538,10 @@ class CanonRunDetail(CanonRunSummary):
     active_job_id: str | None = None
     """The job still running for this run; ``None`` when the run has finished."""
     error: str | None = None
+    offset: int = 0
+    """Offset into the run's entity list."""
+    limit: int | None = None
+    """Maximum entities returned when paginated; ``None`` returns all."""
 
 
 class SourceView(BaseModel):
@@ -805,3 +819,43 @@ class DiscrepancyList(BaseModel):
     items: list[DiscrepancyRow]
     dismissed_count: int
     """How many disagreements of this run a stored dismissal hides."""
+
+
+class CanonRecordSummary(BaseModel):
+    """One stored canon source record in a paginated record listing."""
+
+    source: str
+    kind: str
+    record_id: str
+    fetched_at: datetime
+    response_id: int | None = None
+    label: str = ""
+
+
+class CanonRecordList(BaseModel):
+    """A filtered, paginated slice of stored canon source records."""
+
+    items: list[CanonRecordSummary]
+    total: int
+    offset: int
+    limit: int
+
+
+class SourceAggregate(BaseModel):
+    """Per-source counts across the canon store."""
+
+    source: str
+    records: int = 0
+    asks: int = 0
+    dismissals: int = 0
+    pins: int = 0
+
+
+class CanonAggregates(BaseModel):
+    """Aggregate counts across the canon store computed via DuckDB."""
+
+    sources: list[SourceAggregate]
+    total_records: int
+    total_asks: int
+    total_dismissals: int
+    total_pins: int

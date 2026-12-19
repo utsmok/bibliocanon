@@ -14,6 +14,8 @@ from typing import TYPE_CHECKING
 from fastapi import APIRouter, Depends, Header, HTTPException, Request
 from fastapi.sse import EventSourceResponse, ServerSentEvent
 
+from ..schemas import JobSummary
+
 if TYPE_CHECKING:
     from ..jobs import Job, JobRegistry
 
@@ -23,6 +25,14 @@ router = APIRouter(prefix="/api/jobs", tags=["jobs"])
 def _registry(request: Request) -> JobRegistry:
     """The job registry of the canon service."""
     return request.app.state.canon.jobs
+
+
+@router.get("")
+def list_jobs(
+    registry: JobRegistry = Depends(_registry),  # noqa: B008
+) -> list[JobSummary]:
+    """List in-flight and recently finished canon jobs, newest first."""
+    return registry.list_jobs()
 
 
 def _job(job_id: str, request: Request) -> Job:

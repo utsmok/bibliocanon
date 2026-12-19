@@ -11,7 +11,7 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 from pytest_httpx import HTTPXMock
 
-from .conftest import await_status
+from .conftest import app_of, await_status
 
 DOI = "10.1002/adma.201806590"
 FIXTURES = Path(__file__).parents[2] / "bibliocanon" / "tests" / "fixtures" / "work"
@@ -317,7 +317,7 @@ def test_run_export_formats_and_downloads(
 
 
 def test_bibtex_export_needs_a_work_run(client: TestClient) -> None:
-    canon = client.app.state.canon
+    canon = app_of(client).state.canon
     run_id = canon._start_run("harvest", "harvest", "an endpoint", "{}")
     canon._store_result(run_id, [])
 

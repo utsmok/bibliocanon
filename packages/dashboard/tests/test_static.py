@@ -43,3 +43,42 @@ def test_unbuilt_app_answers_with_a_hint(
         response = client.get("/canon/runs/1")
         assert response.status_code == 404
         assert "not built" in response.text
+
+
+def test_build_frontend_detects_manifest_and_tsconfig_changes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import os  # noqa: PLC0415
+
+    from bibliofabric_dashboard import cli as cli_module  # noqa: PLC0415
+
+    static = (
+        tmp_path
+        / "packages"
+        / "dashboard"
+        / "src"
+        / "bibliofabric_dashboard"
+        / "static"
+    )
+    frontend = tmp_path / "packages" / "dashboard" / "frontend"
+    (frontend / "src").mkdir(parents=True)
+    static.mkdir(parents=True)
+    index_built = static / "index.html"
+    index_built.write_text("<html></html>", encoding="utf-8")
+    os.utime(index_built, (1000, 1000))
+    for name in ("index.html", "package.json", "tsconfig.app.json"):
+        target = frontend / name
+        target.write_text("{}", encoding="utf-8")
+        os.utime(target, (1000, 1000))
+    monkeypatch.setattr(cli_module, "STATIC_DIR", static)
+    monkeypatch.setattr(cli_module.shutil, "which", lambda _name: None)
+
+    # All sources <= built index.html: returns True without invoking npm.
+    assert cli_module._build_frontend() is True
+
+    for trigger in ("index.html", "package.json", "tsconfig.app.json"):
+        path = frontend / trigger
+        os.utime(path, (2000, 2000))
+        # Newer source triggers rebuild attempt (npm missing -> returns False).
+        assert cli_module._build_frontend() is False, trigger
+        os.utime(path, (1000, 1000))

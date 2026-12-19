@@ -33,4 +33,5 @@ def storage_paths(data_dir: Path) -> StoragePaths:
         settings_file=str(data_dir / "settings.json"),
         cache_db=str(data_dir / "cache.sqlite"),
         canon_db=str(data_dir / "canon.sqlite"),
+        http_cache_db=str(data_dir / "http_cache.sqlite"),
     )

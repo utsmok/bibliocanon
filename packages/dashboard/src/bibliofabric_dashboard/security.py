@@ -14,12 +14,18 @@ Three defenses for a dashboard that may serve a LAN:
 
 from __future__ import annotations
 
+import asyncio
 import ipaddress
 import socket
-from collections.abc import Sequence
+import ssl
+from collections.abc import Iterable, Sequence
 from urllib.parse import urlparse
 
+import httpcore
+import httpx
 from fastapi import HTTPException, Request
+from httpcore._backends.anyio import AnyIOBackend
+from httpcore._backends.base import SOCKET_OPTION
 from starlette.responses import JSONResponse, Response
 
 #: Names that always address this machine, next to any loopback IP.
@@ -186,6 +192,56 @@ def _origin_authority(header: str) -> tuple[str, int | None] | None:
     )
 
 
+_MAX_OAI_REDIRECTS = 5
+"""Redirect hops allowed for OAI-PMH requests; each hop is validated first."""
+
+
+class UnsafeEndpointError(httpcore.ConnectError):
+    """Raised when an OAI-PMH endpoint fails URL or DNS safety validation."""
+
+
+def _validate_oai_host(hostname: str, port: int | None) -> list[str]:
+    """Validate ``hostname`` and return its safe resolved IP strings.
+
+    Rejects metadata hostnames, unresolvable hosts, and any resolved address
+    that is link-local or a cloud metadata address. Raises
+    :class:`UnsafeEndpointError` on rejection.
+    """
+    normalized = normalize_host(hostname)
+    if normalized in _METADATA_HOSTNAMES:
+        raise UnsafeEndpointError(
+            f"the OAI endpoint {hostname!r} is a cloud metadata service"
+        )
+    try:
+        infos = socket.getaddrinfo(normalized, port, type=socket.SOCK_STREAM)
+    except socket.gaierror:
+        raise UnsafeEndpointError(
+            f"the OAI endpoint host {hostname!r} does not resolve"
+        ) from None
+    addresses: list[str] = []
+    seen: set[str] = set()
+    for info in infos:
+        entry = info[4][0]
+        if not isinstance(entry, str):
+            continue
+        raw_ip = entry.split("%", 1)[0]
+        address = ipaddress.ip_address(raw_ip)
+        if address.is_link_local or address in _METADATA_ADDRESSES:
+            raise UnsafeEndpointError(
+                f"the OAI endpoint host {hostname!r} resolves to "
+                f"{address}, a link-local or cloud metadata address"
+            )
+        ip_str = str(address)
+        if ip_str not in seen:
+            seen.add(ip_str)
+            addresses.append(ip_str)
+    if not addresses:
+        raise UnsafeEndpointError(
+            f"the OAI endpoint host {hostname!r} does not resolve"
+        )
+    return addresses
+
+
 def validate_oai_url(raw: str) -> None:
     """Reject URLs an OAI-PMH endpoint must not use, with a 422.
 
@@ -203,31 +259,141 @@ def validate_oai_url(raw: str) -> None:
         raise HTTPException(
             status_code=422, detail=f"the OAI endpoint {raw!r} carries no host name"
         )
-    if normalize_host(hostname) in _METADATA_HOSTNAMES:
-        raise HTTPException(
-            status_code=422,
-            detail=f"the OAI endpoint {hostname!r} is a cloud metadata service",
-        )
     try:
-        infos = socket.getaddrinfo(hostname, parsed.port, type=socket.SOCK_STREAM)
-    except socket.gaierror:
-        raise HTTPException(
-            status_code=422,
-            detail=f"the OAI endpoint host {hostname!r} does not resolve",
-        ) from None
-    for info in infos:
-        entry = info[4][0]
-        if not isinstance(entry, str):
-            continue
-        address = ipaddress.ip_address(entry.split("%", 1)[0])
-        if address.is_link_local or address in _METADATA_ADDRESSES:
-            raise HTTPException(
-                status_code=422,
-                detail=(
-                    f"the OAI endpoint host {hostname!r} resolves to "
-                    f"{address}, a link-local or cloud metadata address"
-                ),
+        _validate_oai_host(hostname, parsed.port)
+    except UnsafeEndpointError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from None
+
+
+class SafeNetworkBackend(httpcore.AsyncNetworkBackend):
+    """Network backend that validates DNS and connects to the pinned IP.
+
+    Eliminates check-then-fetch DNS rebinding: resolution happens right before
+    connecting, every returned address is checked against link-local and cloud
+    metadata blocks, and TCP connects directly to the validated IP. Because
+    ``httpcore`` runs TLS over the returned stream using the original hostname,
+    TLS SNI and certificate verification stay intact.
+    """
+
+    def __init__(self, inner: httpcore.AsyncNetworkBackend | None = None) -> None:
+        self._inner: httpcore.AsyncNetworkBackend = (
+            inner if inner is not None else AnyIOBackend()
+        )
+
+    async def connect_tcp(
+        self,
+        host: str,
+        port: int,
+        timeout: float | None = None,
+        local_address: str | None = None,
+        socket_options: Iterable[SOCKET_OPTION] | None = None,
+    ) -> httpcore.AsyncNetworkStream:
+        addresses = await asyncio.to_thread(_validate_oai_host, host, port)
+        last_error: Exception | None = None
+        for ip in addresses:
+            try:
+                return await self._inner.connect_tcp(
+                    ip,
+                    port,
+                    timeout=timeout,
+                    local_address=local_address,
+                    socket_options=socket_options,
+                )
+            except (httpcore.ConnectError, OSError) as error:
+                last_error = error
+        if last_error is not None:
+            raise last_error
+        raise UnsafeEndpointError(f"the OAI endpoint host {host!r} does not resolve")
+
+    async def connect_unix_socket(
+        self,
+        path: str,
+        timeout: float | None = None,
+        socket_options: Iterable[SOCKET_OPTION] | None = None,
+    ) -> httpcore.AsyncNetworkStream:
+        _ = (path, timeout, socket_options)
+        raise httpcore.ConnectError("unix sockets are not allowed for OAI endpoints")
+
+    async def sleep(self, seconds: float) -> None:
+        await self._inner.sleep(seconds)
+
+
+def safe_async_transport(
+    *,
+    verify: ssl.SSLContext | str | bool = True,
+    backend: httpcore.AsyncNetworkBackend | None = None,
+) -> httpx.AsyncHTTPTransport:
+    """Build an ``AsyncHTTPTransport`` that pins DNS to validated IPs.
+
+    Subclasses/returns ``httpx.AsyncHTTPTransport`` with a custom
+    ``httpcore.AsyncConnectionPool`` network backend so ``pytest-httpx``
+    continues to intercept requests during tests while production traffic
+    stays protected against DNS rebinding and bypasses env proxies.
+    """
+    transport = httpx.AsyncHTTPTransport(verify=verify, trust_env=False)
+    ssl_context = httpx.create_ssl_context(verify=verify, trust_env=False)
+    transport._pool = httpcore.AsyncConnectionPool(
+        ssl_context=ssl_context,
+        network_backend=SafeNetworkBackend(backend),
+    )
+    return transport
+
+
+class SafeOaiHttpClient(httpx.AsyncClient):
+    """``httpx.AsyncClient`` that pins DNS and validates every redirect hop."""
+
+    def __init__(
+        self,
+        *,
+        timeout: float = 15.0,
+        max_redirects: int = _MAX_OAI_REDIRECTS,
+    ) -> None:
+        super().__init__(
+            timeout=timeout,
+            follow_redirects=False,
+            trust_env=False,
+            transport=safe_async_transport(),
+        )
+        self._max_oai_redirects = max_redirects
+
+    async def send(
+        self,
+        request: httpx.Request,
+        *,
+        stream: bool = False,
+        auth: httpx._types.AuthTypes | httpx._client.UseClientDefault | None = None,
+        follow_redirects: bool | httpx._client.UseClientDefault = False,
+    ) -> httpx.Response:
+        _ = follow_redirects
+        await asyncio.to_thread(validate_oai_url, str(request.url))
+        send_auth = httpx.USE_CLIENT_DEFAULT if auth is None else auth
+        response = await super().send(
+            request,
+            stream=stream,
+            auth=send_auth,
+            follow_redirects=False,
+        )
+        hops = 0
+        while response.is_redirect:
+            if hops >= self._max_oai_redirects:
+                raise httpx.TooManyRedirects(
+                    f"more than {self._max_oai_redirects} redirects from {request.url}"
+                )
+            location = response.headers.get("location")
+            if not location:
+                break
+            target = response.url.join(location)
+            await asyncio.to_thread(validate_oai_url, str(target))
+            await response.aclose()
+            next_request = self.build_request("GET", target)
+            response = await super().send(
+                next_request,
+                stream=stream,
+                auth=send_auth,
+                follow_redirects=False,
             )
+            hops += 1
+        return response
 
 
 def stored_body_response(body: bytes, filename: str) -> Response:

@@ -15,7 +15,7 @@ from starlette.middleware.base import RequestResponseEndpoint
 from starlette.middleware.gzip import GZipMiddleware
 
 from . import __version__
-from .cache import Cache
+from .cache import Cache, DashboardHttpCache
 from .canon import CanonService
 from .paths import resolve_data_dir, storage_paths
 from .pool import ClientPool
@@ -99,6 +99,7 @@ def create_app(
     for router in API_ROUTERS:
         app.include_router(router)
     _add_cache_headers(app)
+    _add_security_headers(app)
     _mount_api_fallback(app)
     _mount_frontend(app)
     _add_request_guards(app)
@@ -144,9 +145,10 @@ async def _lifespan(app: FastAPI) -> AsyncGenerator[None]:
         data_dir.chmod(_MODE_PRIVATE_DIR)
     paths = storage_paths(data_dir)
     cache = Cache(Path(paths.cache_db))
+    http_cache = DashboardHttpCache(Path(paths.http_cache_db))
     settings_store = SettingsStore(data_dir)
     settings_store.load()
-    pool = ClientPool()
+    pool = ClientPool(http_cache=http_cache)
     canon = CanonService(paths.canon_db, pool)
     app.state.canon = canon
     app.state.services = Services(
@@ -156,6 +158,7 @@ async def _lifespan(app: FastAPI) -> AsyncGenerator[None]:
         pool=pool,
         runner=Runner(pool, cache, settings_store),
         canon_cache=canon,
+        http_cache=http_cache,
     )
     logger.info("Dashboard data directory: %s", data_dir)
     try:
@@ -164,6 +167,7 @@ async def _lifespan(app: FastAPI) -> AsyncGenerator[None]:
         await canon.jobs.aclose()
         canon.close()
         await pool.aclose()
+        http_cache.close()
         cache.close()
 
 
@@ -202,4 +206,18 @@ def _add_cache_headers(app: FastAPI) -> None:
             response.headers.get("content-type", "").startswith("text/html")
         ):
             response.headers.setdefault("Cache-Control", "no-cache")
+        return response
+
+
+def _add_security_headers(app: FastAPI) -> None:
+    """Set clickjacking and MIME-sniffing headers without breaking Swagger UI."""
+
+    @app.middleware("http")
+    async def security_headers(
+        request: Request, call_next: RequestResponseEndpoint
+    ) -> Response:
+        response: Response = await call_next(request)
+        response.headers.setdefault("X-Frame-Options", "DENY")
+        response.headers.setdefault("Content-Security-Policy", "frame-ancestors 'none'")
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
         return response

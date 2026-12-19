@@ -153,11 +153,19 @@ def _build_frontend() -> bool:
         source_paths = [
             path for path in (frontend / "src").rglob("*") if path.is_file()
         ]
-        # Lockfile and Vite config change the build output too.
-        for name in ("package-lock.json", "vite.config.ts"):
+        # Root HTML, manifests, TypeScript configs, lockfile, and Vite config change the build output too.
+        for name in (
+            "index.html",
+            "package.json",
+            "package-lock.json",
+            "vite.config.ts",
+        ):
             path = frontend / name
             if path.is_file():
                 source_paths.append(path)
+        source_paths.extend(
+            path for path in frontend.glob("tsconfig*.json") if path.is_file()
+        )
         newest_source = max(
             (path.stat().st_mtime for path in source_paths), default=0.0
         )

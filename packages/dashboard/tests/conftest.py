@@ -6,9 +6,10 @@ import os
 import time
 from collections.abc import Generator
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import pytest
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from bibliofabric_dashboard import registry
@@ -46,6 +47,11 @@ def client(tmp_path: Path) -> Generator[TestClient, None, None]:
     # is "http://testserver".
     with TestClient(app, base_url="http://127.0.0.1") as test_client:
         yield test_client
+
+
+def app_of(client: TestClient) -> FastAPI:
+    """Return ``client.app`` typed as ``FastAPI`` for test state access."""
+    return cast(FastAPI, client.app)
 
 
 def openalex_work(work_id: str, title: str = "A test work") -> dict[str, object]:

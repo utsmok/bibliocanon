@@ -17,14 +17,19 @@ import time
 import uuid
 from collections.abc import AsyncIterator, Coroutine
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, Literal
 
 from fastapi.sse import ServerSentEvent
+
+from .schemas import JobSummary
 
 logger = logging.getLogger(__name__)
 
 KEEP_SECONDS = 300.0
 """How long a finished job stays listed for late subscribers."""
+
+MAX_INFLIGHT_CANON_JOBS = 8
+"""Maximum number of canon resolve/harvest jobs allowed to run concurrently."""
 
 type Event = tuple[str, dict[str, Any]]
 
@@ -47,7 +52,9 @@ class Job:
     def emit(self, name: str, data: dict[str, Any]) -> None:
         """Append one event and wake every follower of the stream."""
         self.events.append((name, data))
-        self._notify_tasks.add(self._loop.create_task(self._notify()))
+        task = self._loop.create_task(self._notify())
+        self._notify_tasks.add(task)
+        task.add_done_callback(self._notify_tasks.discard)
 
     async def _notify(self) -> None:
         async with self.condition:
@@ -63,8 +70,8 @@ class JobRegistry:
         # mid-run, so every submitted task is pinned here until it ends.
         self._tasks: set[asyncio.Task[dict[str, Any] | None]] = set()
 
-    def create(self, label: str) -> Job:
-        """Start a new job entry; drop finished jobs older than five minutes."""
+    def _prune(self) -> None:
+        """Drop finished jobs older than ``KEEP_SECONDS``."""
         now = time.monotonic()
         for job_id, job in list(self.jobs.items()):
             if (
@@ -73,6 +80,39 @@ class JobRegistry:
                 and now - job.finished_at > KEEP_SECONDS
             ):
                 del self.jobs[job_id]
+
+    def active_count(self) -> int:
+        """Return the number of jobs that have not finished yet."""
+        self._prune()
+        return sum(1 for job in self.jobs.values() if not job.done)
+
+    def list_jobs(self) -> list[JobSummary]:
+        """Return summaries of all currently listed jobs, newest first."""
+        self._prune()
+        items: list[JobSummary] = []
+        for job in sorted(
+            self.jobs.values(), key=lambda item: item.created_at, reverse=True
+        ):
+            status: Literal["running", "done", "error"]
+            if not job.done:
+                status = "running"
+            elif job.events and job.events[-1][0] == "error":
+                status = "error"
+            else:
+                status = "done"
+            items.append(
+                JobSummary(
+                    id=job.id,
+                    label=job.label,
+                    status=status,
+                    events_count=len(job.events),
+                )
+            )
+        return items
+
+    def create(self, label: str) -> Job:
+        """Start a new job entry; drop finished jobs older than five minutes."""
+        self._prune()
         job = Job(id=uuid.uuid4().hex, label=label)
         self.jobs[job.id] = job
         return job
@@ -152,4 +192,4 @@ class JobRegistry:
         await asyncio.gather(*running, return_exceptions=True)
 
 
-__all__ = ["Job", "JobRegistry", "KEEP_SECONDS"]
+__all__ = ["Job", "JobRegistry", "KEEP_SECONDS", "MAX_INFLIGHT_CANON_JOBS"]

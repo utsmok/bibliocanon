@@ -11,17 +11,20 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 import time
 from collections.abc import Mapping
+from contextlib import nullcontext
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime, timedelta
 from typing import Any, Literal
+from urllib.parse import parse_qs, unquote, urlsplit
 
 from bibliofabric import BibliofabricError
 from pydantic import BaseModel
 
 from . import registry
-from .cache import Cache, args_hash
+from .cache import Cache, args_hash, bypass_http_cache
 from .pool import Capture, ClientPool, PendingExchange, Recorder, redact_url
 from .schemas import (
     CacheSummary,
@@ -339,18 +342,31 @@ class Runner:
                     mode="cached",
                     referenced_http_ids=[item.http_id] if item.http_id else [],
                 )
+        skip_http_cache = request.refresh or max_age <= 0
         async with self._pool.borrow(client) as target:
             resource_obj = _resource_obj(target, resource)
-            with Capture() as recorder:
+            with (
+                bypass_http_cache() if skip_http_cache else nullcontext(),
+                Capture() as recorder,
+            ):
                 model = await resource_obj.get(**args)
         clock.stop()
         data = model.model_dump(mode="json")
         key = str(getattr(model, "id", None) or requested)
         partial = bool(args.get("select"))
+        exchange_index = len(recorder.pending) - 1 if recorder.pending else None
         return _Outcome(
             shape="one",
             model=resource_spec.model if resource_spec else None,
-            items=[_fresh_item(key, data, recorder, partial=partial)],
+            items=[
+                _fresh_item(
+                    key,
+                    data,
+                    recorder,
+                    partial=partial,
+                    exchange_index=exchange_index,
+                )
+            ],
             hits=0,
             misses=1,
             mode="fresh",
@@ -395,10 +411,14 @@ class Runner:
         fetched: dict[str, dict[str, Any]] = {}
         keys: dict[str, str] = {}
         recorder: Recorder | None = None
+        skip_http_cache = request.refresh or max_age <= 0
         if misses:
             async with self._pool.borrow(client) as target:
                 resource_obj = _resource_obj(target, resource)
-                with Capture() as capture:
+                with (
+                    bypass_http_cache() if skip_http_cache else nullcontext(),
+                    Capture() as capture,
+                ):
                     models = await resource_obj.batch_get(ids=misses, **others)
             recorder = capture
             for returned_key, value in models.items():
@@ -484,10 +504,14 @@ class Runner:
                     scalar=scalar,
                     referenced_http_ids=[int(i) for i in prior_ids],
                 )
+        skip_http_cache = request.refresh or max_age <= 0
         async with self._pool.borrow(client) as target:
             target_obj = target if resource is None else _resource_obj(target, resource)
             func = getattr(target_obj, request.method)
-            with Capture() as recorder:
+            with (
+                bypass_http_cache() if skip_http_cache else nullcontext(),
+                Capture() as recorder,
+            ):
                 raw = await func(**args)
         clock.stop()
         model_path = resource_spec.model if resource_spec is not None else None
@@ -716,19 +740,118 @@ def _age_hours(iso_timestamp: str) -> float:
     return (datetime.now(UTC) - fetched).total_seconds() / 3600
 
 
+_ID_FIELD_NAMES = frozenset({"id", "@id", "doi", "DOI", "orcid", "ror", "identifier"})
+
+
+def _key_candidates(key: str) -> set[str]:
+    """Normalized exact forms of ``key`` (full value plus URL tail)."""
+    cleaned = key.strip()
+    if not cleaned:
+        return set()
+    candidates = {cleaned}
+    if "/" in cleaned:
+        tail = cleaned.rsplit("/", 1)[-1]
+        if tail:
+            candidates.add(tail)
+    return candidates
+
+
+def _json_contains_key(node: Any, candidates: set[str]) -> bool:
+    """True when parsed JSON holds an exact id field or dict key matching ``candidates``."""
+    if isinstance(node, dict):
+        for name, value in node.items():
+            if isinstance(name, str) and name in candidates:
+                return True
+            if name in _ID_FIELD_NAMES and isinstance(value, (str, int)):
+                value_str = str(value)
+                if value_str in candidates or (
+                    "/" in value_str and value_str.rsplit("/", 1)[-1] in candidates
+                ):
+                    return True
+            if isinstance(value, (dict, list)) and _json_contains_key(
+                value, candidates
+            ):
+                return True
+        return False
+    if isinstance(node, list):
+        return any(_json_contains_key(item, candidates) for item in node)
+    return False
+
+
+def _url_matches_key(url: str, candidates: set[str]) -> bool:
+    """True when a URL path segment or query parameter token exactly matches ``candidates``."""
+    if not url:
+        return False
+    parts = urlsplit(url)
+    path = unquote(parts.path)
+    for segment in path.split("/"):
+        if segment and segment in candidates:
+            return True
+    for values in parse_qs(parts.query).values():
+        for value in values:
+            decoded = unquote(value)
+            if decoded in candidates:
+                return True
+            for token in re.split(r"[,|;]", decoded):
+                stripped = token.strip()
+                if stripped in candidates:
+                    return True
+                if ":" in stripped and stripped.split(":", 1)[1] in candidates:
+                    return True
+    return False
+
+
+def _matches_exchange(key: str, exchange: PendingExchange) -> bool:
+    """Structurally match an item ``key`` to an HTTP exchange without raw substrings."""
+    candidates = _key_candidates(key)
+    if not candidates:
+        return False
+    if _url_matches_key(exchange.url, candidates):
+        return True
+    body = exchange.body
+    if not body:
+        return False
+    content_type = (exchange.content_type or "").lower()
+    stripped = body.lstrip()
+    looks_json = "json" in content_type or stripped.startswith((b"{", b"["))
+    if looks_json:
+        try:
+            parsed = json.loads(body)
+        except (ValueError, UnicodeDecodeError):
+            parsed = None
+        if parsed is not None:
+            return _json_contains_key(parsed, candidates)
+        return False
+    looks_xml = "xml" in content_type or stripped.startswith(b"<")
+    if looks_xml:
+        text = body.decode("utf-8", errors="replace")
+        return any(
+            re.search(rf"(?<![\w:/-]){re.escape(candidate)}(?![\w-])", text) is not None
+            for candidate in candidates
+        )
+    return False
+
+
 def _fresh_item(
-    key: str, data: Any, recorder: Recorder | None, *, partial: bool = False
+    key: str,
+    data: Any,
+    recorder: Recorder | None,
+    *,
+    partial: bool = False,
+    exchange_index: int | None = None,
 ) -> RunItem:
-    """One freshly fetched item, linked to the exchange whose body holds its key."""
+    """One freshly fetched item, linked structurally to its HTTP exchange."""
     http_id: int | None = None
     if recorder is not None:
-        for position, exchange in enumerate(recorder.pending):
-            body = exchange.body
-            if body is not None and key.encode("utf-8") in body:
-                http_id = position
-                break
-        if http_id is None and recorder.pending:
-            http_id = len(recorder.pending) - 1
+        if exchange_index is not None and 0 <= exchange_index < len(recorder.pending):
+            http_id = exchange_index
+        else:
+            for position, exchange in enumerate(recorder.pending):
+                if _matches_exchange(key, exchange):
+                    http_id = position
+                    break
+            if http_id is None and recorder.pending:
+                http_id = len(recorder.pending) - 1
     return RunItem(
         key=key,
         data=data,

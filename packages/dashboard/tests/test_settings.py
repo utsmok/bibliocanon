@@ -8,13 +8,15 @@ from pathlib import Path
 
 from fastapi.testclient import TestClient
 
+from .conftest import app_of
+
 
 def test_get_settings_shape(client: TestClient) -> None:
     response = client.get("/api/settings")
     assert response.status_code == 200
     body = response.json()
     assert set(body) == {"paths", "dashboard", "clients"}
-    data_dir = str(Path(client.app.state.services.data_dir))
+    data_dir = str(Path(app_of(client).state.services.data_dir))
     assert body["paths"]["data_dir"] == data_dir
     assert body["paths"]["settings_file"] == str(Path(data_dir) / "settings.json")
     modules = {entry["module"] for entry in body["clients"]}
@@ -45,7 +47,7 @@ def test_save_secret_masks_and_lands_in_env(client: TestClient) -> None:
     assert key["origin"] in {"settings", "environment"}
 
     # The secret persists in settings.json with 0600 permissions.
-    settings_path = Path(client.app.state.services.data_dir) / "settings.json"
+    settings_path = Path(app_of(client).state.services.data_dir) / "settings.json"
     stored = json.loads(settings_path.read_text())
     assert stored["clients"]["openalex"]["api_key"] == "secret1234"
     assert (settings_path.stat().st_mode & 0o777) == 0o600

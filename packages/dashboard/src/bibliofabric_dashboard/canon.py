@@ -18,6 +18,7 @@ import inspect
 import json
 import logging
 import sqlite3
+import threading
 import zlib
 from collections.abc import Collection, Iterable, Mapping, Sequence
 from contextlib import AsyncExitStack, suppress
@@ -26,6 +27,8 @@ from functools import cache
 from pathlib import Path
 from typing import Any, Literal, cast
 
+import duckdb
+from bibliofabric import BaseApiClient
 from pydantic import TypeAdapter
 
 from bibliocanon import (
@@ -54,6 +57,7 @@ from bibliocanon.curation import Dismissal, Pin
 from bibliocanon.discrepancies import Discrepancy
 from bibliocanon.export import to_skg_if
 from bibliocanon.fusion import RuleInfo, rules_of
+from bibliocanon.harvest import REQUESTS_PER_SECOND, OaiSettings
 from bibliocanon.model import Canonical
 from bibliocanon.record import AnyEntity
 from bibliocanon.rules import (
@@ -65,13 +69,18 @@ from bibliocanon.rules import (
 from bibliocanon.store import ResponseMeta, Store
 from bibliocanon.work import Work
 
-from .jobs import Job, JobRegistry
-from .pool import ClientPool, redact_url
+from .cache import _compact_sqlite, bypass_http_cache
+from .exports import _sql_escape
+from .jobs import MAX_INFLIGHT_CANON_JOBS, Job, JobRegistry
+from .pool import ClientPool, observe_cache_hits, redact_url
 from .registry import find_client_class
 from .schemas import (
     AskView,
     CacheBucket,
     CacheClear,
+    CanonAggregates,
+    CanonRecordList,
+    CanonRecordSummary,
     CanonRequest,
     CanonRunDetail,
     CanonRunSummary,
@@ -99,14 +108,28 @@ from .schemas import (
     PolicySource,
     PolicyView,
     RuleView,
+    SourceAggregate,
     SourceRecordView,
     SourceView,
     UnionItem,
     WhatIfPolicy,
     WhatIfResponse,
 )
+from .security import SafeOaiHttpClient
 
 logger = logging.getLogger(__name__)
+
+DEFAULT_RUN_MAX_ROWS = 200
+"""Maximum number of finished rows retained in ``canon_runs``."""
+DEFAULT_RUN_MAX_AGE_DAYS = 90.0
+"""Maximum age in days for finished rows retained in ``canon_runs``."""
+DEFAULT_RUN_MAX_BYTES = 200 * 1024 * 1024
+"""Maximum total compressed ``result`` blob bytes retained in ``canon_runs``."""
+
+
+class TooManyJobsError(RuntimeError):
+    """Raised when ``MAX_INFLIGHT_CANON_JOBS`` are already running."""
+
 
 _CANON_RUNS = """
 CREATE TABLE IF NOT EXISTS canon_runs (
@@ -649,42 +672,100 @@ class CanonService:
     """
 
     def __init__(self, db_path: str | Path, pool: ClientPool | None = None) -> None:
+        self._db_path = Path(db_path)
+        self._db_lock = threading.RLock()
         self.store = Store(db_path)
         self._pool = pool
         # check_same_thread=False: routes call from worker threads; every
-        # access stays behind the store's lock and FastAPI's event loop.
+        # access stays behind ``self._db_lock``.
         self.db = sqlite3.connect(str(db_path), check_same_thread=False)
-        self.db.execute("PRAGMA busy_timeout = 5000")
-        self.db.execute("PRAGMA journal_mode = WAL")
-        self.db.execute(_CANON_RUNS)
-        self.db.commit()
-        with suppress(OSError):
-            Path(db_path).chmod(0o600)
-        # Run rows left 'running' by a crash or restart can never finish.
-        self.db.execute(
-            "UPDATE canon_runs SET status = 'error', error = 'interrupted by restart',"
-            " finished_at = ? WHERE status = 'running'",
-            (datetime.now(UTC).isoformat(),),
-        )
-        self.db.commit()
+        with self._db_lock:
+            self.db.execute("PRAGMA busy_timeout = 5000")
+            self.db.execute("PRAGMA journal_mode = WAL")
+            self.db.execute(_CANON_RUNS)
+            self.db.commit()
+            with suppress(OSError):
+                Path(db_path).chmod(0o600)
+            # Run rows left 'running' by a crash or restart can never finish.
+            self.db.execute(
+                "UPDATE canon_runs SET status = 'error',"
+                " error = 'interrupted by restart',"
+                " finished_at = ? WHERE status = 'running'",
+                (datetime.now(UTC).isoformat(),),
+            )
+            self.db.commit()
+            self._prune_runs()
         self.jobs = JobRegistry()
         self._active_jobs: dict[int, str] = {}
 
     def close(self) -> None:
         """Close the store and the run database."""
-        self.store.close()
-        self.db.close()
+        with self._db_lock:
+            self.store.close()
+            self.db.close()
 
     # -- run storage ---------------------------------------------------------
 
+    def _prune_runs(
+        self,
+        *,
+        max_rows: int = DEFAULT_RUN_MAX_ROWS,
+        max_age_days: float = DEFAULT_RUN_MAX_AGE_DAYS,
+        max_bytes: int = DEFAULT_RUN_MAX_BYTES,
+    ) -> int:
+        """Prune old or oversized finished ``canon_runs`` rows."""
+        cutoff = (datetime.now(UTC) - timedelta(days=max_age_days)).isoformat()
+        removed = 0
+        with self._db_lock:
+            cursor = self.db.execute(
+                "DELETE FROM canon_runs WHERE status != 'running' AND started_at < ?",
+                (cutoff,),
+            )
+            removed += max(0, cursor.rowcount)
+            cursor = self.db.execute(
+                "DELETE FROM canon_runs WHERE status != 'running'"
+                " AND id NOT IN ("
+                "  SELECT id FROM canon_runs ORDER BY id DESC LIMIT ?"
+                " )",
+                (max_rows,),
+            )
+            removed += max(0, cursor.rowcount)
+            total_row = self.db.execute(
+                "SELECT COALESCE(SUM(LENGTH(result)), 0) FROM canon_runs"
+            ).fetchone()
+            total_bytes = int(total_row[0]) if total_row is not None else 0
+            if total_bytes > max_bytes:
+                rows = self.db.execute(
+                    "SELECT id, COALESCE(LENGTH(result), 0) FROM canon_runs"
+                    " WHERE status != 'running' AND result IS NOT NULL"
+                    " ORDER BY id ASC"
+                ).fetchall()
+                drop_ids: list[int] = []
+                for row in rows:
+                    if total_bytes <= max_bytes:
+                        break
+                    drop_ids.append(int(row[0]))
+                    total_bytes -= int(row[1])
+                if drop_ids:
+                    placeholders = ", ".join("?" * len(drop_ids))
+                    cursor = self.db.execute(
+                        f"DELETE FROM canon_runs WHERE id IN ({placeholders})",
+                        drop_ids,
+                    )
+                    removed += max(0, cursor.rowcount)
+            self.db.commit()
+        return removed
+
     def _start_run(self, kind: str, mode: str, label: str, request: str) -> int:
-        cursor = self.db.execute(
-            "INSERT INTO canon_runs (kind, mode, label, request, status, started_at,"
-            " entity_count, conflict_count) VALUES (?, ?, ?, ?, 'running', ?, 0, 0)",
-            (kind, mode, label, request, datetime.now(UTC).isoformat()),
-        )
-        self.db.commit()
-        row_id = cursor.lastrowid
+        with self._db_lock:
+            cursor = self.db.execute(
+                "INSERT INTO canon_runs (kind, mode, label, request, status,"
+                " started_at, entity_count, conflict_count)"
+                " VALUES (?, ?, ?, ?, 'running', ?, 0, 0)",
+                (kind, mode, label, request, datetime.now(UTC).isoformat()),
+            )
+            self.db.commit()
+            row_id = cursor.lastrowid
         if row_id is None:
             raise RuntimeError("SQLite returned no row id for the inserted run")
         return row_id
@@ -705,27 +786,31 @@ class CanonService:
         blob = zlib.compress(
             json.dumps(resolutions, ensure_ascii=False, sort_keys=True).encode()
         )
-        self.db.execute(
-            "UPDATE canon_runs SET status = ?, error = ?, finished_at = ?,"
-            " entity_count = ?, conflict_count = ?, result = ? WHERE id = ?",
-            (
-                "error" if error is not None else "done",
-                error,
-                datetime.now(UTC).isoformat(),
-                sum(1 for r in resolutions if r["entity"] is not None),
-                conflicts,
-                blob,
-                run_id,
-            ),
-        )
-        self.db.commit()
+        with self._db_lock:
+            self.db.execute(
+                "UPDATE canon_runs SET status = ?, error = ?, finished_at = ?,"
+                " entity_count = ?, conflict_count = ?, result = ? WHERE id = ?",
+                (
+                    "error" if error is not None else "done",
+                    error,
+                    datetime.now(UTC).isoformat(),
+                    sum(1 for r in resolutions if r["entity"] is not None),
+                    conflicts,
+                    blob,
+                    run_id,
+                ),
+            )
+            self.db.commit()
+            self._prune_runs()
 
     def _run_row(self, run_id: int) -> dict[str, Any]:
-        row = self.db.execute(
-            "SELECT id, kind, mode, label, status, started_at, finished_at,"
-            " entity_count, conflict_count, error, result FROM canon_runs WHERE id = ?",
-            (run_id,),
-        ).fetchone()
+        with self._db_lock:
+            row = self.db.execute(
+                "SELECT id, kind, mode, label, status, started_at, finished_at,"
+                " entity_count, conflict_count, error, result"
+                " FROM canon_runs WHERE id = ?",
+                (run_id,),
+            ).fetchone()
         if row is None:
             raise KeyError(f"no canon run with id {run_id}")
         return {
@@ -825,6 +910,10 @@ class CanonService:
         self, request: CanonRequest, settings: CanonSettings
     ) -> JobStarted:
         """Create the canon run row and submit the resolve job."""
+        if self.jobs.active_count() >= MAX_INFLIGHT_CANON_JOBS:
+            raise TooManyJobsError(
+                f"at most {MAX_INFLIGHT_CANON_JOBS} canon jobs may run at once"
+            )
         kind = EntityKind(request.kind)
         sources = self._source_map(settings)
         queries = [pid_for(kind, raw) for raw in request.ids]
@@ -842,7 +931,15 @@ class CanonService:
         job = self.jobs.create(label=f"resolve {', '.join(request.ids)}")
         self._active_jobs[run_id] = job.id
         self._submit_resolve(
-            job, run_id, kind, request.ids, queries, sources, settings, max_age
+            job,
+            run_id,
+            kind,
+            request.ids,
+            queries,
+            sources,
+            settings,
+            max_age,
+            refresh=request.refresh or settings.max_age_hours <= 0,
         )
         return JobStarted(job_id=job.id, canon_run_id=run_id)
 
@@ -856,13 +953,26 @@ class CanonService:
         sources: dict[EntityKind, list[str]],
         settings: CanonSettings,
         max_age: timedelta | None,
+        *,
+        refresh: bool = False,
     ) -> None:
         requested = [str(pid) for pid in queries]
         wanted = set(requested)
         answered: set[str] = set()
+        http_cache_hits: set[str] = set()
+
+        def on_cache_hit(module: str, _url: str) -> None:
+            http_cache_hits.add(module)
 
         def on_ask(ask: Ask) -> None:
-            job.emit("ask", _ask_view(ask).model_dump(mode="json"))
+            effective = (
+                ask.model_copy(update={"cached": True})
+                if not ask.cached
+                and not ask.response_ids
+                and ask.source in http_cache_hits
+                else ask
+            )
+            job.emit("ask", _ask_view(effective).model_dump(mode="json"))
             answered.update(str(pid) for pid in ask.pids if str(pid) in wanted)
             job.emit(
                 "progress",
@@ -871,7 +981,12 @@ class CanonService:
 
         async def work() -> dict[str, Any]:
             job.emit("progress", {"done": 0, "total": len(wanted), "phase": "asking"})
-            async with AsyncExitStack() as stack:
+            async with (
+                AsyncExitStack() as stack,
+                observe_cache_hits(on_cache_hit),
+            ):
+                if refresh:
+                    stack.enter_context(bypass_http_cache())
                 clients = await self._pooled_clients(stack, (kind,), sources)
                 canon = Canon(
                     store=self.store,
@@ -892,15 +1007,24 @@ class CanonService:
                             "phase": "storing",
                         },
                     )
-                    self._store_result(
-                        run_id, [item.model_dump(mode="json") for item in resolutions]
-                    )
+                    serialized: list[dict[str, Any]] = []
+                    for item in resolutions:
+                        dumped = item.model_dump(mode="json")
+                        if http_cache_hits:
+                            dumped["http_cached_sources"] = sorted(http_cache_hits)
+                        serialized.append(dumped)
+                    await asyncio.to_thread(self._store_result, run_id, serialized)
                 except asyncio.CancelledError:
-                    self._store_result(run_id, [], error="cancelled")
+                    await asyncio.to_thread(
+                        self._store_result, run_id, [], error="cancelled"
+                    )
                     raise
                 except Exception as error:
-                    self._store_result(
-                        run_id, [], error=str(error) or type(error).__name__
+                    await asyncio.to_thread(
+                        self._store_result,
+                        run_id,
+                        [],
+                        error=str(error) or type(error).__name__,
                     )
                     raise
                 finally:
@@ -913,29 +1037,63 @@ class CanonService:
         self, request: HarvestRequest, settings: CanonSettings
     ) -> JobStarted:
         """Create the canon run row and submit the harvest job."""
+        if self.jobs.active_count() >= MAX_INFLIGHT_CANON_JOBS:
+            raise TooManyJobsError(
+                f"at most {MAX_INFLIGHT_CANON_JOBS} canon jobs may run at once"
+            )
         sources = self._source_map(settings)
         run_id = self._start_run(
             "harvest", "harvest", request.endpoint, request.model_dump_json()
         )
         job = self.jobs.create(label=f"harvest {request.endpoint}")
         self._active_jobs[run_id] = job.id
-        max_age = (
-            None
-            if request.refresh or settings.max_age_hours <= 0
-            else timedelta(hours=settings.max_age_hours)
-        )
+        skip_http_cache = request.refresh or settings.max_age_hours <= 0
+        max_age = None if skip_http_cache else timedelta(hours=settings.max_age_hours)
 
         async def work() -> dict[str, Any]:
             job.emit("progress", {"done": 0, "total": 1, "phase": "harvesting"})
+            harvest_asks: list[dict[str, Any]] = []
+            http_cache_hits: set[str] = set()
+
+            def on_cache_hit(module: str, _url: str) -> None:
+                http_cache_hits.add(module)
 
             def on_ask(ask: Ask) -> None:
-                job.emit("ask", _ask_view(ask).model_dump(mode="json"))
+                effective = (
+                    ask.model_copy(update={"cached": True})
+                    if not ask.cached
+                    and not ask.response_ids
+                    and ask.source in http_cache_hits
+                    else ask
+                )
+                harvest_asks.append(effective.model_dump(mode="json"))
+                job.emit("ask", _ask_view(effective).model_dump(mode="json"))
                 job.emit("progress", {"done": 0, "total": 1, "phase": "enriching"})
 
             # OAI harvests hold work records plus the repository's venue.
             enrich_kinds = (EntityKind.WORK, EntityKind.VENUE) if request.enrich else ()
-            async with AsyncExitStack() as stack:
+            async with (
+                AsyncExitStack() as stack,
+                observe_cache_hits(on_cache_hit),
+            ):
+                if skip_http_cache:
+                    stack.enter_context(bypass_http_cache())
                 clients = await self._pooled_clients(stack, enrich_kinds, sources)
+                oai_http = await stack.enter_async_context(
+                    SafeOaiHttpClient(timeout=settings.timeout)
+                )
+
+                def _oai_client() -> BaseApiClient:
+                    return BaseApiClient(
+                        base_url=request.endpoint,
+                        settings=OaiSettings(
+                            follow_redirects=False,
+                            max_requests_per_second=REQUESTS_PER_SECOND,
+                        ),
+                        http_client=oai_http,
+                    )
+
+                clients["oai"] = _oai_client
                 canon = Canon(
                     store=self.store,
                     rounds=settings.rounds,
@@ -962,17 +1120,27 @@ class CanonService:
                             "entity": entity.model_dump(mode="json"),
                             "sources_answered": list(entity.records),
                             "failures": [],
-                            "asks": [],
+                            "asks": list(harvest_asks),
+                            **(
+                                {"http_cached_sources": sorted(http_cache_hits)}
+                                if http_cache_hits
+                                else {}
+                            ),
                         }
                         for entity in entities
                     ]
-                    self._store_result(run_id, resolutions)
+                    await asyncio.to_thread(self._store_result, run_id, resolutions)
                 except asyncio.CancelledError:
-                    self._store_result(run_id, [], error="cancelled")
+                    await asyncio.to_thread(
+                        self._store_result, run_id, [], error="cancelled"
+                    )
                     raise
                 except Exception as error:
-                    self._store_result(
-                        run_id, [], error=str(error) or type(error).__name__
+                    await asyncio.to_thread(
+                        self._store_result,
+                        run_id,
+                        [],
+                        error=str(error) or type(error).__name__,
                     )
                     raise
                 finally:
@@ -986,12 +1154,13 @@ class CanonService:
 
     def list_runs(self, limit: int, offset: int) -> list[CanonRunSummary]:
         """The canon runs, newest first; one query, no result blobs."""
-        rows = self.db.execute(
-            "SELECT id, kind, mode, label, status, started_at, finished_at,"
-            " entity_count, conflict_count FROM canon_runs"
-            " ORDER BY id DESC LIMIT ? OFFSET ?",
-            (limit, offset),
-        ).fetchall()
+        with self._db_lock:
+            rows = self.db.execute(
+                "SELECT id, kind, mode, label, status, started_at, finished_at,"
+                " entity_count, conflict_count FROM canon_runs"
+                " ORDER BY id DESC LIMIT ? OFFSET ?",
+                (limit, offset),
+            ).fetchall()
         return [
             CanonRunSummary(
                 id=row[0],
@@ -1007,8 +1176,19 @@ class CanonService:
             for row in rows
         ]
 
-    def run_detail(self, run_id: int) -> CanonRunDetail:
-        """One run with its entity list, per-field agreement, and coverage."""
+    def run_detail(
+        self,
+        run_id: int,
+        *,
+        limit: int | None = None,
+        offset: int = 0,
+    ) -> CanonRunDetail:
+        """One run with its entity list, per-field agreement, and coverage.
+
+        When ``limit`` is provided or ``offset`` is nonzero, ``entities`` is
+        sliced while ``agreement``, ``coverage``, ``sources``, and
+        ``entity_count`` stay full-run.
+        """
         row = self._run_row(run_id)
         resolutions = self._resolutions(row)
         entity_rows: list[EntityRow] = []
@@ -1063,21 +1243,30 @@ class CanonService:
             display = _source_order(EntityKind(row["kind"]), answered)
         else:
             display = sorted(set(answered))
+        if limit is not None:
+            sliced = entity_rows[offset : offset + limit]
+        elif offset > 0:
+            sliced = entity_rows[offset:]
+        else:
+            sliced = entity_rows
         return CanonRunDetail(
             **self._summary(row).model_dump(),
-            entities=entity_rows,
+            entities=sliced,
             agreement=_agreement(entities),
             coverage=_coverage(entities),
             sources=display,
             error=row["error"],
             active_job_id=self._active_jobs.get(run_id),
+            offset=offset,
+            limit=limit,
         )
 
     def delete_run(self, run_id: int) -> None:
         """Delete one canon run; ``KeyError`` when the id is unknown."""
-        self._run_row(run_id)
-        self.db.execute("DELETE FROM canon_runs WHERE id = ?", (run_id,))
-        self.db.commit()
+        with self._db_lock:
+            self._run_row(run_id)
+            self.db.execute("DELETE FROM canon_runs WHERE id = ?", (run_id,))
+            self.db.commit()
 
     # -- entity view ---------------------------------------------------------
 
@@ -1106,6 +1295,7 @@ class CanonService:
             if f"{source}:{record_id}" in loaded
         ]
         asks = [_ask_view_from_json(ask) for ask in resolution.get("asks", [])]
+        http_cached = frozenset(resolution.get("http_cached_sources", ()))
         query = resolution.get("query")
         dumped = entity.model_dump(mode="json")
         return EntityView(
@@ -1122,7 +1312,7 @@ class CanonService:
                 }
                 for pid in entity.identifiers
             ],
-            sources=self._source_views(entity, ordered, asks),
+            sources=self._source_views(entity, ordered, asks, http_cached),
             fields=[
                 _field_view(kind, name, entity, dumped, info, pin_ids)
                 for name, info in rules.items()
@@ -1161,11 +1351,16 @@ class CanonService:
         }
 
     def _source_views(
-        self, entity: Canonical, records: list[SourceRecord], asks: list[AskView]
+        self,
+        entity: Canonical,
+        records: list[SourceRecord],
+        asks: list[AskView],
+        http_cached_sources: Collection[str] = (),
     ) -> list[SourceView]:
         by_source: dict[str, list[AskView]] = {}
         for ask in asks:
             by_source.setdefault(ask.source, []).append(ask)
+        http_cached_set = set(http_cached_sources)
         views: list[SourceView] = []
         for source in _source_order(entity.KIND, entity.records):
             source_records = [item for item in records if item.source == source]
@@ -1185,6 +1380,10 @@ class CanonService:
                 except ValueError:
                     response_url = None
             source_asks = by_source.get(source, [])
+            store_cached = bool(source_asks) and all(ask.cached for ask in source_asks)
+            http_cached = source in http_cached_set and not any(
+                ask.response_ids for ask in source_asks
+            )
             views.append(
                 SourceView(
                     source=source,
@@ -1193,7 +1392,7 @@ class CanonService:
                     fetched_at=fetched,
                     response_id=response_id,
                     response_url=response_url,
-                    cached=bool(source_asks) and all(ask.cached for ask in source_asks),
+                    cached=store_cached or http_cached,
                     record_url=_record_url(source, source_records, entity),
                     docs_url=_docs_urls().get(source),
                 )
@@ -1201,6 +1400,159 @@ class CanonService:
         return views
 
     # -- records -------------------------------------------------------------
+
+    def list_records(
+        self,
+        *,
+        source: str | None = None,
+        kind: EntityKind | None = None,
+        q: str | None = None,
+        pid: str | None = None,
+        limit: int = 50,
+        offset: int = 0,
+    ) -> CanonRecordList:
+        """Filter and paginate stored canon source records."""
+        conditions: list[str] = []
+        params: list[Any] = []
+        if source is not None:
+            conditions.append("r.source = ?")
+            params.append(source)
+        if kind is not None:
+            conditions.append("r.entity = ?")
+            params.append(str(kind))
+        if q is not None and q.strip():
+            needle = f"%{q.strip()}%"
+            conditions.append("(r.record_id LIKE ? OR r.facts LIKE ?)")
+            params.extend((needle, needle))
+        if pid is not None and pid.strip():
+            cleaned = pid.strip()
+            if ":" in cleaned:
+                scheme, _, value = cleaned.partition(":")
+                conditions.append(
+                    "EXISTS (SELECT 1 FROM links l"
+                    " WHERE l.source = r.source AND l.entity = r.entity"
+                    " AND l.record_id = r.record_id"
+                    " AND l.scheme = ? AND l.value = ?)"
+                )
+                params.extend((scheme.lower(), value))
+            else:
+                conditions.append(
+                    "EXISTS (SELECT 1 FROM links l"
+                    " WHERE l.source = r.source AND l.entity = r.entity"
+                    " AND l.record_id = r.record_id AND l.value = ?)"
+                )
+                params.append(cleaned)
+        where = f" WHERE {' AND '.join(conditions)}" if conditions else ""
+        with self._db_lock:
+            total_row = self.db.execute(
+                f"SELECT COUNT(*) FROM records r{where}", params
+            ).fetchone()
+            total = int(total_row[0]) if total_row is not None else 0
+            rows = self.db.execute(
+                "SELECT r.source, r.entity, r.record_id, r.fetched_at,"
+                f" r.response_id, r.facts FROM records r{where}"
+                " ORDER BY r.fetched_at DESC, r.source, r.record_id"
+                " LIMIT ? OFFSET ?",
+                (*params, limit, offset),
+            ).fetchall()
+        items: list[CanonRecordSummary] = []
+        for row in rows:
+            label = ""
+            try:
+                facts = json.loads(row[5]) if row[5] else {}
+            except (TypeError, ValueError):
+                facts = {}
+            if isinstance(facts, dict):
+                for key in ("title", "name"):
+                    candidate = facts.get(key)
+                    if isinstance(candidate, str) and candidate:
+                        label = candidate
+                        break
+            items.append(
+                CanonRecordSummary(
+                    source=row[0],
+                    kind=row[1],
+                    record_id=row[2],
+                    fetched_at=datetime.fromisoformat(row[3]),
+                    response_id=row[4],
+                    label=label,
+                )
+            )
+        return CanonRecordList(items=items, total=total, offset=offset, limit=limit)
+
+    def aggregates(self) -> CanonAggregates:
+        """Compute per-source counts directly over ``canon.sqlite`` via DuckDB."""
+        with self._db_lock:
+            conn = duckdb.connect(":memory:")
+            try:
+                conn.execute(
+                    f"ATTACH '{_sql_escape(self._db_path)}' AS canon"
+                    " (TYPE sqlite, READ_ONLY)"
+                )
+                record_rows = conn.execute(
+                    "SELECT source, COUNT(*) FROM canon.records GROUP BY source"
+                ).fetchall()
+                ask_rows = conn.execute(
+                    "SELECT source, COUNT(*) FROM canon.asks GROUP BY source"
+                ).fetchall()
+                pin_total_row = conn.execute(
+                    "SELECT COUNT(*) FROM canon.pins"
+                ).fetchone()
+                pin_rows = conn.execute(
+                    "SELECT source, COUNT(*) FROM canon.pins"
+                    " WHERE source IS NOT NULL GROUP BY source"
+                ).fetchall()
+                dismissal_rows = conn.execute(
+                    "SELECT sources FROM canon.dismissals"
+                ).fetchall()
+            finally:
+                conn.close()
+        counts: dict[str, list[int]] = {}
+
+        def bump(src: str, idx: int, amount: int) -> None:
+            entry = counts.setdefault(src, [0, 0, 0, 0])
+            entry[idx] += amount
+
+        total_records = 0
+        for src, n in record_rows:
+            bump(str(src), 0, int(n))
+            total_records += int(n)
+        total_asks = 0
+        for src, n in ask_rows:
+            bump(str(src), 1, int(n))
+            total_asks += int(n)
+        total_dismissals = len(dismissal_rows)
+        for (raw_sources,) in dismissal_rows:
+            if not raw_sources:
+                continue
+            try:
+                parsed = json.loads(raw_sources)
+            except (TypeError, ValueError):
+                parsed = []
+            if isinstance(parsed, list):
+                for src in parsed:
+                    if isinstance(src, str) and src:
+                        bump(src, 2, 1)
+        total_pins = int(pin_total_row[0]) if pin_total_row is not None else 0
+        for src, n in pin_rows:
+            bump(str(src), 3, int(n))
+        sources = [
+            SourceAggregate(
+                source=src,
+                records=values[0],
+                asks=values[1],
+                dismissals=values[2],
+                pins=values[3],
+            )
+            for src, values in sorted(counts.items())
+        ]
+        return CanonAggregates(
+            sources=sources,
+            total_records=total_records,
+            total_asks=total_asks,
+            total_dismissals=total_dismissals,
+            total_pins=total_pins,
+        )
 
     def record_view(self, source: str, kind: str, record_id: str) -> SourceRecordView:
         """One stored source record with its facts and its raw payload."""
@@ -1449,19 +1801,20 @@ class CanonService:
         by_source = sources if isinstance(sources, dict) else {}
         buckets: list[CacheBucket] = []
         for source, counts in sorted(by_source.items()):
-            size = self.db.execute(
-                "SELECT (SELECT COALESCE(SUM(LENGTH(body)), 0) FROM responses"
-                " WHERE source = ?)"
-                " + (SELECT COALESCE(SUM(LENGTH(facts)), 0) FROM records"
-                " WHERE source = ?)",
-                (source, source),
-            ).fetchone()
-            dates = self.db.execute(
-                "SELECT MIN(fetched_at), MAX(fetched_at) FROM ("
-                " SELECT fetched_at FROM responses WHERE source = ?"
-                " UNION ALL SELECT fetched_at FROM records WHERE source = ?)",
-                (source, source),
-            ).fetchone()
+            with self._db_lock:
+                size = self.db.execute(
+                    "SELECT (SELECT COALESCE(SUM(LENGTH(body)), 0) FROM responses"
+                    " WHERE source = ?)"
+                    " + (SELECT COALESCE(SUM(LENGTH(facts)), 0) FROM records"
+                    " WHERE source = ?)",
+                    (source, source),
+                ).fetchone()
+                dates = self.db.execute(
+                    "SELECT MIN(fetched_at), MAX(fetched_at) FROM ("
+                    " SELECT fetched_at FROM responses WHERE source = ?"
+                    " UNION ALL SELECT fetched_at FROM records WHERE source = ?)",
+                    (source, source),
+                ).fetchone()
             oldest = datetime.fromisoformat(dates[0]) if dates[0] else None
             newest = datetime.fromisoformat(dates[1]) if dates[1] else None
             buckets.append(
@@ -1485,7 +1838,10 @@ class CanonService:
             if older_than_hours is not None
             else None
         )
-        return self.store.forget(source=name, older_than=older_than)
+        with self._db_lock:
+            removed = self.store.forget(source=name, older_than=older_than)
+            _compact_sqlite(self.db, "canon")
+        return removed
 
     def buckets(self) -> list[CacheBucket]:
         """The canon buckets of the cache stats (``CanonCacheHooks``)."""
@@ -1498,4 +1854,10 @@ class CanonService:
         return self.canon_clear(spec.name, spec.older_than_hours)
 
 
-__all__ = ["CanonService"]
+__all__ = [
+    "DEFAULT_RUN_MAX_AGE_DAYS",
+    "DEFAULT_RUN_MAX_BYTES",
+    "DEFAULT_RUN_MAX_ROWS",
+    "CanonService",
+    "TooManyJobsError",
+]

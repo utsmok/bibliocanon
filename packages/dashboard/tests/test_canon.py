@@ -9,7 +9,7 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 from pytest_httpx import HTTPXMock
 
-from .conftest import await_status
+from .conftest import app_of, await_status
 
 DOI = "10.1002/adma.201806590"
 FIXTURES = Path(__file__).parents[2] / "bibliocanon" / "tests" / "fixtures" / "work"
@@ -233,7 +233,7 @@ def test_pooled_clients_reused_across_jobs(
     client: TestClient, httpx_mock: HTTPXMock
 ) -> None:
     """Two canon jobs borrow the same pool clients, which stay open after a job."""
-    pool = client.app.state.services.pool
+    pool = app_of(client).state.services.pool
     _resolve(client, httpx_mock, wrong_title=False)
     requests_after_first = len(httpx_mock.get_requests())
     borrowed = {name: pool._clients[name] for name in ("crossref", "openalex", "doi")}
@@ -248,3 +248,131 @@ def test_pooled_clients_reused_across_jobs(
     for name, was in borrowed.items():
         assert pool._clients[name] is was
         assert not was._http_client.is_closed
+
+
+def test_records_search_pagination_and_aggregates(
+    client: TestClient, httpx_mock: HTTPXMock
+) -> None:
+    _, run_id = _resolve(client, httpx_mock, wrong_title=True)
+    await_status(client, run_id, "done")
+
+    # BC-49: run_detail pagination preserves full-run stats.
+    full = client.get(f"/api/canon/runs/{run_id}").json()
+    assert full["offset"] == 0
+    assert full["limit"] is None
+    paged = client.get(f"/api/canon/runs/{run_id}?limit=1&offset=0").json()
+    assert paged["offset"] == 0
+    assert paged["limit"] == 1
+    assert paged["entity_count"] == full["entity_count"]
+    assert paged["agreement"] == full["agreement"]
+    assert paged["coverage"] == full["coverage"]
+    assert paged["sources"] == full["sources"]
+    assert len(paged["entities"]) == 1
+
+    past_end = client.get(f"/api/canon/runs/{run_id}?limit=1&offset=5").json()
+    assert past_end["entities"] == []
+    assert past_end["entity_count"] == full["entity_count"]
+
+    # BC-48: GET /api/canon/records supports filtering and pagination.
+    all_records = client.get("/api/canon/records").json()
+    assert all_records["total"] >= 2
+    assert len(all_records["items"]) == all_records["total"]
+
+    filtered = client.get("/api/canon/records?source=crossref&kind=work").json()
+    assert filtered["total"] == 1
+    assert filtered["items"][0]["source"] == "crossref"
+    assert filtered["items"][0]["label"]
+
+    by_pid = client.get(f"/api/canon/records?pid=doi:{DOI}").json()
+    assert by_pid["total"] >= 1
+
+    by_q = client.get("/api/canon/records?q=adma.201806590").json()
+    assert by_q["total"] >= 1
+
+    limited = client.get("/api/canon/records?limit=1&offset=0").json()
+    assert limited["limit"] == 1
+    assert limited["offset"] == 0
+    assert len(limited["items"]) == 1
+    assert limited["total"] == all_records["total"]
+
+    assert client.get("/api/canon/records?kind=junk").status_code == 422
+
+    # BC-79: GET /api/canon/aggregates reads canon.sqlite via DuckDB.
+    client.post(
+        "/api/canon/dismissals",
+        json={
+            "kind": "work",
+            "field": "title",
+            "sources": ["crossref", "openalex"],
+            "level": "conflict",
+            "reason": "known_difference",
+        },
+    )
+    client.post(
+        "/api/canon/pins",
+        json={
+            "kind": "work",
+            "canonical_id": f"urn:biblio:work:doi:{DOI}",
+            "field": "title",
+            "source": "crossref",
+        },
+    )
+    agg = client.get("/api/canon/aggregates").json()
+    assert agg["total_records"] >= 2
+    assert agg["total_asks"] >= 2
+    assert agg["total_dismissals"] == 1
+    assert agg["total_pins"] == 1
+    by_source = {row["source"]: row for row in agg["sources"]}
+    assert by_source["crossref"]["records"] >= 1
+    assert by_source["crossref"]["asks"] >= 1
+    assert by_source["crossref"]["dismissals"] == 1
+    assert by_source["crossref"]["pins"] == 1
+    assert by_source["openalex"]["dismissals"] == 1
+
+
+def test_canon_runs_retention_and_clear_compacts(client: TestClient) -> None:
+    canon = app_of(client).state.canon
+    for idx in range(5):
+        run_id = canon._start_run("work", "resolve", f"run-{idx}", "{}")
+        canon._store_result(run_id, [])
+    removed = canon._prune_runs(max_rows=2, max_age_days=90, max_bytes=1024 * 1024)
+    assert removed == 3
+    remaining = client.get("/api/canon/runs").json()
+    assert len(remaining) == 2
+
+    # canon_clear runs forget + VACUUM/wal_checkpoint without raising.
+    assert canon.canon_clear(None, None) >= 0
+
+
+def test_http_cache_hit_marks_source_cached(
+    client: TestClient, httpx_mock: HTTPXMock
+) -> None:
+    """When the store is bypassed with a custom stale policy but HTTP cache hits, cached=True."""
+    from bibliofabric_dashboard.pool import observe_cache_hits  # noqa: PLC0415
+
+    canon = app_of(client).state.canon
+    seen: list[tuple[str, str]] = []
+
+    async def _exercise() -> None:
+        async with observe_cache_hits(lambda m, u: seen.append((m, u))):
+            pool = app_of(client).state.services.pool
+            cb = pool._cache_hit_listener("crossref")
+            import httpx  # noqa: PLC0415
+
+            cb(httpx.Request("GET", "https://api.crossref.org/works/1"))
+
+    import asyncio  # noqa: PLC0415
+
+    asyncio.run(_exercise())
+    assert seen == [("crossref", "https://api.crossref.org/works/1")]
+
+    # SourceView reflects http_cached_sources when no fresh response was recorded.
+    _resolve(client, httpx_mock, wrong_title=False)
+    row = canon._run_row(client.get("/api/canon/runs").json()[0]["id"])
+    resolutions = canon._resolutions(row)
+    resolutions[0]["asks"] = []
+    resolutions[0]["http_cached_sources"] = ["crossref"]
+    canon._store_result(row["id"], resolutions)
+    view = client.get(f"/api/canon/runs/{row['id']}/entities/0").json()
+    sources = {s["source"]: s for s in view["sources"]}
+    assert sources["crossref"]["cached"] is True

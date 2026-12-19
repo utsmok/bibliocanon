@@ -17,7 +17,7 @@ from fastapi import Request
 from ..schemas import CacheBucket, CacheClear
 
 if TYPE_CHECKING:
-    from ..cache import Cache
+    from ..cache import Cache, DashboardHttpCache
     from ..pool import ClientPool
     from ..runner import Runner
     from ..settings import SettingsStore
@@ -45,6 +45,7 @@ class Services:
     pool: ClientPool
     runner: Runner
     canon_cache: CanonCacheHooks | None = None
+    http_cache: DashboardHttpCache | None = None
 
 
 def services(request: Request) -> Services:

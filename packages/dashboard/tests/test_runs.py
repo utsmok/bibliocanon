@@ -239,3 +239,43 @@ def test_upstream_failure_returns_run_error(
     assert body["error"]["url"] is not None
     assert "api.openalex.org" in body["error"]["url"]
     assert body["items"] == []
+
+
+def test_fresh_item_structural_matching_avoids_numeric_substring() -> None:
+    from datetime import UTC, datetime  # noqa: PLC0415
+
+    from bibliofabric_dashboard.pool import PendingExchange, Recorder  # noqa: PLC0415
+    from bibliofabric_dashboard.runner import _fresh_item  # noqa: PLC0415
+
+    recorder = Recorder(
+        pending=[
+            PendingExchange(
+                client="example",
+                method="GET",
+                url="https://api.example.org/items?page=10",
+                status=200,
+                content_type="application/json",
+                body=b'{"results": [{"id": "10", "year": 2021}]}',
+                size=40,
+                duration_ms=5,
+                fetched_at=datetime.now(UTC),
+            ),
+            PendingExchange(
+                client="example",
+                method="GET",
+                url="https://api.example.org/items?page=2",
+                status=200,
+                content_type="application/json",
+                body=b'{"results": [{"id": "1", "title": "Target"}]}',
+                size=44,
+                duration_ms=5,
+                fetched_at=datetime.now(UTC),
+            ),
+        ]
+    )
+    item = _fresh_item("1", {"id": "1"}, recorder)
+    assert item.http_id == 1
+
+    # Single-item direct exchange_index overrides matching.
+    direct = _fresh_item("1", {"id": "1"}, recorder, exchange_index=0)
+    assert direct.http_id == 0

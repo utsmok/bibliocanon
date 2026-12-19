@@ -10,6 +10,7 @@ not at startup.
 from __future__ import annotations
 
 import asyncio
+import inspect
 import logging
 import threading
 from collections.abc import Callable
@@ -23,6 +24,7 @@ from urllib.parse import urlsplit, urlunsplit
 import httpx
 from bibliofabric.utils import sanitize_url
 
+from .cache import DashboardHttpCache
 from .registry import find_client_class
 
 logger = logging.getLogger(__name__)
@@ -58,17 +60,35 @@ class PendingExchange:
 
 @dataclass
 class Recorder:
-    """Collects the exchanges of one run."""
+    """Collects the exchanges and cache hits of one run."""
 
     pending: list[PendingExchange] = field(default_factory=list)
+    cache_hits: list[tuple[str, str]] = field(default_factory=list)
 
     def add(self, exchange: PendingExchange) -> None:
         self.pending.append(exchange)
+
+    def add_cache_hit(self, client: str, url: str) -> None:
+        self.cache_hits.append((client, url))
 
 
 _current_recorder: ContextVar[Recorder | None] = ContextVar(
     "bibliofabric_dashboard_recorder", default=None
 )
+
+_current_cache_hit_callback: ContextVar[Callable[[str, str], None] | None] = ContextVar(
+    "bibliofabric_dashboard_cache_hit_cb", default=None
+)
+
+
+@asynccontextmanager
+async def observe_cache_hits(callback: Callable[[str, str], None]):
+    """Invoke ``callback(module, url)`` on every HTTP cache hit in this context."""
+    token = _current_cache_hit_callback.set(callback)
+    try:
+        yield
+    finally:
+        _current_cache_hit_callback.reset(token)
 
 
 class Capture:
@@ -89,7 +109,8 @@ class Capture:
 class ClientPool:
     """Builds each client once, wires the capture listener, closes on demand."""
 
-    def __init__(self) -> None:
+    def __init__(self, http_cache: DashboardHttpCache | None = None) -> None:
+        self._http_cache = http_cache
         self._clients: dict[str, Any] = {}
         self._locks: dict[str, asyncio.Lock] = {}
         self._busy: dict[str, int] = {}
@@ -109,11 +130,22 @@ class ClientPool:
                 if client := self._clients.get(module):
                     return client
             _prefix, client_cls = find_client_class(module)
-            builder = cast(Callable[[], Any], client_cls)
-            client = builder()
+            builder = cast(Callable[..., Any], client_cls)
+            kwargs: dict[str, Any] = {}
+            if self._http_cache is not None:
+                try:
+                    params = inspect.signature(client_cls.__init__).parameters
+                except (TypeError, ValueError):
+                    params = {}
+                if "cache" in params:
+                    kwargs["cache"] = self._http_cache
+            client = builder(**kwargs)
             add_listener = getattr(client, "add_response_listener", None)
             if callable(add_listener):
                 add_listener(self._listener(module))
+            add_cache_hit = getattr(client, "add_cache_hit_listener", None)
+            if callable(add_cache_hit):
+                add_cache_hit(self._cache_hit_listener(module))
             with self._lock:
                 self._clients[module] = client
                 self._busy.setdefault(module, 0)
@@ -183,6 +215,18 @@ class ClientPool:
             )
 
         return record
+
+    def _cache_hit_listener(self, module: str) -> Any:
+        def record_hit(request: httpx.Request) -> None:
+            url = redact_url(str(request.url))
+            recorder = _current_recorder.get()
+            if recorder is not None:
+                recorder.add_cache_hit(module, url)
+            callback = _current_cache_hit_callback.get()
+            if callback is not None:
+                callback(module, url)
+
+        return record_hit
 
     async def aclose(self, module: str | None = None) -> None:
         """Close one client or all of them; the next use rebuilds.

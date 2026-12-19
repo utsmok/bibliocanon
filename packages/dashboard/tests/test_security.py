@@ -20,6 +20,8 @@ from bibliofabric_dashboard.security import (
     local_interface_addresses,
 )
 
+from .conftest import app_of
+
 _IDENTIFY_XML = """<?xml version="1.0" encoding="UTF-8"?>
 <OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/">
   <Identify>
@@ -295,13 +297,104 @@ def _html_response() -> httpx.Response:
     )
 
 
+def test_security_headers_present_and_docs_unblocked(local_client: TestClient) -> None:
+    for path in ("/api/settings", "/docs"):
+        response = local_client.get(path)
+        assert response.status_code == 200, path
+        assert response.headers["x-frame-options"] == "DENY", path
+        assert response.headers["content-security-policy"] == "frame-ancestors 'none'"
+        assert response.headers["x-content-type-options"] == "nosniff", path
+
+
+@pytest.mark.asyncio
+async def test_safe_network_backend_pins_validated_ip(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import httpcore  # noqa: PLC0415
+
+    from bibliofabric_dashboard.security import (  # noqa: PLC0415
+        SafeNetworkBackend,
+        UnsafeEndpointError,
+    )
+
+    connected: list[tuple[str, int]] = []
+
+    class _FakeStream(httpcore.AsyncNetworkStream):
+        async def read(self, max_bytes: int, timeout: float | None = None) -> bytes:
+            _ = (max_bytes, timeout)
+            return b""
+
+        async def write(self, buffer: bytes, timeout: float | None = None) -> None:
+            _ = (buffer, timeout)
+
+        async def aclose(self) -> None:
+            return None
+
+        async def start_tls(
+            self,
+            ssl_context: object,
+            server_hostname: str | None = None,
+            timeout: float | None = None,
+        ) -> httpcore.AsyncNetworkStream:
+            _ = (ssl_context, server_hostname, timeout)
+            return self
+
+        def get_extra_info(self, info: str) -> object:
+            _ = info
+            return None
+
+    class _FakeBackend(httpcore.AsyncNetworkBackend):
+        async def connect_tcp(
+            self,
+            host: str,
+            port: int,
+            timeout: float | None = None,
+            local_address: str | None = None,
+            socket_options: object = None,
+        ) -> httpcore.AsyncNetworkStream:
+            _ = (timeout, local_address, socket_options)
+            connected.append((host, port))
+            return _FakeStream()
+
+        async def connect_unix_socket(
+            self,
+            path: str,
+            timeout: float | None = None,
+            socket_options: object = None,
+        ) -> httpcore.AsyncNetworkStream:
+            _ = (path, timeout, socket_options)
+            raise AssertionError("unix sockets must not be called")
+
+        async def sleep(self, seconds: float) -> None:
+            _ = seconds
+
+    backend = SafeNetworkBackend(_FakeBackend())
+
+    def _resolve_safe(_host: str, _port: int | None, type: int = 0):  # noqa: A002
+        _ = type
+        return [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("93.184.216.34", 443))]
+
+    monkeypatch.setattr(socket, "getaddrinfo", _resolve_safe)
+    await backend.connect_tcp("repo.example.org", 443)
+    assert connected == [("93.184.216.34", 443)]
+
+    def _resolve_rebind(_host: str, _port: int | None, type: int = 0):  # noqa: A002
+        _ = type
+        return [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("169.254.169.254", 80))]
+
+    monkeypatch.setattr(socket, "getaddrinfo", _resolve_rebind)
+    with pytest.raises(UnsafeEndpointError, match="link-local or cloud metadata"):
+        await backend.connect_tcp("repo.example.org", 80)
+    assert connected == [("93.184.216.34", 443)]
+
+
 def test_stored_bodies_serve_as_safe_downloads(client: TestClient) -> None:
     """Both body endpoints serve octet-stream downloads, never the source's type.
 
     An HTML or SVG body served with its original content type would render
     in the dashboard's origin.
     """
-    app = client.app
+    app = app_of(client)
     [exchange_id] = app.state.services.cache.insert_http(
         [
             {

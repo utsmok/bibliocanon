@@ -8,16 +8,112 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import sqlite3
 import threading
 import zlib
+from collections.abc import Generator
+from contextlib import contextmanager
+from contextvars import ContextVar
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
+from bibliofabric.cache import CacheEntry, SqliteCache
+
 from .schemas import CacheBucket, CacheStats
 
+logger = logging.getLogger(__name__)
+
 _ZLIB_LEVEL = 6
+
+DEFAULT_HTTP_MAX_ROWS = 2000
+"""Maximum number of rows retained in the dashboard ``http`` table."""
+DEFAULT_HTTP_MAX_AGE_DAYS = 30.0
+"""Maximum age in days for rows retained in the dashboard ``http`` table."""
+DEFAULT_HTTP_MAX_BYTES = 200 * 1024 * 1024
+"""Maximum total compressed body bytes retained in the dashboard ``http`` table."""
+
+_bypass_http_cache: ContextVar[bool] = ContextVar(
+    "bibliofabric_dashboard_bypass_http_cache", default=False
+)
+
+
+@contextmanager
+def bypass_http_cache() -> Generator[None]:
+    """Skip reading from ``DashboardHttpCache`` within this context."""
+    token = _bypass_http_cache.set(True)
+    try:
+        yield
+    finally:
+        _bypass_http_cache.reset(token)
+
+
+class DashboardHttpCache:
+    """Thread-safe ``ResponseCache`` wrapper around ``bibliofabric.cache.SqliteCache``.
+
+    Adds per-context bypass (for ``refresh=True`` and ``max_age_hours <= 0``),
+    clearing with ``VACUUM`` and WAL checkpointing, and clean shutdown.
+    """
+
+    def __init__(self, path: Path) -> None:
+        self._path = Path(path)
+        self._lock = threading.RLock()
+        self._cache: SqliteCache = SqliteCache(self._path)
+
+    def get(self, key: str) -> CacheEntry | None:
+        if _bypass_http_cache.get():
+            return None
+        with self._lock:
+            return self._cache.get(key)
+
+    def put(self, key: str, entry: CacheEntry) -> None:
+        with self._lock:
+            self._cache.put(key, entry)
+
+    def evict(self, key: str) -> None:
+        with self._lock:
+            self._cache.evict(key)
+
+    def clear(self, *, older_than_hours: float | None = None) -> int:
+        """Delete cached HTTP entries, compact the file, and return row count."""
+        with self._lock:
+            self._cache.close()
+            removed = 0
+            try:
+                conn = sqlite3.connect(self._path)
+                try:
+                    conn.execute("PRAGMA busy_timeout = 5000")
+                    if older_than_hours is not None:
+                        cutoff = (
+                            datetime.now(UTC) - timedelta(hours=older_than_hours)
+                        ).timestamp()
+                        cursor = conn.execute(
+                            "DELETE FROM responses WHERE stored_at < ?", (cutoff,)
+                        )
+                    else:
+                        cursor = conn.execute("DELETE FROM responses")
+                    removed = max(0, cursor.rowcount)
+                    conn.commit()
+                    _compact_sqlite(conn, "http_cache")
+                finally:
+                    conn.close()
+            finally:
+                self._cache = SqliteCache(self._path)
+            return removed
+
+    def close(self) -> None:
+        with self._lock:
+            self._cache.close()
+
+
+def _compact_sqlite(conn: sqlite3.Connection, label: str) -> None:
+    """Run ``VACUUM`` and ``wal_checkpoint(TRUNCATE)`` outside any transaction."""
+    try:
+        conn.execute("VACUUM")
+        conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+    except sqlite3.OperationalError as error:
+        logger.warning("Could not compact %s database: %s", label, error)
 
 
 def _restrict(path: Path) -> None:
@@ -110,12 +206,56 @@ class Cache:
             }
             if "next_cursor" not in columns:
                 self._conn.execute("ALTER TABLE runs ADD COLUMN next_cursor TEXT")
+        self.prune_http()
 
     def close(self) -> None:
         with self._lock:
             self._conn.close()
 
     # --- http -------------------------------------------------------------
+
+    def prune_http(
+        self,
+        *,
+        max_rows: int = DEFAULT_HTTP_MAX_ROWS,
+        max_age_days: float = DEFAULT_HTTP_MAX_AGE_DAYS,
+        max_bytes: int = DEFAULT_HTTP_MAX_BYTES,
+    ) -> int:
+        """Prune old or oversized ``http`` rows; return how many were deleted."""
+        cutoff = (datetime.now(UTC) - timedelta(days=max_age_days)).isoformat()
+        removed = 0
+        with self._lock, self._conn:
+            cursor = self._conn.execute(
+                "DELETE FROM http WHERE fetched_at < ?", (cutoff,)
+            )
+            removed += max(0, cursor.rowcount)
+            cursor = self._conn.execute(
+                "DELETE FROM http WHERE id NOT IN ("
+                " SELECT id FROM http ORDER BY id DESC LIMIT ?)",
+                (max_rows,),
+            )
+            removed += max(0, cursor.rowcount)
+            total_row = self._conn.execute(
+                "SELECT COALESCE(SUM(LENGTH(body)), 0) FROM http"
+            ).fetchone()
+            total_bytes = int(total_row[0]) if total_row is not None else 0
+            if total_bytes > max_bytes:
+                rows = self._conn.execute(
+                    "SELECT id, COALESCE(LENGTH(body), 0) FROM http ORDER BY id ASC"
+                ).fetchall()
+                drop_ids: list[int] = []
+                for row in rows:
+                    if total_bytes <= max_bytes:
+                        break
+                    drop_ids.append(int(row[0]))
+                    total_bytes -= int(row[1])
+                if drop_ids:
+                    placeholders = ", ".join("?" * len(drop_ids))
+                    cursor = self._conn.execute(
+                        f"DELETE FROM http WHERE id IN ({placeholders})", drop_ids
+                    )
+                    removed += max(0, cursor.rowcount)
+        return removed
 
     def insert_http(self, rows: list[dict[str, Any]]) -> list[int]:
         """Store captured exchanges, bodies compressed; return their ids."""
@@ -140,6 +280,7 @@ class Cache:
                     ),
                 )
                 ids.append(int(cursor.lastrowid or 0))
+        self.prune_http()
         return ids
 
     def get_http(self, exchange_id: int) -> dict[str, Any] | None:
@@ -543,6 +684,8 @@ class Cache:
                 f"DELETE FROM aliases WHERE {' AND '.join(conditions)}", params
             )
             removed += cursor.rowcount
+        with self._lock:
+            _compact_sqlite(self._conn, "cache")
         return removed
 
 

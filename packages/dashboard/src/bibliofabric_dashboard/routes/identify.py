@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from functools import cache
 
 from fastapi import APIRouter
 
@@ -10,6 +11,25 @@ from .. import registry
 from ..schemas import Identified, IdentifyRequest, RunRequest, Suggestion
 
 router = APIRouter(prefix="/api", tags=["identify"])
+
+_RAID_URL = re.compile(r"^(https?://(?:www\.)?raid\.org(?:\.au)?/\S+)$", re.IGNORECASE)
+_RAID_PREFIX = re.compile(r"^raid:(\S+)$", re.IGNORECASE)
+_AWARD_PREFIX = re.compile(r"^award:([^/\s]+/\S+)$", re.IGNORECASE)
+
+
+@cache
+def _known_funder_award_pattern() -> re.Pattern[str] | None:
+    try:
+        from bibliocanon.project import FUNDERS  # noqa: PLC0415
+    except ImportError:
+        return None
+    codes = sorted(
+        (re.escape(funder.code) for funder in FUNDERS), key=len, reverse=True
+    )
+    if not codes:
+        return None
+    return re.compile(rf"^((?:{'|'.join(codes)})/\S+)$", re.IGNORECASE)
+
 
 _URL_PREFIXES = (
     (re.compile(r"^https?://(?:dx\.)?doi\.org/(.+)$", re.IGNORECASE), "doi"),
@@ -60,6 +80,8 @@ _CANON_KINDS: dict[str, str] = {
     "orcid": "person",
     "ror": "organization",
     "issn": "venue",
+    "raid": "project",
+    "award": "project",
     "openalex:W": "work",
     "openalex:A": "person",
     "openalex:S": "venue",
@@ -107,6 +129,17 @@ def detect(text: str) -> tuple[str, str] | None:
 
 
 def _detect_plain(cleaned: str) -> tuple[str, str] | None:
+    # RAiD URLs carry DOI-like handles, so match them before generic DOI rules.
+    if match := _RAID_URL.match(cleaned):
+        return "raid", match.group(1)
+    if match := _RAID_PREFIX.match(cleaned):
+        return "raid", match.group(1)
+    if match := _AWARD_PREFIX.match(cleaned):
+        return "award", match.group(1)
+    if (award_pattern := _known_funder_award_pattern()) and (
+        match := award_pattern.match(cleaned)
+    ):
+        return "award", match.group(1)
     for pattern, scheme in _URL_PREFIXES:
         if match := pattern.match(cleaned):
             return scheme, match.group(1)
@@ -160,9 +193,10 @@ def _canon_suggestions(scheme: str, value: str) -> list[Suggestion]:
     except ImportError:
         return []
     out: list[Suggestion] = []
+    raw_for_pid = f"{scheme}:{value}" if scheme in {"raid", "award"} else value
     for kind in kinds:
         try:
-            pid = pid_for(EntityKind[kind.upper()], value)
+            pid = pid_for(EntityKind[kind.upper()], raw_for_pid)
         except (KeyError, ValueError):
             continue
         out.append(
