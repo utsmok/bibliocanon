@@ -22,6 +22,7 @@ entry leaves this page only when it is done.
 | Language mapping | `vocab.py:116-126`: `language_of` drops BCP-47 subtags (`en-US` maps to nothing) and covers only about 14 ISO 639-2 codes. |
 | License family pick | `vocab.py:221-234`: `location_license` returns the first license of a family instead of preferring one that carries an SPDX id. |
 | DataCite creators and rights | `adapters/work/datacite.py:211-262`: `split_name` runs on organizational creator names, `info:eu-repo/semantics/...` strings are treated as licenses, and `rightsUri` is tried only when the earlier fields are empty. |
+| Empty venue refs | `adapters/work/datacite.py:194-202` and `adapters/work/openaire.py:180-190`: a container that carries only a volume, issue, or pages yields a `VenueRef` with neither a name nor an ISSN. |
 | Crossref locations | `adapters/work/crossref.py:218-256`: every location, reader links included, is marked `primary=True`, and the publisher lands in `Location.host`. |
 | OAI keywords | `adapters/work/oai.py:292-306`: a blank `dc:subject` contributes an empty keyword because `_split_keywords("")` returns `[""]`. |
 | OAI work types | `adapters/work/oai.py` maps the DRIVER label `conferenceobject` to `PROCEEDINGS` while `adapters/work/openaire.py` maps the same label to `PROCEEDINGS_ARTICLE`, and OAI locations never set `is_oa` even when the record declares open access. |
@@ -30,7 +31,6 @@ entry leaves this page only when it is done.
 | Acronym split | `organization.py:81-84`: every single-word string counts as an acronym, so a long legal name such as `Bundesministerium` lands in the acronym bucket. |
 | Domain keys | `organization.py:105`: `domains` unions on `text_key`, which strips dots, so distinct domains such as `a-b.nl` and `a.b.nl` collide. |
 | Client reuse | Without `clients=`, every ask still builds a fresh default client through `spec.client()` (`resolver.py:273-280`), resetting its rate limiter between asks. `Canon` and `Resolver` accept `clients=` (a ready client or a zero-arg factory per source, the agency lookup included through the `doi.org` key), and bibliofabric 0.19 clients carry `add_response_listener`. |
-| OpenCitations calls | `sources/work.py:129-165`: citations and references are fetched one after another per DOI instead of together. |
 | Wikidata SPARQL | `sources/person.py:172-213`: one failing scheme aborts the whole gather because `run()` has no per-scheme error handling, VALUES lists are not chunked, and pid values reach the query unescaped. |
 | Resolver concurrency | `resolver.py:549`: `_asks` is per-instance mutable state, so concurrent `resolve()` calls on one `Resolver` overwrite each other's traces. |
 | BibTeX output | `export.py:120-181`: `issn` reads only `venue.issn_l`, `year` has no `published_print` fallback, `_cite_key` picks its title word without NFKD folding, and `\`, `~`, and `^` pass through unescaped. |
@@ -49,7 +49,7 @@ entry leaves this page only when it is done.
 | Stored records | `routes/canon.py`: stored records are reachable only by exact key within a run; no endpoint lists or searches everything in `canon.sqlite`. |
 | Run detail size | `routes/canon.py:93` and `canon.py:951`: `GET /api/canon/runs/{run_id}` returns entities, agreement, and coverage in one unpaginated payload. |
 | Identifier detection | `routes/identify.py`: `detect()` has no RAiD or award patterns. |
-| Rebuild detection | `cli.py:150-165`: the staleness check misses `frontend/index.html`, `frontend/package.json`, `tsconfig*.json`, and `frontend/public/`. |
+| Rebuild detection | `cli.py:150-165`: the staleness check misses `frontend/index.html`, `frontend/package.json`, and `tsconfig*.json`. |
 | Client pooling | `canon.py:827-834` and `canon.py:883-889`: every canon job builds a bare `Canon` and passes no `clients=`, so each job opens fresh default clients and its rate limiters start from zero. `Canon` and `Resolver` accept shared injected clients; the dashboard does not pass any yet. |
 | Cached flag | `canon.py:1137` and `canon.py:908`: a multi-round source reports `cached=False` when one round used the cache, and harvest resolutions store `asks: []`, so harvest sources always report `cached=False`. |
 
