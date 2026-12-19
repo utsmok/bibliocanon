@@ -101,6 +101,19 @@ def test_consistent_apc_data_has_no_cross_field_discrepancy() -> None:
     )
 
     assert discrepancies([venue]) == []
+    # OpenAlex lists "no APC" as a 0.0 price, which agrees with DOAJ.
+    zero = venue_of(
+        [
+            _record("doaj", "1867-4828", "1867-4828", VenueFacts(has_apc=False)),
+            _record(
+                "openalex",
+                "S1867-4828",
+                "1867-4828",
+                VenueFacts(apc_prices=[Amount(value=0.0, currency="USD")]),
+            ),
+        ]
+    )
+    assert discrepancies([zero]) == []
 
 
 def test_print_and_e_issn_from_different_sources_cluster() -> None:

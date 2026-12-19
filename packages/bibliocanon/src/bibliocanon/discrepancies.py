@@ -147,7 +147,10 @@ def _apc_cross_field(entity: Venue) -> Discrepancy | None:
     contradicts it and one of the two claims is wrong. Reported as one
     discrepancy that names both fields, so a curator checks both.
     """
-    if entity.has_apc is not False or not entity.apc_prices:
+    # A 0.0 price says "no APC" too, so only a positive price contradicts.
+    if entity.has_apc is not False or not any(
+        p.value > 0 for p in entity.apc_prices or ()
+    ):
         return None
     has_apc = entity.provenance.get("has_apc")
     prices = entity.provenance.get("apc_prices")
