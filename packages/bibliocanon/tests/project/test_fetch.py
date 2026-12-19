@@ -38,15 +38,10 @@ def route(url: str) -> httpx.Response:
         return httpx.Response(200, json=fixture("openaire", "search-ec-856619"))
     if "api.reporter.nih.gov" in url:
         return httpx.Response(200, json=fixture("nihreporter", "search-r01ca258298"))
-    if "gtr.ukri.org" in url:
-        if "/projects" in url:
-            return httpx.Response(200, json=fixture("ukrigtr", "search-mr-r00160x-1"))
-        if "/funds" in url:
-            return httpx.Response(200, json=fixture("ukrigtr", "funds"))
-        if "/persons" in url:
-            return httpx.Response(200, json=fixture("ukrigtr", "persons"))
-        if "/organisations" in url:
-            return httpx.Response(200, json=fixture("ukrigtr", "organisations"))
+    if "gtr.ukri.org/api/v3/awards/4cd7df40" in url:
+        return httpx.Response(200, json=fixture("ukrigtr", "v3-detail-ep-t001569-1"))
+    if "gtr.ukri.org/api/v3/awards" in url:
+        return httpx.Response(200, json=fixture("ukrigtr", "v3-search-ep-t001569-1"))
     if "api.nsf.gov" in url:
         return httpx.Response(200, json=fixture("nsfawards", "get-2138008"))
     raise AssertionError(f"unexpected request: {url}")
@@ -101,12 +96,12 @@ async def test_nihreporter_fetch_by_core_project_number(nihreporter_client) -> N
 async def test_ukrigtr_fetch_by_grant_reference(ukrigtr_client) -> None:  # noqa: ANN001
     mount(ukrigtr_client, lambda request: route(str(request.url)))
 
-    pid = Pid.of("award", "UKRI/MR/R00160X/1")
+    pid = Pid.of("award", "UKRI/EP/T001569/1")
     assert pid is not None
     fetched = await spec("ukrigtr").fetch(ukrigtr_client, [pid], TIMEOUT)
 
     assert list(fetched.found) == [pid]
-    assert fetched.found[pid][0].project.id == ("B32E79AA-FA7C-4BD9-8155-28B8DF4166FC")
+    assert fetched.found[pid][0].id == "4cd7df40-3630-430b-850f-54eebb88a237"
 
 
 async def test_nsfawards_fetch_by_award_id(nsfawards_client) -> None:  # noqa: ANN001

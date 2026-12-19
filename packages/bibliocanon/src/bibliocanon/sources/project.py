@@ -172,37 +172,23 @@ def _nih_code(project: Any) -> str | None:
 async def _fetch_ukrigtr(
     client: UkriGtrClient, pids: list[Pid], timeout: float
 ) -> Fetched:
+    """GTR-3 award keyed on the grant reference: search, then the detail
+    record, which merges the linked persons, organisations, and topics."""
+
     async def one(pid: Pid) -> list[Any]:
         funder, code = _award_parts(pid)
         if funder != "UKRI" or code is None:
             return []
-        page = await client.projects.search(query=code, page_size=10)
-        found: list[Any] = []
-        for project in page.results:
-            if not project.id:
-                continue
-            references = [
-                reference
-                for entry in (
-                    project.identifiers.identifier if project.identifiers else []
-                )
-                if (reference := entry.value) is not None
-                and award_code("UKRI", reference) == code
-            ]
-            if not references:
-                continue
-            funds = await client.projects.funds(project.id)
-            persons = await client.projects.persons(project.id)
-            organisations = await client.projects.organisations(project.id)
-            found.append(
-                ukrigtr.GtrProject(
-                    project=project,
-                    funds=list(funds.results),
-                    persons=list(persons.results),
-                    organisations=list(organisations.results),
-                )
-            )
-        return found
+        page = await client.v3.awards.search(query=code, page_size=20)
+        hits = [
+            award
+            for award in page.results
+            if award.grant_ref_number is not None
+            and award_code("UKRI", award.grant_ref_number) == code
+        ]
+        if not hits or hits[0].id is None:
+            return []
+        return [await client.v3.awards.get(hits[0].id)]
 
     return await per_pid(one, pids, timeout)
 

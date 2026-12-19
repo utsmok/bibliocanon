@@ -1,0 +1,141 @@
+{
+  "awardList": [
+    {
+      "awardListItem": {
+        "leadOrgRole": "LEAD_RO",
+        "fundingOrgName": "SPF",
+        "endDate": "2020-12-15T00:00:00Z",
+        "leadOrgId": "dbdd105f-beaa-4a8a-85e8-1aad29c0b320",
+        "leadPersonUiPath": "/find-research-and-innovation/person/41bbd4b9-2073-4585-ab6f-34501d980f7f",
+        "fundingOrgLongName": "Strategic Priorities Fund",
+        "leadOrgHref": "https://gtr.ukri.org/api/v3/organisations/dbdd105f-beaa-4a8a-85e8-1aad29c0b320",
+        "totalGrantValue": 38799999.65,
+        "leadPersonRole": "PROJECT_LEAD",
+        "grantRefNumber": "EP/T001569/1",
+        "leadPersonId": "41bbd4b9-2073-4585-ab6f-34501d980f7f",
+        "uiPath": "/find-research-and-innovation/project/4cd7df40-3630-430b-850f-54eebb88a237",
+        "leadOrgName": "The Alan Turing Institute",
+        "projectStatus": "Closed",
+        "grantCategory": "Research Grant",
+        "leadOrgRegion": "London",
+        "leadPersonHref": "https://gtr.ukri.org/api/v3/persons/41bbd4b9-2073-4585-ab6f-34501d980f7f",
+        "leadOrgUiPath": "/find-research-and-innovation/organisation/dbdd105f-beaa-4a8a-85e8-1aad29c0b320",
+        "leadPersonName": {
+          "firstName": "Alan",
+          "surname": "Wilson",
+          "preferredName": "Alan Wilson"
+        },
+        "financeAwardId": "EP/T001569/1",
+        "id": "4cd7df40-3630-430b-850f-54eebb88a237",
+        "href": "https://gtr.ukri.org/api/v3/awards/4cd7df40-3630-430b-850f-54eebb88a237",
+        "startDate": "2018-11-01T00:00:00Z",
+        "projectTitle": "Strategic Priorities Fund - AI for Science, Engineering, Health and Government"
+      }
+    }
+  ],
+  "paging": {
+    "page": 1,
+    "size": 20,
+    "totalSize": 1,
+    "totalPages": 1
+  },
+  "totals": [
+    {
+      "entity": "Award",
+      "count": 1
+    },
+    {
+      "entity": "Publication",
+      "count": 0
+    },
+    {
+      "entity": "Person",
+      "count": 0
+    },
+    {
+      "entity": "Organisation",
+      "count": 0
+    },
+    {
+      "entity": "Outcome",
+      "count": 3
+    }
+  ],
+  "facets": [
+    {
+      "facetName": "funder",
+      "type": "string",
+      "values": [
+        {
+          "value": "SPF",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "facetName": "status",
+      "type": "string",
+      "values": [
+        {
+          "value": "Closed",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "facetName": "region",
+      "type": "string",
+      "values": [
+        {
+          "value": "London",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "facetName": "category",
+      "type": "string",
+      "values": [
+        {
+          "value": "Research Grant",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "facetName": "year",
+      "type": "integer",
+      "values": [
+        {
+          "value": "2018",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "facetName": "amount",
+      "type": "string",
+      "values": [
+        {
+          "value": "lt100k",
+          "count": 0
+        },
+        {
+          "value": "100k-1m",
+          "count": 0
+        },
+        {
+          "value": "1m-10m",
+          "count": 0
+        },
+        {
+          "value": "gte10m",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "common": {
+    "lastDataRefreshDate": "2026-12-02"
+  }
+}

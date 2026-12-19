@@ -1,12 +1,10 @@
-"""UKRI Gateway to Research project records as :class:`~bibliocanon.record.SourceRecord`."""
+"""UKRI Gateway to Research award records as :class:`~bibliocanon.record.SourceRecord`."""
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import datetime
 
-from bibliofabric.ukrigtr.models.common import TopicCategory
-from bibliofabric.ukrigtr.models.records import Fund, Organisation, Person, Project
+from bibliofabric.ukrigtr.models.v3 import V3Award
 
 from bibliocanon.model import (
     Amount,
@@ -20,106 +18,62 @@ from bibliocanon.model import (
 )
 from bibliocanon.project import ProjectFacts, award_pid
 from bibliocanon.record import SourceRecord
-from bibliocanon.vocab import award_key, clean_text
+from bibliocanon.vocab import clean_text
 
-from ._shared import dates, person
+from ._shared import person
 
 SOURCE = "ukrigtr"
 
-
-@dataclass(frozen=True)
-class GtrProject:
-    """A GtR project with its sub-route records, which the project routes
-    serve separately from the search hit."""
-
-    project: Project
-    funds: list[Fund]
-    persons: list[Person]
-    organisations: list[Organisation]
+#: v3 classification types map onto the two topic schemes the fusion uses.
+TOPIC_SCHEMES = {"ResearchTopic": "ukri-topic", "SubjectArea": "ukri-subject"}
 
 
-def _record_id(project: Project) -> str:
-    if not project.id:
-        raise ValueError(f"GtR project without an id: {project.title}")
-    return project.id
+def _grant_references(award: V3Award) -> list[str]:
+    """The grant references the record carries (``grantRefNumber``)."""
+    reference = clean_text(award.grant_ref_number)
+    return [reference] if reference else []
 
 
-def _grant_references(project: Project) -> list[str]:
-    """The grant references the record carries (``identifiers.identifier``)."""
-    if project.identifiers is None:
-        return []
-    values = [
-        entry.value
-        for entry in project.identifiers.identifier
-        if entry.value is not None and award_key(entry.value) is not None
-    ]
-    return list(dict.fromkeys(values))
+def _record_id(award: V3Award) -> str:
+    if not award.id:
+        raise ValueError(f"GtR award without an id: {award.project_title}")
+    return award.id
 
 
-def _links(project: Project) -> list[Link]:
-    """The ``award`` pid and the GtR id of the project are ``same``."""
+def _links(award: V3Award) -> list[Link]:
+    """The ``award`` pid and the GtR id of the award are ``same``."""
     links: dict[tuple[str, str], Link] = {}
-    for reference in _grant_references(project):
+    for reference in _grant_references(award):
         if (pid := award_pid("UKRI", reference)) is not None:
             links.setdefault(("award", pid.value), Link(kind=LinkKind.SAME, pid=pid))
-    if (pid := Pid.of("gtr", project.id)) is not None:
+    if (pid := Pid.of("gtr", award.id)) is not None:
         links.setdefault(("gtr", pid.value), Link(kind=LinkKind.SAME, pid=pid))
     return list(links.values())
 
 
-def _date(epoch_ms: int | None) -> PartialDate | None:
-    if epoch_ms is None:
+def _date(moment: datetime | None) -> PartialDate | None:
+    if moment is None:
         return None
-    moment = datetime.fromtimestamp(epoch_ms / 1000, tz=UTC)
     return PartialDate(year=moment.year, month=moment.month, day=moment.day)
 
 
-def _project_dates(
-    project: Project, funds: list[Fund]
-) -> tuple[PartialDate | None, PartialDate | None]:
-    start, end = _date(project.start), _date(project.end)
-    if start is None or end is None:
-        dated = sorted(
-            (fund for fund in funds if fund.start is not None),
-            key=lambda f: f.start or 0,
-        )
-        if dated:
-            start = start or _date(dated[0].start)
-            end = end or _date(dated[-1].end)
-    return dates(start, end)
-
-
-def _amount(funds: list[Fund]) -> Amount | None:
-    """The latest fund value; GtR reports actual income per year, never a total."""
-    dated = sorted(
-        (fund for fund in funds if fund.value_pounds is not None),
-        key=lambda fund: fund.start or 0,
-    )
-    if not dated:
+def _amount(award: V3Award) -> Amount | None:
+    """The total grant value; GtR amounts are pounds, so the currency is GBP."""
+    if award.total_grant_value is None:
         return None
-    money = dated[-1].value_pounds
-    assert money is not None
-    currency = (money.currency_code or "").strip().upper()
-    if not currency or money.amount is None:
-        return None
-    return Amount(value=float(money.amount), currency=currency)
+    return Amount(value=float(award.total_grant_value), currency="GBP")
 
 
-def _investigators(persons: list[Person]) -> list[PersonRef] | None:
+def _investigators(award: V3Award) -> list[PersonRef] | None:
     found = [
         investigator
-        for entry in persons
-        if (
+        for link in award.links
+        if (linked := link.person) is not None
+        and (
             investigator := person(
-                given=entry.first_name,
-                family=entry.surname,
-                name=" ".join(
-                    part
-                    for part in (entry.first_name, entry.other_names, entry.surname)
-                    if part
-                )
-                or None,
-                orcid=entry.orcid_id,
+                given=linked.first_name,
+                family=linked.surname,
+                name=linked.preferred_name,
             )
         )
         is not None
@@ -128,72 +82,63 @@ def _investigators(persons: list[Person]) -> list[PersonRef] | None:
     return unique or None
 
 
-def _participants(organisations: list[Organisation]) -> list[OrgRef] | None:
+def _participants(award: V3Award) -> list[OrgRef] | None:
     found: dict[str, OrgRef] = {}
-    for entry in organisations:
-        name = clean_text(entry.name)
+    for link in award.links:
+        name = clean_text(link.organisation.name) if link.organisation else None
         if name is None:
             continue
         found.setdefault(name, OrgRef(name=name))
     return list(found.values()) or None
 
 
-def _topics(project: Project) -> list[Topic] | None:
-    """The research topics and subjects, typed as ``ukri-topic``/``ukri-subject``."""
-    entries: list[tuple[str, list[TopicCategory]]] = [
-        (
-            "ukri-topic",
-            project.research_topics.research_topic
-            if project.research_topics is not None
-            else [],
-        ),
-        (
-            "ukri-subject",
-            project.research_subjects.research_subject
-            if project.research_subjects is not None
-            else [],
-        ),
-    ]
+def _topics(award: V3Award) -> list[Topic] | None:
+    """The award classifications, typed as ``ukri-topic``/``ukri-subject``."""
     topics: dict[tuple[str, str], Topic] = {}
-    for scheme, list_ in entries:
-        for entry in list_:
-            name = clean_text(entry.text)
-            if name is None:
-                continue
-            topics.setdefault(
-                (scheme, name.casefold()),
-                Topic(name=name, scheme=scheme, id=entry.id),
-            )
+    for entry in award.classifications:
+        name = clean_text(entry.classification_text)
+        scheme = TOPIC_SCHEMES.get(entry.type or "")
+        if name is None or scheme is None:
+            continue
+        topics.setdefault(
+            (scheme, name.casefold()),
+            Topic(name=name, scheme=scheme, id=entry.id),
+        )
     return list(topics.values()) or None
 
 
 def to_record(
-    model: GtrProject, *, fetched_at: datetime, response_id: int | None = None
+    model: V3Award, *, fetched_at: datetime, response_id: int | None = None
 ) -> SourceRecord:
-    """Map one GtR project with its funds, persons, and organisations."""
-    project = model.project
-    references = _grant_references(project)
-    start, end = _project_dates(project, model.funds)
+    """Map one GTR-3 award; the detail record merges its linked entities."""
+    references = _grant_references(model)
+    start, end = _date(model.start_date), _date(model.end_date)
     facts = ProjectFacts(
-        title=clean_text(project.title),
+        title=clean_text(model.project_title),
         code=references[0] if references else None,
         funder=None
-        if project.lead_funder is None
-        else OrgRef(name=clean_text(project.lead_funder)),
-        programme=clean_text(project.grant_category),
+        if model.funding_org_long_name is None and model.funding_org_name is None
+        else OrgRef(
+            name=clean_text(model.funding_org_long_name or model.funding_org_name)
+        ),
+        programme=clean_text(model.grant_category),
         start=start,
         end=end,
-        amount=_amount(model.funds),
-        investigators=_investigators(model.persons),
-        participants=_participants(model.organisations),
-        abstract=clean_text(project.abstract_text),
-        topics=_topics(project),
+        amount=_amount(model),
+        investigators=_investigators(model),
+        participants=_participants(model),
+        abstract=clean_text(
+            model.project_additional_data.abstract_text
+            if model.project_additional_data is not None
+            else None
+        ),
+        topics=_topics(model),
     )
     return SourceRecord(
         source=SOURCE,
-        record_id=_record_id(project),
+        record_id=_record_id(model),
         fetched_at=fetched_at,
-        links=_links(project),
+        links=_links(model),
         facts=facts,
         response_id=response_id,
     )

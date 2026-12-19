@@ -9,13 +9,8 @@ from bibliofabric.nihreporter.models import Project as NihProject
 from bibliofabric.nsfawards.models import Award as NsfAward
 from bibliofabric.openaire.models.project import Project as OpenAireProject
 from bibliofabric.openalex.models.award import Award
-from bibliofabric.ukrigtr.models.records import (
-    Fund,
-    Organisation,
-    Person,
-    Project as GtrProjectModel,
-)
-from bibliofabric.ukrigtr.unwrapper import GtrUnwrapper
+from bibliofabric.ukrigtr.models.v3 import V3Award
+from bibliofabric.ukrigtr.v3unwrapper import GtrV3Unwrapper
 
 from bibliocanon.adapters.project import (
     crossref,
@@ -162,48 +157,38 @@ def test_nihreporter_application() -> None:
     assert facts.participants[0].name == "UNIVERSITY OF WASHINGTON"
 
 
-def test_ukrigtr_project_with_sub_routes() -> None:
-    projects = GtrUnwrapper().results(fixture("ukrigtr", "search-mr-r00160x-1"))
-    assert len(projects) == 1
-    wrapper = ukrigtr.GtrProject(
-        project=GtrProjectModel.model_validate(projects[0]),
-        funds=[
-            Fund.model_validate(entry)
-            for entry in GtrUnwrapper().results(fixture("ukrigtr", "funds"))
-        ],
-        persons=[
-            Person.model_validate(entry)
-            for entry in GtrUnwrapper().results(fixture("ukrigtr", "persons"))
-        ],
-        organisations=[
-            Organisation.model_validate(entry)
-            for entry in GtrUnwrapper().results(fixture("ukrigtr", "organisations"))
-        ],
+def test_ukrigtr_v3_award() -> None:
+    award = V3Award.model_validate(
+        GtrV3Unwrapper().item(fixture("ukrigtr", "v3-detail-ep-t001569-1"))
     )
-    record = ukrigtr.to_record(wrapper, fetched_at=FETCHED_AT)
+    record = ukrigtr.to_record(award, fetched_at=FETCHED_AT)
 
     assert record.source == "ukrigtr"
-    assert record.record_id == "B32E79AA-FA7C-4BD9-8155-28B8DF4166FC"
+    assert record.record_id == "4cd7df40-3630-430b-850f-54eebb88a237"
     assert same(record) == {
-        ("award", "UKRI/MR/R00160X/1"),
-        ("gtr", "B32E79AA-FA7C-4BD9-8155-28B8DF4166FC"),
+        ("award", "UKRI/EP/T001569/1"),
+        ("gtr", "4cd7df40-3630-430b-850f-54eebb88a237"),
     }
 
     facts = facts_of(record)
-    assert facts.title is not None
-    assert facts.title.startswith("Understanding excess child")
-    assert facts.code == "MR/R00160X/1"
+    assert facts.title == (
+        "Strategic Priorities Fund - AI for Science, Engineering, Health and Government"
+    )
+    assert facts.code == "EP/T001569/1"
     assert facts.funder is not None
-    assert facts.funder.name == "MRC"
-    assert facts.programme == "Fellowship"
-    # The project record has no dates; they come from the fund record (UK local midnight).
-    assert facts.start == date(2017, 8, 31)
-    assert facts.end == date(2023, 1, 5)
+    assert facts.funder.name == "Strategic Priorities Fund"
+    assert facts.programme == "Research Grant"
+    assert facts.start == date(2018, 11, 1)
+    assert facts.end == date(2020, 12, 15)
     assert facts.amount is not None
-    assert facts.amount.value == 287437.0
+    assert facts.amount.value == 38799999.65
     assert facts.amount.currency == "GBP"
+    assert facts.investigators is not None
+    assert facts.investigators[0].name == "Alan Wilson"
     assert facts.participants is not None
-    assert facts.participants[0].name == "UNIVERSITY COLLEGE LONDON"
+    assert facts.participants[0].name == "The Alan Turing Institute"
+    assert facts.abstract is not None
+    assert facts.abstract.startswith("Abstracts are not currently available")
 
 
 def test_nsfaward() -> None:
@@ -294,21 +279,17 @@ def test_openaire_participants_come_from_the_links() -> None:
 
 
 def test_ukrigtr_topics_carry_their_schemes() -> None:
-    model = GtrProjectModel.model_validate(
-        fixture("ukrigtr", "get-13d8539d-building-banter")
+    model = V3Award.model_validate(
+        GtrV3Unwrapper().item(fixture("ukrigtr", "v3-detail-ep-t001569-1"))
     )
-    record = ukrigtr.to_record(
-        ukrigtr.GtrProject(project=model, funds=[], persons=[], organisations=[]),
-        fetched_at=FETCHED_AT,
-    )
+    record = ukrigtr.to_record(model, fetched_at=FETCHED_AT)
     topics = facts_of(record).topics
     assert topics is not None
     names = {(topic.scheme, topic.name) for topic in topics}
-    assert ("ukri-topic", "Energy Efficiency") in names
+    assert ("ukri-topic", "Artificial Intelligence") in names
     assert ("ukri-topic", "Building Ops & Management") in names
-    assert ("ukri-subject", "Energy") in names
-    assert ("ukri-subject", "Management & Business Studies") in names
-    assert len([topic for topic in topics if topic.scheme == "ukri-topic"]) == 3
+    assert ("ukri-subject", "Mathematical sciences") in names
+    assert len([topic for topic in topics if topic.scheme == "ukri-topic"]) == 4
     assert len([topic for topic in topics if topic.scheme == "ukri-subject"]) == 3
 
 
