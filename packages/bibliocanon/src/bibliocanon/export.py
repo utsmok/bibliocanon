@@ -1,9 +1,11 @@
 """Write a fused :class:`~bibliocanon.model.Work` as CSL-JSON or BibTeX, and
-every entity kind as an RDA SKG-IF JSON-LD document.
+every entity kind as an RDA SKG-IF JSON-LD document or an Apache Parquet file.
 
 The citation formats are lossy: they drop provenance, funding, metrics,
 links, and every location but one. The SKG-IF document keeps the fields
-bibliocanon has, with ``local_identifier`` set to the entity's canonical id.
+bibliocanon has, with ``local_identifier`` set to the entity's canonical id;
+the Parquet file keeps one row per entity, with the full entity as a JSON
+payload column.
 """
 
 from __future__ import annotations
@@ -14,6 +16,7 @@ from collections.abc import Iterable
 from typing import Any
 
 from .model import Canonical, EntityKind, PartialDate
+from .project import Project
 from .record import AnyEntity
 from .work import Work, WorkType
 
@@ -428,11 +431,64 @@ def to_skg_if(entities: Iterable[AnyEntity]) -> dict[str, Any]:
     return {"@context": SKG_IF_CONTEXT, "@graph": graph}
 
 
+def _label(entity: AnyEntity) -> str | None:
+    """The work or project title, else the entity's name."""
+    if isinstance(entity, Work | Project):
+        return entity.title
+    return entity.name
+
+
+def to_parquet(entities: Iterable[AnyEntity]) -> bytes:
+    """Return the entities as one Apache Parquet file.
+
+    One row per entity with its ``kind``, ``canonical_id``, ``label``
+    (title or name), its identifiers as ``scheme``/``value`` pairs, and
+    the full entity as a JSON ``payload`` column. Reads back with
+    pyarrow, DuckDB, or polars.
+
+    Raises:
+        ImportError: pyarrow is missing; install the ``parquet`` extra
+            (``pip install 'bibliocanon[parquet]'``).
+    """
+    try:
+        import pyarrow as pa  # noqa: PLC0415 - optional extra, imported lazily
+        import pyarrow.parquet as pq  # noqa: PLC0415 - optional extra, imported lazily
+    except ImportError as error:
+        msg = "to_parquet needs the parquet extra: pip install 'bibliocanon[parquet]'"
+        raise ImportError(msg) from error
+    schema = pa.schema(
+        [
+            ("kind", pa.string()),
+            ("canonical_id", pa.string()),
+            ("label", pa.string()),
+            (
+                "identifiers",
+                pa.list_(pa.struct([("scheme", pa.string()), ("value", pa.string())])),
+            ),
+            ("payload", pa.string()),
+        ]
+    )
+    rows = [
+        {
+            "kind": entity.kind.value,
+            "canonical_id": entity.canonical_id,
+            "label": _label(entity),
+            "identifiers": _identifiers(entity),
+            "payload": entity.model_dump_json(exclude_none=True),
+        }
+        for entity in entities
+    ]
+    sink = pa.BufferOutputStream()
+    pq.write_table(pa.Table.from_pylist(rows, schema=schema), sink)
+    return sink.getvalue().to_pybytes()
+
+
 __all__ = [
     "SKG_IF_CONTEXT",
     "to_bibtex",
     "to_bibtex_many",
     "to_csl_json",
     "to_csl_json_many",
+    "to_parquet",
     "to_skg_if",
 ]

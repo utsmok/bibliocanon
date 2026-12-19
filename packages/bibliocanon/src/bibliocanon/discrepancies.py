@@ -1,8 +1,10 @@
 """Find where sources disagree about the same entity, and how often.
 
 :func:`discrepancies` lists every field on which the sources of a fused
-entity disagree, every refused merge (two ORCIDs, two ROR ids), and every
-possible duplicate, with each source's value and where to report a fix.
+entity disagree, every refused merge (two ORCIDs, two ROR ids), every
+possible duplicate, and every cross-field contradiction such as a venue
+whose ``has_apc`` is false while a source lists an APC price, with each
+source's value and where to report a fix.
 :func:`agreement` counts, for each pair of sources and each field, how often
 their values agree across many entities; a low rate points at a field that
 one source maps or curates differently.
@@ -26,6 +28,7 @@ from .curation import Dismissal, dismissed_by
 from .fusion import rules_of
 from .model import Canonical, ConflictLevel, EntityKind, Strategy, dump
 from .record import KINDS
+from .venue import Venue
 
 CorrectionFormat = Literal["text", "ror-issue", "wikidata", "openalex"]
 """The payload shape :func:`correction_payload` renders for one channel."""
@@ -113,7 +116,9 @@ class Discrepancy(BaseModel):
     kind: EntityKind
     canonical_id: str
     field: str
-    """A field name, ``identity.<scheme>`` for a refused merge, or ``possible_duplicate``."""
+    """A field name, ``identity.<scheme>`` for a refused merge,
+    ``has_apc.apc_prices`` for the venue APC contradiction, or
+    ``possible_duplicate``."""
     level: ConflictLevel
     chosen: list[str]
     """Sources whose value the canonical entity uses."""
@@ -128,6 +133,40 @@ class Discrepancy(BaseModel):
 
 def _corrections(sources: Iterable[str]) -> dict[str, Correction]:
     return {source: CORRECTIONS[source] for source in sources if source in CORRECTIONS}
+
+
+APC_CROSS_FIELD = "has_apc.apc_prices"
+"""The field name of the venue contradiction: ``has_apc`` false beside a listed APC price."""
+
+
+def _apc_cross_field(entity: Venue) -> Discrepancy | None:
+    """The venue whose fused ``has_apc`` is false while a source lists prices.
+
+    One source states ``has_apc`` (DOAJ), another lists ``apc_prices``
+    (OpenAlex); when fusion takes the false flag, the listed price
+    contradicts it and one of the two claims is wrong. Reported as one
+    discrepancy that names both fields, so a curator checks both.
+    """
+    if entity.has_apc is not False or not entity.apc_prices:
+        return None
+    has_apc = entity.provenance.get("has_apc")
+    prices = entity.provenance.get("apc_prices")
+    values: dict[str, Any] = dict(has_apc.values) if has_apc else {}
+    for source, listed in (prices.values if prices else {}).items():
+        values.setdefault(source, listed)
+    chosen = has_apc.chosen if has_apc else []
+    dissent = [s for s in (prices.chosen if prices else []) if s not in chosen]
+    return Discrepancy(
+        kind=EntityKind.VENUE,
+        canonical_id=entity.canonical_id,
+        field=APC_CROSS_FIELD,
+        level=ConflictLevel.CONFLICT,
+        chosen=list(chosen),
+        chosen_value=entity.has_apc,
+        values=values,
+        dissent=dissent,
+        fix_at=_corrections(dissent),
+    )
 
 
 def _entity_discrepancies(
@@ -157,6 +196,10 @@ def _entity_discrepancies(
                 fix_at=_corrections(entry.dissent),
             )
         )
+    if isinstance(entity, Venue) and (fields is None or APC_CROSS_FIELD in fields):
+        item = _apc_cross_field(entity)
+        if item is not None:
+            found.append(item)
     for conflict in entity.identity_conflicts:
         name = f"identity.{conflict.scheme}"
         if fields is not None and name not in fields:
@@ -628,6 +671,7 @@ def correction_payload(
 
 
 __all__ = [
+    "APC_CROSS_FIELD",
     "CORRECTIONS",
     "Agreement",
     "Correction",

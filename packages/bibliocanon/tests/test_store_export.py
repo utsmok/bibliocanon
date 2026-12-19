@@ -1,8 +1,11 @@
+import io
+import json
 import sqlite3
 import stat
 from datetime import UTC, datetime
 
 import httpx
+import pyarrow.parquet as pq
 
 from bibliocanon import (
     EntityKind,
@@ -21,6 +24,7 @@ from bibliocanon import (
     fuse,
     to_bibtex,
     to_csl_json,
+    to_parquet,
 )
 
 DOI = "doi:10.1016/j.memsci.2019.117761"
@@ -229,6 +233,51 @@ def test_exports(make_record):
         "  doi = {10.1016/j.memsci.2019.117761},\n"
         "  issn = {0376-7388}\n"
         "}\n"
+    )
+
+
+def test_parquet_round_trip(make_record):
+    work = fuse(_records(make_record))[0]
+    person = fuse(
+        [
+            SourceRecord(
+                source="orcid",
+                record_id="0000-0002-1825-0097",
+                fetched_at=datetime(2026, 12, 11, tzinfo=UTC),
+                links=[
+                    Link(
+                        kind=LinkKind.SAME,
+                        pid=Pid(scheme="orcid", value="0000-0002-1825-0097"),
+                    )
+                ],
+                facts=PersonFacts(name="Josiah Carberry"),
+            )
+        ]
+    )[0]
+
+    table = pq.read_table(io.BytesIO(to_parquet([work, person])))
+
+    assert table.column_names == [
+        "kind",
+        "canonical_id",
+        "label",
+        "identifiers",
+        "payload",
+    ]
+    work_row, person_row = table.to_pylist()
+    assert work_row["kind"] == "work"
+    assert work_row["label"] == "Fouling of <i>membranes</i> & spacers"
+    assert {
+        "scheme": "doi",
+        "value": "10.1016/j.memsci.2019.117761",
+    } in work_row["identifiers"]
+    assert json.loads(work_row["payload"]) == json.loads(
+        work.model_dump_json(exclude_none=True)
+    )
+    assert person_row["kind"] == "person"
+    assert person_row["label"] == "Josiah Carberry"
+    assert json.loads(person_row["payload"]) == json.loads(
+        person.model_dump_json(exclude_none=True)
     )
 
 

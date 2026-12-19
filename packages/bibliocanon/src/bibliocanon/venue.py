@@ -73,7 +73,9 @@ class VenueCore(BaseModel):
     """The article processing charge; zero for a journal without charges."""
     has_apc: Annotated[bool | None, authority(compare_equal)] = None
     """Whether the venue charges an APC: ``False`` is a diamond journal, and
-    ``None`` leaves the model unknown (DOAJ states it, other sources do not)."""
+    ``None`` leaves the model unknown (DOAJ states it, other sources do not).
+    A false value beside a listed :attr:`apc_prices` entry is reported as the
+    ``has_apc.apc_prices`` discrepancy."""
     apc_prices: Annotated[list[Amount] | None, union()] = None
     """Every listed APC price in its own currency."""
     licenses: Annotated[list[License] | None, union(_license_key)] = None

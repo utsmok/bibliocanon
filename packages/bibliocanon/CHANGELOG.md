@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `to_parquet(entities)` writes fused entities of any kind as one Apache
+  Parquet file: one row per entity with its identifiers as `scheme`/
+  `value` pairs and the full entity as a JSON `payload` column. It needs
+  the new `parquet` extra (`pyarrow`), imported lazily with a clear
+  error when the extra is not installed.
+- Venues whose fused `has_apc` is false while a source lists APC prices
+  are reported as one `has_apc.apc_prices` discrepancy, so DOAJ's
+  diamond flag is read next to the OpenAlex price it contradicts.
+
 ## [0.4.2] - 2026-12-19
 
 ### Fixed

@@ -25,6 +25,9 @@ dependencies = [
     "pydantic>=2.10.0",
 ]
 
+[project.optional-dependencies]
+parquet = ["pyarrow>=26.0.0"]
+
 [project.urls]
 Homepage = "https://github.com/utsmok/bibliocanon"
 Repository = "https://github.com/utsmok/bibliocanon"

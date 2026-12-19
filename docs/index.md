@@ -126,7 +126,7 @@ print(to_markdown(found))
 
 Each `Discrepancy` holds each source's value, the source whose value the
 canonical record uses, the sources that disagree with it, and, for each of
-those, where to report a fix (`fix_at`). Three kinds of discrepancy appear:
+those, where to report a fix (`fix_at`). Four kinds of discrepancy appear:
 
 - A field conflict: two sources give different values for one field.
 - `identity.<scheme>`: a record carries two values of a scheme that names
@@ -135,6 +135,9 @@ those, where to report a fix (`fix_at`). Three kinds of discrepancy appear:
   carried both.
 - `possible_duplicate`: two works with no shared identifier have the same
   title, first author, and year. Pass `include_minor=True` to list these.
+- `has_apc.apc_prices`: a venue whose fused `has_apc` is false while a
+  source lists an APC price, such as DOAJ's diamond flag beside an
+  OpenAlex price.
 
 Pass `include_minor=True` to see minor differences as well, such as an
 online date and a print date one year apart. Filter with `fields=["title"]` or
@@ -392,6 +395,11 @@ CSL-JSON item. Both drop provenance, funding, and conflicts. The `_many`
 variants join them for a list of works, and `to_skg_if(entities)` writes any
 mix of entity kinds as one RDA SKG-IF JSON-LD document, with each entity's
 canonical id as its `local_identifier`.
+
+`to_parquet(entities)` writes the same mix as one Apache Parquet file: one
+row per entity with its identifiers as `scheme`/`value` pairs and the full
+entity as a JSON `payload` column, for DuckDB and dataframe pipelines. It
+needs the `parquet` extra (`pip install 'bibliocanon[parquet]'`).
 
 ## Curate the fused data
 

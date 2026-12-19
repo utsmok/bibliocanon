@@ -19,9 +19,15 @@ from bibliocanon.adapters.venue import (
     openalex_venue,
     wikidata_venue,
 )
+from bibliocanon.discrepancies import (
+    APC_CROSS_FIELD,
+    correction_payload,
+    discrepancies,
+)
 from bibliocanon.fusion import fuse_cluster
 from bibliocanon.identity import cluster
-from bibliocanon.model import ConflictLevel, EntityKind, Pid
+from bibliocanon.model import Amount, ConflictLevel, EntityKind, Link, LinkKind, Pid
+from bibliocanon.record import SourceRecord
 from bibliocanon.venue import Venue, VenueFacts
 
 FETCHED_AT = datetime(2026, 12, 11, tzinfo=UTC)
@@ -38,6 +44,63 @@ def venue_of(records):
     entity = fuse_cluster(groups[0])
     assert isinstance(entity, Venue)
     return entity
+
+
+def _record(
+    source: str, record_id: str, issn_l: str, facts: VenueFacts
+) -> SourceRecord:
+    pid = Pid.of("issnl", issn_l)
+    assert pid is not None
+    return SourceRecord(
+        source=source,
+        record_id=record_id,
+        fetched_at=FETCHED_AT,
+        links=[Link(kind=LinkKind.SAME, pid=pid)],
+        facts=facts,
+    )
+
+
+def test_false_has_apc_beside_a_price_is_a_cross_field_discrepancy() -> None:
+    """DOAJ's diamond flag next to OpenAlex's listed price is one disagreement."""
+    venue = venue_of(
+        [
+            _record("doaj", "1433-8351", "1433-8351", VenueFacts(has_apc=False)),
+            _record(
+                "openalex",
+                "S1433-8351",
+                "1433-8351",
+                VenueFacts(apc_prices=[Amount(value=2250, currency="EUR")]),
+            ),
+        ]
+    )
+
+    found = discrepancies([venue])
+
+    assert [item.field for item in found] == [APC_CROSS_FIELD]
+    (item,) = found
+    assert item.level is ConflictLevel.CONFLICT
+    assert item.chosen == ["doaj"]
+    assert item.chosen_value is False
+    assert item.values == {
+        "doaj": False,
+        "openalex": [{"value": 2250.0, "currency": "EUR"}],
+    }
+    assert item.dissent == ["openalex"]
+    assert item.fix_at["openalex"].url is not None
+    assert discrepancies([venue], fields=["has_apc"]) == []
+    draft = correction_payload(item, venue)["openalex"]
+    assert "has_apc.apc_prices" in draft
+
+
+def test_consistent_apc_data_has_no_cross_field_discrepancy() -> None:
+    venue = venue_of(
+        [
+            _record("doaj", "1867-4828", "1867-4828", VenueFacts(has_apc=False)),
+            _record("openalex", "S1867-4828", "1867-4828", VenueFacts()),
+        ]
+    )
+
+    assert discrepancies([venue]) == []
 
 
 def test_print_and_e_issn_from_different_sources_cluster() -> None:

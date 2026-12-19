@@ -24,6 +24,7 @@ from .curation import (
     dismissed_by,
 )
 from .discrepancies import (
+    APC_CROSS_FIELD,
     CORRECTIONS,
     Agreement,
     Correction,
@@ -42,6 +43,7 @@ from .export import (
     to_bibtex_many,
     to_csl_json,
     to_csl_json_many,
+    to_parquet,
     to_skg_if,
 )
 from .fusion import RuleInfo, explain, explain_all, fuse, fuse_cluster
@@ -108,6 +110,7 @@ from .work import (
 )
 
 __all__ = [
+    "APC_CROSS_FIELD",
     "CORRECTIONS",
     "DEFAULT_FIELD_ORDER",
     "DEFAULT_ORDER",
@@ -216,6 +219,7 @@ __all__ = [
     "to_csl_json_many",
     "to_csv",
     "to_markdown",
+    "to_parquet",
     "to_skg_if",
     "version_groups",
 ]
