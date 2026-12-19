@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-19
+
+### Fixed
+
+- UKRI projects resolve again. UKRI retired the Gateway to Research GTR-2
+  API in December 2026, and every request to it answers HTTP 410. The UKRI
+  project source now searches the GTR-3 awards (`client.v3.awards`) by
+  grant reference and maps the award record to project facts.
+
 ## [0.4.1] - 2026-12-18
 
 ### Fixed
