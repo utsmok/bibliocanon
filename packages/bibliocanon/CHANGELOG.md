@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-19
+
 ### Added
 
 - `to_parquet(entities)` writes fused entities of any kind as one Apache
@@ -17,6 +19,89 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Venues whose fused `has_apc` is false while a source lists APC prices
   are reported as one `has_apc.apc_prices` discrepancy, so DOAJ's
   diamond flag is read next to the OpenAlex price it contradicts.
+- `AffiliationSuggestion` and async `suggest_affiliation_rors()` (plus
+  `Canon.suggest_affiliation_rors()`) query ROR's `match_affiliation`
+  for unlinked `OrgRef` entries, returning chosen, provenance-marked
+  suggestions without mutating fused fields.
+- Opt-in offline Retraction Watch adapter and source
+  (`adapters/work/retraction_watch.py`, `retraction_watch_source`,
+  registered in `rules.py` and `CORRECTIONS`). Filters strictly to
+  `retraction_nature == "Retraction"` and validates DOIs via `Pid.of`.
+- `check_work_references()` (plus `Canon.check_references()`) wraps
+  `bibliofabric.references.check_references`, mapping major/not-found
+  issues to `ConflictLevel.CONFLICT` and minor issues to `MINOR` while
+  keeping transport errors distinct.
+- Registered `@as_record.register(Work)` and `@as_venue.register(Venue)`
+  so fused entities work directly with `bibliofabric.export` writers.
+- `pid_for()` now recognizes `raid.org` and `raid.org.au` project URLs.
+- Added unit and conformance tests for arXiv, Wikidata, and RAiD
+  adapters, multi-page OAI harvest `response_id` attribution,
+  `to_csl_json` validated against the vendored `csl-data.json` schema,
+  and SKG-IF 1.1.0 output across all five entity kinds.
+- Dashboard: `GET /api/jobs` listing, `GET /api/canon/records` search
+  endpoint, optional `limit`/`offset` pagination on run detail,
+  `GET /api/canon/aggregates` via read-only DuckDB `ATTACH`, HTTP
+  `SqliteCache` with cache-hit tracking, RAiD/award identifier
+  detection, retention limits and SQLite compaction, `httpx2` and offline
+  `schemathesis` property tests.
+
+### Changed
+
+- `SKG_IF_CONTEXT` is pinned to
+  `https://w3id.org/skg-if/context/1.1.0/skg-if.json`.
+- `Store.add_response` and `Store.add_records` accept keyword-only
+  `commit=True`; `Store.transaction()` wraps atomic writes. `Resolver`
+  buffers responses during network I/O and flushes once per round so
+  SQLite write locks are no longer held across HTTP calls.
+- Dashboard security: global `X-Frame-Options: DENY`,
+  `Content-Security-Policy: frame-ancestors 'none'`, and
+  `X-Content-Type-Options: nosniff` headers; DNS-pinning
+  `SafeNetworkBackend` and `SafeOaiHttpClient` prevent DNS rebinding on
+  OAI checks and harvests.
+- Dashboard backend offloads blocking store/cache calls to threads with
+  a dedicated `CanonService._db_lock`, caps concurrent canon jobs at 8
+  (HTTP 429), and bounds `offset` query params to prevent SQLite integer
+  overflows.
+- Dashboard frontend: ARIA table/menu structure with arrow-key navigation
+  and focus restoration, neutral disabled buttons, `SettingInput` ARIA
+  forwarding, responsive `InspectorPanel` and `TopBar`, compact
+  `SourceChip` in `UnionMatrix`, Montserrat font assets removed,
+  `DataTable` row class preservation, optional blank `string_list`
+  params, `CopyButton` timer cleanup and state parity, shared
+  `RelativeTime` timer, `<TabGroup>` scoped IDs, and multi-record
+  switching in `RecordInspector`/`SourcesTab`.
+
+### Fixed
+
+- Per-call `_RunState` isolates concurrent `Resolver` runs.
+- `Resolver._Capture` matches decoded request URLs for non-2xx
+  responses. `harvest()` tracks `Identify`'s response id explicitly,
+  and `get_records()` supports `store=` and `client=`.
+- `Store._migrate()` gates the `responses.size` backfill to legacy
+  schema migration only.
+- Wikidata person SPARQL asks validate GND shapes and QIDs, chunk
+  `VALUES`, escape literals, and isolate per-chunk errors.
+- Project sources map `fundref:`/`ror:` pids in OpenAlex and filter per
+  variant in OpenAIRE.
+- Fusion and adapter fixes: pairwise `compare_text`, `VenueRef.issn_l`
+  in `compare_venues`, funder-aware award matching in `fuse_funding`,
+  `dx`/`hx.doi.org` normalization in `url_key`, name-only investigator/
+  participant merging, BCP-47 subtag splitting and expanded ISO 639-2
+  table, SPDX license representative preference, empty venue refs in
+  DataCite/OpenAIRE, DataCite organizational creators and rights order,
+  Crossref primary URL and `host`/`host_org`, OAI blank keywords /
+  `PROCEEDINGS_ARTICLE` / `is_oa`, guarded ASCII `int()` parses and
+  non-overwriting ORCID DOIs, numeric OpenAlex funder Crossref IDs,
+  tightened `split_acronyms`, and raw organization domain keys.
+- `bibliocanon.export.to_bibtex` / `to_bibtex_many` escape `\`, `^`,
+  `~` cleanly while keeping `doi`/`url` verbatim, deduplicate colliding
+  cite keys with bijective base-26 suffixes, NFKD-fold title words,
+  brace single-part authors, fall back to `issns[0]`, and normalize
+  en-dashes in pages.
+- Dashboard: truthful `cached` flag on resolved and harvested asks,
+  `Job._notify_tasks` leak fixed, structural exchange matching in
+  `runner.py`, and `index.html`/`package.json`/`tsconfig*.json` added to
+  frontend rebuild detection.
 
 ## [0.4.2] - 2026-12-19
 
