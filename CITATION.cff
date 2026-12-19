@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it with these metadata."
+type: software
+title: "bibliocanon"
+abstract: "Fuse the records of many bibliofabric clients into one typed canonical work with per-field provenance."
+authors:
+  - family-names: Mok
+    given-names: Samuel
+    email: s.mok@utwente.nl
+    affiliation: University of Twente
+repository-code: "https://github.com/utsmok/bibliocanon"
+license: MIT
