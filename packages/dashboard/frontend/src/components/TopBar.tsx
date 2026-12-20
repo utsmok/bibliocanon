@@ -12,6 +12,7 @@ import { applyTheme, currentChoice, resolvedTheme, toggleTheme } from "../lib/th
 const NAV = [
   { to: "/", label: "Canon" },
   { to: "/explore", label: "Explore" },
+  { to: "/openalex", label: "OpenAlex" },
   { to: "/history", label: "History" },
   { to: "/settings", label: "Settings" },
 ];

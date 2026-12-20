@@ -10,6 +10,7 @@ const CanonEntity = lazy(() => import("./pages/canon/CanonEntity"));
 const Explore = lazy(() => import("./pages/explore/Explore"));
 const ExploreRun = lazy(() => import("./pages/explore/ExploreRun"));
 const History = lazy(() => import("./pages/history/History"));
+const OpenAlexTools = lazy(() => import("./pages/openalex/OpenAlexTools"));
 const Settings = lazy(() => import("./pages/settings/Settings"));
 
 function RouteFallback() {
@@ -93,6 +94,7 @@ const router = createBrowserRouter([
       { path: "/explore", element: <Explore /> },
       { path: "/explore/runs/:id", element: <ExploreRun /> },
       { path: "/history", element: <History /> },
+      { path: "/openalex", element: <OpenAlexTools /> },
       { path: "/settings", element: <Settings /> },
       { path: "*", element: <NotFound /> },
     ],

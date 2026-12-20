@@ -28,6 +28,7 @@ from .routes import (
     http as http_routes,
     identify as identify_routes,
     jobs as jobs_routes,
+    openalex as openalex_routes,
     runs as runs_routes,
     settings as settings_routes,
 )
@@ -58,6 +59,7 @@ API_ROUTERS: list[APIRouter] = [
     identify_routes.router,
     canon_routes.router,
     jobs_routes.router,
+    openalex_routes.router,
 ]
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
