@@ -7,6 +7,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-20
+
+### Added
+
+- OpenAlex topic enrichment: `bibliocanon.ontology` (re-exported from
+  `bibliocanon` with `resolve_topics_ols()`, `ResolvedTerm`, and
+  `DEFAULT_OLS_ONTOLOGIES`) resolves controlled-vocabulary topics to IRIs
+  and labels through the OLS client (BC-71).
+- OpenAlex work enrichment helpers (re-exported from `bibliocanon`):
+  `enrich_references_from_lines()` fills missing DOI, raw string, year, and
+  title values on reference entries from OpenAlex `reference_lines`, and
+  `classify_text_aboutness()` classifies text with the OpenAlex `/text`
+  endpoint, both strictly opt-in (BC-72).
+- CERIF project adapter that maps `cerif:Project` records to
+  `ProjectFacts` (BC-73).
+- Thirteen opt-in bibliofabric sources and adapters across works, persons,
+  organizations, and venues: `openapc`, `jufo`, `jct`, `pubmed`, `icite`,
+  `rxiv`, `dblp`, `zenodo`, `semanticscholar`, `viaf`, `lobidgnd`, `gleif`,
+  and `re3data` (BC-74). `Canon.resolve()` stays fast by default; opt-in
+  sources are enabled per source spec.
+- Offline QA tooling with the `bibliocanon-qa` entry point:
+  `bibliocanon.dedup` (DuckDB-backed duplicate-candidate finder with
+  optional Splink scoring behind the `splink` extra, `DuplicateCandidate`,
+  BC-76), `bibliocanon.benchmarks` (offline matching benchmark harness with
+  explicit license checks, BC-77), and `bibliocanon.trust` (TruthFinder
+  style per-field source trust report, BC-78).
+- Dashboard OpenAlex surface (BC-75): `/api/openalex/rate-limit` for the
+  daily budget, `/api/openalex/query` and `/api/openalex/translate` for
+  OQL and OQO queries, and `/api/openalex/pdf-links` listing works with an
+  open copy via the typed `has_content.pdf` filter; the dashboard floor
+  rises to `bibliofabric>=0.25.0`.
+
 ## [0.6.0] - 2026-12-20
 
 ### Added
