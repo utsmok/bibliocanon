@@ -28,6 +28,7 @@ from .curation import Dismissal, dismissed_by
 from .fusion import rules_of
 from .model import Canonical, ConflictLevel, EntityKind, Strategy, dump
 from .record import KINDS
+from .rules import SOURCE_NAMES
 from .venue import Venue
 
 CorrectionFormat = Literal["text", "ror-issue", "wikidata", "openalex"]
@@ -480,8 +481,63 @@ _ITEM_PROPERTIES = frozenset({"P17", "P159"})
 _QID = re.compile(r"^Q\d+$")
 
 
+_FIELD_NAMES = {
+    "apc": "the article processing charge (APC)",
+    "has_apc": "whether the journal charges an APC",
+    "has_apc.apc_prices": "whether the journal charges an APC",
+    "in_doaj": "whether DOAJ lists the journal",
+    "open_access": "whether the journal is fully open access",
+}
+"""Field names that read after "disagree on"; other fields get "the <field>"."""
+
+_SCHEME_NAMES = {
+    "issnl": "ISSN-L",
+    "issn": "ISSN",
+    "doi": "DOI",
+    "ror": "ROR",
+    "orcid": "ORCID",
+    "openalex": "OpenAlex",
+    "wikidata": "Wikidata",
+}
+
+
 def _display(value: Any) -> str:
-    return _cell(value) if value is not None else "(no value)"
+    """One value the way a person reads it: 4,170 USD, yes, no."""
+    if value is None:
+        return "no value"
+    if isinstance(value, bool):
+        return "yes" if value else "no"
+    if isinstance(value, list):
+        return "; ".join(_display(v) for v in value) or "no value"
+    if isinstance(value, dict) and set(value) == {"value", "currency"}:
+        amount = float(value["value"])
+        number = f"{amount:,.0f}" if amount.is_integer() else f"{amount:,.2f}"
+        return f"{number} {value['currency']}"
+    return _cell(value)
+
+
+def _source_names(sources: Iterable[str]) -> str:
+    return " and ".join(SOURCE_NAMES.get(s, s) for s in sources) or "another source"
+
+
+def _field_name(field: str) -> str:
+    return (
+        _FIELD_NAMES.get(field) or f"the {field.replace('_', ' ').replace('.', ', ')}"
+    )
+
+
+def _entity_ref(item: Discrepancy, entity: Canonical | None) -> str:
+    """The entity as a person can look it up: its name and readable identifier."""
+    body = item.canonical_id.removeprefix("urn:biblio:")
+    _kind, _, rest = body.partition(":")
+    scheme, sep, value = rest.partition(":")
+    pid = (
+        f"{_SCHEME_NAMES.get(scheme, scheme)} {value}"
+        if sep and value
+        else item.canonical_id
+    )
+    label = _entity_label(entity)
+    return f"{label} ({pid})" if label else pid
 
 
 def _urn_pid(canonical_id: str, scheme: str) -> str | None:
@@ -523,18 +579,18 @@ def _ror_issue_body(item: Discrepancy, entity: Canonical | None) -> str:
         msg = f"the ror channel needs the ROR id of {item.canonical_id}; the entity has none"
         raise ValueError(msg)
     correct = _display(item.chosen_value)
-    chosen = ", ".join(item.chosen) or "another source"
     return (
         "Summary of request: Modify the information in an existing ROR record\n"
         "\n"
         f"Name of organization: {label}\n"
         f"ROR ID: https://ror.org/{ror}\n"
         "Which part of the record needs to be changed?\n"
-        f"{item.field}\n"
+        f"{_field_name(item.field)}\n"
         "\n"
         "Description of change:\n"
-        f"The ROR record lists {_display(item.values.get('ror'))} as {item.field}. "
-        f"{chosen} report(s) {correct}. Reported for {item.canonical_id}.\n"
+        f"Sources disagree on {_field_name(item.field)}. The ROR record says "
+        f"{_display(item.values.get('ror'))}. According to "
+        f"{_source_names(item.chosen)}, it is {correct}.\n"
     )
 
 
@@ -614,29 +670,30 @@ def _openalex_ticket(item: Discrepancy, entity: Canonical | None) -> str:
     else:
         where = item.canonical_id
     others = "; ".join(
-        f"{source} says {_display(value)}"
+        f"{_source_names([source])} says {_display(value)}"
         for source, value in item.values.items()
         if source != "openalex"
     )
-    chosen = ", ".join(item.chosen) or "another source"
     return (
-        f"What is wrong: {item.field} — OpenAlex says "
-        f"{_display(item.values.get('openalex'))}. Other sources disagree: {others}.\n"
+        f"What is wrong: sources disagree on {_field_name(item.field)}. OpenAlex says "
+        f"{_display(item.values.get('openalex'))}; {others}.\n"
         f"Where: {where}\n"
-        f"What it should be: {_display(item.chosen_value)} (reported by {chosen}).\n"
-        f"Evidence: the {chosen} value above; the entity is {item.canonical_id}.\n"
+        f"What it should be: {_display(item.chosen_value)}, according to "
+        f"{_source_names(item.chosen)}.\n"
+        f"Evidence: see {_entity_ref(item, entity)} in "
+        f"{_source_names(item.chosen)}.\n"
     )
 
 
-def _plain_text(item: Discrepancy, source: str, correction: Correction) -> str:
-    wrong = _display(item.values.get(source))
-    correct = _display(item.chosen_value)
-    chosen = ", ".join(item.chosen) or "another source"
+def _plain_text(
+    item: Discrepancy, source: str, correction: Correction, entity: Canonical | None
+) -> str:
     where = f" Ask {correction.who}: {correction.url}." if correction.url else ""
     return (
-        f"{item.field} of the {item.kind.value} {item.canonical_id}: "
-        f"{source} reports {wrong}, while the canonical record uses {correct} "
-        f"(from {chosen}).{where}"
+        f"Sources disagree on {_field_name(item.field)} for "
+        f"{_entity_ref(item, entity)}. {_source_names([source])} says "
+        f"{_display(item.values.get(source))}. According to "
+        f"{_source_names(item.chosen)}, it is {_display(item.chosen_value)}.{where}"
     )
 
 
@@ -673,7 +730,7 @@ def correction_payload(
         elif correction.format == "openalex":
             payloads[source] = _openalex_ticket(item, entity)
         else:
-            payloads[source] = _plain_text(item, source, correction)
+            payloads[source] = _plain_text(item, source, correction, entity)
     return payloads
 
 

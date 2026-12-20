@@ -89,7 +89,10 @@ def test_false_has_apc_beside_a_price_is_a_cross_field_discrepancy() -> None:
     assert item.fix_at["openalex"].url is not None
     assert discrepancies([venue], fields=["has_apc"]) == []
     draft = correction_payload(item, venue)["openalex"]
-    assert "has_apc.apc_prices" in draft
+    assert draft.startswith(
+        "What is wrong: sources disagree on whether the journal charges an APC. "
+        "OpenAlex says 2,250 EUR; DOAJ says no.\n"
+    )
 
 
 def test_consistent_apc_data_has_no_cross_field_discrepancy() -> None:

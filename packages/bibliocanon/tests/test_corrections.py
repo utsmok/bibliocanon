@@ -127,8 +127,8 @@ def test_wikidata_and_openalex_payloads() -> None:
     ticket = payloads["openalex"]
     for part in ("What is wrong:", "Where:", "What it should be:", "Evidence:"):
         assert part in ticket
-    assert "Univ. of Twente" in ticket
-    assert "University of Twente (reported by ror)" in ticket
+    assert "OpenAlex says Univ. of Twente" in ticket
+    assert "What it should be: University of Twente, according to ROR." in ticket
 
 
 def test_ror_issue_body() -> None:
@@ -165,8 +165,8 @@ def test_ror_issue_body() -> None:
     )
     assert f"ROR ID: https://ror.org/{ROR}" in body
     assert "Name of organization: Universiteit Twente" in body
-    assert "Which part of the record needs to be changed?\nname" in body
-    assert "wikidata report(s) Universiteit Twente" in body
+    assert "Which part of the record needs to be changed?\nthe name" in body
+    assert "According to Wikidata, it is Universiteit Twente." in body
 
 
 def test_plain_text_channel_names_the_channel() -> None:
@@ -191,7 +191,10 @@ def test_plain_text_channel_names_the_channel() -> None:
     assert set(payloads) == set(item.fix_at)
     assert "doaj" in payloads
     text = payloads["doaj"]
-    assert text.startswith("name of the venue urn:biblio:")
+    assert text.startswith(
+        "Sources disagree on the name for Journal of Hazardous Materials "
+        "(ISSN 1385-8947). DOAJ says J Hazard Mater."
+    )
     assert (
         "Ask the DOAJ help desk (helpdesk@doaj.org): https://doaj.org/contact." in text
     )
