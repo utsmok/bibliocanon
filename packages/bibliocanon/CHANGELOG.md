@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-20
+
+### Changed
+
+- `correction_payload()` writes drafts a person can send: prices read as
+  "4,170 USD", booleans as "yes" or "no", sources by their display names,
+  fields in words ("whether DOAJ lists the journal"), and the entity by its
+  name and identifier ("Materials Today Advances (ISSN-L 2590-0498)")
+  instead of raw JSON and the internal `urn:biblio` id.
+
 ## [0.7.0] - 2026-12-20
 
 ### Added
