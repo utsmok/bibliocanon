@@ -99,3 +99,11 @@ title: "bibliocanon API reference"
 ## Exports
 
 ::: bibliocanon.export
+
+## Offline quality tools
+
+::: bibliocanon.trust
+
+::: bibliocanon.benchmarks
+
+::: bibliocanon.dedup

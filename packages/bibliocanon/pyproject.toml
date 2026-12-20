@@ -27,6 +27,10 @@ dependencies = [
 
 [project.optional-dependencies]
 parquet = ["pyarrow>=26.0.0"]
+splink = ["duckdb>=2.0.0", "splink>=4.0.0"]
+
+[project.scripts]
+bibliocanon-qa = "bibliocanon.qa_cli:main"
 
 [project.urls]
 Homepage = "https://github.com/utsmok/bibliocanon"

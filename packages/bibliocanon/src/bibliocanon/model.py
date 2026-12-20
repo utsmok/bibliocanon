@@ -25,7 +25,7 @@ from bibliofabric.ids import (
     normalize_viaf,
     normalize_wikidata_qid,
 )
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 _ORCID_SHAPE = re.compile(r"^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$")
 _ISSN_SHAPE = re.compile(r"^\d{4}-\d{3}[\dX]$")
@@ -407,6 +407,8 @@ class DuplicateCandidate(BaseModel):
     canonical_id: str
     rule: str
     """The match rule that fired, such as ``title+year+first_author``."""
+    probability: float | None = Field(default=None, ge=0.0, le=1.0)
+    """Optional match probability (for example from offline Splink scoring)."""
 
 
 class CardinalityWarning(BaseModel):
