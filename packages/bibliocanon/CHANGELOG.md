@@ -5,7 +5,26 @@ All notable changes to bibliocanon are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.8.0] - 2026-12-20
+
+### Added
+
+- `authority()` takes a `check` that rejects values that cannot be right.
+  A rejected value never becomes the canonical value; it stays in
+  `FieldProvenance.rejected` with its reason, and `discrepancies()` lists
+  it at conflict level with the reason in `Discrepancy.rejected`. The
+  correction drafts name the reason.
+- Venue and organization `country` reject codes outside ISO 3166-1, such
+  as the ISSN Portal's `II`. Venue `homepage` rejects Google Books pages,
+  library catalogue links (OCLC FirstSearch, WorldCat, EBSCO), and
+  link-resolver addresses.
+
+### Changed
+
+- `vocab.country_of()` returns `None` for a two-letter code that ISO
+  3166-1 does not assign.
+- `vocab.country_of()` reads the ISO 3166 country names that DOAJ prints,
+  such as "Trinidad and Tobago", "Côte d'Ivoire", and "Brunei Darussalam".
 
 ## [0.7.4] - 2026-12-20
 
