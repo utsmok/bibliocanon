@@ -14,7 +14,6 @@ interface PdfResult {
   doi: string | null;
   title: string | null;
   pdf_url: string | null;
-  content_pdf_url: string | null;
 }
 
 interface PdfLinksResponse {
@@ -231,27 +230,18 @@ export default function OpenAlexTools() {
         {pdfResults.length > 0 && (
           <ul className="mt-3 flex flex-col divide-y divide-border">
             {pdfResults.map((item, idx) => {
-              const primaryRaw = item.pdf_url ?? item.content_pdf_url;
-              const href = primaryRaw ? safeUrl(primaryRaw) : null;
-              const contentHref = item.content_pdf_url ? safeUrl(item.content_pdf_url) : null;
+              const href = item.pdf_url ? safeUrl(item.pdf_url) : null;
               return (
                 <li key={item.id ?? idx} className="flex flex-wrap items-center justify-between gap-2 py-2">
                   <div className="min-w-0">
                     <p className="truncate text-label font-medium">{item.title ?? item.id ?? "Untitled work"}</p>
                     <p className="font-mono text-micro text-muted">{item.doi ?? item.id ?? ""}</p>
                   </div>
-                  <div className="flex gap-2">
-                    {href !== null && (
-                      <a href={href} target="_blank" rel="noreferrer" className="text-label text-accent underline">
-                        Open PDF
-                      </a>
-                    )}
-                    {contentHref !== null && contentHref !== href && (
-                      <a href={contentHref} target="_blank" rel="noreferrer" className="text-label text-muted underline">
-                        Content copy
-                      </a>
-                    )}
-                  </div>
+                  {href !== null && (
+                    <a href={href} target="_blank" rel="noreferrer" className="text-label text-accent underline">
+                      Open PDF
+                    </a>
+                  )}
                 </li>
               );
             })}

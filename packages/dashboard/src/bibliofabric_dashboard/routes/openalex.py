@@ -5,6 +5,13 @@ from __future__ import annotations
 import json
 from typing import Any, Literal
 
+from bibliofabric.exceptions import (
+    AuthError,
+    BibliofabricError,
+    ConfigurationError,
+    QuotaExhaustedError,
+    RateLimitError,
+)
 from bibliofabric.openalex.filters import WorksFilters
 from fastapi import APIRouter, HTTPException, Query, Request
 from pydantic import BaseModel, Field
@@ -12,6 +19,23 @@ from pydantic import BaseModel, Field
 from . import services
 
 router = APIRouter(prefix="/api/openalex", tags=["openalex"])
+
+
+def _client_http_error(exc: BibliofabricError) -> HTTPException:
+    """Map a bibliofabric error to an HTTP status; anything else propagates."""
+    if isinstance(exc, AuthError):
+        return HTTPException(
+            status_code=401,
+            detail="OpenAlex rejected the credentials; set a valid OpenAlex key in Settings.",
+        )
+    if isinstance(exc, ConfigurationError):
+        return HTTPException(
+            status_code=401,
+            detail="This OpenAlex call needs an API key; set one in Settings.",
+        )
+    if isinstance(exc, (RateLimitError, QuotaExhaustedError)):
+        return HTTPException(status_code=429, detail=str(exc))
+    return HTTPException(status_code=502, detail=str(exc))
 
 
 class OpenAlexQueryRequest(BaseModel):
@@ -53,8 +77,8 @@ async def get_rate_limit(app: Request) -> dict[str, Any]:
     try:
         client = await svc.pool.get("openalex")
         status = await client.rate_limit()
-    except Exception as exc:
-        raise HTTPException(status_code=502, detail=str(exc)) from exc
+    except BibliofabricError as exc:
+        raise _client_http_error(exc) from exc
     return status.model_dump(mode="json")
 
 
@@ -77,8 +101,8 @@ async def run_query(body: OpenAlexQueryRequest, app: Request) -> dict[str, Any]:
         )
     except HTTPException:
         raise
-    except Exception as exc:
-        raise HTTPException(status_code=502, detail=str(exc)) from exc
+    except BibliofabricError as exc:
+        raise _client_http_error(exc) from exc
 
 
 @router.post("/translate")
@@ -98,8 +122,8 @@ async def translate_query(
         return await client.translate_oqo(_parse_oqo(body.query))
     except HTTPException:
         raise
-    except Exception as exc:
-        raise HTTPException(status_code=502, detail=str(exc)) from exc
+    except BibliofabricError as exc:
+        raise _client_http_error(exc) from exc
 
 
 @router.get("/pdf-links")
@@ -117,25 +141,17 @@ async def list_pdf_links(
             filters=WorksFilters(has_content_pdf=True),
             page_size=page_size,
         )
-    except Exception as exc:
-        raise HTTPException(status_code=502, detail=str(exc)) from exc
+    except BibliofabricError as exc:
+        raise _client_http_error(exc) from exc
     items: list[dict[str, Any]] = []
     for work in page.results:
-        work_id = (getattr(work, "id", None) or "").rsplit("/", 1)[-1]
-        best = getattr(work, "best_oa_location", None)
-        pdf_url = getattr(best, "pdf_url", None) if best is not None else None
+        best = work.best_oa_location
         items.append(
             {
-                "id": work_id or None,
-                "doi": getattr(work, "doi", None),
-                "title": getattr(work, "display_name", None)
-                or getattr(work, "title", None),
-                "pdf_url": pdf_url,
-                "content_pdf_url": (
-                    f"https://content.openalex.org/works/{work_id}.pdf"
-                    if work_id
-                    else None
-                ),
+                "id": work.id.rsplit("/", 1)[-1] if work.id else None,
+                "doi": work.doi,
+                "title": work.display_name or work.title,
+                "pdf_url": best.pdf_url if best is not None else None,
             }
         )
     return {"count": len(items), "results": items}
