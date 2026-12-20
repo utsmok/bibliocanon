@@ -81,8 +81,9 @@ def test_every_channel_names_who_and_a_https_url() -> None:
         assert correction.url is None or correction.url.startswith("https://"), name
 
 
-def test_the_seven_new_channels_exist() -> None:
+def test_the_text_channels_exist() -> None:
     for name in (
+        "jufo",
         "europepmc",
         "opencitations",
         "issn",

@@ -90,6 +90,13 @@ CORRECTIONS: dict[str, Correction] = {
         who="the DOAJ help desk (helpdesk@doaj.org)",
         url="https://doaj.org/contact",
     ),
+    # The TSV page "Propose a change to the Publication Forum" says
+    # corrections to a channel's information go through the JUFO portal
+    # after logging in.
+    "jufo": Correction(
+        who="the Publication Forum, through a change proposal in the JUFO portal (login required)",
+        url="https://tsv.fi/en/assessment-and-openness/assessment-of-publication-channels/publication-forum/propose-a-change-to-the-publication-forum",
+    ),
     # report.nih.gov/contactus ("Need Help?") asks for a Corrections subject
     # line (Corrections - Project Abstract or Title, ...) and carries the
     # mailto link to report@mail.nih.gov.
