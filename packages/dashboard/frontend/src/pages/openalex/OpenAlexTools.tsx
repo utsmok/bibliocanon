@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { api, errorMessage, post } from "../../api/client";
 import { Button } from "../../components/Button";
+import { EmptyState } from "../../components/EmptyState";
 import { Field } from "../../components/Field";
+import { Table, Td, Th, Thead, Tr } from "../../components/DataTable";
 import { safeUrl } from "../../lib/safeUrl";
 
-interface RateLimitPayload {
-  is_grandfathered?: boolean;
-  rate_limit?: Record<string, unknown>;
-}
+type RateLimitPayload = Record<string, unknown>;
+type QueryPayload = Record<string, unknown>;
 
 interface PdfResult {
   id: string | null;
@@ -21,6 +21,224 @@ interface PdfLinksResponse {
   results: PdfResult[];
 }
 
+function asRecord(value: unknown): Record<string, unknown> {
+  return value !== null && typeof value === "object" ? (value as Record<string, unknown>) : {};
+}
+
+/** "$0.0021" for small values, "$1.00" above one dollar, "$0" for free. */
+function formatUsd(value: unknown): string | null {
+  if (typeof value !== "number" || !Number.isFinite(value)) return null;
+  if (value === 0) return "$0";
+  return value >= 1 ? `$${value.toFixed(2)}` : `$${value.toFixed(4)}`;
+}
+
+/** 6205 s becomes "1 h 43 min". */
+function formatDuration(seconds: unknown): string | null {
+  if (typeof seconds !== "number" || !Number.isFinite(seconds) || seconds < 0) return null;
+  if (seconds < 60) return `${Math.round(seconds)} s`;
+  const minutes = Math.round(seconds / 60);
+  if (minutes < 60) return `${minutes} min`;
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  return rest === 0 ? `${hours} h` : `${hours} h ${rest} min`;
+}
+
+const PER_SECOND_LABELS: Record<string, string> = {
+  all_requests: "All requests",
+  searches_with_more_than_5_boolean_operators: "Searches with more than 5 boolean operators",
+  filters_with_more_than_10_topic_or_concept_ids: "Filters with more than 10 topic or concept ids",
+  semantic_search: "Semantic searches",
+};
+
+/** OpenAlex's snake_case keys in readable form. */
+function readableKey(key: string): string {
+  const known = PER_SECOND_LABELS[key];
+  if (known !== undefined) return known;
+  const text = key.replaceAll("_", " ");
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+/** The response body the user can fall back to, closed by default. */
+function RawResponse({ payload }: { payload: unknown }) {
+  return (
+    <details className="mt-3">
+      <summary className="cursor-pointer text-label text-muted">Raw response</summary>
+      <pre className="mt-2 max-h-96 overflow-auto rounded-[var(--radius-small)] bg-surface-muted p-3 font-mono text-micro">
+        {JSON.stringify(payload, null, 2)}
+      </pre>
+    </details>
+  );
+}
+
+/** The rate-limit body as plain numbers; falls back to the raw body when OpenAlex changes the shape. */
+function BudgetSummary({ data }: { data: RateLimitPayload }) {
+  const limits = asRecord(data.rate_limit);
+  const budget = typeof limits.daily_budget_usd === "number" ? limits.daily_budget_usd : null;
+  const used = typeof limits.daily_used_usd === "number" ? limits.daily_used_usd : null;
+  const remaining = typeof limits.daily_remaining_usd === "number" ? limits.daily_remaining_usd : null;
+  const prepaidBalance = typeof limits.prepaid_balance_usd === "number" ? limits.prepaid_balance_usd : null;
+  const prepaidRemaining =
+    typeof limits.prepaid_remaining_usd === "number" ? limits.prepaid_remaining_usd : null;
+  const resetsAt = typeof limits.resets_at === "string" ? new Date(limits.resets_at) : null;
+  const resetsValid = resetsAt !== null && !Number.isNaN(resetsAt.getTime());
+  const resetsIn = formatDuration(limits.resets_in_seconds);
+  const perSecond = Object.entries(asRecord(limits.per_second_limits)).filter(
+    (entry): entry is [string, number] => typeof entry[1] === "number",
+  );
+  const endpointCosts = Object.entries(asRecord(limits.endpoint_costs_usd)).filter(
+    (entry): entry is [string, number] => typeof entry[1] === "number",
+  );
+
+  const spent = [formatUsd(used), formatUsd(budget)].every((part) => part !== null)
+    ? `${formatUsd(used)} of ${formatUsd(budget)} used today`
+    : null;
+  const left = remaining !== null ? `${formatUsd(remaining)} left` : null;
+  const numbers = [spent, left].filter((part) => part !== null);
+  const resetText =
+    resetsValid || resetsIn !== null
+      ? `Resets at ${resetsValid ? resetsAt.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" }) : "the next window"}${resetsIn !== null ? ` (in ${resetsIn})` : ""}.`
+      : null;
+
+  let prepaid: string | null = null;
+  if (prepaidBalance !== null && prepaidBalance !== 0) {
+    prepaid = `Prepaid balance: ${formatUsd(prepaidBalance)}`;
+    if (prepaidRemaining !== null && prepaidRemaining !== prepaidBalance) {
+      prepaid += `, ${formatUsd(prepaidRemaining)} left`;
+    }
+  } else if (prepaidRemaining !== null && prepaidRemaining !== 0) {
+    prepaid = `Prepaid left: ${formatUsd(prepaidRemaining)}`;
+  }
+
+  const low = budget !== null && remaining !== null && remaining < 0.1 * budget;
+  const readable = numbers.length > 0 || resetText !== null || prepaid !== null || perSecond.length > 0 || endpointCosts.length > 0;
+  if (!readable) {
+    return (
+      <pre className="mt-3 max-h-96 overflow-auto rounded-[var(--radius-small)] bg-surface-muted p-3 font-mono text-micro">
+        {JSON.stringify(data, null, 2)}
+      </pre>
+    );
+  }
+
+  return (
+    <div className="mt-3">
+      {(numbers.length > 0 || resetText !== null) && (
+        <p className={`text-body ${low ? "font-medium text-conflict" : ""}`}>
+          {[numbers.join(", "), resetText].filter((part) => part !== null).join(" ")}
+        </p>
+      )}
+      {prepaid !== null && <p className="mt-1 text-body text-muted">{prepaid}</p>}
+      {low && <p className="mt-1 text-label text-conflict">Less than 10% of today's budget is left.</p>}
+      {perSecond.length > 0 && (
+        <div className="mt-4 max-w-xl">
+          <h3 className="text-label font-medium">Per-second limits</h3>
+          <Table dense>
+            <Thead>
+              <Tr>
+                <Th scope="col">Limit</Th>
+                <Th scope="col" className="text-right">Per second</Th>
+              </Tr>
+            </Thead>
+            <tbody>
+              {perSecond.map(([key, value]) => (
+                <Tr key={key}>
+                  <Td>{readableKey(key)}</Td>
+                  <Td className="text-right tabular-nums">{value}</Td>
+                </Tr>
+              ))}
+            </tbody>
+          </Table>
+        </div>
+      )}
+      {endpointCosts.length > 0 && (
+        <div className="mt-4 max-w-xl">
+          <h3 className="text-label font-medium">Costs per call</h3>
+          <Table dense>
+            <Thead>
+              <Tr>
+                <Th scope="col">Endpoint</Th>
+                <Th scope="col" className="text-right">Cost</Th>
+              </Tr>
+            </Thead>
+            <tbody>
+              {endpointCosts.map(([key, value]) => (
+                <Tr key={key}>
+                  <Td>{readableKey(key)}</Td>
+                  <Td className="text-right tabular-nums">{formatUsd(value)}</Td>
+                </Tr>
+              ))}
+            </tbody>
+          </Table>
+        </div>
+      )}
+      <RawResponse payload={data} />
+    </div>
+  );
+}
+
+const resultTitle = (row: Record<string, unknown>): string | null => {
+  for (const key of ["display_name", "title"] as const) {
+    if (typeof row[key] === "string" && row[key] !== "") return row[key];
+  }
+  return null;
+};
+
+const resultDoi = (row: Record<string, unknown>): string | null =>
+  typeof row.doi === "string" ? row.doi.replace(/^https?:\/\/doi\.org\//, "") : null;
+
+const resultId = (row: Record<string, unknown>): string | null => {
+  if (typeof row.id !== "string") return null;
+  const bare = row.id.replace(/^https?:\/\/openalex\.org\//, "");
+  return bare === "" ? null : bare;
+};
+
+/** One OpenAlex query response: a results table plus the raw body. */
+function QueryResults({ data }: { data: QueryPayload }) {
+  const metaCount = asRecord(data.meta).count;
+  const count = typeof metaCount === "number" ? metaCount : null;
+  const rows = (Array.isArray(data.results) ? data.results : []).map(asRecord);
+  const readable = rows.some(
+    (row) =>
+      resultTitle(row) !== null ||
+      typeof row.publication_year === "number" ||
+      resultDoi(row) !== null,
+  );
+
+  return (
+    <div className="mt-3">
+      {count !== null && (
+        <p className="text-label">{count.toLocaleString()} results; this page shows the first {rows.length}.</p>
+      )}
+      {rows.length === 0 ? (
+        <p className="mt-2 text-label text-muted">No results for this query.</p>
+      ) : readable ? (
+        <div className="mt-2">
+          <Table dense>
+            <Thead>
+              <Tr>
+                <Th scope="col">Title</Th>
+                <Th scope="col" className="text-right">Year</Th>
+                <Th scope="col">DOI</Th>
+              </Tr>
+            </Thead>
+            <tbody>
+              {rows.map((row, index) => (
+                <Tr key={resultId(row) ?? index}>
+                  <Td className="max-w-md truncate">{resultTitle(row) ?? resultId(row) ?? "Untitled"}</Td>
+                  <Td className="text-right tabular-nums">
+                    {typeof row.publication_year === "number" ? row.publication_year : ""}
+                  </Td>
+                  <Td className="font-mono text-micro">{resultDoi(row) ?? ""}</Td>
+                </Tr>
+              ))}
+            </tbody>
+          </Table>
+        </div>
+      ) : null}
+      <RawResponse payload={data} />
+    </div>
+  );
+}
+
 export default function OpenAlexTools() {
   const [rateLimit, setRateLimit] = useState<RateLimitPayload | null>(null);
   const [rateError, setRateError] = useState<string | null>(null);
@@ -28,7 +246,7 @@ export default function OpenAlexTools() {
 
   const [mode, setMode] = useState<"oql" | "oqo">("oql");
   const [queryText, setQueryText] = useState("works where publication_year > 2024");
-  const [queryResult, setQueryResult] = useState<string | null>(null);
+  const [queryResult, setQueryResult] = useState<QueryPayload | null>(null);
   const [queryError, setQueryError] = useState<string | null>(null);
   const [runningQuery, setRunningQuery] = useState(false);
 
@@ -60,13 +278,13 @@ export default function OpenAlexTools() {
     setQueryError(null);
     setQueryResult(null);
     try {
-      const data = await post<Record<string, unknown>>("/api/openalex/query", {
+      const data = await post<QueryPayload>("/api/openalex/query", {
         mode,
         query: queryText,
         page: 1,
         page_size: 10,
       });
-      setQueryResult(JSON.stringify(data, null, 2));
+      setQueryResult(data);
     } catch (cause) {
       setQueryError(errorMessage(cause));
     } finally {
@@ -130,11 +348,7 @@ export default function OpenAlexTools() {
             {rateError}
           </p>
         )}
-        {rateLimit !== null && (
-          <pre className="mt-3 max-h-96 overflow-auto rounded-[var(--radius-small)] bg-surface-muted p-3 font-mono text-micro">
-            {JSON.stringify(rateLimit, null, 2)}
-          </pre>
-        )}
+        {rateLimit !== null && <BudgetSummary data={rateLimit} />}
       </section>
 
       <section className="rounded-[var(--radius-base)] border border-border bg-surface p-4">
@@ -200,11 +414,7 @@ export default function OpenAlexTools() {
             </pre>
           </div>
         )}
-        {queryResult !== null && (
-          <pre className="mt-3 max-h-96 overflow-auto rounded-[var(--radius-small)] bg-surface-muted p-3 font-mono text-micro">
-            {queryResult}
-          </pre>
-        )}
+        {queryResult !== null && <QueryResults data={queryResult} />}
       </section>
 
       <section className="rounded-[var(--radius-base)] border border-border bg-surface p-4">
@@ -230,7 +440,9 @@ export default function OpenAlexTools() {
           </p>
         )}
         {pdfResults !== null && pdfResults.length === 0 && (
-          <p className="mt-3 text-label text-muted">No matching works with an open PDF copy.</p>
+          <div className="mt-3">
+            <EmptyState message="No matching works with an open PDF copy. Try another search, or leave it empty to browse." />
+          </div>
         )}
         {pdfResults !== null && pdfResults.length > 0 && (
           <ul className="mt-3 flex flex-col divide-y divide-border">
