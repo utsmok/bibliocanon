@@ -7,13 +7,16 @@ import logging
 import re
 from typing import Any
 
+from bibliofabric.lobidgnd import LobidGndClient
 from bibliofabric.openaire import OpenAireClient
 from bibliofabric.openalex import OpenAlexClient
 from bibliofabric.openalex.filters import AuthorsFilters
 from bibliofabric.orcid import OrcidClient
+from bibliofabric.viaf import ViafClient
 from bibliofabric.wikidata import WikidataClient
 
 from ..adapters.person import openaire, openalex, orcid, wikidata
+from ..adapters.person.opt_in import lobidgnd_person, viaf_person
 from ..model import EntityKind, Pid
 from .base import Fetched, SourceSpec, _within, batch, per_pid
 
@@ -240,6 +243,22 @@ async def _fetch_wikidata(
     return result
 
 
+async def _fetch_viaf(client: ViafClient, pids: list[Pid], timeout: float) -> Fetched:
+    async def one(pid: Pid) -> list[Any]:
+        return [await client.clusters.get(pid.value)]
+
+    return await per_pid(one, pids, timeout)
+
+
+async def _fetch_lobidgnd(
+    client: LobidGndClient, pids: list[Pid], timeout: float
+) -> Fetched:
+    async def one(pid: Pid) -> list[Any]:
+        return [await client.authorities.get(pid.value)]
+
+    return await per_pid(one, pids, timeout)
+
+
 SPECS: tuple[SourceSpec, ...] = (
     SourceSpec("orcid", KIND, _ORCID, OrcidClient, _fetch_orcid, orcid.to_record),
     SourceSpec(
@@ -260,6 +279,25 @@ SPECS: tuple[SourceSpec, ...] = (
         WikidataClient,
         _fetch_wikidata,
         wikidata.to_record,
+    ),
+    # Opt-in person sources (BC-74).
+    SourceSpec(
+        "viaf",
+        KIND,
+        frozenset({"viaf"}),
+        ViafClient,
+        _fetch_viaf,
+        viaf_person,
+        default=False,
+    ),
+    SourceSpec(
+        "lobidgnd",
+        KIND,
+        frozenset({"gnd"}),
+        LobidGndClient,
+        _fetch_lobidgnd,
+        lobidgnd_person,
+        default=False,
     ),
 )
 

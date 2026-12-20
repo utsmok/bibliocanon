@@ -13,6 +13,7 @@ from datetime import datetime
 from typing import Any
 
 from bibliofabric.crossref import CrossrefClient
+from bibliofabric.gleif import GleifClient
 from bibliofabric.openaire import OpenAireClient
 from bibliofabric.openaire.filters import OrganizationsFilters
 from bibliofabric.openalex import OpenAlexClient
@@ -21,6 +22,7 @@ from bibliofabric.ror import RorClient
 from bibliofabric.wikidata import WikidataClient
 
 from ..adapters.organization import crossref, openaire, openalex, ror, wikidata
+from ..adapters.organization.opt_in import gleif_organization
 from ..model import EntityKind, Pid
 from ..record import SourceRecord
 from .base import Fetched, SourceSpec, batch, per_pid, scheme_of
@@ -282,6 +284,13 @@ def _wikidata_adapt(
     )
 
 
+async def _fetch_gleif(client: GleifClient, pids: list[Pid], timeout: float) -> Fetched:
+    async def one(pid: Pid) -> list[Any]:
+        return [await client.lei_records.get(pid.value)]
+
+    return await per_pid(one, pids, timeout)
+
+
 SPECS: tuple[SourceSpec, ...] = (
     SourceSpec("ror", KIND, _ROR, RorClient, _fetch_ror, ror.to_record),
     SourceSpec(
@@ -315,6 +324,16 @@ SPECS: tuple[SourceSpec, ...] = (
         WikidataClient,
         _fetch_wikidata,
         _wikidata_adapt,
+    ),
+    # Opt-in organization source (BC-74).
+    SourceSpec(
+        "gleif",
+        KIND,
+        frozenset({"lei"}),
+        GleifClient,
+        _fetch_gleif,
+        gleif_organization,
+        default=False,
     ),
 )
 

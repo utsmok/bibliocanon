@@ -8,12 +8,17 @@ from bibliofabric import NotFoundError
 from bibliofabric.crossref import CrossrefClient
 from bibliofabric.doaj import DoajClient
 from bibliofabric.issn import IssnClient
+from bibliofabric.jct import JctClient
+from bibliofabric.jufo import JufoClient
 from bibliofabric.openalex import OpenAlexClient
 from bibliofabric.openalex.models import Institution, Publisher, Source
+from bibliofabric.re3data import Re3dataClient
 from bibliofabric.wikidata import WikidataClient
+from bibliofabric.zenodo import ZenodoClient
 
 from ..adapters import venue as adapters
 from ..adapters.venue import HostOrg, OpenAlexSource, PortalRecord
+from ..adapters.venue.opt_in import jct_venue, jufo_venue, openapc_venue, re3data_venue
 from ..model import EntityKind, Pid
 from .base import Fetched, SourceSpec, batch, per_pid, scheme_of
 
@@ -273,6 +278,47 @@ async def _fetch_wikidata(
     return result
 
 
+async def _fetch_jufo(client: JufoClient, pids: list[Pid], timeout: float) -> Fetched:
+    """Fetch JUFO channels by ISSN, upgrading hits to full channels when available."""
+
+    async def one(pid: Pid) -> list[Any]:
+        hits = await client.journals.by_issn(pid.value)
+        if not hits:
+            return []
+        channels: list[Any] = []
+        for hit in hits:
+            if hit.jufo_id is None:
+                continue
+            try:
+                channels.append(await client.channels.get(hit.jufo_id))
+            except NotFoundError:
+                channels.append(hit)
+        return channels
+
+    return await per_pid(one, pids, timeout)
+
+
+async def _fetch_jct(client: JctClient, pids: list[Pid], timeout: float) -> Fetched:
+    """JCT agreements are sheet-based; returns no per-ISSN hits without a loaded sheet."""
+    return Fetched()
+
+
+async def _fetch_openapc(
+    _client: ZenodoClient, _pids: list[Pid], _timeout: float
+) -> Fetched:
+    """OpenAPC is archive-based; returns no per-ISSN hits without a downloaded release."""
+    return Fetched()
+
+
+async def _fetch_re3data(
+    client: Re3dataClient, pids: list[Pid], timeout: float
+) -> Fetched:
+    async def one(pid: Pid) -> list[Any]:
+        return [await client.repository.get(pid.value)]
+
+    return await per_pid(one, pids, timeout)
+
+
 SPECS: tuple[SourceSpec, ...] = (
     SourceSpec("issn", KIND, _ISSN, IssnClient, _fetch_issn, adapters.issn_venue),
     SourceSpec("doaj", KIND, _ISSN, DoajClient, _fetch_doaj, adapters.doaj_venue),
@@ -299,6 +345,27 @@ SPECS: tuple[SourceSpec, ...] = (
         WikidataClient,
         _fetch_wikidata,
         adapters.wikidata_venue,
+    ),
+    # Opt-in venue / repository sources (BC-74).
+    SourceSpec("jufo", KIND, _ISSN, JufoClient, _fetch_jufo, jufo_venue, default=False),
+    SourceSpec("jct", KIND, _ISSN, JctClient, _fetch_jct, jct_venue, default=False),
+    SourceSpec(
+        "openapc",
+        KIND,
+        _ISSN,
+        ZenodoClient,
+        _fetch_openapc,
+        openapc_venue,
+        default=False,
+    ),
+    SourceSpec(
+        "re3data",
+        KIND,
+        frozenset({"re3data"}),
+        Re3dataClient,
+        _fetch_re3data,
+        re3data_venue,
+        default=False,
     ),
 )
 

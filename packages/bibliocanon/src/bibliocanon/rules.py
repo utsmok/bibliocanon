@@ -330,6 +330,19 @@ SOURCE_NAMES: dict[str, str] = {
     "ukrigtr": "UKRI Gateway to Research",
     "nsfawards": "NSF Awards",
     "retraction_watch": "Retraction Watch",
+    "jufo": "JUFO",
+    "jct": "Journal Checker Tool",
+    "openapc": "OpenAPC",
+    "re3data": "re3data",
+    "pubmed": "PubMed",
+    "icite": "NIH iCite",
+    "rxiv": "bioRxiv / medRxiv",
+    "dblp": "DBLP",
+    "zenodo": "Zenodo",
+    "semanticscholar": "Semantic Scholar",
+    "viaf": "VIAF",
+    "lobidgnd": "lobid-GND",
+    "gleif": "GLEIF",
 }
 """Display names for rule sentences and reports; keys are source ids."""
 

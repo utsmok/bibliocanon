@@ -19,13 +19,19 @@ from bibliofabric.arxiv import ArxivClient
 from bibliofabric.crossref import CrossrefClient
 from bibliofabric.crossref.retraction_watch import RetractionWatchRecord
 from bibliofabric.datacite import DataCiteClient
+from bibliofabric.dblp import DblpClient
 from bibliofabric.europepmc import EuropePmcClient
+from bibliofabric.icite import ICiteClient
 from bibliofabric.ids import normalize_doi
 from bibliofabric.openaire import OpenAireClient
 from bibliofabric.openalex import OpenAlexClient
 from bibliofabric.opencitations import OpenCitationsClient
+from bibliofabric.pubmed import PubmedClient
+from bibliofabric.rxiv import RxivClient
+from bibliofabric.semanticscholar import SemanticScholarClient
 from bibliofabric.wikidata import WikidataClient
 from bibliofabric.wikidata.dialect import SPARQL_SCHOLARLY_BASE_URL
+from bibliofabric.zenodo import ZenodoClient
 
 from ..adapters.work import (
     arxiv,
@@ -37,6 +43,14 @@ from ..adapters.work import (
     opencitations,
     retraction_watch,
     wikidata,
+)
+from ..adapters.work.opt_in import (
+    dblp_work,
+    icite_work,
+    pubmed_work,
+    rxiv_work,
+    semanticscholar_work,
+    zenodo_work,
 )
 from ..model import EntityKind, Pid
 from ..record import SourceRecord
@@ -277,6 +291,85 @@ async def _fetch_wikidata(
     return await batch(call, pids, lambda raw: Pid.of("wikidata", raw), timeout)
 
 
+async def _fetch_pubmed(
+    client: PubmedClient, pids: list[Pid], timeout: float
+) -> Fetched:
+    result = Fetched()
+    if not pids:
+        return result
+    try:
+        articles = await asyncio.wait_for(
+            client.records.by_ids([pid.value for pid in pids]), timeout
+        )
+    except Exception as error:  # noqa: BLE001
+        result.errors = dict.fromkeys(pids, error)
+        return result
+    wanted = {pid.value: pid for pid in pids}
+    for article in articles:
+        citation = article.medline_citation
+        pmid = str(citation.pmid) if citation is not None and citation.pmid else None
+        if pmid and pmid in wanted:
+            result.found.setdefault(wanted[pmid], []).append(article)
+    return result
+
+
+async def _fetch_icite(client: ICiteClient, pids: list[Pid], timeout: float) -> Fetched:
+    return await batch(
+        client.pubs.batch_get_by_pmid,
+        pids,
+        lambda raw: Pid.of("pmid", str(raw)),
+        timeout,
+    )
+
+
+async def _fetch_rxiv(client: RxivClient, pids: list[Pid], timeout: float) -> Fetched:
+    async def one(pid: Pid) -> list[Any]:
+        return list(await client.details.by_doi(pid.value))
+
+    return await per_pid(one, pids, timeout)
+
+
+async def _fetch_dblp(client: DblpClient, pids: list[Pid], timeout: float) -> Fetched:
+    async def one(pid: Pid) -> list[Any]:
+        page = await client.publications.search(query=pid.value, page_size=3)
+        return [
+            item
+            for item in page.results
+            if item.doi and normalize_doi(item.doi) == pid.value
+        ]
+
+    return await per_pid(one, pids, timeout)
+
+
+async def _fetch_zenodo(
+    client: ZenodoClient, pids: list[Pid], timeout: float
+) -> Fetched:
+    async def one(pid: Pid) -> list[Any]:
+        page = await client.records.search(query=f'doi:"{pid.value}"', page_size=3)
+        return list(page.results)
+
+    return await per_pid(one, pids, timeout)
+
+
+def _s2_query_id(pid: Pid) -> str:
+    if pid.scheme == "doi":
+        return f"DOI:{pid.value}"
+    if pid.scheme == "pmid":
+        return f"PMID:{pid.value}"
+    if pid.scheme == "arxiv":
+        return f"ARXIV:{pid.value}"
+    return pid.value
+
+
+async def _fetch_semanticscholar(
+    client: SemanticScholarClient, pids: list[Pid], timeout: float
+) -> Fetched:
+    async def one(pid: Pid) -> list[Any]:
+        return [await client.papers.get(_s2_query_id(pid))]
+
+    return await per_pid(one, pids, timeout)
+
+
 SPECS: tuple[SourceSpec, ...] = (
     SourceSpec(
         "openalex", KIND, _OPENALEX, OpenAlexClient, _fetch_openalex, openalex.to_record
@@ -329,6 +422,61 @@ SPECS: tuple[SourceSpec, ...] = (
         lambda: WikidataClient(sparql_base_url=SPARQL_SCHOLARLY_BASE_URL),
         _fetch_wikidata,
         wikidata.to_record,
+    ),
+    # Opt-in work sources (BC-74).
+    SourceSpec(
+        "pubmed",
+        KIND,
+        frozenset({"pmid"}),
+        PubmedClient,
+        _fetch_pubmed,
+        pubmed_work,
+        default=False,
+    ),
+    SourceSpec(
+        "icite",
+        KIND,
+        frozenset({"pmid"}),
+        ICiteClient,
+        _fetch_icite,
+        icite_work,
+        default=False,
+    ),
+    SourceSpec(
+        "rxiv",
+        KIND,
+        _DOI,
+        RxivClient,
+        _fetch_rxiv,
+        rxiv_work,
+        default=False,
+    ),
+    SourceSpec(
+        "dblp",
+        KIND,
+        _DOI,
+        DblpClient,
+        _fetch_dblp,
+        dblp_work,
+        default=False,
+    ),
+    SourceSpec(
+        "zenodo",
+        KIND,
+        _DOI,
+        ZenodoClient,
+        _fetch_zenodo,
+        zenodo_work,
+        default=False,
+    ),
+    SourceSpec(
+        "semanticscholar",
+        KIND,
+        frozenset({"doi", "s2", "pmid", "arxiv"}),
+        SemanticScholarClient,
+        _fetch_semanticscholar,
+        semanticscholar_work,
+        default=False,
     ),
 )
 
