@@ -123,7 +123,10 @@ function BudgetSummary({ data }: { data: RateLimitPayload }) {
     <div className="mt-3">
       {(numbers.length > 0 || resetText !== null) && (
         <p className={`text-body ${low ? "font-medium text-conflict" : ""}`}>
-          {[numbers.join(", "), resetText].filter((part) => part !== null).join(" ")}
+          {[
+            numbers.length > 0 ? `${numbers.join(", ")}.` : null,
+            resetText,
+          ].filter((part) => part !== null).join(" ")}
         </p>
       )}
       {prepaid !== null && <p className="mt-1 text-body text-muted">{prepaid}</p>}
