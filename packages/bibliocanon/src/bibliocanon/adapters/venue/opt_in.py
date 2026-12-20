@@ -13,7 +13,7 @@ from bibliofabric.re3data.models import Repository
 from bibliocanon.model import Amount, Link, LinkKind, OrgRef, Pid
 from bibliocanon.record import SourceRecord
 from bibliocanon.venue import VenueFacts, VenueType
-from bibliocanon.vocab import clean_text, language_of
+from bibliocanon.vocab import clean_text, country_of, language_of
 
 
 def _issn_links(*raw_issns: str | None) -> tuple[list[Link], list[str]]:
@@ -44,7 +44,6 @@ def jufo_venue(
             links=[],
             facts=VenueFacts(
                 name=clean_text(model.name),
-                homepage=model.link or None,
                 type=VenueType.JOURNAL
                 if (model.type or "").lower() == "journal"
                 else None,
@@ -69,7 +68,7 @@ def jufo_venue(
             issn_l=issnl_pid.value if issnl_pid is not None else None,
             publisher=publisher,
             publisher_org=OrgRef(name=publisher) if publisher else None,
-            country=clean_text(model.country),
+            country=country_of(model.country),
             languages=[lang] if (lang := language_of(model.language)) else None,
             homepage=model.website or None,
         ),

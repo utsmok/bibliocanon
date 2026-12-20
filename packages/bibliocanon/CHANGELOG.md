@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.2] - 2026-12-20
+
+### Fixed
+
+- The JUFO adapter reports `country` as an ISO 3166-1 alpha-2 code. JUFO
+  prints country names such as "UNITED STATES", which disagreed with every
+  other source's code. A name it cannot map, such as "INTERNATIONAL",
+  leaves `country` empty. The new `vocab.country_of()` does the mapping.
+- A JUFO search hit no longer reports its JUFO portal link as the journal
+  homepage.
+
 ## [0.7.1] - 2026-12-20
 
 ### Changed

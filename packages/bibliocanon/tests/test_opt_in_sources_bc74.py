@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import UTC, datetime
 
+import pytest
 from bibliofabric.dblp.models import AuthorRef, Publication as DblpPublication
 from bibliofabric.gleif.models import Address, Entity, LeiRecord, Name
 from bibliofabric.icite.models.publication import Publication as ICitePublication
@@ -46,6 +47,7 @@ from bibliocanon.organization import OrganizationFacts
 from bibliocanon.person import PersonFacts
 from bibliocanon.sources import SOURCES, specs_for
 from bibliocanon.venue import VenueFacts, VenueType
+from bibliocanon.vocab import country_of
 from bibliocanon.work import WorkFacts, WorkType
 
 NOW = datetime(2026, 12, 20, tzinfo=UTC)
@@ -94,6 +96,7 @@ def test_batch_a_venue_and_repo_adapters() -> None:
     assert jufo.facts.issn_l == "0028-0836"
     assert jufo.facts.type is VenueType.JOURNAL
     assert jufo.facts.languages == ["en"]
+    assert jufo.facts.country == "GB"
 
     hit = jufo_venue(
         ChannelHit(
@@ -103,6 +106,7 @@ def test_batch_a_venue_and_repo_adapters() -> None:
     )
     assert isinstance(hit.facts, VenueFacts)
     assert hit.facts.name == "Nature"
+    assert hit.facts.homepage is None  # the link is JUFO's own page
 
     jct = jct_venue(
         AgreementSheetRow.model_validate(
@@ -295,3 +299,21 @@ def test_batch_c_person_and_org_adapters() -> None:
     assert gleif.facts.name == "Example Foundation"
     assert gleif.facts.country == "NL"
     assert any(link.pid.scheme == "lei" for link in gleif.links)
+
+
+@pytest.mark.parametrize(
+    ("raw", "code"),
+    [
+        ("UNITED STATES", "US"),
+        ("Netherlands", "NL"),
+        ("KOREA, REPUBLIC OF", "KR"),
+        ("REPUBLIC OF CHINA", "TW"),
+        ("RUSSIAN FEDERATION", "RU"),
+        ("nl", "NL"),
+        ("INTERNATIONAL", None),
+        ("", None),
+        (None, None),
+    ],
+)
+def test_country_of_maps_jufo_country_names(raw: str | None, code: str | None) -> None:
+    assert country_of(raw) == code

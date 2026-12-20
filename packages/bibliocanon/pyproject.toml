@@ -1,6 +1,6 @@
 [project]
 name = "bibliocanon"
-version = "0.7.1"
+version = "0.7.2"
 description = "Fuse the records of many bibliofabric clients into one typed canonical work with per-field provenance"
 readme = "README.md"
 authors = [
