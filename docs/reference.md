@@ -48,6 +48,10 @@ title: "bibliocanon API reference"
 
 ::: bibliocanon.person
 
+## Person matching
+
+::: bibliocanon.person_match
+
 ## Organizations
 
 ::: bibliocanon.organization
