@@ -1,6 +1,7 @@
 """Configurable person-name normalization and work-anchored matching.
 
-Fixes the seven matching faults found in downstream author-identity cascades:
+Fixes the seven matching faults that surfaced in downstream
+author-identity work:
 
 1. **Romanized Family-Given order**: matches ``"Zhang Wei"`` and
    ``"Kim Min-Jae"`` against explicit ``(given, family)`` fields using a

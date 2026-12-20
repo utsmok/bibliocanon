@@ -49,32 +49,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   round-tripping), `PersonCandidate`, `PersonMatch`, `PersonAggregate`,
   `match_person()`, `score_person_pair()`, and
   `aggregate_person_matches()`.
-- Fixes all seven downstream author-identity cascade faults:
-  - Romanized Family-Given order via a dedicated `name-reversed` rung
-    that queues for review unless corroborated in `balanced()`.
-  - Unicode-preserving `fold_text()` and `norm_text()` that strip
-    diacritics selectively from Latin, Greek, and Cyrillic bases while
-    preserving Han, NFC-composed Hangul, Japanese kana voicing marks,
-    Arabic, Devanagari, Thai, and Hebrew scripts instead of collapsing
-    them to empty strings.
-  - Explicit transliteration of Vietnamese `Đ`/`đ` and other
-    non-decomposing Latin letters (`ø`, `ł`, `ß`, `æ`, `œ`, `ð`, `þ`,
-    `ı`, `ħ`, `ŧ`, `ŋ`, `ƒ`, `ĳ`).
-  - Hyphenated versus joined given names (`"Wei-Ming"` vs `"Weiming"`)
-    via the `name-joined-given` rung.
-  - Expanded Chinese, Korean, Vietnamese, Han, and Hangul surname guard
-    tables (removing the `"zhuy"` typo), particle-aware prefix skipping
-    so Dutch `"van Erp"` is not guarded by `"van"`, and opt-in
-    given-as-surname checking.
-  - Length-aware Levenshtein InDel fuzzy thresholds (`indel_ratio()`,
-    pure Python) for 2 to 5+ character surnames with matching
-    first-initial enforcement and full-given conflict checks on
-    `name-initials`.
-  - Dedicated `mononym-exact` rung (never matching mononyms against
-    full-named persons by default) and Malay, Indonesian, Arabic, and
-    Tamil patronymic connector normalization (`binti`, `binte`, `bt`,
-    `bin`, `ibn`, `ibnu`, `anak`, `a/l`, `a/p`, `s/o`, `d/o`, `w/o`)
-    with gender-conflict protection.
+- Fixes the seven name-matching faults that surfaced in downstream
+  author-identity work:
+  - Romanized Family-Given order: a dedicated `name-reversed` rung queues
+    such a match for review unless `balanced()` corroborates it.
+  - `fold_text()` and `norm_text()` strip diacritics only from Latin,
+    Greek, and Cyrillic bases and keep Han, NFC-composed Hangul, Japanese
+    kana voicing marks, Arabic, Devanagari, Thai, and Hebrew intact,
+    where comparison previously collapsed those scripts to empty strings.
+  - Vietnamese `Đ`/`đ` and other non-decomposing Latin letters (`ø`, `ł`,
+    `ß`, `æ`, `œ`, `ð`, `þ`, `ı`, `ħ`, `ŧ`, `ŋ`, `ƒ`, `ĳ`) are
+    transliterated before comparison.
+  - Hyphenated versus joined given names (`"Wei-Ming"` versus
+    `"Weiming"`) through the `name-joined-given` rung.
+  - Expanded surname guard tables for Chinese, Korean, Vietnamese, Han
+    script, and Hangul names (removing the `"zhuy"` typo), particle-aware
+    prefix skipping so that Dutch `"van Erp"` is not guarded by `"van"`,
+    and opt-in given-as-surname checking.
+  - Length-aware fuzzy thresholds: `indel_ratio()` (pure Python) scales
+    the Levenshtein InDel floor to surname length, 2 to 5+ characters,
+    requires matching first initials, and checks full-given conflicts on
+    the `name-initials` rung.
+  - A dedicated `mononym-exact` rung that by default never matches a
+    mononym against a person with a full name, and normalization of
+    Malay, Indonesian, Arabic, and Tamil patronymic connectors (`binti`,
+    `binte`, `bt`, `bin`, `ibn`, `ibnu`, `anak`, `a/l`, `a/p`, `s/o`,
+    `d/o`, `w/o`) with gender-conflict protection.
 - Documented `bibliocanon.person_match` in `docs/reference.md`.
 
 ### Changed

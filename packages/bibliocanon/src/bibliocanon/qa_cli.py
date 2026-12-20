@@ -1,4 +1,4 @@
-"""Offline QA CLI for Wave 10 tools: trust report, benchmarks, and dedup."""
+"""Offline QA CLI: trust reports, matching benchmarks, and duplicate candidates."""
 
 from __future__ import annotations
 
@@ -65,14 +65,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="bibliocanon-qa")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    trust = sub.add_parser(
-        "trust-report", help="Compute per-field trust report (BC-78)"
-    )
+    trust = sub.add_parser("trust-report", help="Compute per-field trust report")
     trust.add_argument("agreements", help="JSON file of Agreement rows")
     trust.add_argument("--format", choices=("markdown", "json"), default="markdown")
     trust.set_defaults(func=_cmd_trust)
 
-    bench = sub.add_parser("benchmark", help="Score matching benchmarks (BC-77)")
+    bench = sub.add_parser("benchmark", help="Score matching benchmarks")
     bench.add_argument("--list-licenses", action="store_true")
     bench.add_argument("--pairs", help="Path to local JSONL benchmark pairs")
     bench.add_argument("--name", default="person-benchmark")
@@ -80,7 +78,7 @@ def build_parser() -> argparse.ArgumentParser:
     bench.set_defaults(func=_cmd_benchmark)
 
     dedup = sub.add_parser(
-        "dedup-candidates", help="Find duplicate candidates via DuckDB (BC-76)"
+        "dedup-candidates", help="Find duplicate candidates via DuckDB"
     )
     dedup.add_argument("--jsonl", help="Local JSONL file of DedupRow objects")
     dedup.add_argument("--dsn", help="SQLite path or Postgres DSN for DuckDB ATTACH")
