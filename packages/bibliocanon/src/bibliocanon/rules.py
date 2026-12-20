@@ -143,13 +143,41 @@ def url_key(url: str) -> str:
     return text.rstrip("/")
 
 
+_SECOND_LEVEL = frozenset(
+    {"ac", "co", "com", "edu", "gov", "net", "org", "or", "ne", "go"}
+)
+_SHARED_HOSTS = frozenset(
+    {"blogspot.com", "github.io", "weebly.com", "wixsite.com", "wordpress.com"}
+)
+_COUNTRY_CODE_LENGTH = 2
+
+
+def site_key(host: str) -> str:
+    """The site a host belongs to: ``link.springer.com`` -> ``springer.com``.
+
+    shortcut: two-letter country codes with a generic second level
+    (``tandf.co.uk``) keep three labels; without a public suffix list, rarer
+    suffixes (``.nom.br``) count as one site. Shared hosting keeps the host.
+    """
+    labels = host.split(".")
+    country = len(labels[-1]) == _COUNTRY_CODE_LENGTH
+    keep = 3 if country and len(labels) > 1 and labels[-2] in _SECOND_LEVEL else 2
+    site = ".".join(labels[-keep:])
+    return host if site in _SHARED_HOSTS else site
+
+
 def compare_urls(values: list[str]) -> ConflictLevel:
-    """Same host and path agree; the same host with another path is minor."""
+    """Same host and path agree; another path or host on the same site is minor.
+
+    ``https://link.springer.com/journal/10551`` and
+    ``http://www.springer.com/journal/10551`` name one site, so they differ
+    only in a minor way.
+    """
     keys = {url_key(value) for value in values}
     if len(keys) == 1:
         return ConflictLevel.NONE
-    hosts = {key.split("/", 1)[0] for key in keys}
-    return ConflictLevel.MINOR if len(hosts) == 1 else ConflictLevel.CONFLICT
+    sites = {site_key(key.split("/", 1)[0].split(":", 1)[0]) for key in keys}
+    return ConflictLevel.MINOR if len(sites) == 1 else ConflictLevel.CONFLICT
 
 
 AMOUNT_TOLERANCE = 0.01

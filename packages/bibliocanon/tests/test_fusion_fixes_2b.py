@@ -32,7 +32,7 @@ from bibliocanon.organization import Organization, OrganizationFacts, split_acro
 from bibliocanon.person import PersonFacts
 from bibliocanon.project import Project, ProjectFacts
 from bibliocanon.record import SourceRecord
-from bibliocanon.rules import compare_text, url_key
+from bibliocanon.rules import compare_text, compare_urls, url_key
 from bibliocanon.vocab import language_of, location_license
 from bibliocanon.work import Work, WorkFacts, WorkType, compare_venues
 
@@ -142,6 +142,30 @@ def test_bc25_url_key_normalizes_doi_resolvers() -> None:
     assert url_key("https://www.hx.doi.org/10.1000/xyz") == canonical
     assert url_key("https://dx.doi.org/") == "doi.org"
     assert url_key("https://dx.doi.org.example/path") == "dx.doi.org.example/path"
+
+
+def test_urls_on_one_site_differ_only_in_a_minor_way() -> None:
+    """Journal homepages on two hosts of one site are the same site; two
+    sites, or two tenants of shared hosting, still conflict."""
+    minor = ConflictLevel.MINOR
+    assert (
+        compare_urls(["https://link.springer.com/journal/1", "http://springer.com/x"])
+        is minor
+    )
+    assert (
+        compare_urls(["https://www.tandf.co.uk/a", "https://journals.tandf.co.uk/b"])
+        is minor
+    )
+    conflict = ConflictLevel.CONFLICT
+    assert compare_urls(["https://tandf.co.uk/", "https://wiley.co.uk/"]) is conflict
+    assert (
+        compare_urls(["https://a.wordpress.com/", "https://b.wordpress.com/"])
+        is conflict
+    )
+    assert (
+        compare_urls(["http://elsevier.com/j", "https://sciencedirect.com/j"])
+        is conflict
+    )
 
 
 def test_bc26_project_fusers_merge_name_only_into_pid_entries() -> None:

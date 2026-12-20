@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.4] - 2026-12-20
+
+### Changed
+
+- `compare_urls` counts two hosts of one site as a minor difference, not a
+  conflict: `link.springer.com` and `springer.com` name one site. The new
+  `rules.site_key()` maps a host to its site. A journal homepage, an
+  organization website, and a project URL all use this comparison.
+
 ## [0.7.3] - 2026-12-20
 
 ### Added
