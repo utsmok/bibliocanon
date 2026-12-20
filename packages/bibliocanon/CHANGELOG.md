@@ -7,6 +7,50 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-20
+
+### Added
+
+- Configurable person-name matching module (`bibliocanon.person_match`,
+  re-exported from `bibliocanon`) with `PersonMatchPolicy` (including
+  `balanced()`, `strict()`, and `permissive()` presets plus JSON
+  round-tripping), `PersonCandidate`, `PersonMatch`, `PersonAggregate`,
+  `match_person()`, `score_person_pair()`, and
+  `aggregate_person_matches()`.
+- Fixes all seven downstream author-identity cascade faults:
+  - Romanized Family-Given order via a dedicated `name-reversed` rung
+    that queues for review unless corroborated in `balanced()`.
+  - Unicode-preserving `fold_text()` and `norm_text()` that strip
+    diacritics selectively from Latin, Greek, and Cyrillic bases while
+    preserving Han, NFC-composed Hangul, Japanese kana voicing marks,
+    Arabic, Devanagari, Thai, and Hebrew scripts instead of collapsing
+    them to empty strings.
+  - Explicit transliteration of Vietnamese `Đ`/`đ` and other
+    non-decomposing Latin letters (`ø`, `ł`, `ß`, `æ`, `œ`, `ð`, `þ`,
+    `ı`, `ħ`, `ŧ`, `ŋ`, `ƒ`, `ĳ`).
+  - Hyphenated versus joined given names (`"Wei-Ming"` vs `"Weiming"`)
+    via the `name-joined-given` rung.
+  - Expanded Chinese, Korean, Vietnamese, Han, and Hangul surname guard
+    tables (removing the `"zhuy"` typo), particle-aware prefix skipping
+    so Dutch `"van Erp"` is not guarded by `"van"`, and opt-in
+    given-as-surname checking.
+  - Length-aware Levenshtein InDel fuzzy thresholds (`indel_ratio()`,
+    pure Python) for 2 to 5+ character surnames with matching
+    first-initial enforcement and full-given conflict checks on
+    `name-initials`.
+  - Dedicated `mononym-exact` rung (never matching mononyms against
+    full-named persons by default) and Malay, Indonesian, Arabic, and
+    Tamil patronymic connector normalization (`binti`, `binte`, `bt`,
+    `bin`, `ibn`, `ibnu`, `anak`, `a/l`, `a/p`, `s/o`, `d/o`, `w/o`)
+    with gender-conflict protection.
+- Documented `bibliocanon.person_match` in `docs/reference.md`.
+
+### Changed
+
+- Added a dependabot ignore rule for `typescript` `semver-major`
+  updates in `.github/dependabot.yml` (keeping TypeScript on 5.x until
+  `openapi-typescript` supports TypeScript 7).
+
 ## [0.5.0] - 2026-12-19
 
 ### Added
