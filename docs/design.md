@@ -67,6 +67,17 @@ a separate `metrics` field with one value per source. One generic
 `fuse_cluster` serves all five kinds; only work authors need their own
 merge, described below.
 
+`authority(compare, check)` also takes an optional `check`, which returns
+the reason a value cannot be right whatever the other sources say. The
+venue and organization `country` fields reject codes outside ISO 3166-1,
+such as the `II` that the ISSN Portal gives for about a hundred journals.
+The venue `homepage` field rejects Google Books pages, library catalogue
+links, and link-resolver addresses. A rejected value never becomes the
+canonical value and does not count toward the conflict level. It stays in
+`FieldProvenance.rejected` with its reason, and `discrepancies()` lists it
+at conflict level with the reason in `Discrepancy.rejected`, so that it can
+be reported to its source.
+
 The roadmap describes per-field `Claim` rows as the storage unit. bibliocanon
 stores the facts of each record instead, and derives claims from them on
 demand (`facts.claims()`). The two hold the same information, but a facts

@@ -20,7 +20,7 @@ from .rules import (
     union,
     url_key,
 )
-from .vocab import text_key
+from .vocab import country_code_problem, text_key
 
 
 class OrgType(StrEnum):
@@ -108,7 +108,9 @@ class OrganizationCore(BaseModel):
     types: Annotated[list[OrgType] | None, union()] = None
     funder: Annotated[bool | None, ANY_TRUE] = None
     """Whether any source lists the organization as a research funder."""
-    country: Annotated[str | None, authority(compare_equal)] = None
+    country: Annotated[str | None, authority(compare_equal, country_code_problem)] = (
+        None
+    )
     """ISO 3166-1 alpha-2 code (``NO``)."""
     city: Annotated[str | None, authority(compare_labels)] = None
     region: Annotated[str | None, authority(compare_labels)] = None

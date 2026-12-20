@@ -9,6 +9,8 @@ from __future__ import annotations
 import html
 import re
 import unicodedata
+from typing import Any
+from urllib.parse import urlsplit
 
 from .model import License
 
@@ -352,6 +354,7 @@ _COUNTRIES = {
     "british indian ocean territory": "IO",
     "british virgin islands": "VG",
     "brunei": "BN",
+    "brunei darussalam": "BN",
     "bulgaria": "BG",
     "burkina faso": "BF",
     "burundi": "BI",
@@ -598,15 +601,65 @@ _COUNTRIES = {
 }
 
 
+def _country_key(name: str) -> str:
+    """The lookup key of a country name: CLDR writes "&" and "’" where the
+    ISO 3166 names that DOAJ prints write "and" and "'"."""
+    return name.casefold().replace(" & ", " and ").replace("’", "'")
+
+
+_COUNTRY_KEYS = {_country_key(name): code for name, code in _COUNTRIES.items()}
+
+COUNTRY_CODES = frozenset(_COUNTRIES.values())
+"""ISO 3166-1 alpha-2 codes, plus the reserved codes ``XK`` (Kosovo) and
+``AC``, ``CP``, ``CQ``, ``DG``, ``EA``, ``IC``, ``TA``."""
+
+
 def country_of(raw: str | None) -> str | None:
     """Map an ISO 3166-1 alpha-2 code or an English country name to the
-    alpha-2 code; ``None`` when unknown (``INTERNATIONAL`` included)."""
+    alpha-2 code; ``None`` when unknown (``INTERNATIONAL`` and ``II``
+    included)."""
     text = clean_text(raw)
     if text is None:
         return None
     if len(text) == 2 and text.isascii() and text.isalpha():  # noqa: PLR2004
-        return text.upper()
-    return _COUNTRIES.get(text.casefold())
+        code = text.upper()
+        return code if code in COUNTRY_CODES else None
+    return _COUNTRY_KEYS.get(_country_key(text))
+
+
+def country_code_problem(value: Any) -> str | None:
+    """Why ``value`` is not a country code, or ``None`` when it is one."""
+    if str(value).upper() in COUNTRY_CODES:
+        return None
+    return f"{value} is not an ISO 3166-1 country code."
+
+
+_CATALOGUE_HOSTS = {
+    "firstsearch.oclc.org": "an OCLC FirstSearch catalogue link",
+    "worldcat.org": "a WorldCat catalogue link",
+    "search.ebscohost.com": "an EBSCO database link",
+}
+
+
+def homepage_problem(value: Any) -> str | None:
+    """Why ``value`` is not a journal's own website, or ``None`` when it
+    may be one. Catalogue, database, and link-resolver addresses describe
+    access through a library, not the journal."""
+    parts = urlsplit(str(value).strip())
+    host = (parts.hostname or "").removeprefix("www.")
+    if host.startswith("books.google.") or (
+        host.startswith("google.") and parts.path.startswith("/books")
+    ):
+        found = "a Google Books page"
+    elif host in _CATALOGUE_HOSTS:
+        found = _CATALOGUE_HOSTS[host]
+    elif "openurl" in f"{parts.path}?{parts.query}".casefold() or host.startswith(
+        "sfx."
+    ):
+        found = "a library link resolver address"
+    else:
+        return None
+    return f"The address is {found}, not the journal's website."
 
 
 NOT_AN_AWARD = frozenset(

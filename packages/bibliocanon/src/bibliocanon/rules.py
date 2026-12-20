@@ -40,6 +40,9 @@ type Fuser = Callable[
 ]
 
 
+type Check = Callable[[Any], str | None]
+
+
 @dataclass(frozen=True)
 class Rule:
     """How one canonical field combines across sources."""
@@ -53,6 +56,10 @@ class Rule:
     """A function that fuses the field itself, for merges a key cannot express."""
     follows: str | None = None
     """Take the value from the record that won this other field."""
+    check: Check | None = None
+    """``authority`` fields: the reason a source value is unusable, or
+    ``None`` when it is fine. A rejected value is kept in the provenance
+    with its reason and never becomes the canonical value."""
 
 
 def compare_equal(values: list[Any]) -> ConflictLevel:
@@ -112,9 +119,10 @@ def compare_never(_values: list[Any]) -> ConflictLevel:
     return ConflictLevel.NONE
 
 
-def authority(compare: Comparator = compare_equal) -> Rule:
-    """Take the value of the best-ranked source that has one."""
-    return Rule(Strategy.AUTHORITY, compare=compare)
+def authority(compare: Comparator = compare_equal, check: Check | None = None) -> Rule:
+    """Take the value of the best-ranked source that has one; ``check``
+    rejects values that cannot be right whatever the other sources say."""
+    return Rule(Strategy.AUTHORITY, compare=compare, check=check)
 
 
 def union(key: Callable[[Any], Hashable] | None = None) -> Rule:

@@ -138,7 +138,10 @@ class Discrepancy(BaseModel):
     values: dict[str, Any] = {}
     """Each source's own value, JSON-serialized."""
     dissent: list[str] = []
-    """Sources whose value differs from the chosen one."""
+    """Sources whose value differs from the chosen one, or fails the field's check."""
+    rejected: dict[str, str] = {}
+    """Sources whose value fails the field's check, with the reason: such a
+    value is wrong whatever the other sources say."""
     fix_at: dict[str, Correction] = {}
     """For each dissenting source with a known channel, where to report the fix."""
 
@@ -189,7 +192,10 @@ def _entity_discrepancies(
 ) -> list[Discrepancy]:
     kind = entity.KIND
     found: list[Discrepancy] = []
-    for name, entry in entity.conflicts(include_minor=include_minor).items():
+    listed = entity.conflicts(include_minor=include_minor)
+    for name, entry in entity.provenance.items():
+        if name not in listed and not entry.rejected:
+            continue
         if fields is not None and name not in fields:
             continue
         # A union field's canonical value is the merged list, not one
@@ -198,17 +204,24 @@ def _entity_discrepancies(
         fused_value = getattr(entity, name, None)
         if fused_value is not None:
             chosen_value = dump(fused_value)
+        # A rejected value is always wrong, so it lists at conflict level.
+        level = ConflictLevel.CONFLICT if entry.rejected else entry.conflict
+        dissent = [*entry.dissent, *entry.rejected]
         found.append(
             Discrepancy(
                 kind=kind,
                 canonical_id=entity.canonical_id,
                 field=name,
-                level=entry.conflict,
+                level=level,
                 chosen=entry.chosen,
                 chosen_value=chosen_value,
-                values=entry.values,
-                dissent=entry.dissent,
-                fix_at=_corrections(entry.dissent),
+                values={
+                    **entry.values,
+                    **{source: r.value for source, r in entry.rejected.items()},
+                },
+                dissent=dissent,
+                rejected={source: r.reason for source, r in entry.rejected.items()},
+                fix_at=_corrections(dissent),
             )
         )
     if isinstance(entity, Venue) and (fields is None or APC_CROSS_FIELD in fields):
@@ -676,19 +689,36 @@ def _openalex_ticket(item: Discrepancy, entity: Canonical | None) -> str:
         where = f"https://doi.org/{doi}"
     else:
         where = item.canonical_id
-    others = "; ".join(
-        f"{_source_names([source])} says {_display(value)}"
-        for source, value in item.values.items()
-        if source != "openalex"
+    if "openalex" in item.rejected:
+        what = (
+            f"OpenAlex gives {_display(item.values.get('openalex'))} as "
+            f"{_field_name(item.field)}. {item.rejected['openalex']}"
+        )
+    else:
+        others = "; ".join(
+            f"{_source_names([source])} says {_display(value)}"
+            for source, value in item.values.items()
+            if source != "openalex"
+        )
+        what = (
+            f"sources disagree on {_field_name(item.field)}. OpenAlex says "
+            f"{_display(item.values.get('openalex'))}; {others}."
+        )
+    should = (
+        f"{_display(item.chosen_value)}, according to {_source_names(item.chosen)}"
+        if item.chosen
+        else "no value until a source gives a valid one"
+    )
+    evidence = (
+        f"see {_entity_ref(item, entity)} in {_source_names(item.chosen)}"
+        if item.chosen
+        else f"the OpenAlex record of {_entity_ref(item, entity)}"
     )
     return (
-        f"What is wrong: sources disagree on {_field_name(item.field)}. OpenAlex says "
-        f"{_display(item.values.get('openalex'))}; {others}.\n"
+        f"What is wrong: {what}\n"
         f"Where: {where}\n"
-        f"What it should be: {_display(item.chosen_value)}, according to "
-        f"{_source_names(item.chosen)}.\n"
-        f"Evidence: see {_entity_ref(item, entity)} in "
-        f"{_source_names(item.chosen)}.\n"
+        f"What it should be: {should}.\n"
+        f"Evidence: {evidence}.\n"
     )
 
 
@@ -696,6 +726,17 @@ def _plain_text(
     item: Discrepancy, source: str, correction: Correction, entity: Canonical | None
 ) -> str:
     where = f" Ask {correction.who}: {correction.url}." if correction.url else ""
+    if source in item.rejected:
+        other = (
+            f" {_source_names(item.chosen)} gives {_display(item.chosen_value)}."
+            if item.chosen
+            else ""
+        )
+        return (
+            f"{_source_names([source])} gives {_display(item.values.get(source))} as "
+            f"{_field_name(item.field)} for {_entity_ref(item, entity)}. "
+            f"{item.rejected[source]}{other}{where}"
+        )
     return (
         f"Sources disagree on {_field_name(item.field)} for "
         f"{_entity_ref(item, entity)}. {_source_names([source])} says "

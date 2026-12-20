@@ -19,7 +19,7 @@ from .rules import (
     topic_key,
     union,
 )
-from .vocab import text_key
+from .vocab import country_code_problem, homepage_problem, text_key
 
 
 class VenueType(StrEnum):
@@ -59,9 +59,11 @@ class VenueCore(BaseModel):
     publisher: Annotated[str | None, authority(compare_labels)] = None
     publisher_org: Annotated[OrgRef | None, authority(compare_orgs)] = None
     """The publisher as an organization, with a ROR id where a source gives one."""
-    country: Annotated[str | None, authority(compare_equal)] = None
+    country: Annotated[str | None, authority(compare_equal, country_code_problem)] = (
+        None
+    )
     """ISO 3166-1 alpha-2 code of the publisher or the registering ISSN centre."""
-    homepage: Annotated[str | None, authority(compare_urls)] = None
+    homepage: Annotated[str | None, authority(compare_urls, homepage_problem)] = None
     languages: Annotated[list[str] | None, union()] = None
     """ISO 639-1 codes."""
     open_access: Annotated[bool | None, authority(compare_equal)] = None

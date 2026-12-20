@@ -310,6 +310,11 @@ def test_batch_c_person_and_org_adapters() -> None:
         ("REPUBLIC OF CHINA", "TW"),
         ("RUSSIAN FEDERATION", "RU"),
         ("nl", "NL"),
+        # DOAJ prints the ISO 3166 names, with "and" and a straight apostrophe.
+        ("Trinidad and Tobago", "TT"),
+        ("Côte d'Ivoire", "CI"),
+        ("Brunei Darussalam", "BN"),
+        ("Iran, Islamic Republic of", "IR"),
         ("INTERNATIONAL", None),
         ("", None),
         (None, None),

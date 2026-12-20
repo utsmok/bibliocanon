@@ -34,6 +34,7 @@ from .model import (
     EntityKind,
     Facts,
     FieldProvenance,
+    Rejected,
     Strategy,
     dump,
 )
@@ -168,17 +169,35 @@ def _authority(
     records: Sequence[SourceRecord],
     policy: FusionPolicy,
 ) -> tuple[Any, SourceRecord | None, FieldProvenance | None]:
-    candidates = [
-        (record, getattr(record.facts, name))
-        for record in _sorted(records, policy, kind, name)
-        if getattr(record.facts, name) is not None
-    ]
+    candidates: list[tuple[SourceRecord, Any]] = []
+    rejected: dict[str, Rejected] = {}
+    for record in _sorted(records, policy, kind, name):
+        value = getattr(record.facts, name)
+        if value is None:
+            continue
+        reason = rule.check(value) if rule.check is not None else None
+        if reason is None:
+            candidates.append((record, value))
+        else:
+            rejected.setdefault(
+                record.source, Rejected(value=dump(value), reason=reason)
+            )
     if not candidates:
-        return None, None, None
+        if not rejected:
+            return None, None, None
+        return (
+            None,
+            None,
+            FieldProvenance(
+                strategy=Strategy.AUTHORITY, chosen=[], values={}, rejected=rejected
+            ),
+        )
     chosen_record, chosen = candidates[0]
     per_source: dict[str, Any] = {}
     for record, value in candidates:
         per_source.setdefault(record.source, value)
+    # A source with one usable record is not reported for a second, bad one.
+    rejected = {s: r for s, r in rejected.items() if s not in per_source}
     compare = rule.compare
     compared = list(per_source.values())
     conflict = ConflictLevel.NONE
@@ -201,6 +220,7 @@ def _authority(
             values={source: dump(value) for source, value in per_source.items()},
             conflict=conflict,
             dissent=dissent,
+            rejected=rejected,
         ),
     )
 
@@ -363,11 +383,15 @@ def _with_barred(
     if not barred:
         return entry
     values = dict(entry.values)
+    rejected = dict(entry.rejected)
     for record in barred:
         value = getattr(record.facts, name)
         if value is None:
             continue
         dumped = dump(value)
+        if rule.check is not None and (reason := rule.check(value)) is not None:
+            rejected.setdefault(record.source, Rejected(value=dumped, reason=reason))
+            continue
         previous = values.get(record.source)
         if isinstance(previous, list) and isinstance(dumped, list):
             values[record.source] = previous + [
@@ -375,7 +399,7 @@ def _with_barred(
             ]
         else:
             values.setdefault(record.source, dumped)
-    changed = entry.model_copy(update={"values": values})
+    changed = entry.model_copy(update={"values": values, "rejected": rejected})
     if rule.strategy is Strategy.ANY_TRUE:
         result = any(
             value
@@ -475,7 +499,7 @@ def fuse_cluster(group: Cluster, policy: FusionPolicy | None = None) -> AnyEntit
                 name,
                 barred,
             )
-            if entry.values:
+            if entry.values or entry.rejected:
                 provenance[name] = entry
     for name, rule in rules.items():
         if rule.follows is None or rule.follows not in winners:

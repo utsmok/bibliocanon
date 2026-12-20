@@ -290,7 +290,7 @@ def test_item_properties_reject_a_string_value() -> None:
             "ror",
             ROR,
             [f"ror:{ROR}"],
-            OrganizationFacts(country="the Netherlands"),
+            OrganizationFacts(country="BE"),
         ),
         _record(
             "wikidata",

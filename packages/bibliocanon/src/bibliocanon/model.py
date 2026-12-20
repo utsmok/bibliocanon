@@ -360,6 +360,14 @@ class ConflictLevel(StrEnum):
     CONFLICT = "conflict"
 
 
+class Rejected(BaseModel):
+    """A source value that fails the field's check, such as a country code
+    that is not in ISO 3166-1."""
+
+    value: Any
+    reason: str
+
+
 class FieldProvenance(BaseModel):
     """Where a fused field's value came from and what the other sources said."""
 
@@ -374,6 +382,9 @@ class FieldProvenance(BaseModel):
     pinned: bool = False
     """``True`` when a curator's pin set this field; :attr:`chosen` names the
     pinned source, or ``["curator"]`` for an explicit pinned value."""
+    rejected: dict[str, Rejected] = {}
+    """Source values that failed the field's check. They never become the
+    canonical value and do not count in :attr:`conflict`."""
 
 
 class ClusterLink(BaseModel):
