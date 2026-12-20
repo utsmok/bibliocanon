@@ -40,7 +40,18 @@ class _FakeWorks:
                     best_oa_location=SimpleNamespace(
                         pdf_url="https://example.org/paper.pdf"
                     ),
-                )
+                    locations=[],
+                ),
+                SimpleNamespace(
+                    id="https://openalex.org/W43",
+                    doi="https://doi.org/10.1000/fallback",
+                    display_name="Fallback Copy Paper",
+                    best_oa_location=None,
+                    locations=[
+                        SimpleNamespace(pdf_url=None),
+                        SimpleNamespace(pdf_url="https://example.org/other.pdf"),
+                    ],
+                ),
             ]
         )
 
@@ -145,9 +156,10 @@ def test_openalex_surface_routes(tmp_path) -> None:
         pdfs = client.get("/api/openalex/pdf-links?q=open")
         assert pdfs.status_code == 200
         body = pdfs.json()
-        assert body["count"] == 1
+        assert body["count"] == 2
         assert body["results"][0]["id"] == "W42"
         assert body["results"][0]["pdf_url"] == "https://example.org/paper.pdf"
+        assert body["results"][1]["pdf_url"] == "https://example.org/other.pdf"
         assert "content_pdf_url" not in body["results"][0]
         assert fake_client.works.last_filters.has_content_pdf is True
 

@@ -37,7 +37,7 @@ export default function OpenAlexTools() {
   const [translating, setTranslating] = useState(false);
 
   const [pdfQuery, setPdfQuery] = useState("");
-  const [pdfResults, setPdfResults] = useState<PdfResult[]>([]);
+  const [pdfResults, setPdfResults] = useState<PdfResult[] | null>(null);
   const [pdfError, setPdfError] = useState<string | null>(null);
   const [loadingPdfs, setLoadingPdfs] = useState(false);
 
@@ -120,7 +120,7 @@ export default function OpenAlexTools() {
 
       <section className="rounded-[var(--radius-base)] border border-border bg-surface p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-label font-semibold">Daily budget (/rate-limit)</h2>
+          <h2 className="text-label font-semibold">Daily budget</h2>
           <Button type="button" size="sm" onClick={() => void refreshBudget()} disabled={loadingRate}>
             {loadingRate ? "Checking..." : "Refresh budget"}
           </Button>
@@ -131,20 +131,21 @@ export default function OpenAlexTools() {
           </p>
         )}
         {rateLimit !== null && (
-          <pre className="mt-3 overflow-x-auto rounded-[var(--radius-small)] bg-surface-muted p-3 font-mono text-micro">
+          <pre className="mt-3 max-h-96 overflow-auto rounded-[var(--radius-small)] bg-surface-muted p-3 font-mono text-micro">
             {JSON.stringify(rateLimit, null, 2)}
           </pre>
         )}
       </section>
 
       <section className="rounded-[var(--radius-base)] border border-border bg-surface p-4">
-        <h2 className="text-label font-semibold">OQL / OQO query box</h2>
+        <h2 className="text-label font-semibold">OpenAlex query</h2>
         <form onSubmit={(event) => void runQuery(event)} className="mt-3 flex flex-col gap-3">
           <div className="flex gap-2">
             <Button
               type="button"
               size="sm"
               variant={mode === "oql" ? "primary" : "secondary"}
+              aria-pressed={mode === "oql"}
               onClick={() => setMode("oql")}
             >
               OQL
@@ -153,6 +154,7 @@ export default function OpenAlexTools() {
               type="button"
               size="sm"
               variant={mode === "oqo" ? "primary" : "secondary"}
+              aria-pressed={mode === "oqo"}
               onClick={() => setMode("oqo")}
             >
               OQO
@@ -176,7 +178,7 @@ export default function OpenAlexTools() {
               onClick={() => void translateQuery()}
               disabled={translating || runningQuery}
             >
-              {translating ? "Translating..." : "Translate"}
+              {translating ? "Translating..." : mode === "oql" ? "Translate to OQO" : "Translate to OQL"}
             </Button>
           </div>
         </form>
@@ -206,7 +208,7 @@ export default function OpenAlexTools() {
       </section>
 
       <section className="rounded-[var(--radius-base)] border border-border bg-surface p-4">
-        <h2 className="text-label font-semibold">Open PDF copies (has_content.pdf)</h2>
+        <h2 className="text-label font-semibold">Works with open PDF copies</h2>
         <form onSubmit={(event) => void searchPdfs(event)} className="mt-3 flex flex-wrap items-end gap-2">
           <div className="min-w-64 flex-1">
             <Field label="Optional search query">
@@ -227,7 +229,10 @@ export default function OpenAlexTools() {
             {pdfError}
           </p>
         )}
-        {pdfResults.length > 0 && (
+        {pdfResults !== null && pdfResults.length === 0 && (
+          <p className="mt-3 text-label text-muted">No matching works with an open PDF copy.</p>
+        )}
+        {pdfResults !== null && pdfResults.length > 0 && (
           <ul className="mt-3 flex flex-col divide-y divide-border">
             {pdfResults.map((item, idx) => {
               const href = item.pdf_url ? safeUrl(item.pdf_url) : null;

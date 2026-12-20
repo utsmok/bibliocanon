@@ -145,13 +145,19 @@ async def list_pdf_links(
         raise _client_http_error(exc) from exc
     items: list[dict[str, Any]] = []
     for work in page.results:
-        best = work.best_oa_location
+        pdf_url = None
+        if work.best_oa_location is not None:
+            pdf_url = work.best_oa_location.pdf_url
+        if pdf_url is None:
+            # The filter matches any location with a PDF; best_oa_location
+            # can still be None or point at a landing page.
+            pdf_url = next((loc.pdf_url for loc in work.locations if loc.pdf_url), None)
         items.append(
             {
                 "id": work.id.rsplit("/", 1)[-1] if work.id else None,
                 "doi": work.doi,
                 "title": work.display_name or work.title,
-                "pdf_url": best.pdf_url if best is not None else None,
+                "pdf_url": pdf_url,
             }
         )
     return {"count": len(items), "results": items}

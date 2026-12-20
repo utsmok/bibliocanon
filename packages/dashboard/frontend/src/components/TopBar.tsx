@@ -137,7 +137,7 @@ function IdentifierBox() {
             value={text}
             onChange={(event) => setText(event.target.value)}
             placeholder="Paste a DOI, ORCID, ISSN, or URL"
-            aria-label="Identify an identifier"
+            aria-label="Identifier"
             aria-describedby="identifier-hint"
             className="h-8 w-full rounded-[var(--radius-base)] border border-white/25 bg-white/10 pr-8 pl-8 text-label text-[color:var(--color-navy-ink)] placeholder:text-[color:var(--night-fog)] focus:border-accent focus:bg-surface focus:text-text focus:outline-2 focus:outline-offset-2 focus:outline-accent"
           />
