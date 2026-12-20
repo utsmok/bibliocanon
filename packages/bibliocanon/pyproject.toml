@@ -38,7 +38,7 @@ Changelog = "https://github.com/utsmok/bibliocanon/blob/main/packages/bibliocano
 [tool.uv.sources]
 
 [build-system]
-requires = ["uv_build>=0.13.15,<0.14"]
+requires = ["uv_build>=0.13.17,<0.14"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]
