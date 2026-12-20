@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from collections.abc import Iterable
 from datetime import datetime
 from typing import Any
@@ -576,3 +577,162 @@ async def doi_map(
     return {
         bare_openalex_id(key) or key: _bare_doi(work) for key, work in works.items()
     }
+
+
+_REF_YEAR_RE = re.compile(r"(?:\(|[.,;\s])((?:1[5-9]|20)\d{2})(?:\)|[.,;\s]|$)")
+_REF_TITLE_RE = re.compile(
+    r"(?:\(\d{4}[a-z]?\)\.?|\b\d{4}[a-z]?\.)\s+([^.?!]{6,240})[.?!]"
+)
+
+
+def _extract_ref_year(raw: str | None) -> int | None:
+    if not raw:
+        return None
+    match = _REF_YEAR_RE.search(raw)
+    return int(match.group(1)) if match else None
+
+
+def _extract_ref_title(raw: str | None) -> str | None:
+    if not raw:
+        return None
+    match = _REF_TITLE_RE.search(raw)
+    if match is None:
+        return None
+    title = clean_text(match.group(1))
+    return title if title and len(title.split()) >= 2 else None  # noqa: PLR2004
+
+
+async def enrich_references_from_lines(
+    client: Any,
+    work_id: str,
+    references: Iterable[WorkRef] | None = None,
+) -> list[WorkRef]:
+    """Enrich ``references`` with OpenAlex ``reference_lines`` (BC-72).
+
+    Fills missing ``doi``, ``raw``, ``year``, and conservative ``title``
+    values on existing W-id-only :class:`WorkRef` entries and appends lines
+    not already present. Input references are never mutated.
+    """
+    lines = await client.works.reference_lines(work_id)
+    out = [ref.model_copy(deep=True) for ref in (references or ())]
+    by_openalex: dict[str, int] = {}
+    by_doi: dict[str, int] = {}
+    for index, ref in enumerate(out):
+        if ref.doi:
+            by_doi.setdefault(ref.doi.lower(), index)
+        for pid in ref.ids:
+            if pid.scheme == "openalex":
+                bare = bare_openalex_id(pid.value)
+                if bare:
+                    by_openalex.setdefault(bare, index)
+
+    for line in lines:
+        line_wid = bare_openalex_id(line.work_id) if line.work_id else None
+        doi_pid = Pid.of("doi", line.raw_doi) if line.raw_doi else None
+        line_doi = doi_pid.value.lower() if doi_pid is not None else None
+        raw_str = clean_text(line.raw_reference_string)
+        year = _extract_ref_year(raw_str)
+        title = _extract_ref_title(raw_str)
+
+        target_index: int | None = None
+        if line_wid and line_wid in by_openalex:
+            target_index = by_openalex[line_wid]
+        elif line_doi and line_doi in by_doi:
+            target_index = by_doi[line_doi]
+
+        if target_index is None:
+            ids = (
+                [pid]
+                if line_wid and (pid := Pid.of("openalex", line_wid)) is not None
+                else []
+            )
+            created = WorkRef(
+                doi=doi_pid.value if doi_pid is not None else None,
+                ids=ids,
+                raw=raw_str,
+                year=year,
+                title=title,
+            )
+            target_index = len(out)
+            out.append(created)
+            if line_wid:
+                by_openalex.setdefault(line_wid, target_index)
+            if line_doi:
+                by_doi.setdefault(line_doi, target_index)
+            continue
+
+        ref = out[target_index]
+        updates: dict[str, Any] = {}
+        if ref.doi is None and doi_pid is not None:
+            updates["doi"] = doi_pid.value
+            by_doi.setdefault(line_doi or doi_pid.value.lower(), target_index)
+        if ref.raw is None and raw_str is not None:
+            updates["raw"] = raw_str
+        if ref.year is None and year is not None:
+            updates["year"] = year
+        if ref.title is None and title is not None:
+            updates["title"] = title
+        if line_wid and not any(
+            pid.scheme == "openalex" and bare_openalex_id(pid.value) == line_wid
+            for pid in ref.ids
+        ):
+            wid_pid = Pid.of("openalex", line_wid)
+            if wid_pid is not None:
+                updates["ids"] = [*ref.ids, wid_pid]
+                by_openalex.setdefault(line_wid, target_index)
+        if updates:
+            out[target_index] = ref.model_copy(update=updates)
+
+    return out
+
+
+async def classify_text_aboutness(
+    client: Any,
+    title: str,
+    abstract: str | None = None,
+    *,
+    opt_in: bool = False,
+) -> list[Topic]:
+    """Classify text with OpenAlex ``/text`` aboutness (strictly opt-in, BC-72).
+
+    Raises :class:`ValueError` unless ``opt_in=True`` because OpenAlex bills
+    ``/text`` calls ($0.01/call).
+    """
+    if not opt_in:
+        msg = "OpenAlex /text aboutness is billed ($0.01/call); pass opt_in=True to run"
+        raise ValueError(msg)
+    result = await client.text(title, abstract)
+    topics: dict[tuple[str, str], Topic] = {}
+
+    def add(name: str | None, scheme: str, id: str | None, score: float | None) -> None:
+        text = clean_text(name)
+        if text is None:
+            return
+        key = (scheme, text_key(text))
+        topics.setdefault(key, Topic(name=text, scheme=scheme, id=id, score=score))
+
+    for topic in getattr(result, "topics", ()) or ():
+        add(topic.display_name, "openalex-topic", _openalex_id(topic.id), topic.score)
+        for part, scheme in (
+            (topic.subfield, "openalex-subfield"),
+            (topic.field, "openalex-field"),
+            (topic.domain, "openalex-domain"),
+        ):
+            if part is not None:
+                add(part.display_name, scheme, _openalex_id(part.id), None)
+    primary = getattr(result, "primary_topic", None)
+    if primary is not None:
+        add(
+            primary.display_name,
+            "openalex-topic",
+            _openalex_id(primary.id),
+            primary.score,
+        )
+    for concept in getattr(result, "concepts", ()) or ():
+        add(
+            concept.display_name,
+            "openalex-concept",
+            _openalex_id(concept.id),
+            concept.score,
+        )
+    return list(topics.values())

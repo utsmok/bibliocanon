@@ -92,6 +92,10 @@ title: "bibliocanon API reference"
 
 ::: bibliocanon.vocab
 
+## Ontology resolution
+
+::: bibliocanon.ontology
+
 ## Exports
 
 ::: bibliocanon.export

@@ -3,9 +3,8 @@
 The OpenAIRE CERIF-XML profile is the metadata format of Dutch CRIS
 repositories such as Pure. A record payload is one CRIS entity:
 publications and products become works, persons become person records,
-and organisation units become organization records. A project payload
-raises: bibliocanon maps projects from funding sources, not from CRIS
-exports.
+organisation units become organization records, and projects become
+project records.
 """
 
 from __future__ import annotations
@@ -23,6 +22,7 @@ from bibliofabric.oai_cerif import (
     CerifPublication,
 )
 
+from bibliocanon.adapters.project._shared import award_link, dates as project_dates
 from bibliocanon.model import (
     Affiliation,
     Funding,
@@ -37,6 +37,7 @@ from bibliocanon.model import (
 )
 from bibliocanon.organization import OrganizationFacts
 from bibliocanon.person import PersonFacts
+from bibliocanon.project import ProjectFacts
 from bibliocanon.record import SourceRecord
 from bibliocanon.vocab import clean_text, language_of, license_of
 from bibliocanon.work import (
@@ -541,6 +542,125 @@ def _orgunit_record(
     )
 
 
+def _project_record(
+    record: OaiRecord,
+    project: CerifProject,
+    *,
+    fetched_at: datetime,
+    response_id: int | None,
+) -> SourceRecord:
+    """Map one ``cerif:Project`` record to :class:`ProjectFacts` (BC-73)."""
+    links: dict[tuple[str, str], Link] = {}
+
+    def add_link(link: Link | None) -> None:
+        if link is not None:
+            links.setdefault((link.pid.scheme, link.pid.value), link)
+
+    code: str | None = None
+    for identifier in project.identifiers:
+        id_type = (identifier.type or "").lower()
+        value = clean_text(identifier.value)
+        if not value:
+            continue
+        if "raid" in id_type:
+            add_link(
+                Link(kind=LinkKind.SAME, pid=pid)
+                if (pid := Pid.of("raid", value))
+                else None
+            )
+        elif "doi" in id_type:
+            add_link(
+                Link(kind=LinkKind.SAME, pid=pid)
+                if (pid := Pid.of("doi", value))
+                else None
+            )
+        elif "openaire" in id_type:
+            add_link(
+                Link(kind=LinkKind.SAME, pid=pid)
+                if (pid := Pid.of("openaire", value))
+                else None
+            )
+        elif code is None and any(
+            token in id_type for token in ("grant", "award", "contract", "code")
+        ):
+            code = value
+
+    funder: OrgRef | None = None
+    funder_doi: str | None = None
+    programme: str | None = None
+    for entry in project.funded_by:
+        entry_name = _localized(entry.names) or clean_text(entry.acronym)
+        entry_ror: str | None = None
+        entry_fundref: str | None = None
+        for identifier in entry.identifiers:
+            id_type = (identifier.type or "").lower()
+            if "ror" in id_type and entry_ror is None:
+                ror_pid = Pid.of("ror", identifier.value)
+                entry_ror = ror_pid.value if ror_pid is not None else None
+            elif ("fundref" in id_type or "doi" in id_type) and entry_fundref is None:
+                doi_pid = Pid.of("doi", identifier.value)
+                entry_fundref = doi_pid.value if doi_pid is not None else None
+        if funder is None and (entry_name or entry_ror):
+            funder = OrgRef(name=entry_name, ror=entry_ror)
+            funder_doi = entry_fundref
+        if programme is None and entry.acronym:
+            cleaned_acronym = clean_text(entry.acronym)
+            if cleaned_acronym and cleaned_acronym != entry_name:
+                programme = cleaned_acronym
+
+    if code is not None:
+        add_link(
+            award_link(
+                fundref=funder_doi,
+                ror=funder.ror if funder is not None else None,
+                name=funder.name if funder is not None else None,
+                code=code,
+            )
+        )
+
+    participants: list[OrgRef] = []
+    seen_participants: set[tuple[str | None, str | None]] = set()
+    for contributor in project.consortium:
+        org_ref: OrgRef | None = None
+        if contributor.org_unit is not None and _localized(contributor.org_unit.names):
+            org_ref = _org_ref(contributor.org_unit)
+        elif contributor.display_name and (
+            name := clean_text(contributor.display_name)
+        ):
+            org_ref = OrgRef(name=name)
+        if org_ref is not None:
+            key = (org_ref.ror, org_ref.name)
+            if key not in seen_participants:
+                seen_participants.add(key)
+                participants.append(org_ref)
+
+    start, end = project_dates(
+        PartialDate.parse(project.start_date),
+        PartialDate.parse(project.end_date),
+    )
+    facts = ProjectFacts(
+        title=_localized(project.titles),
+        acronym=clean_text(project.acronym),
+        code=code,
+        funder=funder,
+        programme=programme,
+        start=start,
+        end=end,
+        investigators=_authors(project.team),
+        participants=participants or None,
+        abstract=_localized(project.abstracts),
+        keywords=_keywords(project.subjects, project.keywords),
+    )
+    return SourceRecord(
+        source=SOURCE,
+        record_id=_record_id(record),
+        fetched_at=fetched_at,
+        response_id=response_id,
+        links=list(links.values()),
+        facts=facts,
+    )
+
+
 def oai_cerif_record(
     record: OaiRecord,
     *,
@@ -551,10 +671,8 @@ def oai_cerif_record(
     """Map one ``oai_cerif_openaire`` record to a source record.
 
     Publications and products become works, persons become person
-    records, and organisation units become organization records. A
-    project payload raises :class:`ValueError`; the harvest logs and
-    skips it, because bibliocanon maps projects from dedicated funding
-    sources instead.
+    records, organisation units become organization records, and
+    projects become project records.
     """
     entity: CerifEntity | None = record.cerif
     if entity is None:
@@ -585,9 +703,8 @@ def oai_cerif_record(
         return _orgunit_record(
             record, entity, fetched_at=fetched_at, response_id=response_id
         )
-    raise ValueError(
-        f"CERIF entity {_record_id(record)} is a project; bibliocanon harvests "
-        "publications, products, persons, and orgunits only"
+    return _project_record(
+        record, entity, fetched_at=fetched_at, response_id=response_id
     )
 
 

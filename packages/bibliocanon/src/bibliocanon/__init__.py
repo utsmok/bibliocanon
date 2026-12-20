@@ -12,7 +12,12 @@ disagree. :class:`~bibliocanon.canon.Canon` does all of it for identifiers
 of any kind.
 """
 
-from .adapters.work.openalex import bare_openalex_id, doi_map
+from .adapters.work.openalex import (
+    bare_openalex_id,
+    classify_text_aboutness,
+    doi_map,
+    enrich_references_from_lines,
+)
 from .affiliations import AffiliationSuggestion, suggest_affiliation_rors
 from .canon import Canon, pid_for
 from .curation import (
@@ -74,6 +79,7 @@ from .model import (
     Topic,
     VenueRef,
 )
+from .ontology import DEFAULT_OLS_ONTOLOGIES, ResolvedTerm, resolve_topics_ols
 from .organization import (
     Organization,
     OrganizationFacts,
@@ -171,6 +177,7 @@ __all__ = [
     "DEFAULT_FUZZY_THRESHOLD",
     "DEFAULT_FUZZY_THRESHOLDS",
     "DEFAULT_METHOD_RANK",
+    "DEFAULT_OLS_ONTOLOGIES",
     "DEFAULT_ORDER",
     "DEFAULT_RUNGS",
     "EdgeObservation",
@@ -251,6 +258,7 @@ __all__ = [
     "Resolver",
     "ReferenceCheckIssue",
     "ReferenceCheckStatus",
+    "ResolvedTerm",
     "ResponseMeta",
     "RuleInfo",
     "SourceFailure",
@@ -277,6 +285,7 @@ __all__ = [
     "bare_orcid",
     "canonical_id",
     "check_work_references",
+    "classify_text_aboutness",
     "cluster",
     "coassignment_counts",
     "compare_fusions",
@@ -285,6 +294,7 @@ __all__ = [
     "discrepancies",
     "dismissed_by",
     "doi_map",
+    "enrich_references_from_lines",
     "explain",
     "explain_all",
     "fold_text",
@@ -301,6 +311,7 @@ __all__ = [
     "normalize_label",
     "parse_person_name_variants",
     "pid_for",
+    "resolve_topics_ols",
     "rollup_edges",
     "score_person_pair",
     "spearman",

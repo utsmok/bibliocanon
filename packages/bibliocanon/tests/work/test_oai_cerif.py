@@ -5,7 +5,6 @@ import re
 from datetime import UTC, datetime
 from pathlib import Path
 
-import pytest
 from bibliofabric import BaseApiClient, BaseApiSettings, OaiPmhResource
 from pytest_httpx import HTTPXMock
 
@@ -15,6 +14,7 @@ from bibliocanon.adapters.work.oai_cerif import PRODUCT_TYPES, PUBLICATION_TYPES
 from bibliocanon.harvest import _source_record, get_records, harvest
 from bibliocanon.organization import OrganizationFacts
 from bibliocanon.person import PersonFacts
+from bibliocanon.project import ProjectFacts
 from bibliocanon.record import SourceRecord
 from bibliocanon.work import WorkFacts, WorkType
 
@@ -190,20 +190,40 @@ PROJECT_RECORD = (
     "</header><metadata>"
     '<cerif:Project xmlns:cerif="https://www.openaire.eu/cerif-profile/1.2/">'
     "<cerif:Acronym>TEST</cerif:Acronym>"
+    '<cerif:Title xml:lang="en">Open Living Lab</cerif:Title>'
+    "<cerif:StartDate>2026-01-01</cerif:StartDate>"
+    "<cerif:EndDate>2028-12-31</cerif:EndDate>"
+    '<cerif:Abstract xml:lang="en">A CERIF project record.</cerif:Abstract>'
+    "<cerif:Keyword>open science</cerif:Keyword>"
+    "<cerif:Funded><cerif:By><cerif:Funding>"
+    '<cerif:Name xml:lang="en">NWO</cerif:Name>'
+    '<cerif:Identifier type="https://w3id.org/cerif/vocab/IdentifierTypes#ROR">'
+    "https://ror.org/04jsz6e67</cerif:Identifier>"
+    "</cerif:Funding></cerif:By></cerif:Funded>"
+    '<cerif:Identifier type="grant">VI.Vidi.202.001</cerif:Identifier>'
     "</cerif:Project></metadata></record>"
 )
 
 
-async def test_project_payload_is_skipped(
-    httpx_mock: HTTPXMock, caplog: pytest.LogCaptureFixture
-) -> None:
+async def test_project_payload_is_mapped(httpx_mock: HTTPXMock) -> None:
     httpx_mock.add_response(text=envelope("ListRecords", PROJECT_RECORD))
     async with BaseApiClient(base_url=ENDPOINT, settings=BaseApiSettings()) as client:
         resource = OaiPmhResource(client, endpoint=ENDPOINT)
         page = await resource.list_records("oai_cerif_openaire")
-    with caplog.at_level("WARNING", logger="bibliocanon.harvest"):
-        assert _source_record(page.records[0], FETCHED_AT, None) is None
-    assert "project" in caplog.text
+    record = _source_record(page.records[0], FETCHED_AT, None)
+    assert record is not None
+    assert isinstance(record.facts, ProjectFacts)
+    assert record.facts.acronym == "TEST"
+    assert record.facts.title == "Open Living Lab"
+    assert str(record.facts.start) == "2026-01-01"
+    assert str(record.facts.end) == "2028-12-31"
+    assert record.facts.abstract == "A CERIF project record."
+    assert record.facts.keywords == ["open science"]
+    assert record.facts.code == "VI.Vidi.202.001"
+    assert record.facts.funder is not None
+    assert record.facts.funder.name == "NWO"
+    assert record.facts.funder.ror == "04jsz6e67"
+    assert any(link.pid.scheme == "award" for link in record.links)
 
 
 async def test_harvest_with_cerif_prefix(httpx_mock: HTTPXMock) -> None:

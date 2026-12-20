@@ -84,8 +84,9 @@ def _source_record(
 
     Deleted records and adapter failures are skipped. Under ``oai_dc``
     the adapter maps works; under ``oai_cerif_openaire`` the CERIF
-    adapter maps publications and products to works, and persons and
-    organisation units to their own kinds.
+    adapter maps publications and products to works, persons and
+    organisation units to their own kinds, and projects to project
+    records.
     """
     header = record.header
     if header is None or header.deleted:
