@@ -85,6 +85,25 @@ export type JobEvent =
   | { type: "ask"; ask: AskView }
   | { type: "progress"; progress: JobProgress };
 
+/**
+ * One failure of a source ask; mirrors `bibliocanon.SourceFailure`. The
+ * schema types failures as open objects, so every field is optional here.
+ * A run stored before failure classes existed carries only `source`,
+ * `error_type`, `message`, and `retryable`.
+ */
+export type SourceFailure = AskView["failures"][number] & {
+  source?: string;
+  error_type?: string;
+  message?: string;
+  retryable?: boolean;
+  /** One of the values of `bibliocanon.FailureClass`. */
+  failure_class?: string;
+  /** `you`, `source`, `maintainers`, or `none`. */
+  owner?: string;
+  /** One sentence that says what to do next. */
+  next_action?: string;
+};
+
 /* ---- Curation (wave 2), over the generated schema ----------------------- */
 
 /** Why a curator dismissed a disagreement class. */

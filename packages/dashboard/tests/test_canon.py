@@ -376,3 +376,28 @@ def test_http_cache_hit_marks_source_cached(
     view = client.get(f"/api/canon/runs/{row['id']}/entities/0").json()
     sources = {s["source"]: s for s in view["sources"]}
     assert sources["crossref"]["cached"] is True
+
+
+def test_entity_view_classes_a_failure_stored_before_classes_existed(
+    client: TestClient, httpx_mock: HTTPXMock
+) -> None:
+    """A stored run keeps failures as written; the entity view adds the class."""
+    _resolve(client, httpx_mock, wrong_title=False)
+    canon = app_of(client).state.canon
+    row = canon._run_row(client.get("/api/canon/runs").json()[0]["id"])
+    resolutions = canon._resolutions(row)
+    old = {
+        "source": "openalex",
+        "error_type": "AuthError",
+        "message": "Key rejected.",
+        "retryable": False,
+    }
+    resolutions[0]["failures"] = [old]
+    resolutions[0]["asks"][0]["failures"] = [old]
+    canon._store_result(row["id"], resolutions)
+
+    view = client.get(f"/api/canon/runs/{row['id']}/entities/0").json()
+    for failure in view["failures"] + view["asks"][0]["failures"]:
+        assert failure["failure_class"] == "auth"
+        assert failure["owner"] == "you"
+        assert failure["next_action"]

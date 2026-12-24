@@ -13,6 +13,7 @@ import type {
   FieldAgreement,
   FieldCoverage,
   FieldView,
+  SourceFailure,
   UnionItem,
 } from "../api/types";
 import { sourceInfo } from "./sources";
@@ -359,16 +360,21 @@ export function traceTimeline(asks: AskView[]): { start: number; length: number 
   return { start, length: Math.max(end - start, 1) };
 }
 
-/** One ask's outcome in words: what came back, and from where it failed. */
+/**
+ * One ask's outcome in words: what came back, and each failure by its class
+ * with the exception name in brackets. A failure stored before classes
+ * existed names the exception only.
+ */
 export function askOutcome(ask: AskView): string {
   const found = new Set(Object.values(ask.found).flat()).size;
   const parts: string[] = [];
   if (found > 0) parts.push(`Found ${found} record${found === 1 ? "" : "s"}`);
   if (ask.not_found.length > 0) parts.push(`${ask.not_found.length} not found`);
-  for (const failure of ask.failures) {
+  for (const failure of ask.failures as SourceFailure[]) {
     const type = typeof failure.error_type === "string" ? failure.error_type : "error";
     const status = typeof failure.status_code === "number" ? ` ${failure.status_code}` : "";
-    parts.push(`Failed: ${type}${status}`);
+    const detail = `${type}${status}`;
+    parts.push(failure.failure_class === undefined ? `Failed: ${detail}` : `Failed: ${failure.failure_class} (${detail})`);
   }
   if (parts.length === 0) parts.push("No answer");
   return parts.join(", ");

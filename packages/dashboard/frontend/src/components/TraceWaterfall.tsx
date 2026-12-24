@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ChevronRight } from "lucide-react";
-import type { AskView } from "../api/types";
+import type { AskView, SourceFailure } from "../api/types";
 import { formatDuration } from "../lib/format";
 import { askOutcome, groupAsksByRound, traceTimeline } from "../lib/canon";
 import { sourceInfo } from "../lib/sources";
@@ -163,14 +163,27 @@ function TraceRow({
               </div>
             ))}
             {ask.failures.map((failure, index) => (
-              <div key={index} className="text-conflict">
-                {typeof failure.source === "string" ? `${failure.source}: ` : ""}
-                {typeof failure.message === "string" ? failure.message : String(failure.error_type ?? "failed")}
-              </div>
+              <FailureNote key={index} failure={failure} />
             ))}
           </div>
         </div>
       )}
+    </div>
+  );
+}
+
+/**
+ * One failure of an ask: the source's message, then the line that says what
+ * to do next. A failure stored before classes existed has no second line.
+ */
+export function FailureNote({ failure }: { failure: SourceFailure }) {
+  return (
+    <div>
+      <div className="text-conflict">
+        {typeof failure.source === "string" ? `${failure.source}: ` : ""}
+        {typeof failure.message === "string" ? failure.message : String(failure.error_type ?? "failed")}
+      </div>
+      {failure.next_action !== undefined && <div>{failure.next_action}</div>}
     </div>
   );
 }

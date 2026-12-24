@@ -294,6 +294,22 @@ describe("trace", () => {
     expect(askOutcome(asks[1]!)).toBe("1 not found");
     expect(askOutcome(asks[2]!)).toBe("Failed: HTTPStatusError 503");
   });
+
+  it("names the class of a failure and keeps the exception in brackets", () => {
+    const failure = {
+      source: "orcid",
+      error_type: "AuthError",
+      message: "rejected",
+      retryable: false,
+      failure_class: "auth",
+      owner: "you",
+      next_action: "Check the key.",
+    };
+    expect(askOutcome(ask({ source: "orcid", failures: [failure] }))).toBe("Failed: auth (AuthError)");
+    expect(askOutcome(ask({ source: "orcid", failures: [{ ...failure, status_code: 403 }] }))).toBe(
+      "Failed: auth (AuthError 403)",
+    );
+  });
 });
 
 describe("union items", () => {

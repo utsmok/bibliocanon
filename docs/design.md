@@ -629,11 +629,17 @@ steps:
    requested identifier.
 
 A `Resolution` holds the entity, the sources that answered, and a
-`SourceFailure` for each source that failed, with the error type and whether
-a retry may help. A failing source degrades the result; it does not fail the
-call. The works trial showed why. Europe PMC answered 53 of 74 requests with
-503, and the Semantic Scholar key in use was rejected with 403 on every
-request.
+`SourceFailure` for each source that failed. A failure keeps the error type,
+whether a retry may help, and a `FailureClass` from a closed set:
+`not-configured`, `auth`, `rate-limit`, `quota`, `network`, `upstream`,
+`changed`, `not-found`, or `bug`. `FailureClass.of()` derives the class from
+the exception that the source raised. The class brings `owner`, who can
+resolve the failure (`you`, `source`, `maintainers`, or `none`), and
+`next_action`, one sentence that says what to do. A failure stored before
+the class existed gets its class from its error type when it loads. A
+failing source degrades the result; it does not fail the call. The works
+trial showed why. Europe PMC answered 53 of 74 requests with 503, and the
+Semantic Scholar key in use was rejected with 403 on every request.
 
 ## Citation edges, version groups, and topics
 

@@ -2,7 +2,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { EntityView } from "../api/types";
+import type { EntityView, SourceFailure } from "../api/types";
 import { Button } from "./Button";
 import { formatCopyDisplay } from "./CopyButton";
 import { Tr } from "./DataTable";
@@ -11,6 +11,7 @@ import { RecordSwitcher } from "./RecordInspector";
 import { getRelativeTimeSnapshot, subscribeRelativeTime } from "./RelativeTime";
 import { SourceChip } from "./SourceMark";
 import { TabGroup, TabPanel, Tabs } from "./Tabs";
+import { FailureNote } from "./TraceWaterfall";
 import { UnionMatrix } from "./UnionMatrix";
 import { SourcesTab } from "../pages/canon/components/SourcesTab";
 
@@ -309,5 +310,32 @@ describe("Multi-record navigation (BC-62)", () => {
     );
     expect(html).toContain(">W10</button>");
     expect(html).toContain(">W20</button>");
+  });
+});
+
+describe("Trace failure note", () => {
+  const failure: SourceFailure = {
+    source: "orcid",
+    error_type: "AuthError",
+    message: "rejected",
+    retryable: false,
+    failure_class: "auth",
+    owner: "you",
+    next_action: "Check the key or token.",
+  };
+
+  it("shows the next action under the message", () => {
+    const html = renderToStaticMarkup(createElement(FailureNote, { failure }));
+    expect(html).toContain('<div class="text-conflict">orcid: rejected</div>');
+    expect(html).toContain("<div>Check the key or token.</div>");
+  });
+
+  it("shows the message alone for a failure stored before classes existed", () => {
+    const html = renderToStaticMarkup(
+      createElement(FailureNote, {
+        failure: { source: "orcid", error_type: "AuthError", message: "rejected", retryable: false },
+      }),
+    );
+    expect(html).toBe('<div><div class="text-conflict">orcid: rejected</div></div>');
   });
 });

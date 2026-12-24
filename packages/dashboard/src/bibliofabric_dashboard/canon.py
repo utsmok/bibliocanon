@@ -40,6 +40,7 @@ from bibliocanon import (
     ConflictLevel,
     EntityKind,
     Pid,
+    SourceFailure,
     SourceRecord,
     SourceSpec,
     Strategy,
@@ -1332,7 +1333,12 @@ class CanonService:
             ],
             metrics=dumped.get("metrics", {}),
             asks=asks,
-            failures=resolution.get("failures", []),
+            # A stored run keeps the failure JSON as written; the model
+            # adds the class of a failure stored before classes existed.
+            failures=[
+                SourceFailure.model_validate(failure).model_dump(mode="json")
+                for failure in resolution.get("failures", [])
+            ],
             warnings=_warning_views(entity),
             entity=dumped,
         )

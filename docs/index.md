@@ -69,12 +69,15 @@ async with Canon() as canon:
 for result in results:
     print(result.query, result.entity, result.sources_answered)
     for failure in result.failures:
-        print("  ", failure.source, failure.error_type, failure.retryable)
+        print("  ", failure.source, failure.failure_class, failure.next_action)
 ```
 
 A source that fails does not fail the call. `Resolution.failures` lists one
-`SourceFailure` per failed source, and `retryable` tells you whether asking
-again later may help (rate limits, timeouts, server errors).
+`SourceFailure` per failed source. `failure_class` says what kind of failure
+it is (`auth`, `rate-limit`, `network`, `upstream`, `changed`, and so on),
+`owner` who can resolve it, and `next_action` what to do next. `retryable`
+tells you whether asking again later may help (rate limits, timeouts, server
+errors).
 
 After the first answers, the resolver asks the sources again for the
 identifiers that other sources added to the entity. A person found by ORCID iD

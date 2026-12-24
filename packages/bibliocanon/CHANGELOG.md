@@ -5,6 +5,19 @@ All notable changes to bibliocanon are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- `SourceFailure` has a `failure_class`, one of the new `FailureClass`
+  values (`not-configured`, `auth`, `rate-limit`, `quota`, `network`,
+  `upstream`, `changed`, `not-found`, `bug`). Each class brings `owner`, a
+  `FailureOwner` that says who can resolve the failure, and `next_action`,
+  one sentence that says what to do next. `SourceFailure.of()` derives the
+  class from the exception, and a failure stored before this change gets
+  its class from its error type when it loads. The dashboard trace shows
+  the class and the next action.
+
 ## [0.8.0] - 2026-12-20
 
 ### Added

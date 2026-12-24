@@ -52,6 +52,7 @@ from .export import (
     to_parquet,
     to_skg_if,
 )
+from .failures import FailureClass, FailureOwner
 from .fusion import RuleInfo, explain, explain_all, fuse, fuse_cluster
 from .identity import Cluster, JoinEdge, canonical_id, cluster, join_evidence
 from .model import (
@@ -221,6 +222,8 @@ __all__ = [
     "Dismissal",
     "DuplicateCandidate",
     "EntityKind",
+    "FailureClass",
+    "FailureOwner",
     "Facts",
     "FieldProvenance",
     "Funder",
