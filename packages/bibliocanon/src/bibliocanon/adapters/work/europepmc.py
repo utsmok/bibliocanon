@@ -7,6 +7,7 @@ from datetime import datetime
 
 from bibliofabric.europepmc.models import Article, Author
 
+from bibliocanon.article_kind import ArticleKind
 from bibliocanon.model import (
     Funding,
     License,
@@ -66,6 +67,47 @@ TYPES: dict[str, WorkType] = {
 #: the same record wins, because PubMed lists "Journal Article" first.
 GENERIC_TYPE_LABELS = frozenset({"journal article", "research-article"})
 
+#: Publication types that state a role. PubMed defines the terms
+#: (https://www.nlm.nih.gov/mesh/pubtypes.html); ``review-article`` is
+#: Europe PMC's own.
+DECLARED_KINDS: dict[str, ArticleKind] = {
+    "published erratum": ArticleKind.CORRECTION,
+    "erratum": ArticleKind.CORRECTION,
+    "retraction notice": ArticleKind.CORRECTION,
+    "corrected and republished article": ArticleKind.CORRECTION,
+    "guideline": ArticleKind.GUIDELINE,
+    "practice guideline": ArticleKind.GUIDELINE,
+    "case reports": ArticleKind.CASE_REPORT,
+    "review": ArticleKind.REVIEW,
+    "systematic review": ArticleKind.REVIEW,
+    "scoping review": ArticleKind.REVIEW,
+    "meta-analysis": ArticleKind.REVIEW,
+    "review-article": ArticleKind.REVIEW,
+    "editorial": ArticleKind.EDITORIAL,
+    "comment": ArticleKind.COMMENT,
+    "letter": ArticleKind.LETTER,
+    "news": ArticleKind.NEWS,
+    "newspaper article": ArticleKind.NEWS,
+}
+
+#: The declared kind that wins when one record carries several, most
+#: specific first: PubMed lists ``Review`` and ``Editorial`` beside the
+#: broader labels of the same record. A letter that PubMed also files as
+#: a comment stays a letter, so ``Letter`` ranks above ``Comment``.
+_KIND_ORDER = (
+    ArticleKind.CORRECTION,
+    ArticleKind.GUIDELINE,
+    ArticleKind.CASE_REPORT,
+    ArticleKind.REVIEW,
+    ArticleKind.EDITORIAL,
+    ArticleKind.LETTER,
+    ArticleKind.NEWS,
+    ArticleKind.COMMENT,
+)
+
+#: Publication types that cover most roles and only imply research.
+INFERRED_KINDS = GENERIC_TYPE_LABELS | {"preprint", "proceedings article"}
+
 
 def _type(rec: Article) -> tuple[WorkType, str | None]:
     labels = rec.pub_type_list or []
@@ -79,6 +121,22 @@ def _type(rec: Article) -> tuple[WorkType, str | None]:
         if (known := TYPES.get(low)) is not None:
             return known, label
     return WorkType.OTHER, labels[0] if labels else None
+
+
+def _kind(rec: Article) -> tuple[ArticleKind | None, bool | None]:
+    """The role the publication types state, and whether they declare it.
+
+    A record whose types name no kind is ``other``; a record without types
+    has none.
+    """
+    labels = {label.strip().casefold() for label in rec.pub_type_list or []}
+    declared = {DECLARED_KINDS[label] for label in labels if label in DECLARED_KINDS}
+    if declared:
+        return min(declared, key=_KIND_ORDER.index), False
+    if not labels:
+        return None, None
+    research = bool(labels & INFERRED_KINDS)
+    return (ArticleKind.RESEARCH if research else ArticleKind.OTHER), True
 
 
 _YEAR_RE = re.compile(r"\d{4}", re.ASCII)
@@ -257,10 +315,13 @@ def to_record(
     if not source or not identifier:
         raise ValueError(f"Europe PMC record without source or id: {model.doi}")
     keywords, topics = _subjects(model)
+    kind = _kind(model)
     facts = WorkFacts(
         title=clean_text(model.title),
         type=_type(model)[0],
         source_type=_type(model)[1],
+        article_kind=kind[0],
+        article_kind_approximate=kind[1],
         issued=_issued(model),
         published_online=PartialDate.parse(model.first_publication_date),
         venue=_venue(model),

@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING, Annotated, Any, ClassVar, Literal
 
 from pydantic import BaseModel, computed_field
 
+from .article_kind import ArticleKind
 from .model import (
     Canonical,
     ConflictLevel,
@@ -752,6 +753,65 @@ def fuse_references(
     )
 
 
+_MINOR_KINDS = frozenset({ArticleKind.LETTER, ArticleKind.COMMENT})
+
+
+def _compare_kinds(values: list[ArticleKind]) -> ConflictLevel:
+    """Two declared kinds that differ conflict, except a letter against a comment.
+
+    PubMed files a letter to the editor with ``Comment``, so the two names
+    often describe one text.
+    """
+    kinds = set(values)
+    if len(kinds) == 1:
+        return ConflictLevel.NONE
+    return ConflictLevel.MINOR if kinds <= _MINOR_KINDS else ConflictLevel.CONFLICT
+
+
+def fuse_article_kind(
+    records: Sequence[SourceRecord], policy: FusionPolicy, name: str
+) -> tuple[ArticleKind | None, FieldProvenance | None]:
+    """The kind of the best-ranked source that states it; a declared kind beats an inferred one.
+
+    An inferred kind (``article_kind_approximate``) never counts as dissent:
+    a generic ``article`` type does not contradict a ``review``.
+    """
+    ordered: list[tuple[SourceRecord, ArticleKind, bool]] = []
+    for record in _sorted(records, policy, name):
+        facts = _facts(record)
+        if facts.article_kind is not None:
+            ordered.append(
+                (record, facts.article_kind, bool(facts.article_kind_approximate))
+            )
+    if not ordered:
+        return None, None
+    values: dict[str, Any] = {}
+    declared: dict[str, tuple[SourceRecord, ArticleKind]] = {}
+    for record, kind, approximate in ordered:
+        values.setdefault(record.source, dump(kind))
+        if not approximate:
+            declared.setdefault(record.source, (record, kind))
+    if declared:
+        chosen_record, chosen = next(iter(declared.values()))
+    else:
+        chosen_record, chosen = ordered[0][:2]
+    compared = [kind for _, kind in declared.values()]
+    conflict = _compare_kinds(compared) if len(compared) > 1 else ConflictLevel.NONE
+    dissent = [
+        source
+        for source, (_, kind) in declared.items()
+        if source != chosen_record.source
+        and _compare_kinds([chosen, kind]) is not ConflictLevel.NONE
+    ]
+    return chosen, FieldProvenance(
+        strategy=Strategy.AUTHORITY,
+        chosen=[chosen_record.source],
+        values=values,
+        conflict=conflict,
+        dissent=dissent,
+    )
+
+
 class WorkCore(BaseModel):
     """Fields that fusion chooses or merges across sources; every field is optional."""
 
@@ -760,6 +820,14 @@ class WorkCore(BaseModel):
     type: Annotated[WorkType | None, authority(compare_work_types)] = None
     source_type: Annotated[str | None, follows("type")] = None
     """The source's own type label, before mapping to :class:`WorkType`."""
+    article_kind: Annotated[
+        ArticleKind | None, custom(Strategy.AUTHORITY, fuse_article_kind)
+    ] = None
+    """The role of the work, such as research, review, or correction."""
+    article_kind_approximate: Annotated[bool | None, follows("article_kind")] = None
+    """Whether the chosen source only implied the kind from a generic type."""
+    is_paratext: Annotated[bool | None, ANY_TRUE] = None
+    """Whether a source files the work as paratext, such as a cover or a contents page."""
     issued: Annotated[PartialDate | None, authority(compare_dates)] = None
     published_online: Annotated[PartialDate | None, authority(compare_dates)] = None
     published_print: Annotated[PartialDate | None, authority(compare_dates)] = None
@@ -880,6 +948,7 @@ __all__ = [
     "compare_pages",
     "compare_venues",
     "compare_work_types",
+    "fuse_article_kind",
     "fuse_authors",
     "location_key",
     "work_ref_key",

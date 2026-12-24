@@ -14,6 +14,7 @@ from bibliofabric.crossref.models.base import (
     UpdateTo,
 )
 
+from bibliocanon.article_kind import ArticleKind
 from bibliocanon.model import (
     Funding,
     License,
@@ -82,6 +83,20 @@ TYPES: dict[str, WorkType] = {
     "standard": WorkType.OTHER,
     "component": WorkType.OTHER,
     "other": WorkType.OTHER,
+}
+
+#: Subtypes and types that carry a role, as ``(kind, declared)``; a subtype
+#: wins over its type. ``journal-article``, ``posted-content``, and
+#: ``proceedings-article`` cover most roles and only imply research.
+#: Crossref lists its types at https://api.crossref.org/types.
+KINDS: dict[str, tuple[ArticleKind, bool]] = {
+    "letter": (ArticleKind.LETTER, True),
+    "editorial": (ArticleKind.EDITORIAL, True),
+    "correction": (ArticleKind.CORRECTION, True),
+    "rapid-communication": (ArticleKind.RESEARCH, True),
+    "journal-article": (ArticleKind.RESEARCH, False),
+    "posted-content": (ArticleKind.RESEARCH, False),
+    "proceedings-article": (ArticleKind.RESEARCH, False),
 }
 
 
@@ -201,6 +216,13 @@ def _work_type(model: Work) -> WorkType:
             return WorkType.DISSERTATION
         return WorkType.PREPRINT
     return TYPES.get(model.type or "", WorkType.OTHER)
+
+
+def _kind(model: Work) -> tuple[ArticleKind, bool] | None:
+    """The role the subtype states, else the one the type implies."""
+    return KINDS.get((model.subtype or "").lower()) or KINDS.get(
+        (model.type or "").lower()
+    )
 
 
 def _topics(model: Work) -> list[Topic] | None:
@@ -376,11 +398,14 @@ def to_record(
 ) -> SourceRecord:
     """Map one Crossref work to a :class:`SourceRecord`."""
     retracted = True if model.is_retracted else None
+    kind = _kind(model)
     facts = WorkFacts(
         title=clean_text(model.primary_title),
         subtitle=clean_text(model.subtitle[0] if model.subtitle else None),
         type=_work_type(model),
         source_type=model.type,
+        article_kind=kind[0] if kind else None,
+        article_kind_approximate=not kind[1] if kind else None,
         issued=_date(model.issued),
         published_online=_date(model.published_online),
         published_print=_date(model.published_print),

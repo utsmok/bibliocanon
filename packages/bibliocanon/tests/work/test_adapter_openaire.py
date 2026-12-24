@@ -8,6 +8,7 @@ from bibliofabric.openaire import ResearchProduct
 from bibliofabric.openaire.unwrapper import OpenAireUnwrapper
 
 from bibliocanon.adapters.work import openaire
+from bibliocanon.article_kind import ArticleKind
 from bibliocanon.model import LinkKind, PartialDate, Pid
 from bibliocanon.record import SourceRecord
 from bibliocanon.work import (
@@ -357,3 +358,19 @@ def test_metrics_keep_the_open_access_color() -> None:
     metrics = metrics_of(record)
     assert metrics.access_right == "open"
     assert metrics.oa_status == "green"
+
+
+def test_instance_types_carry_a_role() -> None:
+    article = facts_of(record_of("diamond-article"))
+    assert article.article_kind is ArticleKind.RESEARCH
+    assert article.article_kind_approximate is True
+    review = facts_of(record_of("review-article"))
+    assert review.article_kind is ArticleKind.REVIEW
+    assert review.article_kind_approximate is False
+    # The folded product takes the type of its version of record.
+    folded = facts_of(record_of("s41467-019-10468-7-folded"))
+    assert folded.article_kind is ArticleKind.RESEARCH
+    assert folded.article_kind_approximate is True
+    other = facts_of(_product(instances=[{"type": "Other literature type"}]))
+    assert other.article_kind is None
+    assert other.article_kind_approximate is None

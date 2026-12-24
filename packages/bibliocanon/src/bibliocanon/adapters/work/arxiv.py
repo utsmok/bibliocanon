@@ -12,6 +12,7 @@ from datetime import datetime
 
 from bibliofabric.arxiv import ArxivEntry
 
+from bibliocanon.article_kind import ArticleKind
 from bibliocanon.model import Link, LinkKind, PartialDate, PersonRef, Pid
 from bibliocanon.record import SourceRecord
 from bibliocanon.vocab import clean_text, split_name
@@ -30,6 +31,8 @@ def to_record(
     facts = WorkFacts(
         title=clean_text(model.title),
         type=WorkType.PREPRINT,
+        article_kind=ArticleKind.RESEARCH,
+        article_kind_approximate=True,
         issued=PartialDate.parse(model.published.date().isoformat())
         if model.published is not None
         else None,

@@ -311,6 +311,25 @@ one. A disagreement among article, review, and preprint is minor, because
 Crossref files reviews as articles and an OpenAIRE product can hold a
 preprint and its published version together.
 
+`type` answers two questions at once. It says what a work is (an article,
+a preprint, a book) and what its text does (it reports research, reviews
+it, or corrects it). `article_kind` answers the second question alone,
+with `research`, `review`, `case-report`, `guideline`, `comment`,
+`letter`, `editorial`, `news`, `correction`, or `other`. A preprint stays
+a form and keeps its role. `None` means that no source stated a role.
+
+A kind has one of two evidence levels. A source declares a kind when a
+term of its vocabulary means the role, such as `letter` in Crossref or
+`Case Reports` in PubMed. A source only implies research when its term
+covers most roles, such as `article` in OpenAlex or `journal-article`
+without a subtype in Crossref. That kind carries
+`article_kind_approximate`. Fusion takes the kind that a source declared,
+in the order of the sources. An inferred kind never counts as dissent,
+because a generic `article` does not contradict a `review`. Two declared
+kinds that differ are a conflict, except a letter against a comment, which
+is minor. OpenAlex `paratext` sets `is_paratext` and gives no kind, so a
+reader can drop covers and tables of contents without a rule per source.
+
 ### Labels of identified entities
 
 Venue and publisher names label an entity whose identity lies in an ISSN or

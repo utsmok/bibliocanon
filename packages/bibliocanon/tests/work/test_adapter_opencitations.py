@@ -14,8 +14,9 @@ from bibliocanon.adapters.work.opencitations import (
     OpenCitationsWork,
     to_record,
 )
+from bibliocanon.article_kind import ArticleKind
 from bibliocanon.model import LinkKind
-from bibliocanon.work import WorkType
+from bibliocanon.work import WorkFacts, WorkType
 
 FIXTURES = Path(__file__).parent.parent / "fixtures" / "work" / "opencitations"
 FETCHED_AT = datetime(2026, 12, 11, tzinfo=UTC)
@@ -226,3 +227,26 @@ def test_peerj_preprint_and_republication_link_without_merging(make_record) -> N
         (LinkKind.VERSION, "doi:10.7287/peerj.preprints.3160v1", ["opencitations"]),
     ]
     assert work.identity_conflicts == []
+
+
+def test_meta_types_carry_a_role() -> None:
+    for name in (
+        "adma.201806590.json",
+        "peerj.4375.json",
+        "s41467-019-10468-7.json",
+    ):
+        facts = record(name).facts
+        assert facts.article_kind is ArticleKind.RESEARCH
+        assert facts.article_kind_approximate is True
+    row = json.loads((FIXTURES / "peerj.4375.json").read_text())
+    for meta_type, kind in (
+        ("editorial", ArticleKind.EDITORIAL),
+        ("letter", ArticleKind.LETTER),
+    ):
+        row["type"] = meta_type
+        facts = to_record(
+            MetadataRecord.model_validate(row), fetched_at=FETCHED_AT
+        ).facts
+        assert isinstance(facts, WorkFacts)
+        assert facts.article_kind is kind
+        assert facts.article_kind_approximate is False

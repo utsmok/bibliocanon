@@ -17,6 +17,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   class from the exception, and a failure stored before this change gets
   its class from its error type when it loads. The dashboard trace shows
   the class and the next action.
+- A work has `article_kind`, the role of its text (`research`, `review`,
+  `case-report`, `guideline`, `comment`, `letter`, `editorial`, `news`,
+  `correction`, `other`), apart from its form in `type`. When a source
+  only implies the kind from a generic type, the work carries
+  `article_kind_approximate`. A kind that a source declares beats one
+  that it only implies. Two declared kinds that differ are a conflict,
+  except a letter against a comment, which is minor. OpenAlex `paratext`
+  sets `is_paratext`. Rows stored without these fields still load.
 
 ## [0.8.0] - 2026-12-20
 

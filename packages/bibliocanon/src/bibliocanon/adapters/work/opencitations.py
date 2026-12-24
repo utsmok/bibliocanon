@@ -8,6 +8,7 @@ from bibliofabric.opencitations.ids import ParsedIdentifier
 from bibliofabric.opencitations.models import Citation, MetadataRecord
 from pydantic import BaseModel
 
+from bibliocanon.article_kind import ArticleKind
 from bibliocanon.model import (
     Link,
     LinkKind,
@@ -64,6 +65,15 @@ TYPES: dict[str, WorkType] = {
     "journal": WorkType.OTHER,
     "series": WorkType.OTHER,
     "web content": WorkType.OTHER,
+}
+
+#: Types that carry a role, as ``(kind, declared)``. ``journal article``
+#: covers most roles and only implies research. The ``type`` field is
+#: documented at https://opencitations.net/meta/api/v1
+KINDS: dict[str, tuple[ArticleKind, bool]] = {
+    "journal article": (ArticleKind.RESEARCH, False),
+    "editorial": (ArticleKind.EDITORIAL, True),
+    "letter": (ArticleKind.LETTER, True),
 }
 
 
@@ -248,6 +258,7 @@ def to_record(
     identifiers = row.identifiers
     requested = record.requested
     source_type = row.type or None
+    kind = KINDS.get(row.type.lower())
     authors = [
         person for entry in row.authors if (person := _person(entry)) is not None
     ]
@@ -263,6 +274,8 @@ def to_record(
         title=clean_text(row.title),
         type=TYPES.get(row.type.lower(), WorkType.OTHER),
         source_type=source_type,
+        article_kind=kind[0] if kind else None,
+        article_kind_approximate=not kind[1] if kind else None,
         issued=PartialDate.parse(row.pub_date),
         venue=_venue(row),
         volume=row.volume or None,

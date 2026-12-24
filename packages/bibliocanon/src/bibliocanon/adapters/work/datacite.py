@@ -14,6 +14,7 @@ from bibliofabric.datacite.models.doi import (
     RelatedItem,
 )
 
+from bibliocanon.article_kind import ArticleKind, kind_from_label
 from bibliocanon.model import (
     Funding,
     License,
@@ -94,6 +95,21 @@ TYPES: dict[str, WorkType] = {
     "Workflow": WorkType.OTHER,
     "Other": WorkType.OTHER,
 }
+
+#: ``resourceTypeGeneral`` values of text that reads as research. They apply
+#: only when the ``resourceType`` label names no kind.
+_RESEARCH_GENERAL_TYPES = frozenset({"Preprint", "JournalArticle", "Text"})
+
+
+def _kind(model: DataCiteDoi) -> tuple[ArticleKind | None, bool | None]:
+    """The kind the ``resourceType`` label names, else research when the
+    general type implies it. The kind is always inferred: a free label such
+    as ``Journal Article`` does not separate research from a letter."""
+    label = model.types.resourceType if model.types is not None else None
+    kind = kind_from_label(label)
+    if kind is None and (model.resource_type or "") in _RESEARCH_GENERAL_TYPES:
+        kind = ArticleKind.RESEARCH
+    return kind, True if kind is not None else None
 
 
 def _links(doi: Pid, model: DataCiteDoi) -> list[Link]:
@@ -419,6 +435,7 @@ def to_record(
     license = location_license(licenses)
     keywords, topics = _subjects(model)
     references, cited_by = _work_refs(model)
+    kind = _kind(model)
     facts = WorkFacts(
         title=clean_text(model.title),
         subtitle=next(
@@ -431,6 +448,8 @@ def to_record(
         ),
         type=TYPES.get(model.resource_type or "", WorkType.OTHER),
         source_type=model.resource_type,
+        article_kind=kind[0],
+        article_kind_approximate=kind[1],
         issued=_issued(model),
         venue=_venue(model),
         volume=container.volume if container is not None else None,

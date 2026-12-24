@@ -8,6 +8,7 @@ import pytest
 from bibliofabric.openalex.models import Work
 
 from bibliocanon.adapters.work.openalex import SOURCE, TYPES, to_record
+from bibliocanon.article_kind import ArticleKind
 from bibliocanon.model import License, LinkKind, OrgRef, Pid, Topic
 from bibliocanon.work import (
     Location,
@@ -348,3 +349,49 @@ def test_repository_venue_keeps_issns_but_not_the_name() -> None:
     assert venue is not None
     assert venue.name is None
     assert venue.issns == ["2331-8422"]
+
+
+@pytest.mark.parametrize(
+    "name",
+    ["s41467-019-10468-7.json", "adma.201806590.json", "peerj.4375.json"],
+)
+def test_article_type_only_implies_research(name: str) -> None:
+    facts = record(name).facts
+    assert facts.article_kind is ArticleKind.RESEARCH
+    assert facts.article_kind_approximate is True
+
+
+@pytest.mark.parametrize(
+    ("work_type", "kind", "approximate"),
+    [
+        ("review", ArticleKind.REVIEW, False),
+        ("editorial", ArticleKind.EDITORIAL, False),
+        ("letter", ArticleKind.LETTER, False),
+        ("erratum", ArticleKind.CORRECTION, False),
+        ("retraction", ArticleKind.CORRECTION, False),
+        ("preprint", ArticleKind.RESEARCH, True),
+        ("proceedings-article", ArticleKind.RESEARCH, True),
+        ("book-chapter", None, None),
+        ("peer-review", None, None),
+        ("other", None, None),
+    ],
+)
+def test_work_types_that_state_or_skip_a_role(work_type, kind, approximate) -> None:
+    payload = json.loads((FIXTURES / "adma.201806590.json").read_text())
+    payload["type"] = work_type
+    facts = to_record(Work.model_validate(payload), fetched_at=FETCHED_AT).facts
+    assert isinstance(facts, WorkFacts)
+    assert facts.article_kind is kind
+    assert facts.article_kind_approximate is approximate
+
+
+def test_paratext_type_sets_the_flag_and_no_kind() -> None:
+    payload = json.loads((FIXTURES / "adma.201806590.json").read_text())
+    payload["type"] = "paratext"
+    facts = to_record(Work.model_validate(payload), fetched_at=FETCHED_AT).facts
+    assert isinstance(facts, WorkFacts)
+    assert facts.is_paratext is True
+    assert facts.article_kind is None
+    assert facts.article_kind_approximate is None
+    # The fixture's own type leaves the flag unset.
+    assert record("adma.201806590.json").facts.is_paratext is None

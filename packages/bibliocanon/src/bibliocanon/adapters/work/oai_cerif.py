@@ -23,6 +23,7 @@ from bibliofabric.oai_cerif import (
 )
 
 from bibliocanon.adapters.project._shared import award_link, dates as project_dates
+from bibliocanon.article_kind import kind_from_label
 from bibliocanon.model import (
     Affiliation,
     Funding,
@@ -395,6 +396,7 @@ def _publication_work(
 ) -> SourceRecord:
     """One CERIF publication as a work record."""
     work_type, source_type = _type(publication.type, PUBLICATION_TYPES)
+    kind = kind_from_label(publication.type)
     is_oa, metrics = _access(publication.access_right)
     licenses = _licenses(publication.licenses)
     venue = _venue(publication)
@@ -411,6 +413,8 @@ def _publication_work(
             subtitle=_localized(publication.subtitles),
             type=work_type,
             source_type=source_type,
+            article_kind=kind,
+            article_kind_approximate=True if kind is not None else None,
             issued=_issued(publication.publication_date),
             venue=venue,
             volume=publication.volume or None,

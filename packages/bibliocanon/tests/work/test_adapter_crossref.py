@@ -9,6 +9,7 @@ from bibliofabric.crossref import Work
 from bibliofabric.crossref.unwrapper import CrossrefUnwrapper
 
 from bibliocanon.adapters.work import crossref
+from bibliocanon.article_kind import ArticleKind
 from bibliocanon.model import LinkKind, OrgRef, PartialDate, Pid
 from bibliocanon.record import SourceRecord
 from bibliocanon.work import LocationKind, SourceMetrics, WorkFacts, WorkType
@@ -406,3 +407,33 @@ def test_new_type_labels() -> None:
     ]:
         payload["type"] = source
         assert facts_of(record_payload(payload)).type is expected
+
+
+def test_journal_article_without_a_subtype_only_implies_research() -> None:
+    facts = facts_of(record_of_single("peerj.4375"))
+    assert facts.article_kind is ArticleKind.RESEARCH
+    assert facts.article_kind_approximate is True
+
+
+@pytest.mark.parametrize(
+    ("source_type", "subtype", "kind", "approximate"),
+    [
+        ("journal-article", "letter", ArticleKind.LETTER, False),
+        ("journal-article", "editorial", ArticleKind.EDITORIAL, False),
+        ("journal-article", "correction", ArticleKind.CORRECTION, False),
+        ("journal-article", "rapid-communication", ArticleKind.RESEARCH, False),
+        ("posted-content", None, ArticleKind.RESEARCH, True),
+        ("proceedings-article", None, ArticleKind.RESEARCH, True),
+        ("book-chapter", None, None, None),
+        ("book", None, None, None),
+    ],
+)
+def test_subtypes_and_types_that_carry_a_role(
+    source_type, subtype, kind, approximate
+) -> None:
+    payload = payload_of("peerj.4375")
+    payload["type"] = source_type
+    payload["subtype"] = subtype
+    facts = facts_of(record_payload(payload))
+    assert facts.article_kind is kind
+    assert facts.article_kind_approximate is approximate

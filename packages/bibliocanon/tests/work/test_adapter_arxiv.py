@@ -9,6 +9,7 @@ from bibliofabric.arxiv import ArxivEntry
 from bibliofabric.arxiv.models import ArxivAuthor, ArxivLink
 
 from bibliocanon.adapters.work import arxiv
+from bibliocanon.article_kind import ArticleKind
 from bibliocanon.model import LinkKind, PartialDate, Pid
 from bibliocanon.work import LocationKind, WorkFacts, WorkType
 
@@ -91,3 +92,11 @@ def test_arxiv_to_record_requires_id() -> None:
     entry = ArxivEntry(id=None, title="No ID")
     with pytest.raises(ValueError, match="without an id"):
         arxiv.to_record(entry, fetched_at=FETCHED_AT)
+
+
+def test_arxiv_preprint_only_implies_research() -> None:
+    entry = ArxivEntry(id="http://arxiv.org/abs/2305.00001")
+    facts = arxiv.to_record(entry, fetched_at=FETCHED_AT).facts
+    assert isinstance(facts, WorkFacts)
+    assert facts.article_kind is ArticleKind.RESEARCH
+    assert facts.article_kind_approximate is True

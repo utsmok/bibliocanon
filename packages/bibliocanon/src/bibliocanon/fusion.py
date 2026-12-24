@@ -474,6 +474,25 @@ def fuse_cluster(group: Cluster, policy: FusionPolicy | None = None) -> AnyEntit
             continue
         if rule.fuser is not None:
             value, entry = rule.fuser(field_records, policy, name)
+            if (
+                entry is not None
+                and entry.chosen
+                and any(other.follows == name for other in rules.values())
+            ):
+                # A field that follows one with its own fuser takes its
+                # value from the fuser's chosen source, its first record in
+                # field order.
+                winner = next(
+                    (
+                        record
+                        for record in _sorted(field_records, policy, group.kind, name)
+                        if record.source == entry.chosen[0]
+                        and getattr(record.facts, name) is not None
+                    ),
+                    None,
+                )
+                if winner is not None:
+                    winners[name] = winner
         elif rule.strategy is Strategy.AUTHORITY:
             value, winner, entry = _authority(
                 rule, group.kind, name, field_records, policy

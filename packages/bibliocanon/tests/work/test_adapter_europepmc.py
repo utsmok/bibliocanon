@@ -8,8 +8,9 @@ import pytest
 from bibliofabric.europepmc.models import Article
 
 from bibliocanon.adapters.work.europepmc import SOURCE, TYPES, to_record
+from bibliocanon.article_kind import ArticleKind
 from bibliocanon.model import LinkKind
-from bibliocanon.work import LocationKind, WorkType
+from bibliocanon.work import LocationKind, WorkFacts, WorkType
 
 FIXTURES = Path(__file__).parent.parent / "fixtures" / "work" / "europepmc"
 FETCHED_AT = datetime(2026, 12, 11, tzinfo=UTC)
@@ -150,3 +151,54 @@ def test_review_beats_the_generic_journal_article() -> None:
     assert author.affiliations
     assert author.affiliations[0].ror is None
     assert author.affiliations[0].name
+
+
+def test_publication_types_state_the_role() -> None:
+    research = record("adma.201806590.json").facts
+    assert research.article_kind is ArticleKind.RESEARCH
+    assert research.article_kind_approximate is True
+    # "Review" and "Systematic Review" beat the generic "Journal Article".
+    review = record("review-med-43121074.json").facts
+    assert review.article_kind is ArticleKind.REVIEW
+    assert review.article_kind_approximate is False
+
+
+@pytest.mark.parametrize(
+    ("pub_types", "kind", "approximate"),
+    [
+        (["Editorial", "Comment", "Journal Article"], ArticleKind.EDITORIAL, False),
+        # PubMed files a letter with a comment; the letter ranks first.
+        (["Letter", "Comment", "Journal Article"], ArticleKind.LETTER, False),
+        (["Letter", "Journal Article"], ArticleKind.LETTER, False),
+        (["Comment", "Journal Article"], ArticleKind.COMMENT, False),
+        (
+            ["Case Reports", "Research Support, Non-U.S. Gov't", "Journal Article"],
+            ArticleKind.CASE_REPORT,
+            False,
+        ),
+        (["Practice Guideline", "Journal Article"], ArticleKind.GUIDELINE, False),
+        (["Published Erratum"], ArticleKind.CORRECTION, False),
+        (["News"], ArticleKind.NEWS, False),
+        (
+            ["Research Support, Non-U.S. Gov't", "research-article", "Journal Article"],
+            ArticleKind.RESEARCH,
+            True,
+        ),
+        (["Preprint"], ArticleKind.RESEARCH, True),
+        (["Biography"], ArticleKind.OTHER, True),
+        ([], None, None),
+    ],
+)
+def test_kind_of_several_publication_types(pub_types, kind, approximate) -> None:
+    article = Article.model_validate(
+        {
+            "source": "MED",
+            "id": "1",
+            "title": "T",
+            "pubTypeList": {"pubType": pub_types},
+        }
+    )
+    facts = to_record(article, fetched_at=FETCHED_AT).facts
+    assert isinstance(facts, WorkFacts)
+    assert facts.article_kind is kind
+    assert facts.article_kind_approximate is approximate

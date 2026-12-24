@@ -73,3 +73,15 @@ def test_wikidata_to_record_handles_missing_item() -> None:
     record = wikidata.to_record({}, fetched_at=FETCHED_AT)
     assert record.record_id == ""
     assert record.links == []
+
+
+def test_wikidata_row_states_no_role() -> None:
+    # The QID lookup reads no P31 statement, so the row carries no kind.
+    row = {
+        "item": _uri("http://www.wikidata.org/entity/Q123456"),
+        "itemLabel": _lit("Attention Is All You Need"),
+    }
+    facts = wikidata.to_record(row, fetched_at=FETCHED_AT).facts
+    assert isinstance(facts, WorkFacts)
+    assert facts.article_kind is None
+    assert facts.article_kind_approximate is None

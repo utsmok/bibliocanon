@@ -9,6 +9,7 @@ from urllib.parse import urlsplit
 
 from bibliofabric.oai import OaiDublinCore, OaiRecord
 
+from bibliocanon.article_kind import ArticleKind, kind_from_label
 from bibliocanon.model import (
     License,
     Link,
@@ -281,6 +282,15 @@ def _types(values: list[str]) -> tuple[WorkType | None, str | None]:
     return WorkType.OTHER, source_type
 
 
+def _kind(values: list[str]) -> tuple[ArticleKind | None, bool | None]:
+    """The kind the first ``dc:type`` label names; always inferred, because
+    repositories check their labels loosely."""
+    kind = next(
+        (kind for raw in values if (kind := kind_from_label(raw)) is not None), None
+    )
+    return kind, True if kind is not None else None
+
+
 def _version(values: list[str]) -> str | None:
     """``submitted``, ``accepted``, or ``published`` from a DRIVER version tag."""
     for raw in values:
@@ -456,6 +466,7 @@ def oai_work(
         raise ValueError(f"OAI record {identifier} carries no typed oai_dc payload")
     name, issns = _journal_venue(dc.source)
     work_type, source_type = _types(dc.type)
+    kind = _kind(dc.type)
     version = _version(dc.type)
     has_venue = name is not None or bool(issns)
     licenses = _licenses(dc.rights)
@@ -466,6 +477,8 @@ def oai_work(
         title=clean_text(dc.title[0]) if dc.title else None,
         type=work_type,
         source_type=source_type,
+        article_kind=kind[0],
+        article_kind_approximate=kind[1],
         issued=_issued(dc.date),
         venue=VenueRef(name=name, issns=issns) if has_venue else None,
         publisher=_publisher(dc.publisher),

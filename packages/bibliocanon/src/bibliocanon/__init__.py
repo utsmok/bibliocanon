@@ -19,6 +19,7 @@ from .adapters.work.openalex import (
     enrich_references_from_lines,
 )
 from .affiliations import AffiliationSuggestion, suggest_affiliation_rors
+from .article_kind import ArticleKind, kind_from_label
 from .canon import Canon, pid_for
 from .curation import (
     Dismissal,
@@ -166,6 +167,7 @@ from .work import (
 
 __all__ = [
     "APC_CROSS_FIELD",
+    "ArticleKind",
     "CHINESE_SURNAMES",
     "CJK_COMPOUND_SCRIPT_SURNAMES",
     "CJK_SCRIPT_SURNAMES",
@@ -308,6 +310,7 @@ __all__ = [
     "indel_ratio",
     "is_common_surname",
     "join_evidence",
+    "kind_from_label",
     "match_person",
     "merge_edges",
     "norm_text",

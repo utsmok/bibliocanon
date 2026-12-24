@@ -15,6 +15,7 @@ from pytest_httpx import HTTPXMock
 from bibliocanon.adapters.venue.oai import oai_venue
 from bibliocanon.adapters.work import oai_work
 from bibliocanon.adapters.work.oai import SOURCE, classify_identifier
+from bibliocanon.article_kind import ArticleKind
 from bibliocanon.harvest import get_records, harvest
 from bibliocanon.model import LinkKind, PartialDate, Pid, VenueRef
 from bibliocanon.record import SourceRecord
@@ -555,3 +556,17 @@ def test_semicolon_joined_dc_subjects_split() -> None:
         "Scholarly communication",
         "plain",
     ]
+
+
+@pytest.mark.parametrize(
+    ("name", "kind"),
+    [
+        ("hal-record", ArticleKind.RESEARCH),
+        ("zenodo-record", None),
+        ("arxiv-record", None),
+    ],
+)
+async def test_dc_type_labels_only_imply_a_role(httpx_mock, name: str, kind) -> None:
+    facts = facts_of(await record_of(name, httpx_mock))
+    assert facts.article_kind is kind
+    assert facts.article_kind_approximate is (True if kind else None)

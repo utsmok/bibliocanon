@@ -11,6 +11,7 @@ from pytest_httpx import HTTPXMock
 from bibliocanon.adapters.work import oai_cerif_record
 from bibliocanon.adapters.work.oai import SOURCE
 from bibliocanon.adapters.work.oai_cerif import PRODUCT_TYPES, PUBLICATION_TYPES, _type
+from bibliocanon.article_kind import ArticleKind
 from bibliocanon.harvest import _source_record, get_records, harvest
 from bibliocanon.organization import OrganizationFacts
 from bibliocanon.person import PersonFacts
@@ -273,3 +274,14 @@ async def test_get_records_with_cerif_prefix(httpx_mock: HTTPXMock) -> None:
     assert "identifier=oai%3Aris.utwente.nl%3Apublications%2Fab47" in str(
         request.url
     ) or "identifier=oai:ris.utwente.nl:publications/ab47" in str(request.url)
+
+
+async def test_coar_publication_types_only_imply_a_role(httpx_mock: HTTPXMock) -> None:
+    article = work_of(await record_of(0, httpx_mock))
+    assert article.source_type == "http://purl.org/coar/resource_type/c_6501"
+    assert article.article_kind is ArticleKind.RESEARCH
+    assert article.article_kind_approximate is True
+    # A book names no role.
+    page = work_of(await record_of(0, httpx_mock, name="oai_cerif_publications_page1"))
+    assert page.article_kind is None
+    assert page.article_kind_approximate is None

@@ -15,6 +15,7 @@ from bibliofabric.openalex.models.common import (
 )
 from bibliofabric.openalex.models.dehydrated import DehydratedSource
 
+from bibliocanon.article_kind import ArticleKind
 from bibliocanon.model import (
     Funding,
     License,
@@ -72,6 +73,21 @@ TYPES: dict[str, WorkType] = {
     "peer-review": WorkType.PEER_REVIEW,
     "paratext": WorkType.OTHER,
     "other": WorkType.OTHER,
+}
+
+#: Work types that carry a role, as ``(kind, declared)``. ``article``,
+#: ``preprint``, and ``proceedings-article`` cover most roles and only imply
+#: research; the other types state the role.
+#: https://help.openalex.org/data/work-types/
+KINDS: dict[str, tuple[ArticleKind, bool]] = {
+    "article": (ArticleKind.RESEARCH, False),
+    "preprint": (ArticleKind.RESEARCH, False),
+    "proceedings-article": (ArticleKind.RESEARCH, False),
+    "review": (ArticleKind.REVIEW, True),
+    "editorial": (ArticleKind.EDITORIAL, True),
+    "letter": (ArticleKind.LETTER, True),
+    "erratum": (ArticleKind.CORRECTION, True),
+    "retraction": (ArticleKind.CORRECTION, True),
 }
 
 OA_STATUS: dict[str, OaStatus] = {
@@ -479,11 +495,15 @@ def to_record(
     """Map one OpenAlex work to a :class:`SourceRecord`."""
     issued, published_online = _dates(model)
     source_type = model.type or None
+    kind = KINDS.get(model.type or "")
     oa = model.open_access
     facts = WorkFacts(
         title=clean_text(model.title) or clean_text(model.display_name),
         type=TYPES.get(model.type or "", WorkType.OTHER),
         source_type=source_type,
+        article_kind=kind[0] if kind else None,
+        article_kind_approximate=not kind[1] if kind else None,
+        is_paratext=True if model.type == "paratext" else None,
         issued=issued,
         published_online=published_online,
         venue=_venue(model.primary_location),

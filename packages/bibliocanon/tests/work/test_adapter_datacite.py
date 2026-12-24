@@ -5,9 +5,11 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from bibliofabric.datacite import DataCiteDoi
+from bibliofabric.datacite.models.doi import Types
 from bibliofabric.unwrap import JsonApiUnwrapper
 
 from bibliocanon.adapters.work import datacite
+from bibliocanon.article_kind import ArticleKind
 from bibliocanon.model import LinkKind, PartialDate
 from bibliocanon.record import SourceRecord
 from bibliocanon.work import Location, LocationKind, SourceMetrics, WorkFacts, WorkType
@@ -260,3 +262,27 @@ def test_semicolon_joined_keywords_split() -> None:
         "plain keyword",
     ]
     assert topics is None
+
+
+def test_resource_type_labels_and_general_types() -> None:
+    article = facts_of(record_of("tuhh-ddc-relateditems"))
+    assert article.article_kind is ArticleKind.RESEARCH
+    assert article.article_kind_approximate is True
+    dataset = facts_of(record_of("4tu-dataset-handle"))
+    assert dataset.article_kind is None
+    assert dataset.article_kind_approximate is None
+    registration = facts_of(record_of("osf-relateditem-doi"))
+    assert registration.article_kind is None
+
+
+def test_general_type_implies_research_when_the_label_names_no_kind() -> None:
+    body = json.loads((FIXTURES / "tuhh-ddc-relateditems.json").read_text())
+    model = DataCiteDoi.model_validate(JsonApiUnwrapper().item(body))
+    model = model.model_copy(
+        update={
+            "types": Types(resourceTypeGeneral="Text", resourceType="Lecture notes")
+        }
+    )
+    facts = facts_of(datacite.to_record(model, fetched_at=FETCHED_AT))
+    assert facts.article_kind is ArticleKind.RESEARCH
+    assert facts.article_kind_approximate is True

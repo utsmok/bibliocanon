@@ -13,6 +13,7 @@ from bibliofabric.openaire.models.research_product import (
     ResearchProduct,
 )
 
+from bibliocanon.article_kind import ArticleKind
 from bibliocanon.model import (
     Funding,
     License,
@@ -83,6 +84,16 @@ TYPES: dict[str, WorkType] = {
     "dataset": WorkType.DATASET,
     "software": WorkType.SOFTWARE,
     "other": WorkType.OTHER,
+}
+
+#: Instance types that carry a role, as ``(kind, declared)``. ``Article`` and
+#: ``Preprint`` cover most roles and only imply research; ``Review`` states
+#: the role. OpenAIRE takes the labels from the COAR resource types,
+#: https://vocabularies.coar-repositories.org/resource_types/
+KINDS: dict[str, tuple[ArticleKind, bool]] = {
+    "Article": (ArticleKind.RESEARCH, False),
+    "Preprint": (ArticleKind.RESEARCH, False),
+    "Review": (ArticleKind.REVIEW, True),
 }
 
 
@@ -382,6 +393,7 @@ def to_record(
     """Map one OpenAIRE research product to a :class:`SourceRecord`."""
     instance = _primary_instance(model)
     source_type = (instance.type if instance is not None else "") or model.type or None
+    kind = KINDS.get(source_type or "")
     work_type = TYPES.get(
         source_type or "", TYPES.get(model.type or "", WorkType.OTHER)
     )
@@ -393,6 +405,8 @@ def to_record(
         subtitle=clean_text(model.sub_title),
         type=work_type,
         source_type=source_type,
+        article_kind=kind[0] if kind else None,
+        article_kind_approximate=not kind[1] if kind else None,
         issued=PartialDate.parse(model.publication_date),
         venue=_venue(model),
         volume=model.container.vol,
