@@ -17,7 +17,7 @@ dev = [
     "ty==1.4.0",
     "jsonschema>=4.26.0",
     "httpx2>=2.18.1",
-    "schemathesis>=4.36.4",
+    "schemathesis>=4.36.5",
 ]
 docs = [
     "mkdocs~=1.6.0",
