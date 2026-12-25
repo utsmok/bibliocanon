@@ -1,0 +1,2276 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Fuse records from bibliofabric clients into typed canonical scholarly entities with per-field provenance.">
+      
+      
+        <meta name="author" content="S. Mok">
+      
+      
+        <link rel="canonical" href="https://utsmok.github.io/bibliocanon/changelog/">
+      
+      
+        <link rel="prev" href="../roadmap/venue-eval-journal-browser/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Changelog - bibliocanon</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#changelog" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="bibliocanon" class="md-header__button md-logo" aria-label="bibliocanon" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            bibliocanon
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Changelog
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/utsmok/bibliocanon/" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    utsmok/bibliocanon
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="bibliocanon" class="md-nav__button md-logo" aria-label="bibliocanon" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    bibliocanon
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/utsmok/bibliocanon/" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    utsmok/bibliocanon
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dashboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Roadmap
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../roadmap/canonical-fusion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Canonical entity fusion architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../roadmap/deferred/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deferred work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../roadmap/venue-eval-journal-browser/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Venue model trial against journal-browser data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#unreleased" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [Unreleased]
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[Unreleased]">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#080-2026-12-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [0.8.0] - 2026-12-20
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.8.0] - 2026-12-20">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#074-2026-12-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [0.7.4] - 2026-12-20
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.7.4] - 2026-12-20">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#changed_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#073-2026-12-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [0.7.3] - 2026-12-20
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.7.3] - 2026-12-20">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#072-2026-12-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [0.7.2] - 2026-12-20
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.7.2] - 2026-12-20">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#071-2026-12-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [0.7.1] - 2026-12-20
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.7.1] - 2026-12-20">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#changed_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#070-2026-12-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [0.7.0] - 2026-12-20
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.7.0] - 2026-12-20">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#060-2026-12-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [0.6.0] - 2026-12-20
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.6.0] - 2026-12-20">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#050-2026-12-19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [0.5.0] - 2026-12-19
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.5.0] - 2026-12-19">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#042-2026-12-19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [0.4.2] - 2026-12-19
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.4.2] - 2026-12-19">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixed_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#041-2026-12-18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [0.4.1] - 2026-12-18
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.4.1] - 2026-12-18">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixed_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#040-2026-12-18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [0.4.0] - 2026-12-18
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.4.0] - 2026-12-18">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#032-2026-12-18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [0.3.2] - 2026-12-18
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.3.2] - 2026-12-18">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#031-2026-12-15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [0.3.1] - 2026-12-15
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.3.1] - 2026-12-15">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#030-2026-12-15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [0.3.0] - 2026-12-15
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.3.0] - 2026-12-15">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#020-2026-12-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [0.2.0] - 2026-12-11
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.2.0] - 2026-12-11">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#010-2026-12-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [0.1.0] - 2026-12-11
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.1.0] - 2026-12-11">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#unreleased" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [Unreleased]
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[Unreleased]">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#080-2026-12-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [0.8.0] - 2026-12-20
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.8.0] - 2026-12-20">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#074-2026-12-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [0.7.4] - 2026-12-20
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.7.4] - 2026-12-20">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#changed_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#073-2026-12-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [0.7.3] - 2026-12-20
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.7.3] - 2026-12-20">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#072-2026-12-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [0.7.2] - 2026-12-20
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.7.2] - 2026-12-20">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#071-2026-12-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [0.7.1] - 2026-12-20
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.7.1] - 2026-12-20">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#changed_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#070-2026-12-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [0.7.0] - 2026-12-20
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.7.0] - 2026-12-20">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#060-2026-12-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [0.6.0] - 2026-12-20
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.6.0] - 2026-12-20">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#050-2026-12-19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [0.5.0] - 2026-12-19
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.5.0] - 2026-12-19">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#042-2026-12-19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [0.4.2] - 2026-12-19
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.4.2] - 2026-12-19">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixed_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#041-2026-12-18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [0.4.1] - 2026-12-18
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.4.1] - 2026-12-18">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixed_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#040-2026-12-18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [0.4.0] - 2026-12-18
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.4.0] - 2026-12-18">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#032-2026-12-18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [0.3.2] - 2026-12-18
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.3.2] - 2026-12-18">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#031-2026-12-15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [0.3.1] - 2026-12-15
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.3.1] - 2026-12-15">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#030-2026-12-15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [0.3.0] - 2026-12-15
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.3.0] - 2026-12-15">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#020-2026-12-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [0.2.0] - 2026-12-11
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.2.0] - 2026-12-11">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#010-2026-12-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [0.1.0] - 2026-12-11
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[0.1.0] - 2026-12-11">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#added_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="changelog">Changelog</h1>
+<p>The release notes live in <code>packages/bibliocanon/CHANGELOG.md</code> and appear
+below. Tagged releases and their assets are on
+<a href="https://github.com/utsmok/bibliocanon/releases">GitHub Releases</a>.</p>
+<p>All notable changes to bibliocanon are documented in this file.</p>
+<p>The format is based on <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>,
+and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
+<h2 id="unreleased">[Unreleased]</h2>
+<h3 id="added">Added</h3>
+<ul>
+<li><code>SourceFailure</code> has a <code>failure_class</code>, one of the new <code>FailureClass</code>
+  values (<code>not-configured</code>, <code>auth</code>, <code>rate-limit</code>, <code>quota</code>, <code>network</code>,
+  <code>upstream</code>, <code>changed</code>, <code>not-found</code>, <code>bug</code>). Each class brings <code>owner</code>, a
+  <code>FailureOwner</code> that says who can resolve the failure, and <code>next_action</code>,
+  one sentence that says what to do next. <code>SourceFailure.of()</code> derives the
+  class from the exception, and a failure stored before this change gets
+  its class from its error type when it loads. The dashboard trace shows
+  the class and the next action.</li>
+<li>A work has <code>article_kind</code>, the role of its text (<code>research</code>, <code>review</code>,
+  <code>case-report</code>, <code>guideline</code>, <code>comment</code>, <code>letter</code>, <code>editorial</code>, <code>news</code>,
+  <code>correction</code>, <code>other</code>), apart from its form in <code>type</code>. When a source
+  only implies the kind from a generic type, the work carries
+  <code>article_kind_approximate</code>. A kind that a source declares beats one
+  that it only implies. Two declared kinds that differ are a conflict,
+  except a letter against a comment, which is minor. OpenAlex <code>paratext</code>
+  sets <code>is_paratext</code>. Rows stored without these fields still load.</li>
+</ul>
+<h2 id="080-2026-12-20">[0.8.0] - 2026-12-20</h2>
+<h3 id="added_1">Added</h3>
+<ul>
+<li><code>authority()</code> takes a <code>check</code> that rejects values that cannot be right.
+  A rejected value never becomes the canonical value; it stays in
+  <code>FieldProvenance.rejected</code> with its reason, and <code>discrepancies()</code> lists
+  it at conflict level with the reason in <code>Discrepancy.rejected</code>. The
+  correction drafts name the reason.</li>
+<li>Venue and organization <code>country</code> reject codes outside ISO 3166-1, such
+  as the ISSN Portal's <code>II</code>. Venue <code>homepage</code> rejects Google Books pages,
+  library catalogue links (OCLC FirstSearch, WorldCat, EBSCO), and
+  link-resolver addresses.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><code>vocab.country_of()</code> returns <code>None</code> for a two-letter code that ISO
+  3166-1 does not assign.</li>
+<li><code>vocab.country_of()</code> reads the ISO 3166 country names that DOAJ prints,
+  such as "Trinidad and Tobago", "Côte d'Ivoire", and "Brunei Darussalam".</li>
+</ul>
+<h2 id="074-2026-12-20">[0.7.4] - 2026-12-20</h2>
+<h3 id="changed_1">Changed</h3>
+<ul>
+<li><code>compare_urls</code> counts two hosts of one site as a minor difference, not a
+  conflict: <code>link.springer.com</code> and <code>springer.com</code> name one site. The new
+  <code>rules.site_key()</code> maps a host to its site. A journal homepage, an
+  organization website, and a project URL all use this comparison.</li>
+</ul>
+<h2 id="073-2026-12-20">[0.7.3] - 2026-12-20</h2>
+<h3 id="added_2">Added</h3>
+<ul>
+<li><code>CORRECTIONS</code> has a JUFO channel: the Publication Forum takes
+  corrections to a channel's information as a change proposal in the JUFO
+  portal. Disagreements where JUFO dissents now carry a <code>fix_at</code> entry.</li>
+</ul>
+<h2 id="072-2026-12-20">[0.7.2] - 2026-12-20</h2>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>The JUFO adapter reports <code>country</code> as an ISO 3166-1 alpha-2 code. JUFO
+  prints country names such as "UNITED STATES", which disagreed with every
+  other source's code. A name it cannot map, such as "INTERNATIONAL",
+  leaves <code>country</code> empty. The new <code>vocab.country_of()</code> does the mapping.</li>
+<li>A JUFO search hit no longer reports its JUFO portal link as the journal
+  homepage.</li>
+</ul>
+<h2 id="071-2026-12-20">[0.7.1] - 2026-12-20</h2>
+<h3 id="changed_2">Changed</h3>
+<ul>
+<li><code>correction_payload()</code> writes drafts a person can send: prices read as
+  "4,170 USD", booleans as "yes" or "no", sources by their display names,
+  fields in words ("whether DOAJ lists the journal"), and the entity by its
+  name and identifier ("Materials Today Advances (ISSN-L 2590-0498)")
+  instead of raw JSON and the internal <code>urn:biblio</code> id.</li>
+</ul>
+<h2 id="070-2026-12-20">[0.7.0] - 2026-12-20</h2>
+<h3 id="added_3">Added</h3>
+<ul>
+<li>OpenAlex topic enrichment: <code>bibliocanon.ontology</code> (re-exported from
+  <code>bibliocanon</code> with <code>resolve_topics_ols()</code>, <code>ResolvedTerm</code>, and
+  <code>DEFAULT_OLS_ONTOLOGIES</code>) resolves controlled-vocabulary topics to IRIs
+  and labels through the OLS client (BC-71).</li>
+<li>OpenAlex work enrichment helpers (re-exported from <code>bibliocanon</code>):
+  <code>enrich_references_from_lines()</code> fills missing DOI, raw string, year, and
+  title values on reference entries from OpenAlex <code>reference_lines</code>, and
+  <code>classify_text_aboutness()</code> classifies text with the OpenAlex <code>/text</code>
+  endpoint, both strictly opt-in (BC-72).</li>
+<li>CERIF project adapter that maps <code>cerif:Project</code> records to
+  <code>ProjectFacts</code> (BC-73).</li>
+<li>Thirteen opt-in bibliofabric sources and adapters across works, persons,
+  organizations, and venues: <code>openapc</code>, <code>jufo</code>, <code>jct</code>, <code>pubmed</code>, <code>icite</code>,
+  <code>rxiv</code>, <code>dblp</code>, <code>zenodo</code>, <code>semanticscholar</code>, <code>viaf</code>, <code>lobidgnd</code>, <code>gleif</code>,
+  and <code>re3data</code> (BC-74). <code>Canon.resolve()</code> stays fast by default; opt-in
+  sources are enabled per source spec.</li>
+<li>Offline QA tooling with the <code>bibliocanon-qa</code> entry point:
+  <code>bibliocanon.dedup</code> (DuckDB-backed duplicate-candidate finder with
+  optional Splink scoring behind the <code>splink</code> extra, <code>DuplicateCandidate</code>,
+  BC-76), <code>bibliocanon.benchmarks</code> (offline matching benchmark harness with
+  explicit license checks, BC-77), and <code>bibliocanon.trust</code> (TruthFinder
+  style per-field source trust report, BC-78).</li>
+<li>Dashboard OpenAlex surface (BC-75): <code>/api/openalex/rate-limit</code> for the
+  daily budget, <code>/api/openalex/query</code> and <code>/api/openalex/translate</code> for
+  OQL and OQO queries, and <code>/api/openalex/pdf-links</code> listing works with an
+  open copy via the typed <code>has_content.pdf</code> filter; the dashboard floor
+  rises to <code>bibliofabric&gt;=0.25.0</code>.</li>
+</ul>
+<h2 id="060-2026-12-20">[0.6.0] - 2026-12-20</h2>
+<h3 id="added_4">Added</h3>
+<ul>
+<li>Configurable person-name matching module (<code>bibliocanon.person_match</code>,
+  re-exported from <code>bibliocanon</code>) with <code>PersonMatchPolicy</code> (including
+  <code>balanced()</code>, <code>strict()</code>, and <code>permissive()</code> presets plus JSON
+  round-tripping), <code>PersonCandidate</code>, <code>PersonMatch</code>, <code>PersonAggregate</code>,
+  <code>match_person()</code>, <code>score_person_pair()</code>, and
+  <code>aggregate_person_matches()</code>.</li>
+<li>Fixes the seven name-matching faults that surfaced in downstream
+  author-identity work:</li>
+<li>Romanized Family-Given order: a dedicated <code>name-reversed</code> rung queues
+    such a match for review unless <code>balanced()</code> corroborates it.</li>
+<li><code>fold_text()</code> and <code>norm_text()</code> strip diacritics only from Latin,
+    Greek, and Cyrillic bases and keep Han, NFC-composed Hangul, Japanese
+    kana voicing marks, Arabic, Devanagari, Thai, and Hebrew intact,
+    where comparison previously collapsed those scripts to empty strings.</li>
+<li>Vietnamese <code>Đ</code>/<code>đ</code> and other non-decomposing Latin letters (<code>ø</code>, <code>ł</code>,
+    <code>ß</code>, <code>æ</code>, <code>œ</code>, <code>ð</code>, <code>þ</code>, <code>ı</code>, <code>ħ</code>, <code>ŧ</code>, <code>ŋ</code>, <code>ƒ</code>, <code>ĳ</code>) are
+    transliterated before comparison.</li>
+<li>Hyphenated versus joined given names (<code>"Wei-Ming"</code> versus
+    <code>"Weiming"</code>) through the <code>name-joined-given</code> rung.</li>
+<li>Expanded surname guard tables for Chinese, Korean, Vietnamese, Han
+    script, and Hangul names (removing the <code>"zhuy"</code> typo), particle-aware
+    prefix skipping so that Dutch <code>"van Erp"</code> is not guarded by <code>"van"</code>,
+    and opt-in given-as-surname checking.</li>
+<li>Length-aware fuzzy thresholds: <code>indel_ratio()</code> (pure Python) scales
+    the Levenshtein InDel floor to surname length, 2 to 5+ characters,
+    requires matching first initials, and checks full-given conflicts on
+    the <code>name-initials</code> rung.</li>
+<li>A dedicated <code>mononym-exact</code> rung that by default never matches a
+    mononym against a person with a full name, and normalization of
+    Malay, Indonesian, Arabic, and Tamil patronymic connectors (<code>binti</code>,
+    <code>binte</code>, <code>bt</code>, <code>bin</code>, <code>ibn</code>, <code>ibnu</code>, <code>anak</code>, <code>a/l</code>, <code>a/p</code>, <code>s/o</code>,
+    <code>d/o</code>, <code>w/o</code>) with gender-conflict protection.</li>
+<li>Documented <code>bibliocanon.person_match</code> in <code>docs/reference.md</code>.</li>
+</ul>
+<h3 id="changed_3">Changed</h3>
+<ul>
+<li>Added a dependabot ignore rule for <code>typescript</code> <code>semver-major</code>
+  updates in <code>.github/dependabot.yml</code> (keeping TypeScript on 5.x until
+  <code>openapi-typescript</code> supports TypeScript 7).</li>
+</ul>
+<h2 id="050-2026-12-19">[0.5.0] - 2026-12-19</h2>
+<h3 id="added_5">Added</h3>
+<ul>
+<li><code>to_parquet(entities)</code> writes fused entities of any kind as one Apache
+  Parquet file: one row per entity with its identifiers as <code>scheme</code>/
+  <code>value</code> pairs and the full entity as a JSON <code>payload</code> column. It needs
+  the new <code>parquet</code> extra (<code>pyarrow</code>), imported lazily with a clear
+  error when the extra is not installed.</li>
+<li>Venues whose fused <code>has_apc</code> is false while a source lists APC prices
+  are reported as one <code>has_apc.apc_prices</code> discrepancy, so DOAJ's
+  diamond flag is read next to the OpenAlex price it contradicts.</li>
+<li><code>AffiliationSuggestion</code> and async <code>suggest_affiliation_rors()</code> (plus
+  <code>Canon.suggest_affiliation_rors()</code>) query ROR's <code>match_affiliation</code>
+  for unlinked <code>OrgRef</code> entries, returning chosen, provenance-marked
+  suggestions without mutating fused fields.</li>
+<li>Opt-in offline Retraction Watch adapter and source
+  (<code>adapters/work/retraction_watch.py</code>, <code>retraction_watch_source</code>,
+  registered in <code>rules.py</code> and <code>CORRECTIONS</code>). Filters strictly to
+  <code>retraction_nature == "Retraction"</code> and validates DOIs via <code>Pid.of</code>.</li>
+<li><code>check_work_references()</code> (plus <code>Canon.check_references()</code>) wraps
+  <code>bibliofabric.references.check_references</code>, mapping major/not-found
+  issues to <code>ConflictLevel.CONFLICT</code> and minor issues to <code>MINOR</code> while
+  keeping transport errors distinct.</li>
+<li>Registered <code>@as_record.register(Work)</code> and <code>@as_venue.register(Venue)</code>
+  so fused entities work directly with <code>bibliofabric.export</code> writers.</li>
+<li><code>pid_for()</code> now recognizes <code>raid.org</code> and <code>raid.org.au</code> project URLs.</li>
+<li>Added unit and conformance tests for arXiv, Wikidata, and RAiD
+  adapters, multi-page OAI harvest <code>response_id</code> attribution,
+  <code>to_csl_json</code> validated against the vendored <code>csl-data.json</code> schema,
+  and SKG-IF 1.1.0 output across all five entity kinds.</li>
+<li>Dashboard: <code>GET /api/jobs</code> listing, <code>GET /api/canon/records</code> search
+  endpoint, optional <code>limit</code>/<code>offset</code> pagination on run detail,
+  <code>GET /api/canon/aggregates</code> via read-only DuckDB <code>ATTACH</code>, HTTP
+  <code>SqliteCache</code> with cache-hit tracking, RAiD/award identifier
+  detection, retention limits and SQLite compaction, <code>httpx2</code> and offline
+  <code>schemathesis</code> property tests.</li>
+</ul>
+<h3 id="changed_4">Changed</h3>
+<ul>
+<li><code>SKG_IF_CONTEXT</code> is pinned to
+  <code>https://w3id.org/skg-if/context/1.1.0/skg-if.json</code>.</li>
+<li><code>Store.add_response</code> and <code>Store.add_records</code> accept keyword-only
+  <code>commit=True</code>; <code>Store.transaction()</code> wraps atomic writes. <code>Resolver</code>
+  buffers responses during network I/O and flushes once per round so
+  SQLite write locks are no longer held across HTTP calls.</li>
+<li>Dashboard security: global <code>X-Frame-Options: DENY</code>,
+  <code>Content-Security-Policy: frame-ancestors 'none'</code>, and
+  <code>X-Content-Type-Options: nosniff</code> headers; DNS-pinning
+  <code>SafeNetworkBackend</code> and <code>SafeOaiHttpClient</code> prevent DNS rebinding on
+  OAI checks and harvests.</li>
+<li>Dashboard backend offloads blocking store/cache calls to threads with
+  a dedicated <code>CanonService._db_lock</code>, caps concurrent canon jobs at 8
+  (HTTP 429), and bounds <code>offset</code> query params to prevent SQLite integer
+  overflows.</li>
+<li>Dashboard frontend: ARIA table/menu structure with arrow-key navigation
+  and focus restoration, neutral disabled buttons, <code>SettingInput</code> ARIA
+  forwarding, responsive <code>InspectorPanel</code> and <code>TopBar</code>, compact
+  <code>SourceChip</code> in <code>UnionMatrix</code>, Montserrat font assets removed,
+  <code>DataTable</code> row class preservation, optional blank <code>string_list</code>
+  params, <code>CopyButton</code> timer cleanup and state parity, shared
+  <code>RelativeTime</code> timer, <code>&lt;TabGroup&gt;</code> scoped IDs, and multi-record
+  switching in <code>RecordInspector</code>/<code>SourcesTab</code>.</li>
+</ul>
+<h3 id="fixed_1">Fixed</h3>
+<ul>
+<li>Per-call <code>_RunState</code> isolates concurrent <code>Resolver</code> runs.</li>
+<li><code>Resolver._Capture</code> matches decoded request URLs for non-2xx
+  responses. <code>harvest()</code> tracks <code>Identify</code>'s response id explicitly,
+  and <code>get_records()</code> supports <code>store=</code> and <code>client=</code>.</li>
+<li><code>Store._migrate()</code> gates the <code>responses.size</code> backfill to legacy
+  schema migration only.</li>
+<li>Wikidata person SPARQL asks validate GND shapes and QIDs, chunk
+  <code>VALUES</code>, escape literals, and isolate per-chunk errors.</li>
+<li>Project sources map <code>fundref:</code>/<code>ror:</code> pids in OpenAlex and filter per
+  variant in OpenAIRE.</li>
+<li>Fusion and adapter fixes: pairwise <code>compare_text</code>, <code>VenueRef.issn_l</code>
+  in <code>compare_venues</code>, funder-aware award matching in <code>fuse_funding</code>,
+  <code>dx</code>/<code>hx.doi.org</code> normalization in <code>url_key</code>, name-only investigator/
+  participant merging, BCP-47 subtag splitting and expanded ISO 639-2
+  table, SPDX license representative preference, empty venue refs in
+  DataCite/OpenAIRE, DataCite organizational creators and rights order,
+  Crossref primary URL and <code>host</code>/<code>host_org</code>, OAI blank keywords /
+  <code>PROCEEDINGS_ARTICLE</code> / <code>is_oa</code>, guarded ASCII <code>int()</code> parses and
+  non-overwriting ORCID DOIs, numeric OpenAlex funder Crossref IDs,
+  tightened <code>split_acronyms</code>, and raw organization domain keys.</li>
+<li><code>bibliocanon.export.to_bibtex</code> / <code>to_bibtex_many</code> escape <code>\</code>, <code>^</code>,
+  <code>~</code> cleanly while keeping <code>doi</code>/<code>url</code> verbatim, deduplicate colliding
+  cite keys with bijective base-26 suffixes, NFKD-fold title words,
+  brace single-part authors, fall back to <code>issns[0]</code>, and normalize
+  en-dashes in pages.</li>
+<li>Dashboard: truthful <code>cached</code> flag on resolved and harvested asks,
+  <code>Job._notify_tasks</code> leak fixed, structural exchange matching in
+  <code>runner.py</code>, and <code>index.html</code>/<code>package.json</code>/<code>tsconfig*.json</code> added to
+  frontend rebuild detection.</li>
+</ul>
+<h2 id="042-2026-12-19">[0.4.2] - 2026-12-19</h2>
+<h3 id="fixed_2">Fixed</h3>
+<ul>
+<li>UKRI projects resolve again. UKRI retired the Gateway to Research GTR-2
+  API in December 2026, and every request to it answers HTTP 410. The UKRI
+  project source now searches the GTR-3 awards (<code>client.v3.awards</code>) by
+  grant reference and maps the award record to project facts.</li>
+</ul>
+<h2 id="041-2026-12-18">[0.4.1] - 2026-12-18</h2>
+<h3 id="fixed_3">Fixed</h3>
+<ul>
+<li><code>apply_pins</code> validates a source pin's value against the field's
+  annotation, like an explicit value. Before, a source pin on a structured
+  field such as a venue's <code>apc</code> stored the plain dict from provenance, and
+  reading the entity raised <code>AttributeError</code>.</li>
+</ul>
+<h2 id="040-2026-12-18">[0.4.0] - 2026-12-18</h2>
+<h3 id="added_6">Added</h3>
+<ul>
+<li>Correction channels for Europe PMC, OpenCitations, the ISSN Portal,
+  DOAJ, NIH RePORTER, UKRI Gateway to Research, and NSF awards.
+  <code>Correction.format</code> names the payload shape each channel takes.</li>
+<li><code>correction_payload()</code> renders a discrepancy as the payload its channel
+  takes: a ROR curation issue, a QuickStatements edit with a <code>stated in</code>
+  reference, a four-part OpenAlex ticket, or a short paragraph.</li>
+<li><code>bibliocanon.edges</code> merges citation-edge claims from several sources and
+  rolls them up over version groups; <code>bibliocanon.versions</code> builds version
+  groups from <code>VERSION</code> cluster links; <code>bibliocanon.topics</code> groups topics
+  across schemes and computes association measures. These modules come
+  from journal-browser's prototypes.</li>
+<li><code>doi_map()</code> in the OpenAlex work adapter maps OpenAlex work ids to DOIs
+  in batches of 100.</li>
+<li><code>harvest()</code> takes <code>client=</code>, a ready client or a factory, and
+  <code>Canon.harvest</code> passes the <code>oai</code> entry of its <code>clients</code> mapping, so the
+  OAI-PMH harvest takes injected clients like every other source.</li>
+<li>The store keeps the failures of each ask: fetch errors, adapter
+  failures, and non-fatal notes. <code>StoredAsk.failures</code> returns them, and an
+  answer served from the store reports the same notes as when it was
+  fresh. Stores made by older versions gain the column on open.</li>
+</ul>
+<h2 id="032-2026-12-18">[0.3.2] - 2026-12-18</h2>
+<h3 id="added_7">Added</h3>
+<ul>
+<li>The OpenAlex work adapter emits a <code>related</code> link for each entry of
+  <code>related_works</code> (#5).</li>
+<li><code>Fetched.warnings</code> carries non-fatal failures: the source answered, but
+  part of its answer failed. The resolver reports each one as a
+  <code>SourceFailure</code> and keeps the records.</li>
+</ul>
+<h3 id="fixed_4">Fixed</h3>
+<ul>
+<li>The resolver removes its response capture listener after each ask. A
+  client passed through <code>clients=</code> and reused across asks stored every
+  response again on each later ask.</li>
+<li>The DOI registration-agency lookup uses an injected <code>doi.org</code> client
+  instead of always building its own.</li>
+<li>Works looked up by Wikidata QID are found again. Since the May 2025
+  Wikidata graph split, scholarly articles live on
+  <code>query-scholarly.wikidata.org</code>, and the work source now queries that
+  endpoint.</li>
+<li>The ISSN Portal source treats only a 404 as "no record". Transport,
+  authentication, and server errors now surface as source failures instead
+  of looking like missing data.</li>
+<li>The OpenCitations work source asks both Index routes concurrently and
+  reports a failed route as a non-fatal note instead of logging it only.</li>
+<li>Followed fields, such as <code>source_type</code>, now get a provenance entry.</li>
+<li>A field that only barred sources state now gets a provenance entry with
+  an empty <code>chosen</code> list. When those values differ, the field shows up as
+  a conflict in <code>discrepancies()</code>.</li>
+</ul>
+<h3 id="changed_5">Changed</h3>
+<ul>
+<li>Requires <code>bibliofabric&gt;=0.20.0</code> and <code>pydantic&gt;=2.10.0</code>. Pydantic 2.9
+  cannot build the record models.</li>
+</ul>
+<h2 id="031-2026-12-15">[0.3.1] - 2026-12-15</h2>
+<h3 id="added_8">Added</h3>
+<ul>
+<li><code>Store.keys_linking(pid, kind=..., entity=...)</code> returns the keys of the
+  stored records whose links carry <code>pid</code>, optionally only through links of
+  one kind (for example <code>LinkKind.VERSION</code>) and only for one entity kind.
+  Callers no longer need the store's private SQLite handle to find the
+  other versions of a work.</li>
+</ul>
+<h2 id="030-2026-12-15">[0.3.0] - 2026-12-15</h2>
+<h3 id="added_9">Added</h3>
+<ul>
+<li><code>Resolver</code> and <code>Canon</code> accept <code>clients</code>, a mapping from source name to a
+  bibliofabric client or a zero-arg client factory. Use it for a per-user
+  API key, a response listener, or one shared paced client between runs.
+  The resolver never closes an injected client; factory-built and default
+  clients are built and closed per ask, as before (#4).</li>
+</ul>
+<h3 id="fixed_5">Fixed</h3>
+<ul>
+<li>The Europe PMC work source fetches DOIs in OR-query chunks (15 per
+  request, 25 results per page) instead of one search per DOI, and matches
+  the answers back to the requested DOIs by their normalized value (#1).</li>
+<li>The resolver's timeout now limits each HTTP request instead of a
+  source's whole batch, so one slow request fails only its own
+  identifiers (#1).</li>
+<li>A failed doi.org agency lookup retries twice with a short backoff, and
+  <code>Resolution</code> reports the degraded routing as <code>routing="all-sources"</code>
+  with the error in <code>routing_error</code>, instead of failing silently (#2).</li>
+<li>Round 2 of the resolver no longer re-asks a source for identifiers that
+  the source's own records already hold (#3).</li>
+</ul>
+<h3 id="changed_6">Changed</h3>
+<ul>
+<li>Requires bibliofabric 0.19.0, whose OpenAIRE client sends DOI lookups
+  over <code>pids.value</code>, so OpenAIRE answers DOI asks again after the Graph v4
+  filter rename.</li>
+<li>The test suite matches bibliofabric 0.19: the Crossref adapter tests
+  unwrap single-work fixtures through the singleton route, and the NSF
+  not-found fixture answers the empty <code>response.award</code> envelope the API
+  really sends.</li>
+</ul>
+<h2 id="020-2026-12-11">[0.2.0] - 2026-12-11</h2>
+<h3 id="added_10">Added</h3>
+<ul>
+<li><code>metadata_prefix="oai_cerif_openaire"</code> in <code>Canon.harvest</code>, <code>harvest</code>, and
+  <code>get_records</code>: OpenAIRE CERIF-XML records (Dutch CRIS repositories such as
+  Pure) map to works with structured authors, ORCID iDs, affiliations,
+  venue with ISSNs, volume, issue, pages, publisher, funding, COAR types
+  and access rights, and DOI/handle/PMCID identifiers. Person and
+  organization-unit records map to person and organization records;
+  project records are skipped with a log line. <code>oai_dc</code> stays the default.</li>
+</ul>
+<h3 id="changed_7">Changed</h3>
+<ul>
+<li>Requires bibliofabric 0.18.0 or later, which parses CERIF-XML.</li>
+</ul>
+<h2 id="010-2026-12-11">[0.1.0] - 2026-12-11</h2>
+<h3 id="added_11">Added</h3>
+<ul>
+<li>First release on PyPI. <code>Canon</code> resolves works, persons, organizations
+  (funders included), venues, and projects through bibliofabric clients and
+  fuses their records into typed canonical records with per-field
+  provenance.</li>
+<li>Lookup by DOI, PMID, PMCID, arXiv id, OpenAlex id, Wikidata item, ORCID iD,
+  ROR id, Funder Registry DOI, ISSN, ISSN-L, and <code>award:&lt;FUNDER&gt;/&lt;CODE&gt;</code>.</li>
+<li><code>Canon.discrepancies</code> lists every disagreement between sources with the
+  place to report a correction upstream.</li>
+<li><code>Store</code> keeps raw response bodies in SQLite, so that you can fuse again
+  offline.</li>
+<li>Curation: dismissals, pinned values, comparison-only sources,
+  <code>allowed_licenses</code>, and policy previews (<code>Store.fuse(policy=...)</code>).</li>
+<li><code>Canon.harvest</code> maps a bounded OAI-PMH harvest (<code>oai_dc</code>) to works.</li>
+<li>Exports to BibTeX, CSL-JSON, and SKG-IF JSON-LD.</li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../roadmap/venue-eval-journal-browser/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Venue model trial against journal-browser data">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Venue model trial against journal-browser data
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.indexes", "navigation.sections", "navigation.top", "navigation.footer", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1611 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Fuse records from bibliofabric clients into typed canonical scholarly entities with per-field provenance.">
+      
+      
+        <meta name="author" content="S. Mok">
+      
+      
+        <link rel="canonical" href="https://utsmok.github.io/bibliocanon/">
+      
+      
+      
+        <link rel="next" href="design/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>bibliocanon - bibliocanon</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#bibliocanon" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="." title="bibliocanon" class="md-header__button md-logo" aria-label="bibliocanon" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            bibliocanon
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              bibliocanon
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/utsmok/bibliocanon/" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    utsmok/bibliocanon
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="." title="bibliocanon" class="md-nav__button md-logo" aria-label="bibliocanon" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    bibliocanon
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/utsmok/bibliocanon/" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    utsmok/bibliocanon
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="." class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#resolve-one-entity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resolve one entity
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resolve-many-identifiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resolve many identifiers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#choose-the-sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choose the sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#find-disagreements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Find disagreements
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Find disagreements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#render-a-correction-for-the-sources-channel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Render a correction for the source's channel
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#harvest-a-repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Harvest a repository
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Harvest a repository">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cerif-repositories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CERIF repositories
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#keep-the-raw-data-and-fuse-again-offline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keep the raw data and fuse again offline
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reuse-stored-answers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reuse stored answers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Reuse stored answers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#inject-a-per-source-http-cache" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inject a per-source HTTP cache
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#follow-the-trace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Follow the trace
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#explain-the-fusion-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Explain the fusion rules
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#change-which-source-wins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Change which source wins
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#export-citations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Export citations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curate-the-fused-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Curate the fused data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fuse-records-you-fetched-yourself" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fuse records you fetched yourself
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#merge-citation-edges-and-version-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Merge citation edges and version groups
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#group-topics-from-different-schemes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Group topics from different schemes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dashboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Roadmap
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="roadmap/canonical-fusion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Canonical entity fusion architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="roadmap/deferred/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deferred work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="roadmap/venue-eval-journal-browser/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Venue model trial against journal-browser data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#resolve-one-entity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resolve one entity
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resolve-many-identifiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resolve many identifiers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#choose-the-sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choose the sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#find-disagreements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Find disagreements
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Find disagreements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#render-a-correction-for-the-sources-channel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Render a correction for the source's channel
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#harvest-a-repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Harvest a repository
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Harvest a repository">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cerif-repositories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CERIF repositories
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#keep-the-raw-data-and-fuse-again-offline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keep the raw data and fuse again offline
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reuse-stored-answers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reuse stored answers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Reuse stored answers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#inject-a-per-source-http-cache" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inject a per-source HTTP cache
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#follow-the-trace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Follow the trace
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#explain-the-fusion-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Explain the fusion rules
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#change-which-source-wins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Change which source wins
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#export-citations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Export citations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#curate-the-fused-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Curate the fused data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fuse-records-you-fetched-yourself" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fuse records you fetched yourself
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#merge-citation-edges-and-version-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Merge citation edges and version groups
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#group-topics-from-different-schemes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Group topics from different schemes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="bibliocanon">bibliocanon</h1>
+<p>bibliocanon asks several bibliofabric clients about the same entity and
+fuses their records into one canonical record. It handles five kinds of
+entity: works, persons, organizations (funders included), venues, and
+projects. Each field of a canonical record names the source that supplied
+it, the values of the other sources, and whether they disagree. The package
+is published on PyPI (<code>uv add bibliocanon</code>) and depends on bibliofabric.</p>
+<p>The examples below show how to use the package. The <a href="design/">design page</a>
+explains the rules and the trial data behind them, and the <a href="reference/">API
+reference</a> lists every class. The <a href="changelog/">changelog</a>
+lists the releases.</p>
+<h2 id="resolve-one-entity">Resolve one entity</h2>
+<p><code>Canon</code> has one method per kind. Each takes an identifier the way you would
+paste it, a resolver URL, a <code>scheme:value</code> string, or a bare value whose
+format identifies its scheme:</p>
+<pre><code class="language-python">import asyncio
+
+from bibliocanon import Canon
+
+
+async def main() -&gt; None:
+    async with Canon() as canon:
+        work = await canon.work(&quot;https://doi.org/10.1002/adma.201806590&quot;)
+        person = await canon.person(&quot;0000-0002-1825-0097&quot;)
+        university = await canon.organization(&quot;https://ror.org/006hf6230&quot;)
+        funder = await canon.organization(&quot;10.13039/501100003246&quot;)
+        journal = await canon.venue(&quot;0028-0836&quot;)
+        grant = await canon.project(&quot;award:EC/101057699&quot;)
+    print(work.title, person.name, university.name, journal.title)
+
+
+asyncio.run(main())
+</code></pre>
+<p>Each method returns <code>None</code> when no source has a record for the identifier.</p>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Method</th>
+<th>Identifiers</th>
+<th>Key of the canonical record</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Work</td>
+<td><code>work</code>, <code>works</code></td>
+<td>DOI, PMID, PMCID, arXiv id, OpenAlex W-id, Wikidata item</td>
+<td>DOI when there is one</td>
+</tr>
+<tr>
+<td>Person</td>
+<td><code>person</code>, <code>persons</code></td>
+<td>ORCID iD, OpenAlex A-id, Wikidata item</td>
+<td>ORCID iD</td>
+</tr>
+<tr>
+<td>Organization</td>
+<td><code>organization</code>, <code>organizations</code></td>
+<td>ROR id, Funder Registry DOI, Wikidata item</td>
+<td>ROR id</td>
+</tr>
+<tr>
+<td>Venue</td>
+<td><code>venue</code>, <code>venues</code></td>
+<td>ISSN, ISSN-L, OpenAlex S-id, Wikidata item</td>
+<td>ISSN-L</td>
+</tr>
+<tr>
+<td>Project</td>
+<td><code>project</code>, <code>projects</code></td>
+<td><code>award:&lt;FUNDER&gt;/&lt;CODE&gt;</code>, grant DOI, OpenAlex id</td>
+<td>funder and award code</td>
+</tr>
+</tbody>
+</table>
+<p>An award code is unique only within one funder, so a project identifier
+always names the funder: <code>award:EC/101057699</code>, <code>award:NIH/R01CA258298</code>.
+<code>bibliocanon.FUNDERS</code> lists the funder codes and the ROR ids that the
+adapters map to them. NIH codes drop the application type and the support
+year, so every year of one NIH grant is one project.</p>
+<h2 id="resolve-many-identifiers">Resolve many identifiers</h2>
+<p>The plural methods take many identifiers of one kind and return one
+<code>Resolution</code> per distinct identifier, in input order:</p>
+<pre><code class="language-python">async with Canon() as canon:
+    results = await canon.persons([&quot;0000-0002-1825-0097&quot;, &quot;0000-0001-5109-3700&quot;])
+for result in results:
+    print(result.query, result.entity, result.sources_answered)
+    for failure in result.failures:
+        print(&quot;  &quot;, failure.source, failure.failure_class, failure.next_action)
+</code></pre>
+<p>A source that fails does not fail the call. <code>Resolution.failures</code> lists one
+<code>SourceFailure</code> per failed source. <code>failure_class</code> says what kind of failure
+it is (<code>auth</code>, <code>rate-limit</code>, <code>network</code>, <code>upstream</code>, <code>changed</code>, and so on),
+<code>owner</code> who can resolve it, and <code>next_action</code> what to do next. <code>retryable</code>
+tells you whether asking again later may help (rate limits, timeouts, server
+errors).</p>
+<p>After the first answers, the resolver asks the sources again for the
+identifiers that other sources added to the entity. A person found by ORCID iD
+in OpenAlex also has an OpenAlex id, and a Wikidata item also has an ISNI.
+Pass <code>rounds=1</code> to <code>Canon</code> to skip the second round.</p>
+<h2 id="choose-the-sources">Choose the sources</h2>
+<p><code>bibliocanon.SOURCES</code> lists every source per kind. Without <code>sources=</code>,
+<code>Canon</code> asks the default sources of each kind:</p>
+<pre><code class="language-python">from bibliocanon import Canon, EntityKind
+
+canon = Canon(
+    sources={
+        EntityKind.WORK: [&quot;crossref&quot;, &quot;openalex&quot;],
+        EntityKind.PERSON: [&quot;orcid&quot;, &quot;openalex&quot;],
+    }
+)
+</code></pre>
+<p>For works, the resolver looks up the registration agency of each DOI first,
+so Crossref is asked only for Crossref DOIs and DataCite only for DataCite
+DOIs. Each client reads its usual settings, so the <code>OPENALEX_API_KEY</code>,
+<code>CROSSREF_MAILTO</code>, and ORCID credentials from your <code>.env</code> apply.</p>
+<p>The OpenAlex key deserves a note. Without one, OpenAlex meters unkeyed
+traffic at $0.10 per day per IP, and cursor paging past the first page of
+results is refused. A free key from https://openalex.org/settings/api raises
+the daily budget to $1 and lifts the paging limit. bibliocanon reads it
+through bibliofabric: <code>OpenAlexClient</code> resolves an explicit <code>api_key</code>
+argument first, then the <code>OPENALEX_API_KEY</code> environment variable (or the
+same name in your <code>.env</code>). Set it once and every source ask uses it.</p>
+<h2 id="find-disagreements">Find disagreements</h2>
+<p><code>Canon.discrepancies</code> lists every field on which the sources of an entity
+disagree. It takes entities or resolutions of any kind:</p>
+<pre><code class="language-python">from bibliocanon import Canon, to_csv, to_markdown
+
+found = Canon.discrepancies(results)
+for item in found:
+    print(item.canonical_id, item.field, item.values, item.dissent)
+print(to_markdown(found))
+</code></pre>
+<p>Each <code>Discrepancy</code> holds each source's value, the source whose value the
+canonical record uses, the sources that disagree with it, and, for each of
+those, where to report a fix (<code>fix_at</code>). Four kinds of discrepancy appear:</p>
+<ul>
+<li>A field conflict: two sources give different values for one field.</li>
+<li><code>identity.&lt;scheme&gt;</code>: a record carries two values of a scheme that names
+  one entity only, such as an OpenAlex author with two ORCID iDs. The
+  records are not merged, and the discrepancy names the record that
+  carried both.</li>
+<li><code>possible_duplicate</code>: two works with no shared identifier have the same
+  title, first author, and year. Pass <code>include_minor=True</code> to list these.</li>
+<li><code>has_apc.apc_prices</code>: a venue whose fused <code>has_apc</code> is false while a
+  source lists an APC price, such as DOAJ's diamond flag beside an
+  OpenAlex price.</li>
+</ul>
+<p>Pass <code>include_minor=True</code> to see minor differences as well, such as an
+online date and a print date one year apart. Filter with <code>fields=["title"]</code> or
+with <code>sources=["openalex"]</code>, which keeps the discrepancies in which OpenAlex
+disagrees.</p>
+<p><code>agreement(entities)</code> counts, for each pair of sources and each field, how
+often their values agree. A low rate points at a field that one source maps
+or curates differently:</p>
+<pre><code class="language-python">from bibliocanon import agreement
+
+for row in agreement(entities):
+    print(row.kind, row.field, row.left, row.right, row.agreed, row.compared)
+</code></pre>
+<p>Counts such as citations and works, and open-access status, are never
+combined; <code>entity.metrics</code> keeps one value per source.</p>
+<h3 id="render-a-correction-for-the-sources-channel">Render a correction for the source's channel</h3>
+<p><code>correction_payload</code> turns one discrepancy into the text each channel
+takes. ROR gets the body of a <code>ror-community/ror-updates</code> issue,
+Wikidata gets QuickStatements lines that set the canonical value with a
+<code>stated in</code> reference, OpenAlex gets a ticket draft in its four-part
+format (what is wrong, where, what it should be, evidence), and every
+other channel gets a short human-readable paragraph. Nothing is posted;
+the texts go into the source's own form:</p>
+<pre><code class="language-python">from bibliocanon import Canon, correction_payload
+
+async with Canon() as canon:
+    org = await canon.organization(&quot;ror:05xg72x27&quot;)
+    for item in Canon.discrepancies([org]):
+        for source, text in correction_payload(item, entity=org).items():
+            print(f&quot;--- {source} ---\n{text}&quot;)
+</code></pre>
+<p>Pass the entity so the channels that need identifiers (the ROR id and
+name, the Wikidata item id, the OpenAlex record id) can read them; a
+channel whose data is missing raises <code>ValueError</code> instead of producing
+an incomplete form.</p>
+<h2 id="harvest-a-repository">Harvest a repository</h2>
+<p><code>Canon.harvest</code> reads records from an OAI-PMH endpoint and fuses them with
+what the other sources say about the same works:</p>
+<pre><code class="language-python">async with Canon() as canon:
+    works = await canon.harvest(
+        &quot;https://api.archives-ouvertes.fr/oai/hal/&quot;, from_date=&quot;2026-12-01&quot;, limit=100
+    )
+</code></pre>
+<p>Repository records rank last for bibliographic fields, because their Dublin
+Core is checked loosely, and first for what only they hold, such as
+full-text locations. A repository record without a DOI stays its own work.
+Pass <code>enrich=False</code> to fuse the harvested records without asking other
+sources.</p>
+<h3 id="cerif-repositories">CERIF repositories</h3>
+<p>Dutch CRIS repositories such as Pure expose the OpenAIRE CERIF-XML profile
+under the <code>oai_cerif_openaire</code> metadata prefix. CERIF-XML carries structured
+authors with ORCID iDs and affiliations, funding, DOIs, handles, and
+open-access statements that Dublin Core cannot. For a CERIF repository, pass
+the prefix:</p>
+<pre><code class="language-python">works = await canon.harvest(
+    &quot;https://ris.utwente.nl/ws/oai&quot;,
+    metadata_prefix=&quot;oai_cerif_openaire&quot;,
+    set_spec=&quot;openaire_cris_publications&quot;,
+    limit=100,
+)
+</code></pre>
+<p><code>oai_dc</code> stays the default prefix for every repository. Under the CERIF
+prefix, publications become works, products (datasets and software) become
+works of that type, and person and organization-unit records become person
+and organization records; a project record is logged and skipped, because
+projects come from the dedicated project sources. COAR URIs for resource
+types map to the canonical work types, and COAR URIs for access rights set
+<code>is_oa</code>.</p>
+<h2 id="keep-the-raw-data-and-fuse-again-offline">Keep the raw data and fuse again offline</h2>
+<p>With a store, <code>Canon</code> saves every HTTP response body and every source record
+in one SQLite file:</p>
+<pre><code class="language-python">from bibliocanon import Canon, EntityKind, FusionPolicy, Store
+
+async with Canon(store=&quot;canon.sqlite&quot;) as canon:
+    await canon.works(dois)
+
+with Store(&quot;canon.sqlite&quot;) as store:
+    policy = FusionPolicy(fields={&quot;work.venue&quot;: (&quot;openalex&quot;, &quot;crossref&quot;)})
+    works = store.fuse(policy, kind=EntityKind.WORK)
+</code></pre>
+<p><code>Store.fuse</code> rebuilds the entities from the stored records without network
+access, so that you can try another <code>FusionPolicy</code> on the same data.
+<code>Store.response_body(record.response_id)</code> returns the bytes the source sent
+for a record. <code>Store.response_meta(id)</code> returns the method, URL, status,
+and fetch time of one stored response, and <code>Store.stats()</code> counts the rows
+per table and per source.</p>
+<h2 id="reuse-stored-answers">Reuse stored answers</h2>
+<p>Every ask of a source is saved in the store with its outcome: which records
+it found, that the identifier was unknown, or that it failed. Each ask also
+keeps the failures it carried (fetch errors, adapter failures, and
+non-fatal notes), and an answer served from the store carries the same
+notes as when it was fresh. Pass
+<code>max_age</code> to <code>Canon</code> or <code>Resolver</code> to skip sources whose saved answer is
+newer than <code>max_age</code>:</p>
+<pre><code class="language-python">from datetime import timedelta
+
+async with Canon(store=&quot;canon.sqlite&quot;, max_age=timedelta(days=7)) as canon:
+    await canon.works(dois)
+</code></pre>
+<p>A source whose latest answer for an identifier is younger than <code>max_age</code>
+answers from the store, and its <code>Ask</code> carries <code>cached=True</code>. Failed asks are
+never reused; the source is asked again. Without <code>max_age</code>, every resolve
+fetches as before. <code>Store.forget()</code> deletes stored asks, records,
+and the responses that nothing refers to anymore, filtered by <code>source</code>,
+<code>kind</code>, or <code>older_than</code>, and returns how many rows it removed.</p>
+<p>The store also answers questions offline. <code>Store.keys_linking(pid)</code> returns
+the record keys whose links carry one identifier, narrowed by link kind or
+entity kind; feed the keys back through <code>Store.records_by_keys()</code> to get the
+full records without touching the network:</p>
+<pre><code class="language-python">from bibliocanon import LinkKind, Pid, Store
+
+with Store(&quot;canon.sqlite&quot;) as store:
+    keys = store.keys_linking(Pid.of(&quot;doi&quot;, &quot;10.1038/nature12373&quot;), kind=LinkKind.SAME)
+    records = store.records_by_keys(keys)
+</code></pre>
+<p>By default every ask builds its clients through each source's own factory.
+Pass <code>clients=</code> to <code>Canon</code> or <code>Resolver</code> to control that: a source name
+mapped to a ready client is shared across every ask and is never closed by
+bibliocanon, and a name mapped to a zero-arg factory is built per ask. Use
+it for a per-user API key, an <code>add_response_listener</code> hook, or one shared
+paced client (a ready client keeps its rate limit between asks):</p>
+<pre><code class="language-python">from bibliofabric.openalex import OpenAlexClient
+
+client = OpenAlexClient()  # reads OPENALEX_API_KEY like any other ask
+
+async with Canon(store=&quot;canon.sqlite&quot;, clients={&quot;openalex&quot;: client}) as canon:
+    await canon.works(dois)
+</code></pre>
+<p>Every HTTP client goes through this mapping: the per-source clients, the
+<code>doi.org</code> registration-agency lookup under the <code>"doi.org"</code> key, and the
+OAI-PMH harvest client under the <code>"oai"</code> key of <code>Canon.harvest</code>.</p>
+<h3 id="inject-a-per-source-http-cache">Inject a per-source HTTP cache</h3>
+<p>A factory can build the client with the cache settings of the embedding
+application. Explicit keyword arguments override the environment, and the
+remaining settings (credentials such as <code>OPENALEX_API_KEY</code>, pacing) are
+still read from the environment as usual:</p>
+<pre><code class="language-python">from bibliofabric.crossref import CrossrefClient, CrossrefSettings
+
+
+def crossref_factory():
+    return CrossrefClient(
+        CrossrefSettings(
+            cache_enabled=True,
+            cache_sqlite_path=&quot;cache/crossref.sqlite3&quot;,
+            cache_ttl=604800,
+        )
+    )
+
+
+async with Canon(clients={&quot;crossref&quot;: crossref_factory}) as canon:
+    await canon.works(dois)
+</code></pre>
+<p>This replaces the older pattern of pointing clients at a shared cache
+through <code>{PREFIX}CACHE_SQLITE_PATH</code> environment variables (for example
+<code>OPENALEX_CACHE_SQLITE_PATH</code>): a factory names the cache in code, keeps
+the env-based credentials, and never leaks into other processes.</p>
+<h2 id="follow-the-trace">Follow the trace</h2>
+<p>Each ask of one source in one round is an <code>Ask</code> with the identifiers it
+covered, what was found, what failed, how long it took, and the ids of the
+stored responses. You can read them in two ways:</p>
+<pre><code class="language-python">from bibliocanon import Canon
+
+canon = Canon(on_ask=print)
+results = await canon.works(dois)
+results[0].asks  # the asks that involved this entity's identifiers
+</code></pre>
+<p><code>on_ask</code> runs as each ask completes, so that a dashboard can stream the
+asks as they happen. <code>Resolution.asks</code> holds the asks that involved the
+identifiers of the resolved entity, or of the query when no entity was
+found.</p>
+<h2 id="explain-the-fusion-rules">Explain the fusion rules</h2>
+<p><code>explain(kind, field)</code> returns a <code>RuleInfo</code> that says, in one sentence, how
+the value of a field is chosen, with the source order, the comparison
+function, and its rule:</p>
+<pre><code class="language-python">from bibliocanon import EntityKind, explain
+
+info = explain(EntityKind.WORK, &quot;title&quot;)
+info.description  # &quot;Takes the value of the first source in the order ...&quot;
+</code></pre>
+<p><code>explain_all(kind)</code> lists every fused field in field order.
+<code>join_evidence(records)</code> lists, for the records of one cluster, which
+shared identifier joins each pair as a <code>JoinEdge</code>.</p>
+<h2 id="change-which-source-wins">Change which source wins</h2>
+<p>A <code>FusionPolicy</code> holds the order of sources per kind and per field. Kinds
+without an entry in <code>kinds</code> use <code>DEFAULT_ORDER</code>, and fields without an
+entry in <code>fields</code> use their kind's order or <code>DEFAULT_FIELD_ORDER</code>. Field
+keys are <code>&lt;kind&gt;.&lt;field&gt;</code>:</p>
+<pre><code class="language-python">from bibliocanon import EntityKind, FusionPolicy
+
+policy = FusionPolicy(
+    kinds={EntityKind.PERSON: (&quot;openalex&quot;, &quot;orcid&quot;, &quot;openaire&quot;, &quot;wikidata&quot;)},
+    fields={&quot;work.abstract&quot;: (&quot;openalex&quot;, &quot;crossref&quot;)},
+)
+</code></pre>
+<h2 id="export-citations">Export citations</h2>
+<p><code>to_bibtex(work)</code> returns one BibTeX entry and <code>to_csl_json(work)</code> one
+CSL-JSON item. Both drop provenance, funding, and conflicts. The <code>_many</code>
+variants join them for a list of works, and <code>to_skg_if(entities)</code> writes any
+mix of entity kinds as one RDA SKG-IF JSON-LD document, with each entity's
+canonical id as its <code>local_identifier</code>.</p>
+<p><code>to_parquet(entities)</code> writes the same mix as one Apache Parquet file: one
+row per entity with its identifiers as <code>scheme</code>/<code>value</code> pairs and the full
+entity as a JSON <code>payload</code> column, for DuckDB and dataframe pipelines. It
+needs the <code>parquet</code> extra (<code>pip install 'bibliocanon[parquet]'</code>).</p>
+<h2 id="curate-the-fused-data">Curate the fused data</h2>
+<p>Fusion leaves two judgments to a person: it keeps reporting disagreements
+that a person has already triaged, and it cannot tell which source has the
+right value. Curated state lives in the <code>Store</code>, so it survives later
+fusion runs:</p>
+<pre><code class="language-python">from bibliocanon import Dismissal, EntityKind, Pin, Store
+
+with Store(&quot;canon.sqlite&quot;) as store:
+    store.add_dismissal(
+        Dismissal(
+            kind=EntityKind.WORK,
+            field=&quot;title&quot;,
+            sources=(&quot;crossref&quot;, &quot;openalex&quot;),
+            level=&quot;conflict&quot;,
+            reason=&quot;known_difference&quot;,
+        )
+    )
+    store.add_pin(
+        Pin(
+            kind=EntityKind.WORK,
+            canonical_id=work.canonical_id,
+            field=&quot;title&quot;,
+            source=&quot;openalex&quot;,
+            note=&quot;OpenAlex has the corrected title&quot;,
+        )
+    )
+</code></pre>
+<p>A dismissal names a field, the source pair it is between (empty for any
+pair), and a level. Dismissing a conflict also covers minor disagreements
+of the same field. <code>discrepancies(entities, dismissals=...)</code> drops the
+matching items; <code>store.dismissals()</code> lists what is stored. A pin sets one
+field of one entity to one source's value, or to an explicit value.
+<code>store.fuse()</code> applies the stored pins after fusion; pass <code>curated=False</code>
+to see the raw fusion.
+Every pinned field's provenance carries <code>pinned=True</code> and the chosen source
+(<code>["curator"]</code> for explicit values), so reports can show what a person set.</p>
+<p><code>store.what_if(policy, kind)</code> answers "what would another policy change?" It
+fuses the stored records with the default policy and with <code>policy</code>, both with
+pins applied, and returns one <code>FusionChange</code> per changed field with the
+before and after values and their sources. <code>FusionPolicy.to_json()</code> and
+<code>FusionPolicy.from_json()</code> carry a policy through JSON, which is what the
+dashboard's what-if form sends.</p>
+<h2 id="fuse-records-you-fetched-yourself">Fuse records you fetched yourself</h2>
+<p>The adapters in <code>bibliocanon.adapters.&lt;kind&gt;</code> map one typed client model to
+a <code>SourceRecord</code>. <code>fuse(records)</code> clusters the records on shared
+identifiers, kind by kind, and returns one canonical entity per cluster.
+<code>Canon.enrich(records)</code> does the same after asking the sources about the
+records' identifiers.</p>
+<p><code>doi_map(client, openalex_ids)</code> maps OpenAlex work ids to bare DOIs in
+batched <code>works.batch_get</code> calls (100 ids per call), so edges named by
+OpenAlex id can meet edges named by DOI:</p>
+<pre><code class="language-python">from bibliocanon import doi_map
+
+dois = await doi_map(openalex_client, work.referenced_works)
+</code></pre>
+<p>The script <code>packages/bibliocanon/examples/resolve_dois.py</code> resolves a few
+DOIs and prints their discrepancies and BibTeX.
+<code>packages/bibliocanon/examples/resolve_entities.py</code> resolves one entity of
+each kind and writes a discrepancy report as Markdown and CSV.</p>
+<h2 id="merge-citation-edges-and-version-groups">Merge citation edges and version groups</h2>
+<p><code>merge_edges</code> turns per-source citation observations into one edge per
+work pair. Each merged edge lists the sources that reported it (its
+<code>confidence</code>), and an edge read from the citing work's own reference
+list outranks one inferred from a citation list:</p>
+<pre><code class="language-python">from bibliocanon import EdgeObservation, merge_edges
+
+edges = merge_edges(
+    [
+        EdgeObservation(&quot;W1&quot;, &quot;W2&quot;, &quot;openalex&quot;, from_reference_list=True),
+        EdgeObservation(&quot;W1&quot;, &quot;W2&quot;, &quot;opencitations&quot;),
+    ]
+)
+edges[0].confidence  # 2: two sources agree on this edge
+</code></pre>
+<p>A preprint and its version of record stay two works joined by a version
+link. <code>version_groups(works)</code> collects the groups, and <code>rollup_edges</code>
+maps both ends of every edge to its group's representative (the member
+with the latest year), so a citation of the preprint counts for the
+version of record without merging the two works:</p>
+<pre><code class="language-python">from bibliocanon import rollup_edges, version_groups
+
+groups = version_groups(fused_works)
+display_edges = rollup_edges(edges, groups)
+</code></pre>
+<h2 id="group-topics-from-different-schemes">Group topics from different schemes</h2>
+<p>One work carries topics from several schemes (OpenAlex topics, MeSH,
+SDG keywords). <code>group_topics</code> merges the chips that are the same term:
+first identical normalized labels, then a crosswalk of known links,
+then embedding similarity at a threshold, each chip keeping how it
+joined its group. <code>coassignment_counts</code> counts, over many works, which
+term pairs from different schemes co-occur, and
+<code>association_measures</code> turns one count into P(B|A), PMI, and Jaccard.
+Those numbers decide which pairs enter the crosswalk:</p>
+<pre><code class="language-python">from bibliocanon import coassignment_counts, group_topics
+
+pairs = coassignment_counts(works_topics)
+groups = group_topics(work.topics, crosswalk=crosswalk)
+</code></pre>
+<p>Labels are compared with <code>normalize_label</code> (casefolded, diacritics
+folded, punctuation dropped), the same rule fusion uses to merge
+topics.</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+        
+          
+          <a href="design/" class="md-footer__link md-footer__link--next" aria-label="Next: Design">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Design
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.indexes", "navigation.sections", "navigation.top", "navigation.footer", "content.code.copy"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
