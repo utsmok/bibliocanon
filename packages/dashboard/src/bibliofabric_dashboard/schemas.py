@@ -638,6 +638,9 @@ class AskView(BaseModel):
     duration_ms: int
     cached: bool
     response_ids: list[int]
+    identifier_used: dict[str, str] = Field(default_factory=dict)
+    """A pid mapped to the identifier the source reached it through, as a DOI
+    answered through its PMCID; empty when every pid was asked for directly."""
 
 
 class EntityView(BaseModel):

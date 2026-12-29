@@ -10,6 +10,7 @@ from bibliofabric import (
     APIError,
     AuthError,
     BadResumptionTokenError,
+    BlockedError,
     ConfigurationError,
     JsonApiUnwrapper,
     NetworkError,
@@ -20,6 +21,7 @@ from bibliofabric import (
     RetiredApiError,
     TimeoutError,
     ValidationError,
+    WithheldError,
 )
 
 from bibliocanon import FailureClass, FailureOwner, SourceFailure
@@ -56,6 +58,13 @@ _ERRORS: list[tuple[BaseException, FailureClass]] = [
     (TimeoutError("Request timed out.", response=_response(504)), FailureClass.NETWORK),
     (NotFoundError("No such record."), FailureClass.NOT_FOUND),
     (NotFoundError("No such record.", response=_response(404)), FailureClass.NOT_FOUND),
+    (WithheldError("The record is not open access."), FailureClass.WITHHELD),
+    (
+        WithheldError("The record is not open access.", response=_response(404)),
+        FailureClass.WITHHELD,
+    ),
+    (BlockedError("Bot challenge."), FailureClass.BLOCKED),
+    (BlockedError("Bot challenge.", response=_response(202)), FailureClass.BLOCKED),
     (RetiredApiError("The v2 API is retired."), FailureClass.CHANGED),
     (
         RetiredApiError("The v2 API is retired.", response=_response(410)),
@@ -130,6 +139,8 @@ def test_unwrap_error_means_the_api_changed() -> None:
         (("OaiRequestError", True), FailureClass.UPSTREAM),
         (("OaiRequestError", False), FailureClass.CHANGED),
         (("RuntimeError", False), FailureClass.BUG),
+        (("WithheldError", False), FailureClass.WITHHELD),
+        (("BlockedError", False), FailureClass.BLOCKED),
     ],
 )
 def test_old_row_derives_its_class(
@@ -153,6 +164,32 @@ def test_every_class_has_an_owner_and_an_action() -> None:
     for failure_class in FailureClass:
         assert isinstance(failure_class.owner, FailureOwner)
         assert failure_class.next_action
+
+
+def test_blocked_and_withheld_are_no_miss_and_no_retry() -> None:
+    """A bot wall says nothing about the record, and a withheld record exists."""
+    blocked = SourceFailure.of("dblp", BlockedError("Bot challenge.", response=_OK))
+    withheld = SourceFailure.of(
+        "europepmc", WithheldError("Not open access.", response=_response(404))
+    )
+    assert blocked.failure_class is FailureClass.BLOCKED
+    assert withheld.failure_class is FailureClass.WITHHELD
+    # A challenge served with a server status is still a challenge.
+    assert (
+        FailureClass.of(BlockedError("Bot challenge.", response=_SERVER))
+        is FailureClass.BLOCKED
+    )
+    for failure in (blocked, withheld):
+        assert failure.retryable is False
+        assert failure.owner is FailureOwner.NONE
+    assert blocked.next_action == (
+        "The source refuses automated clients for this record. Ask another"
+        " source or use the publisher's text-mining route."
+    )
+    assert withheld.next_action == (
+        "The record exists and the source withholds it from this client."
+        " Ask another source."
+    )
 
 
 def test_dump_carries_the_class_owner_and_next_action() -> None:

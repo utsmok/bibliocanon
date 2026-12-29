@@ -72,6 +72,10 @@ class Ask(BaseModel):
     """Whether the answers came from the store, with no HTTP request."""
     response_ids: list[int] = Field(default_factory=list)
     """Row ids of the stored HTTP responses of this ask."""
+    identifier_used: dict[str, str] = Field(default_factory=dict)
+    """A pid as ``scheme:value`` mapped to the identifier the source reached
+    it through, as a DOI answered through its PMCID; empty when every pid
+    was asked for directly."""
 
 
 class Resolution(BaseModel):
@@ -301,6 +305,7 @@ class Resolver:
         found: dict[str, list[str]] = {}
         not_found: list[Pid] = []
         response_ids: list[int] = []
+        identifier_used: dict[str, str] = {}
         for pid, stored in cached.items():
             if stored.outcome == "found":
                 found[f"{pid.scheme}:{pid.value}"] = [
@@ -312,6 +317,7 @@ class Resolver:
             response_ids += [
                 rid for rid in stored.response_ids if rid not in response_ids
             ]
+            identifier_used.update(stored.identifier_used)
         return Ask(
             round=round_no,
             source=spec.name,
@@ -325,6 +331,7 @@ class Resolver:
             duration_ms=0,
             cached=True,
             response_ids=response_ids,
+            identifier_used=identifier_used,
         )
 
     async def _round(
@@ -378,9 +385,16 @@ class Resolver:
                 found: dict[str, list[str]] = {}
                 ask_failures: list[SourceFailure] = []
                 ask_not_found: list[Pid] = []
+                identifier_used: dict[str, str] = {}
                 for pid in fresh:
                     asked[spec.name].add(pid)
                     pid_failures: list[SourceFailure] = []
+                    used = (
+                        {str(pid): str(fetched.routed[pid])}
+                        if pid in fetched.routed
+                        else {}
+                    )
+                    identifier_used.update(used)
                     error = fetched.errors.get(pid)
                     if error is not None:
                         failure = SourceFailure.of(spec.name, error)
@@ -395,6 +409,7 @@ class Resolver:
                             capture.ids,
                             started_at,
                             pid_failures,
+                            identifier_used=used,
                         )
                         continue
                     for note in fetched.warnings.get(pid, []):
@@ -436,6 +451,7 @@ class Resolver:
                             capture.response_ids_for(pid),
                             started_at,
                             pid_failures,
+                            identifier_used=used,
                         )
                     elif adapted_failed:
                         # The source answered, but its adapter broke; a retry may
@@ -448,6 +464,7 @@ class Resolver:
                             capture.ids,
                             started_at,
                             pid_failures,
+                            identifier_used=used,
                         )
                     else:
                         ask_not_found.append(pid)
@@ -459,6 +476,7 @@ class Resolver:
                             capture.response_ids_for(pid),
                             started_at,
                             pid_failures,
+                            identifier_used=used,
                         )
                 if fresh or capture.ids:
                     round_asks.append(
@@ -472,6 +490,7 @@ class Resolver:
                             started_at=started_at,
                             duration_ms=duration_ms,
                             response_ids=list(capture.ids),
+                            identifier_used=identifier_used,
                         )
                     )
                 if cached_plans[spec.name]:
@@ -507,9 +526,11 @@ class Resolver:
         response_ids: list[int],
         asked_at: datetime,
         failures: list[SourceFailure],
+        identifier_used: dict[str, str],
     ) -> None:
         """Store the outcome of one fresh ask of ``spec`` for ``pid``, with
-        the failures the ask carried.
+        the failures the ask carried and the identifier it reached ``pid``
+        through.
 
         The row is written without committing: the caller's round transaction
         commits it together with the responses and records it names.
@@ -526,6 +547,7 @@ class Resolver:
             response_ids=list(response_ids),
             asked_at=asked_at,
             failures=failures,
+            identifier_used=identifier_used,
             commit=False,
         )
 

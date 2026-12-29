@@ -3,10 +3,11 @@
 import json
 from datetime import datetime
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
-from bibliofabric import APIError
+from bibliofabric import APIError, WithheldError
 from bibliofabric.crossref import CrossrefClient, CrossrefSettings
 from bibliofabric.doaj import DoajClient, DoajSettings
 from bibliofabric.issn import IssnClient, IssnLRecord, IssnRecord, IssnSettings
@@ -19,6 +20,7 @@ from bibliocanon.sources.venue import (
     _fetch_crossref,
     _fetch_doaj,
     _fetch_issn,
+    _fetch_jufo,
     _fetch_openalex,
     _fetch_wikidata,
 )
@@ -84,6 +86,51 @@ async def test_issn_missing_issn_l_keeps_the_record(httpx_mock) -> None:
     [pair] = fetched.found[pid("issn:0028-0836")]
     assert pair.record.issn == "0028-0836"
     assert pair.cluster is None
+
+
+async def test_issn_withheld_answer_is_a_failure() -> None:
+    async def withheld(value: str) -> Any:
+        raise WithheldError("The Portal withholds the record.")
+
+    async def empty_cluster(value: str) -> Any:
+        return SimpleNamespace(has_part=[])
+
+    async def record(value: str) -> Any:
+        return SimpleNamespace(issn_l=None)
+
+    # The record node of an ISSN-L cluster is withheld.
+    client: Any = SimpleNamespace(
+        records=SimpleNamespace(get=withheld), issn_l=SimpleNamespace(get=empty_cluster)
+    )
+    fetched = await _fetch_issn(client, [pid("issnl:0028-0836")], TIMEOUT)
+    assert fetched.found == {}
+    [error] = fetched.errors.values()
+    assert isinstance(error, WithheldError)
+
+    # The ISSN-L of a served record is withheld.
+    client: Any = SimpleNamespace(
+        records=SimpleNamespace(get=record), issn_l=SimpleNamespace(get=withheld)
+    )
+    fetched = await _fetch_issn(client, [pid("issn:0028-0836")], TIMEOUT)
+    assert fetched.found == {}
+    [error] = fetched.errors.values()
+    assert isinstance(error, WithheldError)
+
+
+async def test_jufo_withheld_channel_is_a_failure() -> None:
+    async def withheld(value: str) -> Any:
+        raise WithheldError("JUFO withholds the channel.")
+
+    async def hits(value: str) -> list[Any]:
+        return [SimpleNamespace(jufo_id="123")]
+
+    client: Any = SimpleNamespace(
+        journals=SimpleNamespace(by_issn=hits), channels=SimpleNamespace(get=withheld)
+    )
+    fetched = await _fetch_jufo(client, [pid("issn:0028-0836")], TIMEOUT)
+    assert fetched.found == {}
+    [error] = fetched.errors.values()
+    assert isinstance(error, WithheldError)
 
 
 async def test_issn_server_error_is_reported_not_swallowed(httpx_mock) -> None:

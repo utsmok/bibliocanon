@@ -9,6 +9,7 @@ renames aliased keys.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sqlite3
 import threading
@@ -52,6 +53,8 @@ class ResponseMeta(BaseModel):
     content_type: str | None
     fetched_at: datetime
     size: int
+    sha256: str | None = None
+    """Hex digest of the body as received; ``None`` for a row stored before digests were kept."""
 
 
 class StoredAsk(BaseModel):
@@ -67,6 +70,10 @@ class StoredAsk(BaseModel):
     response_ids: list[int]
     failures: list[SourceFailure] = Field(default_factory=list)
     """Why the ask gave no answer, or why part of its answer is missing."""
+    identifier_used: dict[str, str] = Field(default_factory=dict)
+    """A pid as ``scheme:value`` mapped to the identifier the source reached
+    it through, as a DOI answered through its PMCID; empty for a store made
+    before the trace kept it."""
     asked_at: datetime
 
 
@@ -81,7 +88,8 @@ CREATE TABLE IF NOT EXISTS responses (
     body BLOB NOT NULL,
     size INTEGER NOT NULL DEFAULT 0,
     compressed INTEGER NOT NULL DEFAULT 0,
-    fetched_at TEXT NOT NULL
+    fetched_at TEXT NOT NULL,
+    sha256 TEXT
 );
 CREATE TABLE IF NOT EXISTS records (
     source TEXT NOT NULL,
@@ -116,7 +124,8 @@ CREATE TABLE IF NOT EXISTS asks (
     record_keys TEXT NOT NULL,
     response_ids TEXT NOT NULL,
     failures TEXT NOT NULL DEFAULT '[]',
-    asked_at TEXT NOT NULL
+    asked_at TEXT NOT NULL,
+    identifier_used TEXT NOT NULL DEFAULT '{}'
 );
 CREATE INDEX IF NOT EXISTS asks_lookup ON asks (source, entity, scheme, value);
 CREATE TABLE IF NOT EXISTS dismissals (
@@ -167,9 +176,12 @@ class Store:
             self._db.commit()
 
     def _migrate(self) -> None:
-        """Add the body-size and compression columns to stores made by older
-        versions, and fill the size of bodies stored before compression; add
-        the per-ask failure notes to stores made before they were kept."""
+        """Add the body-size, compression and digest columns to the response
+        table and the failure-note and routed-identifier columns to the ask
+        table of stores made by older versions, and fill the size of bodies
+        stored before compression. Rows that predate a column keep its
+        default, so their digest stays NULL and their routed identifiers
+        stay empty."""
         columns = {row[1] for row in self._db.execute("PRAGMA table_info(responses)")}
         if "size" not in columns:
             self._db.execute(
@@ -180,10 +192,16 @@ class Store:
             self._db.execute(
                 "ALTER TABLE responses ADD COLUMN compressed INTEGER NOT NULL DEFAULT 0"
             )
+        if "sha256" not in columns:
+            self._db.execute("ALTER TABLE responses ADD COLUMN sha256 TEXT")
         ask_columns = {row[1] for row in self._db.execute("PRAGMA table_info(asks)")}
         if "failures" not in ask_columns:
             self._db.execute(
                 "ALTER TABLE asks ADD COLUMN failures TEXT NOT NULL DEFAULT '[]'"
+            )
+        if "identifier_used" not in ask_columns:
+            self._db.execute(
+                "ALTER TABLE asks ADD COLUMN identifier_used TEXT NOT NULL DEFAULT '{}'"
             )
 
     def __enter__(self) -> Self:
@@ -227,8 +245,9 @@ class Store:
 
         A streamed response that is still unread is stored with an empty
         body. The URL is stored with credential query parameters redacted,
-        and the body is stored compressed. Pass ``commit=False`` to batch
-        writes inside :meth:`transaction`.
+        and the body is stored compressed with the SHA-256 of the bytes as
+        received. Pass ``commit=False`` to batch writes inside
+        :meth:`transaction`.
         """
         try:
             body = response.content
@@ -237,7 +256,8 @@ class Store:
         with self._lock:
             cursor = self._db.execute(
                 "INSERT INTO responses (source, method, url, status, content_type,"
-                " body, size, compressed, fetched_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                " body, size, compressed, sha256, fetched_at)"
+                " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 (
                     source,
                     response.request.method,
@@ -247,6 +267,7 @@ class Store:
                     zlib.compress(body) if body else body,
                     len(body),
                     1 if body else 0,
+                    hashlib.sha256(body).hexdigest(),
                     datetime.now(UTC).isoformat(),
                 ),
             )
@@ -277,8 +298,8 @@ class Store:
         """
         with self._lock:
             row = self._db.execute(
-                "SELECT id, source, method, url, status, content_type, fetched_at, size"
-                " FROM responses WHERE id = ?",
+                "SELECT id, source, method, url, status, content_type, fetched_at, size,"
+                " sha256 FROM responses WHERE id = ?",
                 (response_id,),
             ).fetchone()
         if row is None:
@@ -292,6 +313,7 @@ class Store:
             content_type=row[5],
             fetched_at=datetime.fromisoformat(row[6]),
             size=int(row[7]),
+            sha256=row[8],
         )
 
     def add_ask(
@@ -306,10 +328,12 @@ class Store:
         response_ids: list[int],
         asked_at: datetime,
         failures: list[SourceFailure] | None = None,
+        identifier_used: dict[str, str] | None = None,
         commit: bool = True,
     ) -> int:
         """Persist one ask of a source for one identifier, with the failures
-        it carried; return its row id.
+        it carried and the identifier the source reached it through; return
+        its row id.
 
         Pass ``commit=False`` to batch several asks into one commit and
         flush them with :meth:`commit`.
@@ -317,7 +341,8 @@ class Store:
         with self._lock:
             cursor = self._db.execute(
                 "INSERT INTO asks (source, entity, scheme, value, outcome, record_keys,"
-                " response_ids, failures, asked_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                " response_ids, failures, asked_at, identifier_used)"
+                " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 (
                     source,
                     entity,
@@ -328,6 +353,7 @@ class Store:
                     json.dumps(response_ids),
                     json.dumps([failure.model_dump() for failure in failures or []]),
                     asked_at.isoformat(),
+                    json.dumps(identifier_used or {}),
                 ),
             )
             if commit:
@@ -345,7 +371,7 @@ class Store:
         with self._lock:
             row = self._db.execute(
                 "SELECT id, source, entity, scheme, value, outcome, record_keys,"
-                " response_ids, failures, asked_at FROM asks"
+                " response_ids, failures, asked_at, identifier_used FROM asks"
                 " WHERE source = ? AND entity = ? AND scheme = ? AND value = ?"
                 " ORDER BY id DESC LIMIT 1",
                 (source, entity, scheme, value),
@@ -363,6 +389,7 @@ class Store:
             response_ids=json.loads(row[7]),
             failures=_FAILURES.validate_json(row[8]),
             asked_at=datetime.fromisoformat(row[9]),
+            identifier_used=json.loads(row[10]),
         )
 
     def records_by_keys(

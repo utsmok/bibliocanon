@@ -1,6 +1,7 @@
 """Trace and cache tests: asks, on_ask, store reuse, harvest storage,
 rule explanations, join evidence, and store administration."""
 
+import hashlib
 import json
 import re
 import sqlite3
@@ -208,6 +209,92 @@ async def test_cached_ask_replays_stored_failures(
         ]
 
 
+async def _crossref_through_a_pmcid(client, pids, timeout):
+    """The real Crossref fetch, with every DOI recorded as reached through a PMCID."""
+    fetched = await _fetch_crossref(client, pids, timeout)
+    for pid in pids:
+        fetched.routed[pid] = Pid(scheme="pmcid", value="PMC6549058")
+    return fetched
+
+
+async def test_routed_identifier_is_traced_stored_and_replayed(
+    httpx_mock: HTTPXMock, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    httpx_mock.add_response(
+        url=re.compile(r"https://doi\.org/ra/.*"), json=[], is_reusable=True
+    )
+    httpx_mock.add_response(
+        url=CROSSREF,
+        json=_fixture("crossref/adma-funders-jats-abstract.json"),
+        is_reusable=True,
+    )
+    spec = ALL_SOURCES[EntityKind.WORK]["crossref"]
+    monkeypatch.setitem(
+        ALL_SOURCES[EntityKind.WORK],
+        "crossref",
+        replace(spec, fetch=_crossref_through_a_pmcid),
+    )
+    traced = {f"doi:{DOI}": "pmcid:PMC6549058"}
+    asks: list[Ask] = []
+    with Store() as store:
+        canon = Canon(store=store, sources=SOURCES, rounds=1, on_ask=asks.append)
+        await canon.works([f"doi:{DOI}"])
+        [ask] = asks
+        assert ask.identifier_used == traced
+        stored = store.latest_ask("crossref", "doi", DOI, entity="work")
+        assert stored is not None and stored.identifier_used == traced
+
+        httpx_mock.reset()
+        canon2 = Canon(
+            store=store, sources=SOURCES, rounds=1, max_age=timedelta(hours=1)
+        )
+        [reused] = await canon2.works([f"doi:{DOI}"])
+        [cached_ask] = reused.asks
+        assert cached_ask.cached
+        assert cached_ask.identifier_used == traced
+        assert not [
+            request
+            for request in httpx_mock.get_requests()
+            if "crossref" in str(request.url)
+        ]
+
+
+def test_response_digest_and_old_rows(tmp_path: Path) -> None:
+    body = b'{"answer": 1}'
+    with Store() as store:
+        rid = store.add_response(
+            "crossref",
+            httpx.Response(
+                200, content=body, request=httpx.Request("GET", "https://x.test/1")
+            ),
+        )
+        assert store.response_meta(rid).sha256 == hashlib.sha256(body).hexdigest()
+
+    # A store made before the digest column keeps NULL on its old rows.
+    path = tmp_path / "old.sqlite"
+    with sqlite3.connect(path) as conn:
+        conn.execute(
+            "CREATE TABLE responses ("
+            " id INTEGER PRIMARY KEY,"
+            " source TEXT NOT NULL,"
+            " method TEXT NOT NULL,"
+            " url TEXT NOT NULL,"
+            " status INTEGER NOT NULL,"
+            " content_type TEXT,"
+            " body BLOB NOT NULL,"
+            " size INTEGER NOT NULL DEFAULT 0,"
+            " compressed INTEGER NOT NULL DEFAULT 0,"
+            " fetched_at TEXT NOT NULL)"
+        )
+        conn.execute(
+            "INSERT INTO responses (source, method, url, status, body, size, fetched_at)"
+            " VALUES ('crossref', 'GET', 'https://x.test/1', 200, ?, ?, ?)",
+            (body, len(body), datetime(2026, 1, 1, tzinfo=UTC).isoformat()),
+        )
+    with Store(path) as store:
+        assert store.response_meta(1).sha256 is None
+
+
 def test_store_created_before_failures_keeps_working(tmp_path: Path) -> None:
     path = tmp_path / "old.sqlite"
     with sqlite3.connect(path) as conn:
@@ -234,6 +321,7 @@ def test_store_created_before_failures_keeps_working(tmp_path: Path) -> None:
         stored = store.latest_ask("crossref", "doi", DOI, entity="work")
         assert stored is not None and stored.outcome == "not_found"
         assert stored.failures == []
+        assert stored.identifier_used == {}
 
 
 async def test_on_ask_receives_every_ask(httpx_mock: HTTPXMock) -> None:

@@ -3,6 +3,8 @@
 import asyncio
 from typing import Any
 
+from bibliofabric import NotFoundError, WithheldError
+
 from bibliocanon.model import Pid
 from bibliocanon.sources.base import batch, per_pid
 
@@ -40,3 +42,18 @@ async def test_batch_timeout_fails_the_ids_of_its_request() -> None:
     assert fetched.found == {}
     assert set(fetched.errors) == set(pids)
     assert all(isinstance(error, TimeoutError) for error in fetched.errors.values())
+
+
+async def test_per_pid_withheld_record_is_a_failure() -> None:
+    async def call(requested: Pid) -> list[Any]:
+        if requested.value == "10.1234/gone":
+            raise NotFoundError("No such record.")
+        raise WithheldError("The record is not open access.")
+
+    gone, withheld = pid("doi:10.1234/gone"), pid("doi:10.1234/withheld")
+    fetched = await per_pid(call, [gone, withheld])
+
+    # A 404 is no answer; the record the source holds and refuses is a failure.
+    assert fetched.found == {}
+    assert list(fetched.errors) == [withheld]
+    assert isinstance(fetched.errors[withheld], WithheldError)

@@ -337,6 +337,7 @@ def _ask_view(ask: Ask) -> AskView:
         duration_ms=ask.duration_ms,
         cached=ask.cached,
         response_ids=list(ask.response_ids),
+        identifier_used=dict(ask.identifier_used),
     )
 
 

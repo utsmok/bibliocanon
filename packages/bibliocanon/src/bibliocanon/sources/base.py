@@ -8,7 +8,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any
 
-from bibliofabric import BaseApiClient, NotFoundError
+from bibliofabric import BaseApiClient, NotFoundError, WithheldError
 
 from ..model import EntityKind, Pid
 from ..record import SourceRecord
@@ -22,6 +22,9 @@ class Fetched:
     errors: dict[Pid, BaseException] = field(default_factory=dict)
     warnings: dict[Pid, list[Exception]] = field(default_factory=dict)
     """Non-fatal failures: the source answered, but part of its answer failed."""
+    routed: dict[Pid, Pid] = field(default_factory=dict)
+    """The identifier a source reached a requested pid through, as a PMCID
+    it looked up for a DOI; the key is the requested pid."""
 
 
 type Fetcher = Callable[[Any, list[Pid], float], Awaitable[Fetched]]
@@ -102,8 +105,9 @@ async def per_pid(
     timeout: float | None = None,
 ) -> Fetched:
     """Fetch ``pids`` one request each, up to :data:`PER_PID_CONCURRENCY` at
-    a time; "not found" is no answer, not an error. With ``timeout``, each
-    request carries its own limit, so one slow request fails its pid only."""
+    a time; "not found" is no answer, not an error, but a record the source
+    withholds is. With ``timeout``, each request carries its own limit, so
+    one slow request fails its pid only."""
     result = Fetched()
     gate = asyncio.Semaphore(PER_PID_CONCURRENCY)
 
@@ -111,6 +115,9 @@ async def per_pid(
         async with gate:
             try:
                 models = await _within(call(pid), timeout)
+            except WithheldError as error:
+                result.errors[pid] = error
+                return
             except NotFoundError:
                 return
             except Exception as error:  # noqa: BLE001

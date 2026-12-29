@@ -370,6 +370,8 @@ export function askOutcome(ask: AskView): string {
   const parts: string[] = [];
   if (found > 0) parts.push(`Found ${found} record${found === 1 ? "" : "s"}`);
   if (ask.not_found.length > 0) parts.push(`${ask.not_found.length} not found`);
+  const routed = Object.keys(ask.identifier_used ?? {}).length;
+  if (routed > 0) parts.push(`${routed} reached through another identifier`);
   for (const failure of ask.failures as SourceFailure[]) {
     const type = typeof failure.error_type === "string" ? failure.error_type : "error";
     const status = typeof failure.status_code === "number" ? ` ${failure.status_code}` : "";

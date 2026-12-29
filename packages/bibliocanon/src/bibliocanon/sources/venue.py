@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from bibliofabric import NotFoundError
+from bibliofabric import NotFoundError, WithheldError
 from bibliofabric.crossref import CrossrefClient
 from bibliofabric.doaj import DoajClient
 from bibliofabric.issn import IssnClient
@@ -60,12 +60,16 @@ async def _fetch_issn(client: IssnClient, pids: list[Pid], timeout: float) -> Fe
             )
             try:
                 record = await client.records.get(member or pid.value)
+            except WithheldError:
+                raise  # the record exists; per_pid reports it as a failure
             except NotFoundError:  # the Portal has no record node for it
                 return []
             return [PortalRecord(record=record, cluster=cluster)]
         record = await client.records.get(pid.value)
         try:
             cluster = await client.issn_l.get(record.issn_l or pid.value)
+        except WithheldError:
+            raise
         except NotFoundError:  # the Portal has no ISSN-L for it
             cluster = None
         return [PortalRecord(record=record, cluster=cluster)]
@@ -291,6 +295,8 @@ async def _fetch_jufo(client: JufoClient, pids: list[Pid], timeout: float) -> Fe
                 continue
             try:
                 channels.append(await client.channels.get(hit.jufo_id))
+            except WithheldError:
+                raise
             except NotFoundError:
                 channels.append(hit)
         return channels

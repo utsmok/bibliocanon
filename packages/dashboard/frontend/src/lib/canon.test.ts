@@ -295,6 +295,12 @@ describe("trace", () => {
     expect(askOutcome(asks[2]!)).toBe("Failed: HTTPStatusError 503");
   });
 
+  it("counts the identifiers a source reached through another one", () => {
+    expect(askOutcome({ ...asks[0]!, identifier_used: { "doi:10.1/x": "pmcid:PMC1" } })).toBe(
+      "Found 1 record, 1 reached through another identifier",
+    );
+  });
+
   it("names the class of a failure and keeps the exception in brackets", () => {
     const failure = {
       source: "orcid",

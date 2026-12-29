@@ -10,12 +10,14 @@ from bibliofabric import (
     APIError,
     AuthError,
     BibliofabricError,
+    BlockedError,
     ConfigurationError,
     NetworkError,
     NotFoundError,
     QuotaExhaustedError,
     RateLimitError,
     ValidationError,
+    WithheldError,
     exceptions,
 )
 from pydantic import BaseModel, computed_field, model_validator
@@ -47,6 +49,8 @@ class FailureClass(StrEnum):
     UPSTREAM = "upstream"
     CHANGED = "changed"
     NOT_FOUND = "not-found"
+    BLOCKED = "blocked"
+    WITHHELD = "withheld"
     BUG = "bug"
 
     @property
@@ -73,18 +77,9 @@ class FailureClass(StrEnum):
     ) -> FailureClass:
         """Map an exception class. ``upstream`` marks a server error, or a
         retryable failure of a stored row that kept no status."""
-        if issubclass(error_type, ConfigurationError):
-            return cls.NOT_CONFIGURED
-        if issubclass(error_type, AuthError):
-            return cls.AUTH
-        if issubclass(error_type, RateLimitError):
-            return cls.RATE_LIMIT
-        if issubclass(error_type, QuotaExhaustedError):
-            return cls.QUOTA
-        if issubclass(error_type, NetworkError | builtins.TimeoutError):
-            return cls.NETWORK
-        if issubclass(error_type, NotFoundError):
-            return cls.NOT_FOUND
+        for base, failure_class in _RULES:
+            if issubclass(error_type, base):
+                return failure_class
         # The rest of the APIError family means the API changed: an envelope
         # or a record lost the shape the client reads, or a version retired.
         # A server error is the only part that is the source's own fault.
@@ -94,6 +89,21 @@ class FailureClass(StrEnum):
             return cls.CHANGED
         return cls.BUG
 
+
+_RULES: tuple[tuple[type[BaseException], FailureClass], ...] = (
+    # A subclass comes before its parent. A withheld or blocked answer is
+    # not a miss, so both come before the NotFoundError and APIError rules
+    # their parents would match.
+    (ConfigurationError, FailureClass.NOT_CONFIGURED),
+    (AuthError, FailureClass.AUTH),
+    (RateLimitError, FailureClass.RATE_LIMIT),
+    (QuotaExhaustedError, FailureClass.QUOTA),
+    (NetworkError, FailureClass.NETWORK),
+    (builtins.TimeoutError, FailureClass.NETWORK),
+    (WithheldError, FailureClass.WITHHELD),
+    (NotFoundError, FailureClass.NOT_FOUND),
+    (BlockedError, FailureClass.BLOCKED),
+)
 
 _NEXT_STEP: dict[FailureClass, tuple[FailureOwner, str]] = {
     FailureClass.NOT_CONFIGURED: (
@@ -124,6 +134,16 @@ _NEXT_STEP: dict[FailureClass, tuple[FailureOwner, str]] = {
     FailureClass.NOT_FOUND: (
         FailureOwner.NONE,
         "Check the identifier, or ask a source that may hold the record.",
+    ),
+    FailureClass.BLOCKED: (
+        FailureOwner.NONE,
+        "The source refuses automated clients for this record. Ask another"
+        " source or use the publisher's text-mining route.",
+    ),
+    FailureClass.WITHHELD: (
+        FailureOwner.NONE,
+        "The record exists and the source withholds it from this client. Ask"
+        " another source.",
     ),
     FailureClass.BUG: (
         FailureOwner.MAINTAINERS,
