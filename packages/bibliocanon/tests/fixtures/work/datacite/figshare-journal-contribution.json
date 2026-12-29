@@ -1,0 +1,42 @@
+{
+ "data": {
+  "id": "10.6084/m9.figshare.34735259",
+  "type": "dois",
+  "attributes": {
+   "doi": "10.6084/m9.figshare.34735259",
+   "titles": [
+    {
+     "title": "Pollen morphology and character evolution in <i>Jatropha</i> L. (Euphorbiaceae) from India: an integrative phylogenetic approach"
+    }
+   ],
+   "publisher": "Taylor & Francis",
+   "publicationYear": 2026,
+   "types": {
+    "ris": "JOUR",
+    "bibtex": "article",
+    "citeproc": "article-journal",
+    "schemaOrg": "ScholarlyArticle",
+    "resourceType": "Journal contribution",
+    "resourceTypeGeneral": "JournalArticle"
+   },
+   "relatedIdentifiers": [
+    {
+     "relationType": "IsSupplementTo",
+     "relatedIdentifier": "10.1080/01916122.2026.2753622",
+     "relatedIdentifierType": "DOI"
+    }
+   ],
+   "creators": [
+    {
+     "name": "Seema Yadav"
+    },
+    {
+     "name": "Varnika Bhatia"
+    },
+    {
+     "name": "Cordilea Hannah"
+    }
+   ]
+  }
+ }
+}

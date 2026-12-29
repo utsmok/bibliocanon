@@ -14,7 +14,7 @@ from datetime import datetime
 from itertools import batched
 from typing import Any
 
-from bibliofabric import BaseApiClient, BaseApiSettings, NotFoundError
+from bibliofabric import BaseApiClient, BaseApiSettings, NotFoundError, WithheldError
 from bibliofabric.arxiv import ArxivClient
 from bibliofabric.crossref import CrossrefClient
 from bibliofabric.crossref.retraction_watch import RetractionWatchRecord
@@ -38,6 +38,7 @@ from ..adapters.work import (
     crossref,
     datacite,
     europepmc,
+    europepmc_fulltext,
     openaire,
     openalex,
     opencitations,
@@ -173,6 +174,8 @@ async def _fetch_opencitations(
     ) -> list[Any] | Exception:
         try:
             return await _within(call(f"doi:{pid.value}"), timeout)
+        except WithheldError as error:  # withheld is a note, never "no rows"
+            return error
         except NotFoundError:  # the Index holds no rows for this side
             return []
         except Exception as error:  # noqa: BLE001 - a failed side stays empty
@@ -183,6 +186,9 @@ async def _fetch_opencitations(
         async with gate:
             try:
                 rows = await _within(client.meta.metadata(f"doi:{pid.value}"), timeout)
+            except WithheldError as error:
+                result.errors[pid] = error
+                return
             except NotFoundError:
                 return
             except Exception as error:  # noqa: BLE001
@@ -241,6 +247,9 @@ async def _fetch_europepmc(
                     ),
                     timeout,
                 )
+            except WithheldError as error:  # noqa: BLE001 - one chunk's ids only
+                result.errors.update(dict.fromkeys(group, error))
+                return
             except NotFoundError:
                 return
             except Exception as error:  # noqa: BLE001 - one chunk's ids only
@@ -257,6 +266,54 @@ async def _fetch_europepmc(
     await asyncio.gather(
         *(chunk(list(group)) for group in batched(pids, EUROPEPMC_CHUNK))
     )
+    return result
+
+
+async def _fetch_europepmc_fulltext(
+    client: EuropePmcClient, pids: list[Pid], timeout: float
+) -> Fetched:
+    """One JATS document per identifier, up to :data:`PER_PID_CONCURRENCY`
+    at a time. A DOI is searched for its PMCID first, and that PMCID is
+    traced in ``routed``; a preprint record (``PPR``) has no full text.
+    Every error is a failure, ``NotFoundError`` included, because the search
+    already named the record: a document without a body must never be
+    stored as a cached absence."""
+    result = Fetched()
+    gate = asyncio.Semaphore(PER_PID_CONCURRENCY)
+
+    async def pmcid_of(pid: Pid) -> Pid | None:
+        if pid.scheme == "pmcid":
+            return pid
+        page = await asyncio.wait_for(
+            client.articles.search(query=f'DOI:"{pid.value}"', result_type="lite"),
+            timeout,
+        )
+        for hit in page.results:
+            if hit.source != "PPR" and normalize_doi(hit.doi or "") == pid.value:
+                return Pid.of("pmcid", hit.pmcid)
+        return None
+
+    async def one(pid: Pid) -> None:
+        async with gate:
+            try:
+                pmcid = await pmcid_of(pid)
+                if pmcid is None:
+                    return
+                if pmcid != pid:
+                    result.routed[pid] = pmcid
+                article = await asyncio.wait_for(
+                    client.articles.full_text(pmcid.value), timeout
+                )
+                if not article.has_body:
+                    # An abstract-only record, or the stub for an article
+                    # whose publisher withholds the full text.
+                    raise WithheldError(f"Europe PMC serves no body for {pmcid.value}.")
+            except Exception as error:  # noqa: BLE001 - one identifier's requests only
+                result.errors[pid] = error
+                return
+        result.found[pid] = [article]
+
+    await asyncio.gather(*(one(pid) for pid in pids))
     return result
 
 
@@ -410,6 +467,15 @@ SPECS: tuple[SourceSpec, ...] = (
         EuropePmcClient,
         _fetch_europepmc,
         europepmc.to_record,
+        default=False,
+    ),
+    SourceSpec(
+        "europepmc_fulltext",
+        KIND,
+        frozenset({"doi", "pmcid"}),
+        EuropePmcClient,
+        _fetch_europepmc_fulltext,
+        europepmc_fulltext.to_record,
         default=False,
     ),
     SourceSpec(

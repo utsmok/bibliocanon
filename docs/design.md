@@ -111,8 +111,8 @@ So bibliocanon types every identifier link by what it asserts:
 |`same`|both identifiers name this record|a record's own DOI; OpenAlex `ids.pmid`, `ids.pmcid`, `ids.mag`|
 |`version`|another version of the same work|OpenAIRE extra instance identifiers; OpenAlex `ids.arxiv`; Crossref `has-preprint`, `is-preprint-of`; DataCite `HasVersion`, `IsVersionOf`|
 |`part`|a part of, or the container of, this record|Crossref `is-part-of`, `has-part`; DataCite `IsPartOf`, `HasPart`|
-|`supplement`|supplementary material|DataCite `IsSupplementTo`, `IsSupplementedBy`|
-|`related`|any other typed relation|reviews, comments, references|
+|`supplement`|supplementary material|DataCite `IsSupplementTo`, `IsSupplementedBy`, `IsDescribedBy`, `IsDocumentedBy`|
+|`related`|any other typed relation|Crossref reviews, comments, references; DataCite `References`, `IsCitedBy`, `IsReferencedBy`|
 
 Clustering runs union-find over `same` links only. The other kinds become
 edges between clusters, so a preprint and its version of record keep their
@@ -125,6 +125,23 @@ Crossref relations need this care too. One sampled article
 (`10.1038/s41467-024-48145-z`) declares its Research Square preprint as
 `has-part`. bibliocanon records the link with the kind that the source
 asserted and leaves the interpretation to the caller.
+
+DataCite relations take an allowlist. A relation becomes a link when it
+says that the record is another version of the named work, material of it
+(`bibliocanon.links.OWNED_RELATIONS`), or a citation of it. Every other
+relation names somebody's work about the record and links nothing. A 2024
+figshare deposit by an unrelated author `IsDerivedFrom` three papers;
+reading every relation as ownership filed it as each paper's supplement.
+One paper-typed record is material as well. figshare exports a publisher's
+"Journal contribution", typically a Word or PDF supplement, with the
+general type `JournalArticle`. When it says `IsSupplementTo` another work
+and does not call itself a version of that work, bibliocanon types it
+`other` with no article kind, not `article` (787,356 such records,
+2026-11). Dryad registers its own paper with DataCite as `IsCitedBy`, which
+is no ownership. `bibliocanon.links.dryad_owned_relation` reads Dryad's own
+`relatedWorks` instead: `primary_article` and `preprint` are the dataset's
+paper, a lone `article` is too, and one `article` among several is another
+paper that cites the data.
 
 The canonical identifier of a cluster is
 `urn:biblio:<kind>:<scheme>:<value>`, built from the highest-ranked
@@ -202,6 +219,11 @@ id alone, which cannot match the DOIs that other sources give, so its
 `referenced_works` entries drop out when a DOI-bearing source lists
 references and stay when none does.
 
+The opt-in `europepmc_fulltext` source donates union fields only: authors,
+references, funding, and keywords. It gives no title, date, abstract, type,
+or venue, so it can never change an authority value. It adds the byline
+details and the reference list that only the full text states.
+
 The default authority order for bibliographic fields is Crossref, DataCite,
 OpenAlex, OpenAIRE, then OpenCitations Meta. A DOI is registered with exactly
 one agency, so for each work only one of Crossref and DataCite answers and
@@ -273,9 +295,21 @@ candidates in 7 such disagreements between OpenAlex and OpenAIRE. The work
 was listed in the OpenAIRE candidate's record 4 times and in the OpenAlex
 candidate's record never. In one case the OpenAIRE candidate was a different
 person with the same family name, and that claim was pending. The default
-order is therefore Crossref, DataCite, OpenAIRE, Europe PMC, OpenAlex, then
-OpenCitations Meta, and a pending claim loses to every confirmed one. With
+order is therefore Crossref, DataCite, the JATS full text Europe PMC serves,
+OpenAIRE, Europe PMC, OpenAlex, then OpenCitations Meta, and a pending claim
+loses to every confirmed one. With
 that rule, the 4 verified cases resolve to the ORCID iD that lists the work.
+
+The opt-in `europepmc_fulltext` source reads the JATS document Europe PMC
+serves for an open access article. It donates the byline as the publisher
+typeset it: ORCID iDs, affiliations with ROR ids, and a `corresponding` flag
+on each author. The flag comes from any source that states it, a source that
+says nothing leaves it empty, and the address is never kept. The document
+also donates its reference list with DOIs, its funding, and its keywords.
+Title, dates, and abstract stay with the registration agency and the Europe
+PMC search record. A document without a body, such as the stub NCBI serves
+when the publisher withholds the full text, is a `withheld` failure, never a
+cached absence.
 
 ### Funding
 
@@ -346,11 +380,17 @@ eBooks" or "Wiley eBooks" where Crossref gives the book title, OpenAlex says
 
 |Kind|Default order|Why the first source leads|
 |---|---|---|
-|Work|Crossref, DataCite, OpenAlex, OpenAIRE, Europe PMC, OpenCitations Meta, OAI-PMH|the DOI registration agency holds the publisher's deposit|
+|Work|Crossref, DataCite, OpenAlex, OpenAIRE, Europe PMC, Europe PMC full text, OpenCitations Meta, OAI-PMH|the DOI registration agency holds the publisher's deposit|
 |Person|ORCID, OpenAIRE, OpenAlex, Wikidata|the ORCID record is the person's own statement|
 |Organization|ROR, Crossref, OpenAlex, OpenAIRE, Wikidata|ROR curates the registry that the other sources link to|
 |Venue|ISSN Portal, DOAJ, Crossref, OpenAlex, Wikidata, OAI-PMH|the ISSN Portal assigns ISSNs and the ISSN-L and holds the key title|
 |Project|NIH RePORTER, UKRI GtR, NSF Award Search, Crossref, OpenAIRE, OpenAlex|each funder's database answers only for its own grants and holds the award as granted|
+
+The Europe PMC full text is opt-in. It accepts DOIs and PMCIDs, looks a DOI
+up for its PMCID first, and donates only authors with ORCID iDs and ROR
+affiliations, references, funding, and keywords. Its rank keeps the
+registration agency's author list as the base and lets the full text fill in
+the byline details.
 
 Published studies of source coverage agree with this shape. Aggregators
 (OpenAlex, OpenAIRE) find the most entities, and registries hold the most
@@ -620,6 +660,13 @@ The store is one SQLite file with three tables:
 - `links(source, entity, record_id, kind, scheme, value, relation)` holds every
   typed identifier link.
 
+Two columns joined later and are added to an existing store when it opens.
+`responses.sha256` holds the SHA-256 of the body as received, taken before
+compression, and `asks.identifier_used` holds, as a JSON object, the
+identifier a source reached each requested pid through, as the PMCID it
+looked up for a DOI. Rows written before a column existed keep its default:
+NULL for the digest and `{}` for the routed identifiers.
+
 Fusion reads only `records` and `links`, so `store.fuse(policy, kind=...)`
 rebuilds the entities under another policy without network access.
 
@@ -651,7 +698,8 @@ A `Resolution` holds the entity, the sources that answered, and a
 `SourceFailure` for each source that failed. A failure keeps the error type,
 whether a retry may help, and a `FailureClass` from a closed set:
 `not-configured`, `auth`, `rate-limit`, `quota`, `network`, `upstream`,
-`changed`, `not-found`, or `bug`. `FailureClass.of()` derives the class from
+`changed`, `not-found`, `blocked`, `withheld`, or `bug`. `FailureClass.of()`
+derives the class from
 the exception that the source raised. The class brings `owner`, who can
 resolve the failure (`you`, `source`, `maintainers`, or `none`), and
 `next_action`, one sentence that says what to do. A failure stored before
@@ -659,6 +707,13 @@ the class existed gets its class from its error type when it loads. A
 failing source degrades the result; it does not fail the call. The works
 trial showed why. Europe PMC answered 53 of 74 requests with 503, and the
 Semantic Scholar key in use was rejected with 403 on every request.
+
+`blocked` and `withheld` are not misses. A bot challenge answers instead of
+the record and says nothing about it, so nothing is worth a retry; a
+withheld record exists and the source refuses to serve it to this client.
+Both have the owner `none` and a next step that sends the caller to another
+source. A withheld record is stored as a failed ask, never as a cached
+absence.
 
 ## Citation edges, version groups, and topics
 
@@ -765,7 +820,8 @@ thirds of the works, which is why the minor level exists.
   organization twice, and chose none 3 times, so its answers need review
   before they become identifiers.
 - **DBLP, BASE, and CORE.** DBLP answered every request with a bot
-  challenge, and BASE requires a registered IP address. The CORE client
+  challenge, which the resolver records as a `blocked` failure, and BASE
+  requires a registered IP address. The CORE client
   needs an API key that the trial did not have, so CORE's repository
   aggregation was not measured and is not a source yet.
 - **Funder search by name.** Each name search returns dozens or thousands of

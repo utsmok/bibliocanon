@@ -25,6 +25,65 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   that it only implies. Two declared kinds that differ are a conflict,
   except a letter against a comment, which is minor. OpenAlex `paratext`
   sets `is_paratext`. Rows stored without these fields still load.
+- Two `FailureClass` values, `blocked` and `withheld`, with the owner
+  `none`. `blocked` means the source answered a bot challenge instead of
+  the record, as DBLP does on every request. `withheld` means the source
+  holds the record and refuses to serve it to this client. Neither is a
+  miss, so a retry does not help, and `next_action` sends the caller to
+  another source.
+- `Ask.identifier_used` names the identifier a source reached a requested
+  identifier through, as the PMCID it looked up for a DOI. The dashboard
+  trace shows the count. The value is stored in `asks.identifier_used` and
+  comes back as `StoredAsk.identifier_used`.
+- `responses.sha256`, the SHA-256 of each stored body as received, taken
+  before compression, read back as `ResponseMeta.sha256`. A store made
+  before these two columns existed gets them when it opens; its old rows
+  keep NULL for the digest and `{}` for the routed identifiers.
+- `bibliocanon-qa` and `bibliocanon` answer a mistyped flag or subcommand
+  with the closest known one (`--fromat: did you mean --format?`). The
+  suggestion comes from the parser that took part in the parse, so it never
+  names a flag of another subcommand. The parser is
+  `bibliocanon.cli_parser.ArgumentParser`, ported from fetchpdf.
+- The opt-in work source `europepmc_fulltext` reads the JATS full text
+  Europe PMC serves for an open access article. Name it in `sources` to ask
+  it. It accepts DOIs and PMCIDs and looks a DOI up for its PMCID first;
+  `Ask.identifier_used` names the PMCID. It adds what only the full text
+  states: authors with their ORCID iDs, ROR affiliations, and the new
+  `PersonRef.corresponding` flag, the reference list with DOIs, funding,
+  and keywords. Title, dates, and abstract stay with the other sources. A
+  document without a body is a `withheld` failure, never a cached absence.
+
+### Changed
+
+- `enrich_references_from_lines` reads the year and the title of an
+  OpenAlex reference line with `bibliofabric.references.parse_citation`
+  instead of two regular expressions. The year is the same as before. A
+  title now comes from lines that print it before the year, which the old
+  pattern never matched. The title is kept only when it reads as one, so a
+  journal abbreviation or an "et al." never becomes a title.
+- A DataCite relation becomes a link only when it says that the record is
+  another version of the named work, material of it (`IsSupplementTo`,
+  `IsPartOf`, `IsDescribedBy`, `IsDocumentedBy`, `IsSupplementedBy`,
+  `HasPart`), or a citation of it. `IsDescribedBy` and `IsDocumentedBy` are
+  now `supplement` links. `bibliocanon.links` holds the rule
+  (`owned_relation`, `is_supplement_document`) and Dryad's
+  (`dryad_owned_relation`).
+
+### Fixed
+
+- A record a source withholds (`WithheldError`) counted as "not found" in
+  the ISSN Portal, JUFO, OpenCitations and Europe PMC fetchers, so a later
+  run reused it as a cached absence. It is now a `withheld` failure, and a
+  failed ask is never reused.
+- A bot challenge (`BlockedError`) counted as `changed`, which sent the
+  caller to the maintainers. It is now `blocked`.
+- A figshare "Journal contribution" that supplements another work was
+  typed `article` with the kind `research`. It is now `other` with no
+  article kind, and its `IsSupplementTo` link names the article it
+  supplements.
+- An unrelated deposit that `IsDerivedFrom` three papers linked each of
+  them. A relation that names somebody's work about a record, such as
+  `IsDerivedFrom`, `IsCompiledBy` or `Reviews`, links nothing now.
 
 ## [0.8.0] - 2026-12-20
 

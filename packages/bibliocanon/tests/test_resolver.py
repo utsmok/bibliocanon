@@ -9,7 +9,15 @@ import pytest
 from bibliofabric.doi import DoiClient, DoiSettings
 from pytest_httpx import HTTPXMock
 
-from bibliocanon import Canon, EntityKind, Store, Work, resolver as resolver_module
+from bibliocanon import (
+    Canon,
+    EntityKind,
+    FailureClass,
+    FailureOwner,
+    Store,
+    Work,
+    resolver as resolver_module,
+)
 
 FIXTURES = Path(__file__).parent / "fixtures" / "work"
 CROSSREF_DOI = "10.1002/adma.201806590"
@@ -94,6 +102,93 @@ async def test_routes_by_agency_isolates_a_failing_source_and_keeps_bodies(
             article.entity.canonical_id,
             dataset.entity.canonical_id,
         ]
+
+
+async def test_bot_challenge_is_a_blocked_failure(httpx_mock: HTTPXMock) -> None:
+    """DBLP's bot wall answers a JSON route with HTML; the record is not missing."""
+    httpx_mock.add_response(
+        url=re.compile(r"https://api\.dblp\.org/.*"),
+        text="<html><head><title>Just a moment...</title></head></html>",
+        headers={"content-type": "text/html"},
+    )
+    with Store() as store:
+        canon = Canon(store=store, sources={EntityKind.WORK: ["dblp"]})
+        [result] = await canon.works([f"doi:{CROSSREF_DOI}"])
+
+        assert result.entity is None
+        assert result.sources_answered == []
+        [failure] = result.failures
+        assert failure.source == "dblp"
+        assert failure.error_type == "BlockedError"
+        assert failure.failure_class is FailureClass.BLOCKED
+        assert failure.owner is FailureOwner.NONE
+        assert failure.retryable is False
+        # A failure is stored as failed, never as a cached absence.
+        stored = store.latest_ask("dblp", "doi", CROSSREF_DOI, entity="work")
+        assert stored is not None and stored.outcome == "failed"
+
+
+async def test_full_text_without_a_body_is_a_failure_not_a_cached_absence(
+    httpx_mock: HTTPXMock,
+) -> None:
+    """NCBI's stub for an article whose publisher withholds the full text
+    carries the front matter and no body (10.1021/ml200206z, PMC3390974)."""
+    doi = "10.1021/ml200206z"
+    httpx_mock.add_response(
+        url=re.compile(
+            r"https://www\.ebi\.ac\.uk/europepmc/webservices/rest/search\?.*"
+        ),
+        json={
+            "hitCount": 1,
+            "resultList": {
+                "result": [
+                    {
+                        "id": "22778800",
+                        "source": "MED",
+                        "pmid": "22778800",
+                        "pmcid": "PMC3390974",
+                        "doi": doi,
+                    }
+                ]
+            },
+        },
+        is_reusable=True,
+    )
+    httpx_mock.add_response(
+        url=re.compile(
+            r"https://www\.ebi\.ac\.uk/europepmc/webservices/rest/PMC3390974/fullTextXML"
+        ),
+        text=(FIXTURES / "europepmc" / "pmc3390974-no-body.xml").read_text(),
+        headers={"content-type": "application/xml"},
+        is_reusable=True,
+    )
+    with Store() as store:
+        canon = Canon(
+            store=store,
+            sources={EntityKind.WORK: ["europepmc_fulltext"]},
+            rounds=1,
+        )
+        for _ in range(2):
+            [result] = await canon.works([f"doi:{doi}"])
+
+            assert result.entity is None
+            assert result.sources_answered == []
+            [failure] = result.failures
+            assert failure.source == "europepmc_fulltext"
+            assert failure.error_type == "WithheldError"
+            assert failure.failure_class is FailureClass.WITHHELD
+            assert failure.owner is FailureOwner.NONE
+        # The second ask went back to the source: a failure is stored as
+        # failed, never as a cached absence.
+        stored = store.latest_ask("europepmc_fulltext", "doi", doi, entity="work")
+        assert stored is not None and stored.outcome == "failed"
+        assert stored.identifier_used == {f"doi:{doi}": "pmcid:PMC3390974"}
+        documents = [
+            request
+            for request in httpx_mock.get_requests()
+            if "fullTextXML" in str(request.url)
+        ]
+        assert len(documents) == 2
 
 
 async def test_malformed_identifier_raises_before_any_request() -> None:

@@ -400,6 +400,9 @@ def fuse_authors(
             base[index].affiliations = _merge_affiliations(
                 base[index].affiliations, person.affiliations
             )
+            if person.corresponding:
+                # A source that says nothing leaves the flag as it is.
+                base[index].corresponding = True
             if record.source not in contributors:
                 contributors.append(record.source)
     for target, author_claims in zip(base, claims, strict=True):

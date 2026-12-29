@@ -113,6 +113,20 @@ through bibliofabric: `OpenAlexClient` resolves an explicit `api_key`
 argument first, then the `OPENALEX_API_KEY` environment variable (or the
 same name in your `.env`). Set it once and every source ask uses it.
 
+Some sources are opt-in and answer only when you name them. For works,
+`europepmc_fulltext` reads the JATS full text Europe PMC serves for an open
+access article. It accepts DOIs and PMCIDs, looks a DOI up for its PMCID
+first, and adds what only the full text states: ORCID iDs with ROR
+affiliations, the corresponding-author flag, the reference list with DOIs,
+funding, and keywords. Title, dates, and abstract stay with the other
+sources. A document without a body is a failed ask, not a cached absence.
+
+```python
+canon = Canon(
+    sources={EntityKind.WORK: ["crossref", "openalex", "europepmc_fulltext"]}
+)
+```
+
 ## Find disagreements
 
 `Canon.discrepancies` lists every field on which the sources of an entity
@@ -342,8 +356,10 @@ the env-based credentials, and never leaks into other processes.
 ## Follow the trace
 
 Each ask of one source in one round is an `Ask` with the identifiers it
-covered, what was found, what failed, how long it took, and the ids of the
-stored responses. You can read them in two ways:
+covered, what was found, what failed, how long it took, the ids of the
+stored responses, and `identifier_used`, the identifier a source reached a
+requested identifier through (for example the PMCID it looked up for a DOI).
+You can read them in two ways:
 
 ```python
 from bibliocanon import Canon

@@ -1,0 +1,29 @@
+{
+ "10.5061/dryad.djh9w0whp": {
+  "identifier": "doi:10.5061/dryad.djh9w0whp",
+  "title": "Data and code from: Colourful psittacofulvin-containing parrot feathers do not resist bacterial degradation",
+  "relatedWorks": [
+   {
+    "relationship": "article",
+    "identifierType": "DOI",
+    "identifier": "https://doi.org/10.1242/jeb.252685"
+   }
+  ]
+ },
+ "10.5061/dryad.w6m905r2r": {
+  "identifier": "doi:10.5061/dryad.w6m905r2r",
+  "title": "Northern cod spawning sites in 2015",
+  "relatedWorks": [
+   {
+    "relationship": "article",
+    "identifierType": "DOI",
+    "identifier": "https://doi.org/10.1139/cjfas-2023-0172"
+   },
+   {
+    "relationship": "primary_article",
+    "identifierType": "DOI",
+    "identifier": "https://doi.org/10.1139/cjfas-2025-0141"
+   }
+  ]
+ }
+}

@@ -266,6 +266,7 @@ DEFAULT_ORDER: dict[EntityKind, tuple[str, ...]] = {
         "openalex",
         "openaire",
         "europepmc",
+        "europepmc_fulltext",
         "opencitations",
         "oai",
         "retraction_watch",
@@ -288,6 +289,9 @@ Works: the DOI registration agency (Crossref or DataCite) comes first, and
 repository records harvested over OAI-PMH (``oai``) come last, because their
 Dublin Core is checked loosely. OpenCitations Meta comes after the other
 aggregators: the lab trial found wrong venues on 4 of 33 of its records.
+The JATS full text (``europepmc_fulltext``) comes after the Europe PMC search
+record: it donates only byline details, references, funding, and keywords,
+so it must not be the base list of authors.
 
 Persons: the ORCID record is the person's own statement. Organizations: ROR
 curates the registry, and Crossref's Funder Registry names funders. Venues:
@@ -300,6 +304,7 @@ DEFAULT_FIELD_ORDER: dict[str, tuple[str, ...]] = {
     "work.author_orcid": (
         "crossref",
         "datacite",
+        "europepmc_fulltext",
         "openaire",
         "europepmc",
         "openalex",
@@ -328,10 +333,11 @@ DEFAULT_FIELD_ORDER: dict[str, tuple[str, ...]] = {
 }
 """Source order for single fields that differ from their kind's order.
 
-``work.author_orcid``: publishers deposit Crossref and DataCite ORCIDs.
-OpenAIRE ranks before OpenAlex because, in the lab trial, OpenAlex's ORCID
-was never the one whose ORCID record lists the work when the two disagreed
-(0 of 7), and OpenAIRE's was in 4 of 7. A claim that OpenAIRE marks
+``work.author_orcid``: publishers deposit Crossref and DataCite ORCIDs, and
+the JATS full text carries the ORCID iDs the publisher typeset, so it comes
+next. OpenAIRE ranks before OpenAlex because, in the lab trial, OpenAlex's
+ORCID was never the one whose ORCID record lists the work when the two
+disagreed (0 of 7), and OpenAIRE's was in 4 of 7. A claim that OpenAIRE marks
 ``orcid_pending`` ranks after every confirmed claim.
 
 ``work.oa_status``: OpenAlex derives its status from Unpaywall, which checks
@@ -355,6 +361,7 @@ SOURCE_NAMES: dict[str, str] = {
     "openalex": "OpenAlex",
     "openaire": "OpenAIRE",
     "europepmc": "Europe PMC",
+    "europepmc_fulltext": "Europe PMC full text",
     "opencitations": "OpenCitations",
     "oai": "OAI-PMH",
     "orcid": "ORCID",
@@ -401,6 +408,7 @@ SOURCE_LICENSES: dict[str, str | None] = {
     "crossref": None,
     "openaire": None,
     "europepmc": None,
+    "europepmc_fulltext": None,
     "issn": None,
     "oai": None,
     "ukrigtr": None,

@@ -106,10 +106,9 @@ def test_zenodo_dataset_with_funding_and_compiled_by() -> None:
     assert links_of(record, LinkKind.VERSION) == [
         ("doi", "10.5281/zenodo.10932957", "HasVersion")
     ]
-    assert links_of(record, LinkKind.RELATED) == [
-        ("arxiv", "2403.15314", "IsCompiledBy"),
-        ("arxiv", "2311.05400", "IsCompiledBy"),
-    ]
+    # The papers that compile the dataset are work about it, not its
+    # material, so they name no link.
+    assert links_of(record, LinkKind.RELATED) == []
 
     assert facts.title == (
         "AAA-100: A Curated Dataset of 3D Watertight Abdominal Aortic Aneurysm Models"
@@ -286,3 +285,33 @@ def test_general_type_implies_research_when_the_label_names_no_kind() -> None:
     facts = facts_of(datacite.to_record(model, fetched_at=FETCHED_AT))
     assert facts.article_kind is ArticleKind.RESEARCH
     assert facts.article_kind_approximate is True
+
+
+def test_deposit_that_derives_from_three_papers_links_nothing() -> None:
+    record = record_of("figshare-derived-from-three-papers")
+    assert record.record_id == "10.6084/m9.figshare.25977025"
+    assert [(link.kind, str(link.pid)) for link in record.links] == [
+        (LinkKind.SAME, "doi:10.6084/m9.figshare.25977025")
+    ]
+
+
+def test_journal_contribution_is_a_supplement_document_not_an_article() -> None:
+    record = record_of("figshare-journal-contribution")
+    facts = facts_of(record)
+    assert facts.type is WorkType.OTHER
+    assert facts.article_kind is None
+    assert facts.article_kind_approximate is None
+    assert facts.source_type == "JournalArticle"
+    assert links_of(record, LinkKind.SUPPLEMENT) == [
+        ("doi", "10.1080/01916122.2026.2753622", "IsSupplementTo")
+    ]
+
+
+def test_link_kinds_cover_versions_material_and_citations_only() -> None:
+    assert datacite._link_kind("IsVersionOf") is LinkKind.VERSION
+    assert datacite._link_kind("IsDocumentedBy") is LinkKind.SUPPLEMENT
+    assert datacite._link_kind("IsDescribedBy") is LinkKind.SUPPLEMENT
+    assert datacite._link_kind("IsPartOf") is LinkKind.PART
+    assert datacite._link_kind("References") is LinkKind.RELATED
+    for relation in ("IsDerivedFrom", "IsCompiledBy", "Reviews", "SomethingNew"):
+        assert datacite._link_kind(relation) is None

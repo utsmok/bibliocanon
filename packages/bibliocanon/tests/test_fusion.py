@@ -187,6 +187,33 @@ def test_different_orcids_for_one_author_is_a_conflict(make_record):
     assert work.provenance["authors"].conflict is ConflictLevel.CONFLICT
 
 
+def test_corresponding_flag_comes_from_the_source_that_states_it(make_record):
+    (work,) = fuse(
+        [
+            make_record(
+                "crossref",
+                "c",
+                same=[DOI],
+                authors=[_person("Ana Silva"), _person("Bo Chen")],
+            ),
+            make_record(
+                "europepmc_fulltext",
+                "PMC1",
+                same=[DOI],
+                authors=[
+                    _person("Ana Silva", corresponding=False),
+                    _person("Bo Chen", corresponding=True),
+                ],
+            ),
+        ]
+    )
+    assert isinstance(work, Work)
+
+    # Crossref says nothing about correspondence, so its author keeps ``None``
+    # even though the full text marks the author as not corresponding.
+    assert [author.corresponding for author in work.authors or []] == [None, True]
+
+
 def test_confirmed_openaire_orcid_beats_openalex_and_pending_loses(make_record):
     # The lab trial checked ORCID records: when OpenAlex and OpenAIRE disagreed,
     # only a confirmed OpenAIRE claim listed the work (ijrefrig.2024.04.024).

@@ -3,19 +3,24 @@
 import json
 import re
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
-from bibliofabric import APIError
+import pytest
+from bibliofabric import APIError, NotFoundError, ValidationError, WithheldError
 from bibliofabric.arxiv import ArxivClient, ArxivSettings
 from bibliofabric.europepmc import EuropePmcClient, EuropePmcSettings
 from bibliofabric.openalex import OpenAlexClient, OpenAlexSettings
 from bibliofabric.opencitations import OpenCitationsClient, OpenCitationsSettings
+from bibliofabric.opencitations.models import MetadataRecord
 
 from bibliocanon.model import Pid
+from bibliocanon.sources.base import Fetched
 from bibliocanon.sources.work import (
     EUROPEPMC_CHUNK,
     _fetch_arxiv,
     _fetch_europepmc,
+    _fetch_europepmc_fulltext,
     _fetch_openalex,
     _fetch_opencitations,
 )
@@ -167,6 +172,48 @@ async def test_opencitations_notes_only_the_failed_index_side(httpx_mock) -> Non
     assert isinstance(note, APIError)
 
 
+async def test_opencitations_withheld_meta_is_a_failure() -> None:
+    async def withheld(value: str) -> Any:
+        raise WithheldError("OpenCitations withholds the row.")
+
+    client: Any = SimpleNamespace(
+        meta=SimpleNamespace(metadata=withheld),
+        index=SimpleNamespace(citations=withheld, references=withheld),
+    )
+    fetched = await _fetch_opencitations(
+        client, [pid("doi:10.1002/adma.201806590")], TIMEOUT
+    )
+    assert fetched.found == {}
+    [error] = fetched.errors.values()
+    assert isinstance(error, WithheldError)
+
+
+async def test_opencitations_withheld_index_side_is_a_note() -> None:
+    row = MetadataRecord.model_validate(load("work/opencitations", "adma.201806590"))
+
+    async def meta(value: str) -> list[Any]:
+        return [row]
+
+    async def withheld(value: str) -> Any:
+        raise WithheldError("OpenCitations withholds the index route.")
+
+    async def references(value: str) -> list[Any]:
+        return []
+
+    client: Any = SimpleNamespace(
+        meta=SimpleNamespace(metadata=meta),
+        index=SimpleNamespace(citations=withheld, references=references),
+    )
+    fetched = await _fetch_opencitations(
+        client, [pid("doi:10.1002/adma.201806590")], TIMEOUT
+    )
+    assert fetched.errors == {}
+    [answer] = fetched.found
+    assert fetched.found[answer][0].meta is row
+    [note] = fetched.warnings[answer]
+    assert isinstance(note, WithheldError)
+
+
 SEARCH_URL = re.compile(
     r"https://www\.ebi\.ac\.uk/europepmc/webservices/rest/search\?.*"
 )
@@ -242,3 +289,139 @@ async def test_europepmc_empty_chunk_is_no_answer_not_an_error(httpx_mock) -> No
         fetched = await _fetch_europepmc(client, [pid("doi:10.1234/gone")], TIMEOUT)
     assert fetched.found == {}
     assert fetched.errors == {}
+
+
+async def test_europepmc_withheld_search_is_a_failure() -> None:
+    async def withheld(**query: Any) -> Any:
+        raise WithheldError("Europe PMC withholds the article.")
+
+    client: Any = SimpleNamespace(articles=SimpleNamespace(search=withheld))
+    fetched = await _fetch_europepmc(
+        client, [pid("doi:10.1038/s41467-019-10468-7")], TIMEOUT
+    )
+    assert fetched.found == {}
+    [error] = fetched.errors.values()
+    assert isinstance(error, WithheldError)
+
+
+FULLTEXT = FIXTURES / "work" / "europepmc"
+FULLTEXT_URL = re.compile(
+    r"https://www\.ebi\.ac\.uk/europepmc/webservices/rest/PMC13895754/fullTextXML"
+)
+FULLTEXT_DOI = "10.7554/elife.113717"
+FULLTEXT_DOCUMENT = (FULLTEXT / "pmc13895754-fulltext.xml").read_text()
+WITHHELD_WRAPPER = (
+    "<fullTextXMLBean><fullTextXML><pmId>13895754</pmId>"
+    "<message>Full text is not available</message><isOpenAccess>N</isOpenAccess>"
+    "</fullTextXML></fullTextXMLBean>"
+)
+
+
+def fulltext_hit(source: str = "PMC") -> dict[str, Any]:
+    return {
+        "id": "43227029",
+        "source": source,
+        "pmid": "43227029",
+        "pmcid": "PMC13895754",
+        "doi": FULLTEXT_DOI,
+    }
+
+
+def mock_search(httpx_mock, hit: dict[str, Any] | None = None) -> None:
+    """Answer the ``lite`` search with one hit."""
+    httpx_mock.add_response(
+        url=SEARCH_URL,
+        json={"hitCount": 1, "resultList": {"result": [hit or fulltext_hit()]}},
+    )
+
+
+def mock_document(
+    httpx_mock, *, document: str = FULLTEXT_DOCUMENT, status: int = 200
+) -> None:
+    """Answer the document route with ``document``."""
+    httpx_mock.add_response(url=FULLTEXT_URL, status_code=status, text=document)
+
+
+async def fetch_fulltext(httpx_mock, asked: Pid) -> Fetched:
+    async with EuropePmcClient(settings=settings(EuropePmcSettings)) as client:
+        return await _fetch_europepmc_fulltext(client, [asked], TIMEOUT)
+
+
+async def test_fulltext_fetch_routes_a_doi_through_its_pmcid(httpx_mock) -> None:
+    mock_search(httpx_mock)
+    mock_document(httpx_mock)
+    asked = pid(f"doi:{FULLTEXT_DOI}")
+
+    fetched = await fetch_fulltext(httpx_mock, asked)
+
+    assert fetched.errors == {}
+    [article] = fetched.found[asked]
+    assert article.has_body
+    assert article.doi == FULLTEXT_DOI
+    assert fetched.routed == {asked: pid("pmcid:PMC13895754")}
+    search, document = httpx_mock.get_requests()
+    assert search.url.params["query"] == f'DOI:"{FULLTEXT_DOI}"'
+    assert search.url.params["resultType"] == "lite"
+    assert document.url.path.endswith("/PMC13895754/fullTextXML")
+
+
+async def test_fulltext_fetch_takes_a_pmcid_straight_to_the_document(
+    httpx_mock,
+) -> None:
+    mock_document(httpx_mock)
+
+    fetched = await fetch_fulltext(httpx_mock, pid("pmcid:13895754"))
+
+    assert fetched.errors == {}
+    assert fetched.found[pid("pmcid:PMC13895754")][0].has_body
+    assert fetched.routed == {}
+    [document] = httpx_mock.get_requests()
+    assert document.url.path.endswith("/PMC13895754/fullTextXML")
+
+
+async def test_fulltext_fetch_skips_preprint_records(httpx_mock) -> None:
+    mock_search(httpx_mock, hit=fulltext_hit("PPR"))
+
+    fetched = await fetch_fulltext(httpx_mock, pid(f"doi:{FULLTEXT_DOI}"))
+
+    assert fetched.found == {}
+    assert fetched.errors == {}
+    assert fetched.routed == {}
+    [search] = httpx_mock.get_requests()
+    assert "fullTextXML" not in str(search.url)
+
+
+async def test_fulltext_document_without_a_body_is_a_failure(httpx_mock) -> None:
+    mock_search(httpx_mock)
+    mock_document(
+        httpx_mock, document=(FULLTEXT / "pmc3390974-no-body.xml").read_text()
+    )
+    asked = pid(f"doi:{FULLTEXT_DOI}")
+
+    fetched = await fetch_fulltext(httpx_mock, asked)
+
+    assert fetched.found == {}
+    [error] = fetched.errors.values()
+    assert isinstance(error, WithheldError)
+    # The trace still names the PMCID the source reached.
+    assert fetched.routed == {asked: pid("pmcid:PMC13895754")}
+
+
+@pytest.mark.parametrize(
+    ("document", "status", "error_type"),
+    [
+        ("", 404, NotFoundError),
+        (WITHHELD_WRAPPER, 200, WithheldError),
+        ("<pmc-articleset><article/></pmc-articleset>", 200, ValidationError),
+    ],
+)
+async def test_fulltext_errors_are_failures_not_absences(
+    httpx_mock, document: str, status: int, error_type: type[Exception]
+) -> None:
+    mock_document(httpx_mock, document=document, status=status)
+
+    fetched = await fetch_fulltext(httpx_mock, pid("pmcid:PMC13895754"))
+
+    assert fetched.found == {}
+    [error] = fetched.errors.values()
+    assert type(error) is error_type

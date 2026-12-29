@@ -12,6 +12,17 @@ title: "bibliocanon API reference"
 
 ::: bibliocanon.resolver
 
+An `Ask` carries `identifier_used`, the identifier each source reached a
+requested pid through, keyed by the pid, both as `scheme:value`. It is empty
+when every pid was asked for directly.
+
+Every `SourceFailure` has a `failure_class`, a `FailureClass` from a closed
+set: `not-configured`, `auth`, `rate-limit`, `quota`, `network`, `upstream`,
+`changed`, `not-found`, `blocked`, `withheld`, `bug`. `blocked` means the
+source answered a bot challenge instead of the record. `withheld` means the
+source holds the record and refuses to serve it to this client. Neither is a
+miss, a retry does not help either, and both have the owner `none`.
+
 ## Discrepancies
 
 ::: bibliocanon.discrepancies
@@ -84,9 +95,20 @@ title: "bibliocanon API reference"
 
 ::: bibliocanon.store
 
+Two columns are added to a store made before they existed, the next time it
+opens. `asks.identifier_used` keeps the routed identifiers of an ask as a
+JSON object, read back as `StoredAsk.identifier_used`. `responses.sha256`
+keeps the SHA-256 of the body as received, taken before compression, read
+back as `ResponseMeta.sha256`. Rows written before a column existed keep
+its default: `{}` for `identifier_used` and NULL for `sha256`.
+
 ## Sources
 
 ::: bibliocanon.sources
+
+## Deposit ownership
+
+::: bibliocanon.links
 
 ## Vocabularies
 

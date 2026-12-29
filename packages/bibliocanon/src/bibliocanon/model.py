@@ -248,6 +248,8 @@ class PersonRef(BaseModel):
     orcid: str | None = None
     orcid_pending: bool = False
     """``True`` when the source marks the ORCID as not yet confirmed (OpenAIRE ``orcid_pending``)."""
+    corresponding: bool | None = None
+    """``True`` when the source marks the author as corresponding; ``None`` when the source says nothing. The address is never kept."""
     affiliations: list[OrgRef] = []
     orcid_sources: list[str] = []
     """Sources that assert :attr:`orcid`; filled by fusion."""

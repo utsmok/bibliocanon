@@ -15,6 +15,7 @@ from bibliofabric.datacite.models.doi import (
 )
 
 from bibliocanon.article_kind import ArticleKind, kind_from_label
+from bibliocanon.links import PART_RELATIONS, is_supplement_document, owned_relation
 from bibliocanon.model import (
     Funding,
     License,
@@ -56,8 +57,6 @@ VERSION_RELATIONS = (
     "IsNewVersionOf",
     "IsPreviousVersionOf",
 )
-PART_RELATIONS = ("IsPartOf", "HasPart")
-SUPPLEMENT_RELATIONS = ("IsSupplementTo", "IsSupplementedBy")
 REFERENCE_RELATIONS = ("References",)
 CITED_BY_RELATIONS = ("IsReferencedBy", "IsCitedBy")
 
@@ -131,6 +130,8 @@ def _links(doi: Pid, model: DataCiteDoi) -> list[Link]:
         if pid is None:
             continue
         kind = _link_kind(related.relationType or "")
+        if kind is None:
+            continue
         relation = related.relationType or None
         links.setdefault(
             (pid.scheme, pid.value, relation),
@@ -141,6 +142,8 @@ def _links(doi: Pid, model: DataCiteDoi) -> list[Link]:
         if pid is None:
             continue
         kind = _link_kind(item.relationType or "")
+        if kind is None:
+            continue
         relation = item.relationType or None
         links.setdefault(
             (pid.scheme, pid.value, relation),
@@ -161,15 +164,32 @@ def _item_pid(item: RelatedItem) -> Pid | None:
     return Pid.of(scheme, identifier.relatedItemIdentifier)
 
 
-def _link_kind(relation: str) -> LinkKind:
-    """The kind for one DataCite relation type; unknown types stay ``related``."""
+def _is_supplement_document(model: DataCiteDoi) -> bool:
+    """Whether the record is a figshare ``Journal contribution`` that
+    supplements another work: a document, not an article."""
+    return is_supplement_document(
+        model.resource_type,
+        model.types.resourceType if model.types is not None else None,
+        [
+            (related.relationType, related.relatedIdentifier)
+            for related in model.relatedIdentifiers
+        ],
+    )
+
+
+def _link_kind(relation: str) -> LinkKind | None:
+    """The kind for one DataCite relation type, or ``None`` when the relation
+    names no link: another version, the work this record belongs to
+    (:data:`~bibliocanon.links.OWNED_RELATIONS`), or a citation. A relation
+    such as ``IsDerivedFrom`` names somebody's work about the record; an
+    unrelated deposit that derives from three papers is none of theirs."""
     if relation in VERSION_RELATIONS:
         return LinkKind.VERSION
-    if relation in PART_RELATIONS:
-        return LinkKind.PART
-    if relation in SUPPLEMENT_RELATIONS:
-        return LinkKind.SUPPLEMENT
-    return LinkKind.RELATED
+    if owned_relation(relation) is not None:
+        return LinkKind.PART if relation in PART_RELATIONS else LinkKind.SUPPLEMENT
+    if relation in REFERENCE_RELATIONS or relation in CITED_BY_RELATIONS:
+        return LinkKind.RELATED
+    return None
 
 
 def _record_id(model: DataCiteDoi) -> str:
@@ -435,7 +455,8 @@ def to_record(
     license = location_license(licenses)
     keywords, topics = _subjects(model)
     references, cited_by = _work_refs(model)
-    kind = _kind(model)
+    supplement = _is_supplement_document(model)
+    kind = (None, None) if supplement else _kind(model)
     facts = WorkFacts(
         title=clean_text(model.title),
         subtitle=next(
@@ -446,7 +467,13 @@ def to_record(
             ),
             None,
         ),
-        type=TYPES.get(model.resource_type or "", WorkType.OTHER),
+        # A figshare "Journal contribution" that supplements another work
+        # is a document, not an article.
+        type=(
+            WorkType.OTHER
+            if supplement
+            else TYPES.get(model.resource_type or "", WorkType.OTHER)
+        ),
         source_type=model.resource_type,
         article_kind=kind[0],
         article_kind_approximate=kind[1],
