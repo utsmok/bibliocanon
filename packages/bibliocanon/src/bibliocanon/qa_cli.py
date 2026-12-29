@@ -8,6 +8,7 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from .benchmarks import BENCHMARK_LICENSES, load_jsonl_pairs, score_person_benchmark
+from .cli_parser import ArgumentParser
 from .dedup import DedupRow, find_duplicate_candidates, load_rows_via_duckdb
 from .discrepancies import Agreement
 from .trust import compute_trust_report, format_trust_report
@@ -62,7 +63,7 @@ def _cmd_dedup(args: argparse.Namespace) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="bibliocanon-qa")
+    parser = ArgumentParser(prog="bibliocanon-qa")
     sub = parser.add_subparsers(dest="command", required=True)
 
     trust = sub.add_parser("trust-report", help="Compute per-field trust report")

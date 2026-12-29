@@ -14,6 +14,8 @@ import webbrowser
 from collections.abc import Sequence
 from pathlib import Path
 
+from bibliocanon.cli_parser import ArgumentParser
+
 from .app import ALLOWED_HOSTS_ENV, STATIC_DIR, create_app
 from .paths import ENV_OVERRIDE, resolve_data_dir
 from .security import compute_allowed_hosts, is_loopback_host
@@ -25,7 +27,7 @@ _DEFAULT_PORT = 8765
 
 def main(argv: Sequence[str] | None = None) -> int:
     """Entry point of the ``bibliofabric`` command."""
-    parser = argparse.ArgumentParser(
+    parser = ArgumentParser(
         prog="bibliocanon",
         description="The bibliofabric command line: the local dashboard and OpenAPI export.",
     )
