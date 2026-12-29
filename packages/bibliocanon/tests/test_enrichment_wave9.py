@@ -86,6 +86,42 @@ async def test_enrich_references_from_lines_fills_existing_and_appends() -> None
     assert second.ids == [Pid(scheme="openalex", value="W200")]
 
 
+@pytest.mark.parametrize(
+    ("line", "year", "title"),
+    [
+        # A Nature-style line from the references of W2159974629.
+        (
+            "Lucchetta, E., Lee, J., Fu, L., Patel, N. & Ismagilov, R. Dynamics of"
+            " Drosophila embryonic patterning network perturbed in space and time"
+            " using microfluidics. Nature 434, 1134–1138 (2005)",
+            2005,
+            "Dynamics of Drosophila embryonic patterning network perturbed in space"
+            " and time using microfluidics",
+        ),
+        # "et al." ends the author block; it is not the title.
+        (
+            "Majumdar, A. et al. Scanning thermal microscopy. Nature 140, 136 (2010)",
+            2010,
+            "Scanning thermal microscopy",
+        ),
+        # The line carries no title, and a journal abbreviation is not one.
+        (
+            "Edgar, R. S., and Wood, W. B., Proc. US Nat. Acad. Sci., 55, 498 (1966).",
+            1966,
+            None,
+        ),
+        ("W12345", None, None),
+    ],
+)
+async def test_enrich_references_reads_year_and_title_of_a_line(
+    line: str, year: int | None, title: str | None
+) -> None:
+    [ref] = await enrich_references_from_lines(
+        _FakeOpenAlexClient([ReferenceLine(raw_reference_string=line)]), "W999"
+    )
+    assert (ref.year, ref.title) == (year, title)
+
+
 async def test_classify_text_aboutness_requires_opt_in() -> None:
     client = _FakeOpenAlexClient([])
     with pytest.raises(ValueError, match="opt_in=True"):

@@ -14,6 +14,7 @@ from bibliofabric.openalex.models.common import (
     YearCountBasic,
 )
 from bibliofabric.openalex.models.dehydrated import DehydratedSource
+from bibliofabric.references import parse_citation
 
 from bibliocanon.article_kind import ArticleKind
 from bibliocanon.model import (
@@ -599,27 +600,38 @@ async def doi_map(
     }
 
 
-_REF_YEAR_RE = re.compile(r"(?:\(|[.,;\s])((?:1[5-9]|20)\d{2})(?:\)|[.,;\s]|$)")
-_REF_TITLE_RE = re.compile(
-    r"(?:\(\d{4}[a-z]?\)\.?|\b\d{4}[a-z]?\.)\s+([^.?!]{6,240})[.?!]"
-)
+_ET_AL = re.compile(r"\s*\bet al\.?")
+"""The author-list ellipsis, removed before parsing so it does not end the author block."""
+_NOT_A_TITLE = re.compile(r"[\d,]")
+"""A digit or comma, as a volume, a page range, or an author list has; a title has none."""
+_TITLE_WORD = re.compile(r"[A-Za-z]{5}")
+"""A word of five letters or more, which a string of abbreviated journal words lacks."""
+_MIN_TITLE_WORDS = 2
+_MAX_TITLE_LENGTH = 240
 
 
-def _extract_ref_year(raw: str | None) -> int | None:
+def _parse_reference(raw: str | None) -> tuple[int | None, str | None]:
+    """The year and the title of a printed reference line, read by
+    :func:`bibliofabric.references.parse_citation`; either is ``None`` when
+    the line does not show it. The title is kept only when it reads as one:
+    the parser also returns a fragment of an abbreviated journal name, as
+    ``US Nat`` in ``Proc. US Nat. Acad. Sci.``, for a line that carries no title."""
     if not raw:
-        return None
-    match = _REF_YEAR_RE.search(raw)
-    return int(match.group(1)) if match else None
-
-
-def _extract_ref_title(raw: str | None) -> str | None:
-    if not raw:
-        return None
-    match = _REF_TITLE_RE.search(raw)
-    if match is None:
-        return None
-    title = clean_text(match.group(1))
-    return title if title and len(title.split()) >= 2 else None  # noqa: PLR2004
+        return None, None
+    try:
+        parsed = parse_citation(_ET_AL.sub("", raw))
+    except ValueError:
+        return None, None
+    title = clean_text(parsed.title or "")
+    if (
+        title is None
+        or len(title.split()) < _MIN_TITLE_WORDS
+        or _NOT_A_TITLE.search(title)
+        or not _TITLE_WORD.search(title)
+        or len(title) > _MAX_TITLE_LENGTH
+    ):
+        title = None
+    return parsed.year, title
 
 
 async def enrich_references_from_lines(
@@ -651,8 +663,7 @@ async def enrich_references_from_lines(
         doi_pid = Pid.of("doi", line.raw_doi) if line.raw_doi else None
         line_doi = doi_pid.value.lower() if doi_pid is not None else None
         raw_str = clean_text(line.raw_reference_string)
-        year = _extract_ref_year(raw_str)
-        title = _extract_ref_title(raw_str)
+        year, title = _parse_reference(raw_str)
 
         target_index: int | None = None
         if line_wid and line_wid in by_openalex:
