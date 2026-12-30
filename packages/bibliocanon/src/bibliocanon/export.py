@@ -151,6 +151,30 @@ def _bibtex_escape(value: str) -> str:
     )
 
 
+_BIBTEX_VERBATIM_ESCAPE_MAP: dict[str, str] = {
+    "{": "%7B",
+    "}": "%7D",
+    "\\": "%5C",
+    " ": "%20",
+}
+_BIBTEX_VERBATIM_ESCAPE_RE = re.compile(r"[\x00-\x1f\x7f{}\\\x20]")
+
+
+def _bibtex_verbatim_escape(value: str) -> str:
+    """Keep verbatim BibTeX fields inside their delimiters without escaping URL/DOI syntax."""
+    return _BIBTEX_VERBATIM_ESCAPE_RE.sub(
+        lambda match: _BIBTEX_VERBATIM_ESCAPE_MAP.get(match.group(0), ""), value
+    )
+
+
+def _format_bibtex_field(name: str, value: str) -> str:
+    if name in _VERBATIM_FIELDS:
+        return _bibtex_verbatim_escape(value)
+    if name in _PREESCAPED_FIELDS:
+        return value
+    return _bibtex_escape(value)
+
+
 #: Fields BibTeX and biblatex read verbatim; escaping their contents breaks
 #: the identifier or the link.
 _VERBATIM_FIELDS = frozenset({"doi", "url"})
@@ -241,9 +265,9 @@ def _render_bibtex(work: Work, cite_key: str) -> str:
         "keywords": ", ".join(work.keywords) if work.keywords else None,
     }
     body = ",\n".join(
-        f"  {name} = {{{value if name in _VERBATIM_FIELDS or name in _PREESCAPED_FIELDS else _bibtex_escape(value)}}}"
+        f"  {name} = {{{formatted}}}"
         for name, value in fields.items()
-        if value
+        if value and (formatted := _format_bibtex_field(name, value))
     )
     return f"@{entry_type}{{{cite_key},\n{body}\n}}"
 
