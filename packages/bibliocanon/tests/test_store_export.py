@@ -334,3 +334,238 @@ def test_keys_linking_finds_records_by_a_linked_pid(make_record):
             ("openalex", EntityKind.WORK, "W1"),
         ]
         assert store.keys_linking(pid, entity=EntityKind.PERSON) == []
+
+
+def test_latest_asks_batch_edge_cases_and_chunking():
+    asked_early = datetime(2026, 12, 10, tzinfo=UTC)
+    asked_late = datetime(2026, 12, 11, tzinfo=UTC)
+    with Store() as store:
+        selects: list[str] = []
+
+        def trace(sql: str) -> None:
+            if sql.lstrip().upper().startswith("SELECT"):
+                selects.append(sql)
+
+        store._db.set_trace_callback(trace)
+        assert store.latest_asks("crossref", [], entity="work") == {}
+        assert store.latest_asks("crossref", (p for p in ()), entity="work") == {}
+        assert selects == []
+        store._db.set_trace_callback(None)
+
+        p1 = Pid(scheme="doi", value="10.1/a")
+        p2 = Pid(scheme="doi", value="10.1/b")
+        missing = Pid(scheme="doi", value="10.1/missing")
+
+        # Multiple ask rows for p1: highest id wins.
+        store.add_ask(
+            source="crossref",
+            entity="work",
+            scheme=p1.scheme,
+            value=p1.value,
+            outcome="not_found",
+            record_keys=[],
+            response_ids=[],
+            asked_at=asked_early,
+        )
+        newest_id = store.add_ask(
+            source="crossref",
+            entity="work",
+            scheme=p1.scheme,
+            value=p1.value,
+            outcome="found",
+            record_keys=[("crossref", "work", "10.1/a")],
+            response_ids=[1],
+            asked_at=asked_late,
+        )
+        # Different entity and different source must stay isolated.
+        store.add_ask(
+            source="crossref",
+            entity="project",
+            scheme=p1.scheme,
+            value=p1.value,
+            outcome="not_found",
+            record_keys=[],
+            response_ids=[],
+            asked_at=asked_late,
+        )
+        store.add_ask(
+            source="openalex",
+            entity="work",
+            scheme=p2.scheme,
+            value=p2.value,
+            outcome="found",
+            record_keys=[("openalex", "work", "W2")],
+            response_ids=[],
+            asked_at=asked_late,
+        )
+        store.add_ask(
+            source="crossref",
+            entity="work",
+            scheme=p2.scheme,
+            value=p2.value,
+            outcome="not_found",
+            record_keys=[],
+            response_ids=[],
+            asked_at=asked_late,
+        )
+
+        # Missing PIDs are omitted; duplicate PIDs are deduplicated.
+        result = store.latest_asks("crossref", [p1, missing, p2, p1], entity="work")
+        assert set(result) == {p1, p2}
+        assert result[p1].id == newest_id
+        assert result[p1].outcome == "found"
+        assert result[p1].entity == "work"
+        assert result[p2].outcome == "not_found"
+        assert result[p2].source == "crossref"
+
+        # Entity isolation check.
+        project_result = store.latest_asks("crossref", [p1, p2], entity="project")
+        assert list(project_result) == [p1]
+        assert project_result[p1].entity == "project"
+
+        # Large batch exceeding one chunk (450 PIDs > 400 chunk size).
+        large_pids = [Pid(scheme="doi", value=f"10.9999/batch.{i}") for i in range(450)]
+        with store.transaction():
+            for pid in large_pids:
+                store.add_ask(
+                    source="crossref",
+                    entity="work",
+                    scheme=pid.scheme,
+                    value=pid.value,
+                    outcome="found",
+                    record_keys=[("crossref", "work", pid.value)],
+                    response_ids=[],
+                    asked_at=asked_late,
+                    commit=False,
+                )
+        selects.clear()
+        store._db.set_trace_callback(trace)
+        batch = store.latest_asks("crossref", large_pids, entity="work")
+        store._db.set_trace_callback(None)
+        assert len(batch) == 450
+        assert len(selects) == 2
+
+
+def test_records_by_keys_batch_edge_cases_and_chunking(make_record):
+    with Store() as store:
+        selects: list[str] = []
+
+        def trace(sql: str) -> None:
+            if sql.lstrip().upper().startswith("SELECT"):
+                selects.append(sql)
+
+        store._db.set_trace_callback(trace)
+        assert store.records_by_keys([]) == []
+        assert store.records_by_keys(k for k in ()) == []
+        assert selects == []
+        store._db.set_trace_callback(None)
+
+        r1 = make_record(
+            "crossref",
+            "rec-1",
+            same=["doi:10.1234/z", "doi:10.1234/a"],
+            links=[
+                (LinkKind.PART, "doi:10.1234/part-2"),
+                (LinkKind.VERSION, "arxiv:2001.00001"),
+            ],
+            title="First",
+        )
+        r2 = make_record(
+            "openalex",
+            "rec-2",
+            same=["doi:10.1234/b"],
+            title="Second",
+        )
+        # Same source and record_id as r1, but a different entity kind.
+        person_same_id = SourceRecord(
+            source="crossref",
+            record_id="rec-1",
+            fetched_at=datetime(2026, 12, 11, tzinfo=UTC),
+            links=[
+                Link(
+                    kind=LinkKind.SAME,
+                    pid=Pid(scheme="orcid", value="0000-0002-1825-0097"),
+                )
+            ],
+            facts=PersonFacts(name="Ada Lovelace"),
+        )
+        store.add_records([r1, r2, person_same_id])
+
+        k1 = ("crossref", EntityKind.WORK, "rec-1")
+        k2 = ("openalex", EntityKind.WORK, "rec-2")
+        k_person = ("crossref", EntityKind.PERSON, "rec-1")
+        k_missing = ("datacite", EntityKind.WORK, "nope")
+
+        # Preserves input order, skips missing keys, preserves duplicates & entity isolation.
+        loaded = store.records_by_keys([k2, k_missing, k1, k_person, k2])
+        assert loaded == [r2, r1, person_same_id, r2]
+        # Preserves link rowid insertion order.
+        assert loaded[1].links == r1.links
+
+        # Large batch exceeding one chunk (350 keys > 300 chunk size).
+        large_records = [
+            make_record(
+                "crossref",
+                f"bulk-{i:04d}",
+                same=[f"doi:10.5555/bulk.{i:04d}"],
+                title=f"Bulk {i}",
+            )
+            for i in range(350)
+        ]
+        store.add_records(large_records)
+        large_keys = [
+            ("crossref", EntityKind.WORK, f"bulk-{i:04d}") for i in reversed(range(350))
+        ]
+        selects.clear()
+        store._db.set_trace_callback(trace)
+        bulk_loaded = store.records_by_keys(large_keys)
+        store._db.set_trace_callback(None)
+        assert [r.record_id for r in bulk_loaded] == [
+            f"bulk-{i:04d}" for i in reversed(range(350))
+        ]
+        # 2 chunks * 2 queries (records + links) = 4 SELECTs.
+        assert len(selects) == 4
+
+
+def test_batched_queries_use_expected_sqlite_indexes():
+    with Store() as store:
+        asks_plan = "\n".join(
+            row[3]
+            for row in store._db.execute(
+                "EXPLAIN QUERY PLAN"
+                " SELECT id, source, entity, scheme, value, outcome,"
+                " record_keys, response_ids, failures, asked_at, identifier_used"
+                " FROM asks WHERE id IN ("
+                "SELECT MAX(id) FROM asks"
+                " WHERE source = ? AND entity = ?"
+                " AND (scheme, value) IN (VALUES (?, ?), (?, ?))"
+                " GROUP BY scheme, value)",
+                ("crossref", "work", "doi", "10.1/a", "doi", "10.1/b"),
+            )
+        )
+        assert "COVERING INDEX asks_lookup" in asks_plan
+
+        records_plan = "\n".join(
+            row[3]
+            for row in store._db.execute(
+                "EXPLAIN QUERY PLAN"
+                " SELECT source, entity, record_id, response_id, fetched_at, facts"
+                " FROM records"
+                " WHERE (source, entity, record_id) IN (VALUES (?, ?, ?), (?, ?, ?))",
+                ("crossref", "work", "r1", "openalex", "work", "r2"),
+            )
+        )
+        assert "sqlite_autoindex_records_1" in records_plan
+
+        links_plan = "\n".join(
+            row[3]
+            for row in store._db.execute(
+                "EXPLAIN QUERY PLAN"
+                " SELECT source, entity, record_id, kind, scheme, value, relation"
+                " FROM links"
+                " WHERE (source, entity, record_id) IN (VALUES (?, ?, ?), (?, ?, ?))"
+                " ORDER BY rowid",
+                ("crossref", "work", "r1", "openalex", "work", "r2"),
+            )
+        )
+        assert "INDEX links_record" in links_plan

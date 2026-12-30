@@ -722,3 +722,65 @@ def test_store_forget_keeps_recent_rows() -> None:
         assert store.stats()["records"] == 1
         assert store.forget(kind=EntityKind.PERSON) == 0
         assert store.forget(kind=EntityKind.WORK) == 3
+
+
+async def test_cached_batch_resolve_avoids_n_plus_one_queries(make_record) -> None:
+    sources = ["crossref", "datacite", "openalex", "openaire", "europepmc"]
+    pids = [Pid(scheme="doi", value=f"10.1234/cache.{i:03d}") for i in range(50)]
+    now = datetime.now(UTC)
+
+    with Store() as store:
+        with store.transaction():
+            records = []
+            for source in sources:
+                for i, pid in enumerate(pids):
+                    record_id = f"{source}-{i:03d}"
+                    records.append(
+                        make_record(
+                            source,
+                            record_id,
+                            same=[f"doi:{pid.value}"],
+                            title=f"Cached Work {i}",
+                        )
+                    )
+                    store.add_ask(
+                        source=source,
+                        entity=str(EntityKind.WORK),
+                        scheme=pid.scheme,
+                        value=pid.value,
+                        outcome="found",
+                        record_keys=[(source, str(EntityKind.WORK), record_id)],
+                        response_ids=[],
+                        asked_at=now,
+                        commit=False,
+                    )
+            store.add_records(records, commit=False)
+
+        select_count = 0
+
+        def count_selects(sql: str) -> None:
+            nonlocal select_count
+            if sql.lstrip().upper().startswith("SELECT"):
+                select_count += 1
+
+        asks: list[Ask] = []
+        resolver = Resolver(
+            EntityKind.WORK,
+            sources=sources,
+            store=store,
+            rounds=1,
+            max_age=timedelta(hours=168),
+            on_ask=asks.append,
+        )
+        store._db.set_trace_callback(count_selects)
+        try:
+            results = await resolver.resolve(pids)
+        finally:
+            store._db.set_trace_callback(None)
+
+        assert len(results) == 50
+        assert all(result.entity is not None for result in results)
+        assert all(set(result.sources_answered) == set(sources) for result in results)
+        assert len(asks) == len(sources)
+        assert all(ask.cached and ask.pids == pids for ask in asks)
+        assert select_count <= 20

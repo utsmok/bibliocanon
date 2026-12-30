@@ -19,7 +19,7 @@ from contextlib import contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 from types import TracebackType
-from typing import Self
+from typing import Any, Self
 
 import httpx
 from bibliofabric.utils import sanitize_url
@@ -40,6 +40,27 @@ from .rules import FusionPolicy
 
 _FACTS: TypeAdapter[AnyFacts] = TypeAdapter(AnyFacts)
 _FAILURES: TypeAdapter[list[SourceFailure]] = TypeAdapter(list[SourceFailure])
+
+# Keep SQLite bind parameter counts at or below 900 per statement:
+# 2 + 400 * 2 = 802 for latest_asks, 300 * 3 = 900 for records_by_keys.
+_LATEST_ASKS_CHUNK_SIZE = 400
+_RECORDS_BY_KEYS_CHUNK_SIZE = 300
+
+
+def _stored_ask_from_row(row: tuple[Any, ...]) -> StoredAsk:
+    return StoredAsk(
+        id=row[0],
+        source=row[1],
+        entity=row[2],
+        scheme=row[3],
+        value=row[4],
+        outcome=row[5],
+        record_keys=[(key[0], key[1], key[2]) for key in json.loads(row[6])],
+        response_ids=json.loads(row[7]),
+        failures=_FAILURES.validate_json(row[8]),
+        asked_at=datetime.fromisoformat(row[9]),
+        identifier_used=json.loads(row[10]),
+    )
 
 
 class ResponseMeta(BaseModel):
@@ -378,19 +399,41 @@ class Store:
             ).fetchone()
         if row is None:
             return None
-        return StoredAsk(
-            id=row[0],
-            source=row[1],
-            entity=row[2],
-            scheme=row[3],
-            value=row[4],
-            outcome=row[5],
-            record_keys=[(key[0], key[1], key[2]) for key in json.loads(row[6])],
-            response_ids=json.loads(row[7]),
-            failures=_FAILURES.validate_json(row[8]),
-            asked_at=datetime.fromisoformat(row[9]),
-            identifier_used=json.loads(row[10]),
-        )
+        return _stored_ask_from_row(row)
+
+    def latest_asks(
+        self, source: str, pids: Iterable[Pid], *, entity: str
+    ) -> dict[Pid, StoredAsk]:
+        """Return the most recent stored ask of ``source``, of one entity kind,
+        for each identifier in ``pids`` that has one."""
+        unique_pids = list(dict.fromkeys(pids))
+        if not unique_pids:
+            return {}
+        rows: list[tuple[Any, ...]] = []
+        with self._lock:
+            for start in range(0, len(unique_pids), _LATEST_ASKS_CHUNK_SIZE):
+                chunk = unique_pids[start : start + _LATEST_ASKS_CHUNK_SIZE]
+                placeholders = ", ".join("(?, ?)" for _ in chunk)
+                params: list[str] = [source, entity]
+                for pid in chunk:
+                    params.append(pid.scheme)
+                    params.append(pid.value)
+                rows.extend(
+                    self._db.execute(
+                        "SELECT id, source, entity, scheme, value, outcome,"
+                        " record_keys, response_ids, failures, asked_at,"
+                        " identifier_used FROM asks WHERE id IN ("
+                        "SELECT MAX(id) FROM asks"
+                        " WHERE source = ? AND entity = ?"
+                        f" AND (scheme, value) IN (VALUES {placeholders})"
+                        " GROUP BY scheme, value)",
+                        params,
+                    ).fetchall()
+                )
+        pid_by_pair = {(pid.scheme, pid.value): pid for pid in unique_pids}
+        return {
+            pid_by_pair[(row[3], row[4])]: _stored_ask_from_row(row) for row in rows
+        }
 
     def records_by_keys(
         self, keys: Iterable[tuple[str, EntityKind, str]]
@@ -399,28 +442,74 @@ class Store:
 
         Keys that name no stored record are skipped; the rest keep the key order.
         """
-        out: list[SourceRecord] = []
+        requested = [(source, str(kind), record_id) for source, kind, record_id in keys]
+        if not requested:
+            return []
+        unique_keys = list(dict.fromkeys(requested))
+        record_rows: dict[tuple[str, str, str], tuple[int | None, str, str]] = {}
+        link_rows: dict[
+            tuple[str, str, str], list[tuple[str, str, str, str | None]]
+        ] = {}
         with self._lock:
-            for source, kind, record_id in keys:
-                entity = str(kind)
-                row = self._db.execute(
-                    "SELECT response_id, fetched_at, facts FROM records"
-                    " WHERE source = ? AND entity = ? AND record_id = ?",
-                    (source, entity, record_id),
-                ).fetchone()
-                if row is None:
-                    continue
-                out.append(
-                    SourceRecord(
-                        source=source,
-                        record_id=record_id,
-                        response_id=row[0],
-                        fetched_at=datetime.fromisoformat(row[1]),
-                        facts=_FACTS.validate_json(row[2]),
-                        links=self._record_links(source, entity, record_id),
+            for start in range(0, len(unique_keys), _RECORDS_BY_KEYS_CHUNK_SIZE):
+                chunk = unique_keys[start : start + _RECORDS_BY_KEYS_CHUNK_SIZE]
+                placeholders = ", ".join("(?, ?, ?)" for _ in chunk)
+                params = [item for key in chunk for item in key]
+                for (
+                    source,
+                    entity,
+                    record_id,
+                    response_id,
+                    fetched_at,
+                    facts,
+                ) in self._db.execute(
+                    "SELECT source, entity, record_id, response_id, fetched_at, facts"
+                    " FROM records"
+                    f" WHERE (source, entity, record_id) IN (VALUES {placeholders})",
+                    params,
+                ).fetchall():
+                    record_rows[(source, entity, record_id)] = (
+                        response_id,
+                        fetched_at,
+                        facts,
                     )
-                )
-        return out
+                for (
+                    source,
+                    entity,
+                    record_id,
+                    link_kind,
+                    scheme,
+                    value,
+                    relation,
+                ) in self._db.execute(
+                    "SELECT source, entity, record_id, kind, scheme, value, relation"
+                    " FROM links"
+                    f" WHERE (source, entity, record_id) IN (VALUES {placeholders})"
+                    " ORDER BY rowid",
+                    params,
+                ).fetchall():
+                    link_rows.setdefault((source, entity, record_id), []).append(
+                        (link_kind, scheme, value, relation)
+                    )
+        records_by_key: dict[tuple[str, str, str], SourceRecord] = {}
+        for key, (response_id, fetched_at, facts) in record_rows.items():
+            source, _entity, record_id = key
+            records_by_key[key] = SourceRecord(
+                source=source,
+                record_id=record_id,
+                response_id=response_id,
+                fetched_at=datetime.fromisoformat(fetched_at),
+                facts=_FACTS.validate_json(facts),
+                links=[
+                    Link(
+                        kind=LinkKind(link_kind),
+                        pid=Pid(scheme=scheme, value=value),
+                        relation=relation,
+                    )
+                    for link_kind, scheme, value, relation in link_rows.get(key, ())
+                ],
+            )
+        return [records_by_key[key] for key in requested if key in records_by_key]
 
     def keys_linking(
         self,
@@ -582,21 +671,6 @@ class Store:
                 )
             if commit:
                 self._db.commit()
-
-    def _record_links(self, source: str, entity: str, record_id: str) -> list[Link]:
-        """Load the links of one record through the ``links_record`` index."""
-        return [
-            Link(
-                kind=LinkKind(link_kind),
-                pid=Pid(scheme=scheme, value=value),
-                relation=relation,
-            )
-            for link_kind, scheme, value, relation in self._db.execute(
-                "SELECT kind, scheme, value, relation FROM links"
-                " WHERE source = ? AND entity = ? AND record_id = ? ORDER BY rowid",
-                (source, entity, record_id),
-            )
-        ]
 
     def _links(self) -> dict[tuple[str, str, str], list[Link]]:
         """Load every stored link, grouped by record key, in insertion order."""

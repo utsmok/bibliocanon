@@ -285,11 +285,10 @@ class Resolver:
         if self._store is None or self._max_age is None or not pids:
             return {}
         now = datetime.now(UTC)
+        latest = self._store.latest_asks(spec.name, pids, entity=str(self.kind))
         cached: dict[Pid, StoredAsk] = {}
         for pid in pids:
-            stored = self._store.latest_ask(
-                spec.name, pid.scheme, pid.value, entity=str(self.kind)
-            )
+            stored = latest.get(pid)
             if (
                 stored is not None
                 and stored.outcome != "failed"
