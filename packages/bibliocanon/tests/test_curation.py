@@ -282,3 +282,30 @@ def test_skg_if_document(make_record):
     )
     (data_product,) = to_skg_if(dataset)["@graph"]
     assert data_product["product_type"] == "research data"
+
+
+def test_what_if_on_ids_equals_the_full_comparison(make_record):
+    records = [
+        # A shares a DOI with B, B shares an OpenAlex id with C.
+        make_record("crossref", "c1", same=[DOI], title="Crossref"),
+        make_record("openalex", "W1", same=[DOI, "openalex:W1"], title="OpenAlex"),
+        make_record("openaire", "o1", same=["openalex:W1"], title="OpenAIRE"),
+        # No ``same`` link: the id is source:record_id, with a colon inside.
+        make_record("crossref", "oai:repo:7", title="Alone"),
+        make_record("crossref", "bg", same=["doi:10.1000/bg"], title="Other"),
+    ]
+    policy = FusionPolicy(kinds={EntityKind.WORK: ("openaire", "openalex", "crossref")})
+    ids = [
+        "urn:biblio:work:doi:10.1016/j.memsci.2019.117761",
+        "urn:biblio:work:crossref:oai:repo:7",
+        "urn:biblio:work:doi:10.9999/unknown",
+        "not-a-urn",
+    ]
+    with Store() as store:
+        store.add_records(records)
+        full = [c for c in store.what_if(policy) if c.canonical_id in ids]
+        assert store.what_if(policy, EntityKind.WORK, ids) == full
+        assert store.what_if(policy, canonical_ids=ids) == full
+        assert {c.after for c in full} == {"OpenAIRE"}
+        assert store.what_if(policy, EntityKind.PERSON, ids) == []
+        assert store.what_if(policy, EntityKind.WORK, []) == []

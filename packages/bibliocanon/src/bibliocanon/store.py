@@ -33,7 +33,8 @@ from .curation import (
     compare_fusions,
 )
 from .failures import SourceFailure
-from .fusion import fuse
+from .fusion import fuse, fuse_cluster
+from .identity import cluster
 from .model import ConflictLevel, EntityKind, Link, LinkKind, Pid
 from .record import AnyEntity, AnyFacts, SourceRecord
 from .rules import FusionPolicy
@@ -151,6 +152,38 @@ CREATE TABLE IF NOT EXISTS pins (
     UNIQUE (canonical_id, field)
 );
 CREATE INDEX IF NOT EXISTS pins_kind ON pins (kind);
+"""
+
+#: The records that can share a cluster with the wanted ids: those carrying a
+#: wanted identifier through a ``same`` link or naming it as their fallback
+#: ``source:record_id``, then every record reachable over shared ``same`` links.
+#: ``CROSS JOIN`` fixes the join order so that each step uses an index.
+_COMPONENT = """
+WITH RECURSIVE
+wanted(entity, scheme, value) AS (
+    SELECT json_extract(value, '$[0]'), json_extract(value, '$[1]'),
+        json_extract(value, '$[2]')
+    FROM json_each(?)
+),
+component(source, entity, record_id) AS (
+    SELECT l.source, l.entity, l.record_id FROM wanted w
+    CROSS JOIN links l ON l.scheme = w.scheme AND l.value = w.value
+    WHERE l.entity = w.entity AND l.kind = 'same'
+    UNION
+    SELECT r.source, r.entity, r.record_id FROM wanted w
+    CROSS JOIN records r ON r.source = w.scheme AND r.entity = w.entity
+        AND r.record_id = w.value
+    UNION
+    SELECT b.source, b.entity, b.record_id FROM component c
+    CROSS JOIN links a ON a.source = c.source AND a.entity = c.entity
+        AND a.record_id = c.record_id
+    CROSS JOIN links b ON b.scheme = a.scheme AND b.value = a.value
+    WHERE a.kind = 'same' AND b.kind = 'same' AND b.entity = c.entity
+)
+SELECT r.source, r.entity, r.record_id, r.response_id, r.fetched_at, r.facts
+FROM component c CROSS JOIN records r
+    ON r.source = c.source AND r.entity = c.entity AND r.record_id = c.record_id
+ORDER BY r.rowid
 """
 
 
@@ -644,6 +677,31 @@ class Store:
             for source, entity, record_id, response_id, fetched_at, facts in rows
         ]
 
+    def _component_records(
+        self, canonical_ids: Iterable[str], kind: EntityKind | None
+    ) -> list[SourceRecord]:
+        """Load, in insertion order, the records that the clusters named by
+        ``canonical_ids`` can be built from."""
+        wanted = []
+        for canonical_id in canonical_ids:
+            # urn:biblio:<kind>:<scheme>:<value>; the value may hold colons.
+            parts = canonical_id.split(":", 4)
+            if len(parts) == 5 and (kind is None or parts[2] == kind):  # noqa: PLR2004
+                wanted.append(parts[2:])
+        with self._lock:
+            rows = self._db.execute(_COMPONENT, (json.dumps(wanted),)).fetchall()
+            return [
+                SourceRecord(
+                    source=source,
+                    record_id=record_id,
+                    response_id=response_id,
+                    fetched_at=datetime.fromisoformat(fetched_at),
+                    facts=_FACTS.validate_json(facts),
+                    links=self._record_links(source, entity, record_id),
+                )
+                for source, entity, record_id, response_id, fetched_at, facts in rows
+            ]
+
     def fuse(
         self,
         policy: FusionPolicy | None = None,
@@ -680,19 +738,21 @@ class Store:
         alone would alter. ``canonical_ids`` restricts the comparison to those
         entities.
         """
-        records = self.records(kind)
-        wanted = set(canonical_ids) if canonical_ids is not None else None
-        default = [
-            entity
-            for entity in fuse(records, None)
-            if wanted is None or entity.canonical_id in wanted
+        if canonical_ids is None:
+            wanted = None
+            records = self.records(kind)
+        else:
+            wanted = set(canonical_ids)
+            records = self._component_records(wanted, kind)
+        groups = [
+            group
+            for group in cluster(records)
+            if wanted is None or group.canonical_id in wanted
         ]
-        alternative = [
-            entity
-            for entity in fuse(records, policy)
-            if wanted is None or entity.canonical_id in wanted
-        ]
-        return compare_fusions(default, alternative)
+        return compare_fusions(
+            [fuse_cluster(group, None) for group in groups],
+            [fuse_cluster(group, policy) for group in groups],
+        )
 
     def add_dismissal(self, dismissal: Dismissal) -> Dismissal:
         """Store one dismissal; return it with its row id and creation time.
