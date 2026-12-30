@@ -351,9 +351,13 @@ class Resolver:
             ]
             for spec in self._specs
         }
-        cached_plans = {
-            spec.name: self._cached(spec, plan[spec.name]) for spec in self._specs
-        }
+        # Store reads and writes run on worker threads: another resolve may hold
+        # the store lock, and waiting for it must not stop the event loop.
+        cached_plans = await asyncio.to_thread(
+            lambda: {
+                spec.name: self._cached(spec, plan[spec.name]) for spec in self._specs
+            }
+        )
         candidates = {
             spec.name: [
                 pid for pid in plan[spec.name] if pid not in cached_plans[spec.name]
@@ -371,6 +375,36 @@ class Resolver:
         outcomes = await asyncio.gather(
             *(self._ask(spec, fresh_plans[spec.name]) for spec in self._specs)
         )
+        # One thread runs the whole round, so its transaction commits or rolls
+        # back as a whole, also when this task is cancelled meanwhile.
+        round_asks = await asyncio.to_thread(
+            self._persist_round,
+            fresh_plans,
+            cached_plans,
+            outcomes,
+            asked,
+            records,
+            failures,
+            answered,
+            round_no,
+            initial_records,
+        )
+        for ask in round_asks:
+            self._record_ask(ask, state)
+
+    def _persist_round(
+        self,
+        fresh_plans: dict[str, list[Pid]],
+        cached_plans: dict[str, dict[Pid, StoredAsk]],
+        outcomes: Sequence[tuple[Fetched, _Capture, datetime, int]],
+        asked: dict[str, set[Pid]],
+        records: list[SourceRecord],
+        failures: dict[Pid, list[SourceFailure]],
+        answered: dict[Pid, list[str]],
+        round_no: int,
+        initial_records: Sequence[SourceRecord],
+    ) -> list[Ask]:
+        """Adapt the answers of one round and store them in one transaction."""
         fetched_at = datetime.now(UTC)
         seen = {record.key for record in records}
         new_records = list(initial_records)
@@ -508,8 +542,7 @@ class Resolver:
                     )
             if self._store is not None and new_records:
                 self._store.add_records(new_records, commit=False)
-        for ask in round_asks:
-            self._record_ask(ask, state)
+        return round_asks
 
     def _record_ask(self, ask: Ask, state: _RunState) -> None:
         """Publish a finished ask to the callback and the trace."""
@@ -639,13 +672,28 @@ class Resolver:
         )
         collected = list(held)
         await self._collect(requested, collected)
-        return [fuse_cluster(group, self._policy) for group in cluster(collected)]
+        return await asyncio.to_thread(
+            lambda: [fuse_cluster(group, self._policy) for group in cluster(collected)]
+        )
 
     async def resolve(self, ids: Iterable[Pid]) -> list[Resolution]:
         """Return one :class:`Resolution` per distinct requested identifier, in input order."""
         requested = list(dict.fromkeys(ids))
         records: list[SourceRecord] = []
         failures, answered, state = await self._collect(requested, records)
+        return await asyncio.to_thread(
+            self._resolutions, requested, records, failures, answered, state
+        )
+
+    def _resolutions(
+        self,
+        requested: list[Pid],
+        records: list[SourceRecord],
+        failures: dict[Pid, list[SourceFailure]],
+        answered: dict[Pid, list[str]],
+        state: _RunState,
+    ) -> list[Resolution]:
+        """Cluster and fuse ``records`` into one result per requested identifier."""
         entities: dict[Pid, AnyEntity] = {}
         for group in cluster(records):
             entity = fuse_cluster(group, self._policy)

@@ -1009,12 +1009,17 @@ class CanonService:
                             "phase": "storing",
                         },
                     )
-                    serialized: list[dict[str, Any]] = []
-                    for item in resolutions:
-                        dumped = item.model_dump(mode="json")
-                        if http_cache_hits:
-                            dumped["http_cached_sources"] = sorted(http_cache_hits)
-                        serialized.append(dumped)
+                    cached = sorted(http_cache_hits)
+
+                    def serialize() -> list[dict[str, Any]]:
+                        dumped = [item.model_dump(mode="json") for item in resolutions]
+                        if cached:
+                            for item in dumped:
+                                item["http_cached_sources"] = cached
+                        return dumped
+
+                    # Two awaits: a cancel during serialization stores nothing.
+                    serialized = await asyncio.to_thread(serialize)
                     await asyncio.to_thread(self._store_result, run_id, serialized)
                 except asyncio.CancelledError:
                     await asyncio.to_thread(
@@ -1116,21 +1121,23 @@ class CanonService:
                         enrich=request.enrich,
                     )
                     job.emit("progress", {"done": 1, "total": 1, "phase": "storing"})
-                    resolutions = [
-                        {
-                            "query": None,
-                            "entity": entity.model_dump(mode="json"),
-                            "sources_answered": list(entity.records),
-                            "failures": [],
-                            "asks": list(harvest_asks),
-                            **(
-                                {"http_cached_sources": sorted(http_cache_hits)}
-                                if http_cache_hits
-                                else {}
-                            ),
-                        }
-                        for entity in entities
-                    ]
+                    cached = sorted(http_cache_hits)
+                    asks = list(harvest_asks)
+
+                    def serialize() -> list[dict[str, Any]]:
+                        return [
+                            {
+                                "query": None,
+                                "entity": entity.model_dump(mode="json"),
+                                "sources_answered": list(entity.records),
+                                "failures": [],
+                                "asks": asks,
+                                **({"http_cached_sources": cached} if cached else {}),
+                            }
+                            for entity in entities
+                        ]
+
+                    resolutions = await asyncio.to_thread(serialize)
                     await asyncio.to_thread(self._store_result, run_id, resolutions)
                 except asyncio.CancelledError:
                     await asyncio.to_thread(

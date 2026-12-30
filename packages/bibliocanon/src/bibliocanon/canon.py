@@ -17,6 +17,7 @@ that answered and the ones that failed.
 
 from __future__ import annotations
 
+import asyncio
 import re
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from contextlib import AsyncExitStack
@@ -311,9 +312,13 @@ class Canon:
         )
         if enrich:
             return await self.enrich(records)
-        if self.store is not None:
-            self.store.add_records(records)
-        return fuse(records, self.policy)
+
+        def _store_and_fuse() -> list[AnyEntity]:
+            if self.store is not None:
+                self.store.add_records(records)
+            return fuse(records, self.policy)
+
+        return await asyncio.to_thread(_store_and_fuse)
 
     @staticmethod
     def discrepancies(
