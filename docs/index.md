@@ -122,9 +122,7 @@ funding, and keywords. Title, dates, and abstract stay with the other
 sources. A document without a body is a failed ask, not a cached absence.
 
 ```python
-canon = Canon(
-    sources={EntityKind.WORK: ["crossref", "openalex", "europepmc_fulltext"]}
-)
+canon = Canon(sources={EntityKind.WORK: ["crossref", "openalex", "europepmc_fulltext"]})
 ```
 
 ## Find disagreements
