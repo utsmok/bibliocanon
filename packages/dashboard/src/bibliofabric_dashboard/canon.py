@@ -1742,15 +1742,28 @@ class CanonService:
         nothing is written back.
         """
         row = self._run_row(run_id)
-        kind = None if row["kind"] == "harvest" else EntityKind(row["kind"])
-        ids = [
-            resolution["entity"]["canonical_id"]
+        entities = [
+            resolution["entity"]
             for resolution in self._resolutions(row)
             if resolution["entity"] is not None
         ]
-        changes = self.store.what_if(
-            FusionPolicy.from_json(policy.model_dump()), kind, ids
-        )
+        if not entities:
+            return WhatIfResponse(changes=[], entity_count=0, changed_entities=0)
+        fusion_policy = FusionPolicy.from_json(policy.model_dump())
+        if row["kind"] == "harvest":
+            by_kind: dict[EntityKind, list[str]] = {}
+            for entity in entities:
+                by_kind.setdefault(EntityKind(entity["kind"]), []).append(
+                    entity["canonical_id"]
+                )
+            changes = [
+                change
+                for entity_kind, group_ids in by_kind.items()
+                for change in self.store.what_if(fusion_policy, entity_kind, group_ids)
+            ]
+        else:
+            ids = [entity["canonical_id"] for entity in entities]
+            changes = self.store.what_if(fusion_policy, EntityKind(row["kind"]), ids)
         return WhatIfResponse(
             changes=[
                 FusionChangeView(
@@ -1763,7 +1776,7 @@ class CanonService:
                 )
                 for change in changes
             ],
-            entity_count=len(ids),
+            entity_count=len(entities),
             changed_entities=len({change.canonical_id for change in changes}),
         )
 

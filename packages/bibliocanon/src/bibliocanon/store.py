@@ -14,7 +14,7 @@ import json
 import sqlite3
 import threading
 import zlib
-from collections.abc import Generator, Iterable
+from collections.abc import Generator, Iterable, Iterator, Sequence
 from contextlib import contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
@@ -33,13 +33,37 @@ from .curation import (
     compare_fusions,
 )
 from .failures import SourceFailure
-from .fusion import fuse
+from .fusion import fuse, fuse_cluster
+from .identity import cluster
 from .model import ConflictLevel, EntityKind, Link, LinkKind, Pid
 from .record import AnyEntity, AnyFacts, SourceRecord
 from .rules import FusionPolicy
 
 _FACTS: TypeAdapter[AnyFacts] = TypeAdapter(AnyFacts)
 _FAILURES: TypeAdapter[list[SourceFailure]] = TypeAdapter(list[SourceFailure])
+_SQL_PARAM_BATCH = 250
+_CANONICAL_ID_PARTS = 5
+
+
+def _chunks[T](items: Sequence[T], size: int) -> Iterator[Sequence[T]]:
+    """Yield slices of ``items`` of at most ``size`` elements."""
+    for start in range(0, len(items), size):
+        yield items[start : start + size]
+
+
+def _parse_canonical_id(cid: str) -> tuple[EntityKind, str, str] | None:
+    """Parse ``urn:biblio:<kind>:<scheme>:<value>``, preserving colons in ``value``."""
+    parts = cid.split(":", _CANONICAL_ID_PARTS - 1)
+    if len(parts) != _CANONICAL_ID_PARTS or parts[0] != "urn" or parts[1] != "biblio":
+        return None
+    kind_str, scheme, value = parts[2], parts[3], parts[4]
+    if not scheme or not value:
+        return None
+    try:
+        entity_kind = EntityKind(kind_str)
+    except ValueError:
+        return None
+    return entity_kind, scheme, value
 
 
 class ResponseMeta(BaseModel):
@@ -598,8 +622,17 @@ class Store:
             )
         ]
 
-    def _links(self) -> dict[tuple[str, str, str], list[Link]]:
-        """Load every stored link, grouped by record key, in insertion order."""
+    def _links(
+        self, kind: EntityKind | None = None
+    ) -> dict[tuple[str, str, str], list[Link]]:
+        """Load stored links of ``kind`` (every kind by default), grouped by record key, in insertion order."""
+        query = (
+            "SELECT source, entity, record_id, kind, scheme, value, relation FROM links"
+        )
+        params: tuple[str, ...] = ()
+        if kind is not None:
+            query += " WHERE entity = ?"
+            params = (str(kind),)
         links: dict[tuple[str, str, str], list[Link]] = {}
         for (
             source,
@@ -609,10 +642,7 @@ class Store:
             scheme,
             value,
             relation,
-        ) in self._db.execute(
-            "SELECT source, entity, record_id, kind, scheme, value, relation"
-            " FROM links ORDER BY rowid"
-        ):
+        ) in self._db.execute(query + " ORDER BY rowid", params):
             links.setdefault((source, entity, record_id), []).append(
                 Link(
                     kind=LinkKind(link_kind),
@@ -625,7 +655,7 @@ class Store:
     def records(self, kind: EntityKind | None = None) -> list[SourceRecord]:
         """Load the stored records of ``kind`` (every kind by default) with their links."""
         with self._lock:
-            links = self._links()
+            links = self._links(kind)
             query = "SELECT source, entity, record_id, response_id, fetched_at, facts FROM records"
             params: tuple[str, ...] = ()
             if kind is not None:
@@ -642,6 +672,145 @@ class Store:
                 links=links.get((source, entity, record_id), []),
             )
             for source, entity, record_id, response_id, fetched_at, facts in rows
+        ]
+
+    def _keys_for_same_pids(
+        self, entity: str, pids: Sequence[tuple[str, str]]
+    ) -> set[tuple[str, str, str]]:
+        """Find record keys linking ``pids`` via ``same`` links using ``links_pid``."""
+        found: set[tuple[str, str, str]] = set()
+        batch_size = (_SQL_PARAM_BATCH - 2) // 2
+        same = str(LinkKind.SAME)
+        for batch in _chunks(pids, batch_size):
+            placeholders = ", ".join("(?, ?)" for _ in batch)
+            params: list[str] = [same, entity]
+            for scheme, value in batch:
+                params.extend((scheme, value))
+            rows = self._db.execute(
+                "SELECT DISTINCT source, entity, record_id FROM links"
+                f" WHERE kind = ? AND entity = ? AND (scheme, value) IN (VALUES {placeholders})",
+                params,
+            )
+            for source, ent, record_id in rows:
+                found.add((source, ent, record_id))
+        return found
+
+    def _expand_same_components(
+        self, targets: Sequence[tuple[EntityKind, str, str]]
+    ) -> set[tuple[str, str, str]]:
+        """Expand parsed ``(entity_kind, scheme, value)`` seeds across ``same`` links."""
+        by_entity: dict[str, list[tuple[str, str]]] = {}
+        fallback_keys: list[tuple[str, str, str]] = []
+        seen_pids: set[tuple[str, str, str]] = set()
+        for entity_kind, scheme, value in targets:
+            entity = str(entity_kind)
+            pid_key = (entity, scheme, value)
+            if pid_key not in seen_pids:
+                seen_pids.add(pid_key)
+                by_entity.setdefault(entity, []).append((scheme, value))
+            fallback_keys.append((scheme, entity, value))
+
+        discovered: set[tuple[str, str, str]] = set()
+        for entity, pids in by_entity.items():
+            discovered.update(self._keys_for_same_pids(entity, pids))
+
+        # Records without ``same`` links take their fallback canonical id from
+        # ``(source, record_id)``; check direct primary-key matches in ``records``.
+        key_batch_size = _SQL_PARAM_BATCH // 3
+        for batch in _chunks(fallback_keys, key_batch_size):
+            placeholders = ", ".join("(?, ?, ?)" for _ in batch)
+            params = [part for key in batch for part in key]
+            rows = self._db.execute(
+                "SELECT source, entity, record_id FROM records"
+                f" WHERE (source, entity, record_id) IN (VALUES {placeholders})",
+                params,
+            )
+            for source, ent, record_id in rows:
+                discovered.add((source, ent, record_id))
+
+        frontier: set[tuple[str, str, str]] = set(discovered)
+        same = str(LinkKind.SAME)
+        link_key_batch = (_SQL_PARAM_BATCH - 1) // 3
+        while frontier:
+            new_by_entity: dict[str, list[tuple[str, str]]] = {}
+            for batch in _chunks(list(frontier), link_key_batch):
+                placeholders = ", ".join("(?, ?, ?)" for _ in batch)
+                params = [same]
+                for key in batch:
+                    params.extend(key)
+                rows = self._db.execute(
+                    "SELECT DISTINCT entity, scheme, value FROM links"
+                    f" WHERE kind = ? AND (source, entity, record_id) IN (VALUES {placeholders})",
+                    params,
+                )
+                for ent, scheme, value in rows:
+                    pid_key = (ent, scheme, value)
+                    if pid_key not in seen_pids:
+                        seen_pids.add(pid_key)
+                        new_by_entity.setdefault(ent, []).append((scheme, value))
+            if not new_by_entity:
+                break
+            next_frontier: set[tuple[str, str, str]] = set()
+            for entity, pids in new_by_entity.items():
+                for key in self._keys_for_same_pids(entity, pids):
+                    if key not in discovered:
+                        discovered.add(key)
+                        next_frontier.add(key)
+            frontier = next_frontier
+        return discovered
+
+    def _records_for_keys_ordered(
+        self, keys: set[tuple[str, str, str]]
+    ) -> list[SourceRecord]:
+        """Load records for ``keys`` in ``rowid`` order along with their links."""
+        key_list = list(keys)
+        batch_size = _SQL_PARAM_BATCH // 3
+        links: dict[tuple[str, str, str], list[Link]] = {}
+        raw_rows: list[tuple[int, str, str, str, int | None, str, str]] = []
+        for batch in _chunks(key_list, batch_size):
+            placeholders = ", ".join("(?, ?, ?)" for _ in batch)
+            params = [part for key in batch for part in key]
+            for (
+                source,
+                entity,
+                record_id,
+                link_kind,
+                scheme,
+                value,
+                relation,
+            ) in self._db.execute(
+                "SELECT source, entity, record_id, kind, scheme, value, relation"
+                " FROM links"
+                f" WHERE (source, entity, record_id) IN (VALUES {placeholders})"
+                " ORDER BY rowid",
+                params,
+            ):
+                links.setdefault((source, entity, record_id), []).append(
+                    Link(
+                        kind=LinkKind(link_kind),
+                        pid=Pid(scheme=scheme, value=value),
+                        relation=relation,
+                    )
+                )
+            raw_rows.extend(
+                self._db.execute(
+                    "SELECT rowid, source, entity, record_id, response_id, fetched_at, facts"
+                    " FROM records"
+                    f" WHERE (source, entity, record_id) IN (VALUES {placeholders})",
+                    params,
+                )
+            )
+        raw_rows.sort(key=lambda row: row[0])
+        return [
+            SourceRecord(
+                source=source,
+                record_id=record_id,
+                response_id=response_id,
+                fetched_at=datetime.fromisoformat(fetched_at),
+                facts=_FACTS.validate_json(facts),
+                links=links.get((source, entity, record_id), []),
+            )
+            for _rowid, source, entity, record_id, response_id, fetched_at, facts in raw_rows
         ]
 
     def fuse(
@@ -680,18 +849,36 @@ class Store:
         alone would alter. ``canonical_ids`` restricts the comparison to those
         entities.
         """
-        records = self.records(kind)
-        wanted = set(canonical_ids) if canonical_ids is not None else None
-        default = [
-            entity
-            for entity in fuse(records, None)
-            if wanted is None or entity.canonical_id in wanted
+        if canonical_ids is not None:
+            wanted: set[str] | None = set(canonical_ids)
+            if not wanted:
+                return []
+            targets: list[tuple[EntityKind, str, str]] = []
+            for cid in wanted:
+                parsed = _parse_canonical_id(cid)
+                if parsed is None:
+                    continue
+                if kind is not None and parsed[0] is not kind:
+                    continue
+                targets.append(parsed)
+            if not targets:
+                return []
+            with self._lock:
+                keys = self._expand_same_components(targets)
+                if not keys:
+                    return []
+                records = self._records_for_keys_ordered(keys)
+        else:
+            wanted = None
+            records = self.records(kind)
+
+        groups = [
+            group
+            for group in cluster(records)
+            if wanted is None or group.canonical_id in wanted
         ]
-        alternative = [
-            entity
-            for entity in fuse(records, policy)
-            if wanted is None or entity.canonical_id in wanted
-        ]
+        default = [fuse_cluster(group, None) for group in groups]
+        alternative = [fuse_cluster(group, policy) for group in groups]
         return compare_fusions(default, alternative)
 
     def add_dismissal(self, dismissal: Dismissal) -> Dismissal:
