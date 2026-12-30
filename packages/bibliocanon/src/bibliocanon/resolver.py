@@ -34,7 +34,7 @@ from .model import EntityKind, Pid
 from .record import AnyEntity, SourceRecord
 from .rules import FusionPolicy
 from .sources import Fetched, SourceSpec, specs_for
-from .store import Store, StoredAsk
+from .store import PreparedResponse, Store, StoredAsk, prepare_response
 
 logger = logging.getLogger(__name__)
 
@@ -105,6 +105,15 @@ class _RunState:
     routing_error: str | None = None
 
 
+@dataclass(frozen=True, slots=True)
+class _PreparedCapture:
+    """One buffered response prepared for insertion outside ``Store._lock``."""
+
+    prepared: PreparedResponse
+    url: str
+    body: str | None
+
+
 class _Capture:
     """Buffers the responses of one source's client until the round flushes them."""
 
@@ -121,18 +130,42 @@ class _Capture:
             return
         self.responses.append(response)
 
+    def prepare(self) -> list[_PreparedCapture]:
+        """Compress, hash, and decode buffered responses outside ``Store._lock``."""
+        if self.store is None or not self.responses:
+            return []
+        items: list[_PreparedCapture] = []
+        for response in self.responses:
+            body: str | None = None
+            if response.is_success:
+                with suppress(httpx.ResponseNotRead):
+                    body = response.text.lower()
+            items.append(
+                _PreparedCapture(
+                    prepared=prepare_response(self.source, response),
+                    url=unquote(str(response.request.url)).lower(),
+                    body=body,
+                )
+            )
+        return items
+
+    def flush_prepared(self, items: Sequence[_PreparedCapture]) -> None:
+        """Insert pre-prepared responses into the store and index their bodies and URLs."""
+        if self.store is None:
+            return
+        for item in items:
+            response_id = self.store.add_prepared_response(item.prepared, commit=False)
+            self.ids.append(response_id)
+            self.urls.append((response_id, item.url))
+            if item.body is not None:
+                self.bodies.append((response_id, item.body))
+        self.responses.clear()
+
     def flush(self) -> None:
         """Insert buffered responses into the store and index their bodies and URLs."""
         if self.store is None:
             return
-        for response in self.responses:
-            response_id = self.store.add_response(self.source, response, commit=False)
-            self.ids.append(response_id)
-            self.urls.append((response_id, unquote(str(response.request.url)).lower()))
-            if response.is_success:
-                with suppress(httpx.ResponseNotRead):
-                    self.bodies.append((response_id, response.text.lower()))
-        self.responses.clear()
+        self.flush_prepared(self.prepare())
 
     def response_for(self, pid: Pid) -> int | None:
         """Return the id of the first response matching ``pid`` by body, then URL."""
@@ -351,9 +384,15 @@ class Resolver:
             ]
             for spec in self._specs
         }
-        cached_plans = {
-            spec.name: self._cached(spec, plan[spec.name]) for spec in self._specs
-        }
+        if self._store is not None and self._max_age is not None:
+            cached_plans = await asyncio.to_thread(
+                lambda: {
+                    spec.name: self._cached(spec, plan[spec.name])
+                    for spec in self._specs
+                }
+            )
+        else:
+            cached_plans = {spec.name: {} for spec in self._specs}
         candidates = {
             spec.name: [
                 pid for pid in plan[spec.name] if pid not in cached_plans[spec.name]
@@ -371,13 +410,71 @@ class Resolver:
         outcomes = await asyncio.gather(
             *(self._ask(spec, fresh_plans[spec.name]) for spec in self._specs)
         )
+        round_asks = await asyncio.to_thread(
+            self._persist_round,
+            fresh_plans,
+            cached_plans,
+            outcomes,
+            asked,
+            records,
+            failures,
+            answered,
+            round_no,
+            initial_records,
+        )
+        for ask in round_asks:
+            self._record_ask(ask, state)
+
+    def _persist_round(
+        self,
+        fresh_plans: dict[str, list[Pid]],
+        cached_plans: dict[str, dict[Pid, StoredAsk]],
+        outcomes: Sequence[tuple[Fetched, _Capture, datetime, int]],
+        asked: dict[str, set[Pid]],
+        records: list[SourceRecord],
+        failures: dict[Pid, list[SourceFailure]],
+        answered: dict[Pid, list[str]],
+        round_no: int,
+        initial_records: Sequence[SourceRecord],
+    ) -> list[Ask]:
+        """Prepare responses/adapters outside the lock, then persist one round atomically."""
         fetched_at = datetime.now(UTC)
         seen = {record.key for record in records}
         new_records = list(initial_records)
         round_asks: list[Ask] = []
+
+        # Run compression, hashing, decoding, adaptation, and cached-record reads
+        # before acquiring Store.transaction() / Store._lock.
+        prepared_captures = [capture.prepare() for _, capture, _, _ in outcomes]
+        adapted: dict[tuple[str, Pid], list[SourceRecord | SourceFailure]] = {}
+        for spec, (fetched, _, _, _) in zip(self._specs, outcomes, strict=True):
+            for pid in fresh_plans[spec.name]:
+                if pid in fetched.errors:
+                    continue
+                models = fetched.found.get(pid, [])
+                if models:
+                    adapted[(spec.name, pid)] = [
+                        self._adapt(spec, model, fetched_at, None) for model in models
+                    ]
+        preloaded_cached: dict[str, list[SourceRecord]] = {}
+        if self._store is not None:
+            for spec in self._specs:
+                cached = cached_plans[spec.name]
+                keys = [
+                    (source, EntityKind(kind), record_id)
+                    for stored in cached.values()
+                    if stored.outcome == "found"
+                    for source, kind, record_id in stored.record_keys
+                ]
+                preloaded_cached[spec.name] = (
+                    self._store.records_by_keys(keys) if keys else []
+                )
+
         with self._store.transaction() if self._store is not None else nullcontext():
-            for _, capture, _, _ in outcomes:
-                capture.flush()
+            for (_, capture, _, _), prepared in zip(
+                outcomes, prepared_captures, strict=True
+            ):
+                capture.flush_prepared(prepared)
             for spec, (fetched, capture, started_at, duration_ms) in zip(
                 self._specs, outcomes, strict=True
             ):
@@ -422,16 +519,15 @@ class Resolver:
                     answered.setdefault(pid, []).append(spec.name)
                     triples: list[tuple[str, str, str]] = []
                     adapted_failed = False
-                    for model in fetched.found.get(pid, []):
-                        record = self._adapt(
-                            spec, model, fetched_at, capture.response_for(pid)
-                        )
+                    response_id = capture.response_for(pid)
+                    for record in adapted.get((spec.name, pid), ()):
                         if isinstance(record, SourceFailure):
                             failures.setdefault(pid, []).append(record)
                             ask_failures.append(record)
                             pid_failures.append(record)
                             adapted_failed = True
                         elif record.kind is self.kind:
+                            record.response_id = response_id
                             triples.append(
                                 (record.source, str(record.kind), record.record_id)
                             )
@@ -505,11 +601,11 @@ class Resolver:
                         answered,
                         seen,
                         failures,
+                        loaded=preloaded_cached.get(spec.name),
                     )
             if self._store is not None and new_records:
                 self._store.add_records(new_records, commit=False)
-        for ask in round_asks:
-            self._record_ask(ask, state)
+        return round_asks
 
     def _record_ask(self, ask: Ask, state: _RunState) -> None:
         """Publish a finished ask to the callback and the trace."""
@@ -560,24 +656,30 @@ class Resolver:
         answered: dict[Pid, list[str]],
         seen: set[str],
         failures: dict[Pid, list[SourceFailure]],
+        *,
+        loaded: list[SourceRecord] | None = None,
     ) -> None:
         """Reuse stored outcomes: load the records they named, and replay the
         failures the stored asks carried."""
-        keys = [
-            (source, kind, record_id)
-            for stored in cached.values()
-            if stored.outcome == "found"
-            for source, kind, record_id in stored.record_keys
-        ]
-        if self._store is not None and keys:
-            loaded = self._store.records_by_keys(
-                (source, EntityKind(kind), record_id)
-                for source, kind, record_id in keys
+        if loaded is None:
+            keys = [
+                (source, kind, record_id)
+                for stored in cached.values()
+                if stored.outcome == "found"
+                for source, kind, record_id in stored.record_keys
+            ]
+            loaded = (
+                self._store.records_by_keys(
+                    (source, EntityKind(kind), record_id)
+                    for source, kind, record_id in keys
+                )
+                if self._store is not None and keys
+                else []
             )
-            for record in loaded:
-                if record.kind is self.kind and record.key not in seen:
-                    seen.add(record.key)
-                    records.append(record)
+        for record in loaded:
+            if record.kind is self.kind and record.key not in seen:
+                seen.add(record.key)
+                records.append(record)
         for pid, stored in cached.items():
             asked[spec.name].add(pid)
             answered.setdefault(pid, []).append(spec.name)
@@ -611,10 +713,17 @@ class Resolver:
                 # A source never gets asked again for ids its own records
                 # already answered with.
                 asked[name] |= pids
-            pending = self._expansion(records, requested, asked)
+            pending = await asyncio.to_thread(
+                self._expansion, records, requested, asked
+            )
         if not ran and initial and self._store is not None:
-            with self._store.transaction():
-                self._store.add_records(initial, commit=False)
+            store = self._store
+
+            def _store_initial() -> None:
+                with store.transaction():
+                    store.add_records(initial, commit=False)
+
+            await asyncio.to_thread(_store_initial)
         return failures, answered, state
 
     def _revealed(self, records: list[SourceRecord]) -> dict[str, set[Pid]]:
@@ -639,40 +748,52 @@ class Resolver:
         )
         collected = list(held)
         await self._collect(requested, collected)
-        return [fuse_cluster(group, self._policy) for group in cluster(collected)]
+        return await asyncio.to_thread(
+            lambda: [fuse_cluster(group, self._policy) for group in cluster(collected)]
+        )
 
     async def resolve(self, ids: Iterable[Pid]) -> list[Resolution]:
         """Return one :class:`Resolution` per distinct requested identifier, in input order."""
         requested = list(dict.fromkeys(ids))
         records: list[SourceRecord] = []
         failures, answered, state = await self._collect(requested, records)
-        entities: dict[Pid, AnyEntity] = {}
-        for group in cluster(records):
-            entity = fuse_cluster(group, self._policy)
-            for pid in group.identifiers:
-                entities.setdefault(pid, entity)
-        results = []
-        for pid in requested:
-            entity = entities.get(pid)
-            asked_pids = (
-                [pid, *(p for p in entity.identifiers if p != pid)] if entity else [pid]
-            )
-            results.append(
-                Resolution(
-                    query=pid,
-                    entity=entity,
-                    sources_answered=list(
-                        dict.fromkeys(
-                            s for p in asked_pids for s in answered.get(p, [])
-                        )
-                    ),
-                    failures=[f for p in asked_pids for f in failures.get(p, [])],
-                    routing=state.routing,
-                    routing_error=state.routing_error,
-                    asks=[ask for ask in state.asks if set(ask.pids) & set(asked_pids)],
+
+        def _build_resolutions() -> list[Resolution]:
+            entities: dict[Pid, AnyEntity] = {}
+            for group in cluster(records):
+                entity = fuse_cluster(group, self._policy)
+                for pid in group.identifiers:
+                    entities.setdefault(pid, entity)
+            ask_pid_sets = [(ask, set(ask.pids)) for ask in state.asks]
+            results: list[Resolution] = []
+            for pid in requested:
+                entity = entities.get(pid)
+                asked_pids = (
+                    [pid, *(p for p in entity.identifiers if p != pid)]
+                    if entity
+                    else [pid]
                 )
-            )
-        return results
+                asked_set = set(asked_pids)
+                results.append(
+                    Resolution(
+                        query=pid,
+                        entity=entity,
+                        sources_answered=list(
+                            dict.fromkeys(
+                                s for p in asked_pids for s in answered.get(p, [])
+                            )
+                        ),
+                        failures=[f for p in asked_pids for f in failures.get(p, [])],
+                        routing=state.routing,
+                        routing_error=state.routing_error,
+                        asks=[
+                            ask for ask, pid_set in ask_pid_sets if pid_set & asked_set
+                        ],
+                    )
+                )
+            return results
+
+        return await asyncio.to_thread(_build_resolutions)
 
     def _expansion(
         self,

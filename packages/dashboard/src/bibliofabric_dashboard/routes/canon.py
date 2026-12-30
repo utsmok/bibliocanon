@@ -67,7 +67,7 @@ def _not_found(error: KeyError) -> HTTPException:
 async def post_resolve(request: Request, body: CanonRequest) -> JobStarted:
     """Resolve identifiers of one kind in a background job."""
     try:
-        return _canon(request).start_resolve(body, _canon_settings(request))
+        return await _canon(request).start_resolve_async(body, _canon_settings(request))
     except TooManyJobsError as error:
         raise HTTPException(status_code=429, detail=str(error)) from None
     except ValueError as error:
@@ -79,7 +79,7 @@ async def post_harvest(request: Request, body: HarvestRequest) -> JobStarted:
     """Harvest an OAI-PMH repository in a background job."""
     await asyncio.to_thread(validate_oai_url, body.endpoint)
     try:
-        return _canon(request).start_harvest(body, _canon_settings(request))
+        return await _canon(request).start_harvest_async(body, _canon_settings(request))
     except TooManyJobsError as error:
         raise HTTPException(status_code=429, detail=str(error)) from None
     except ValueError as error:

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import logging
 from contextlib import AsyncExitStack
 from datetime import UTC, datetime
@@ -16,7 +17,7 @@ from .adapters.work.oai import SOURCE, oai_work
 from .adapters.work.oai_cerif import oai_cerif_record
 from .record import SourceRecord
 from .resolver import ClientLike
-from .store import Store
+from .store import Store, prepare_response
 
 logger = logging.getLogger(__name__)
 
@@ -33,14 +34,24 @@ class OaiSettings(BaseApiSettings):
 
 
 class _StoreCapture:
-    """Stores every harvest response and hands out the id of the latest one."""
+    """Buffers harvest responses until flushed to the store."""
 
     def __init__(self, store: Store) -> None:
         self.store = store
+        self.responses: list[httpx.Response] = []
         self.ids: list[int] = []
 
     def __call__(self, response: httpx.Response) -> None:
-        self.ids.append(self.store.add_response(SOURCE, response))
+        self.responses.append(response)
+
+    def flush(self) -> None:
+        """Persist buffered responses to the store."""
+        if not self.responses:
+            return
+        pending = list(self.responses)
+        self.responses.clear()
+        prepared = [prepare_response(SOURCE, response) for response in pending]
+        self.ids.extend(self.store.add_prepared_responses(prepared))
 
     def latest(self) -> int | None:
         """The id of the response that produced the answer being walked."""
@@ -138,6 +149,8 @@ async def harvest(
         resource = OaiPmhResource(http, endpoint=endpoint)
         fetched_at = datetime.now(UTC)
         identify = await resource.identify()
+        if capture is not None:
+            await asyncio.to_thread(capture.flush)
         identify_id = capture.latest() if capture is not None else None
         venue = oai_venue(identify, endpoint=endpoint, fetched_at=fetched_at)
         venue.response_id = identify_id
@@ -155,6 +168,8 @@ async def harvest(
             until=until,
             oai_set=set_spec,
         ):
+            if capture is not None:
+                await asyncio.to_thread(capture.flush)
             response_id = capture.latest() if capture is not None else None
             for item in page.records:
                 item_record = _source_record(item, fetched_at, repository)
@@ -195,8 +210,12 @@ async def get_records(
             try:
                 answer = await resource.get_record(identifier, metadata_prefix)
             except Exception as error:  # noqa: BLE001 - same policy as harvest
+                if capture is not None:
+                    await asyncio.to_thread(capture.flush)
                 logger.warning("Skipping OAI GetRecord %s: %s", identifier, error)
                 continue
+            if capture is not None:
+                await asyncio.to_thread(capture.flush)
             if answer.record is None:
                 logger.warning("Skipping OAI GetRecord %s: no record", identifier)
                 continue

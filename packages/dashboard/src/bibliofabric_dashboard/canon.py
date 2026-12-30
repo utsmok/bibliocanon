@@ -945,6 +945,48 @@ class CanonService:
         )
         return JobStarted(job_id=job.id, canon_run_id=run_id)
 
+    async def start_resolve_async(
+        self, request: CanonRequest, settings: CanonSettings
+    ) -> JobStarted:
+        """Create the canon run row on a worker thread and submit the resolve job."""
+        if self.jobs.active_count() >= MAX_INFLIGHT_CANON_JOBS:
+            raise TooManyJobsError(
+                f"at most {MAX_INFLIGHT_CANON_JOBS} canon jobs may run at once"
+            )
+        kind = EntityKind(request.kind)
+        sources = self._source_map(settings)
+        queries = [pid_for(kind, raw) for raw in request.ids]
+        max_age = (
+            None
+            if request.refresh or settings.max_age_hours <= 0
+            else timedelta(hours=settings.max_age_hours)
+        )
+        job = self.jobs.create(label=f"resolve {', '.join(request.ids)}")
+        try:
+            run_id = await asyncio.to_thread(
+                self._start_run,
+                request.kind,
+                "resolve",
+                ", ".join(request.ids),
+                request.model_dump_json(),
+            )
+        except BaseException:
+            self.jobs.jobs.pop(job.id, None)
+            raise
+        self._active_jobs[run_id] = job.id
+        self._submit_resolve(
+            job,
+            run_id,
+            kind,
+            request.ids,
+            queries,
+            sources,
+            settings,
+            max_age,
+            refresh=request.refresh or settings.max_age_hours <= 0,
+        )
+        return JobStarted(job_id=job.id, canon_run_id=run_id)
+
     def _submit_resolve(
         self,
         job: Job,
@@ -1009,13 +1051,18 @@ class CanonService:
                             "phase": "storing",
                         },
                     )
-                    serialized: list[dict[str, Any]] = []
-                    for item in resolutions:
-                        dumped = item.model_dump(mode="json")
-                        if http_cache_hits:
-                            dumped["http_cached_sources"] = sorted(http_cache_hits)
-                        serialized.append(dumped)
-                    await asyncio.to_thread(self._store_result, run_id, serialized)
+                    cached_sources = sorted(http_cache_hits)
+
+                    def _serialize_and_store() -> None:
+                        serialized: list[dict[str, Any]] = []
+                        for item in resolutions:
+                            dumped = item.model_dump(mode="json")
+                            if cached_sources:
+                                dumped["http_cached_sources"] = cached_sources
+                            serialized.append(dumped)
+                        self._store_result(run_id, serialized)
+
+                    await asyncio.to_thread(_serialize_and_store)
                 except asyncio.CancelledError:
                     await asyncio.to_thread(
                         self._store_result, run_id, [], error="cancelled"
@@ -1049,6 +1096,42 @@ class CanonService:
         )
         job = self.jobs.create(label=f"harvest {request.endpoint}")
         self._active_jobs[run_id] = job.id
+        self._submit_harvest(job, run_id, request, sources, settings)
+        return JobStarted(job_id=job.id, canon_run_id=run_id)
+
+    async def start_harvest_async(
+        self, request: HarvestRequest, settings: CanonSettings
+    ) -> JobStarted:
+        """Create the canon run row on a worker thread and submit the harvest job."""
+        if self.jobs.active_count() >= MAX_INFLIGHT_CANON_JOBS:
+            raise TooManyJobsError(
+                f"at most {MAX_INFLIGHT_CANON_JOBS} canon jobs may run at once"
+            )
+        sources = self._source_map(settings)
+        job = self.jobs.create(label=f"harvest {request.endpoint}")
+        try:
+            run_id = await asyncio.to_thread(
+                self._start_run,
+                "harvest",
+                "harvest",
+                request.endpoint,
+                request.model_dump_json(),
+            )
+        except BaseException:
+            self.jobs.jobs.pop(job.id, None)
+            raise
+        self._active_jobs[run_id] = job.id
+        self._submit_harvest(job, run_id, request, sources, settings)
+        return JobStarted(job_id=job.id, canon_run_id=run_id)
+
+    def _submit_harvest(
+        self,
+        job: Job,
+        run_id: int,
+        request: HarvestRequest,
+        sources: dict[EntityKind, list[str]],
+        settings: CanonSettings,
+    ) -> None:
         skip_http_cache = request.refresh or settings.max_age_hours <= 0
         max_age = None if skip_http_cache else timedelta(hours=settings.max_age_hours)
 
@@ -1116,22 +1199,28 @@ class CanonService:
                         enrich=request.enrich,
                     )
                     job.emit("progress", {"done": 1, "total": 1, "phase": "storing"})
-                    resolutions = [
-                        {
-                            "query": None,
-                            "entity": entity.model_dump(mode="json"),
-                            "sources_answered": list(entity.records),
-                            "failures": [],
-                            "asks": list(harvest_asks),
-                            **(
-                                {"http_cached_sources": sorted(http_cache_hits)}
-                                if http_cache_hits
-                                else {}
-                            ),
-                        }
-                        for entity in entities
-                    ]
-                    await asyncio.to_thread(self._store_result, run_id, resolutions)
+                    cached_sources = sorted(http_cache_hits)
+                    asks_snapshot = list(harvest_asks)
+
+                    def _serialize_and_store() -> None:
+                        resolutions = [
+                            {
+                                "query": None,
+                                "entity": entity.model_dump(mode="json"),
+                                "sources_answered": list(entity.records),
+                                "failures": [],
+                                "asks": list(asks_snapshot),
+                                **(
+                                    {"http_cached_sources": cached_sources}
+                                    if cached_sources
+                                    else {}
+                                ),
+                            }
+                            for entity in entities
+                        ]
+                        self._store_result(run_id, resolutions)
+
+                    await asyncio.to_thread(_serialize_and_store)
                 except asyncio.CancelledError:
                     await asyncio.to_thread(
                         self._store_result, run_id, [], error="cancelled"
@@ -1150,7 +1239,6 @@ class CanonService:
             return {"canon_run_id": run_id}
 
         self.jobs.submit(job, work())
-        return JobStarted(job_id=job.id, canon_run_id=run_id)
 
     # -- runs ----------------------------------------------------------------
 
