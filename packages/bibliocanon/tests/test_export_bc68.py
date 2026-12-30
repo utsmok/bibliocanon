@@ -212,3 +212,70 @@ def test_bibtex_falls_back_to_first_issn_and_normalizes_en_dash_pages() -> None:
     entry = to_bibtex(work)
     assert "issn = {1234-5678}" in entry
     assert "pages = {10--20}" in entry
+
+
+def test_bibtex_sanitizes_braces_and_control_chars_in_verbatim_fields() -> None:
+    doi_pid = Pid.of("doi", "10.1000/a},note={INERT_DOI_INJECTED_FIELD")
+    assert doi_pid is not None
+    work = Work(
+        canonical_id=f"urn:biblio:work:doi:{doi_pid.value}",
+        identifiers=[doi_pid],
+        title="Benign Study",
+        locations=[
+            Location(
+                url="https://example.test/a},\n  howpublished = {INERT_URL_INJECTED_FIELD",
+                primary=True,
+            )
+        ],
+    )
+    entry = to_bibtex(work)
+    assert "},note={" not in entry
+    assert "howpublished =" not in entry
+    assert "  doi = {10.1000/a%7D,note=%7Binert_doi_injected_field}" in entry
+    assert (
+        "  url = {https://example.test/a%7D,%20%20howpublished%20=%20%7BINERT_URL_INJECTED_FIELD}"
+        in entry
+    )
+
+
+def test_bibtex_prevents_preamble_injection_and_backslash_escape_in_verbatim_fields() -> (
+    None
+):
+    doi_pid = Pid.of("doi", r"10.1000/a\}")
+    assert doi_pid is not None
+    work = _sample_work(
+        identifiers=[doi_pid],
+        locations=[
+            Location(
+                url='https://example.test/p}\r\n@preamble{"INJECTED"}\x00\\',
+                primary=True,
+            )
+        ],
+    )
+    entry = to_bibtex(work)
+    assert "\r" not in entry
+    assert "\x00" not in entry
+    assert "\n@preamble" not in entry
+    assert "  doi = {10.1000/a%5C%7D}" in entry
+    assert '  url = {https://example.test/p%7D@preamble%7B"INJECTED"%7D%5C}' in entry
+
+
+def test_bibtex_omits_control_only_url_and_preserves_valid_url_and_doi_chars() -> None:
+    control_only = _sample_work(
+        locations=[Location(url="\r\n\x00\t", primary=True)],
+    )
+    entry = to_bibtex(control_only)
+    assert "url =" not in entry
+
+    valid = _sample_work(
+        identifiers=[Pid(scheme="doi", value="10.1000/a_b^c~d&e%20$1#2/f:g?h=i")],
+        locations=[
+            Location(
+                url="https://example.org/a_b^c~d?x=1&y=2#frag$1%20",
+                primary=True,
+            )
+        ],
+    )
+    valid_entry = to_bibtex(valid)
+    assert "  doi = {10.1000/a_b^c~d&e%20$1#2/f:g?h=i}" in valid_entry
+    assert "  url = {https://example.org/a_b^c~d?x=1&y=2#frag$1%20}" in valid_entry
