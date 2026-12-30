@@ -6,9 +6,10 @@ import asyncio
 import threading
 from datetime import datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import pytest
+from bibliofabric import BaseApiClient
 
 from bibliocanon import (
     EntityKind,
@@ -43,7 +44,7 @@ def _resolver(store: Store, monkeypatch: pytest.MonkeyPatch) -> Resolver:
         name="fake",
         kind=EntityKind.WORK,
         accepts=frozenset({"doi"}),
-        client=object,
+        client=lambda: cast(BaseApiClient, FakeClient()),
         fetch=fetch,
         adapt=adapt,
     )
@@ -67,7 +68,6 @@ def _resolver(store: Store, monkeypatch: pytest.MonkeyPatch) -> Resolver:
         store=store,
         route_by_agency=False,
         rounds=1,
-        clients={"fake": FakeClient},
     )
 
 
