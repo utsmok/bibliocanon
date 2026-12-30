@@ -16,7 +16,6 @@ import threading
 import zlib
 from collections.abc import Generator, Iterable
 from contextlib import contextmanager
-from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 from types import TracebackType
@@ -56,42 +55,6 @@ class ResponseMeta(BaseModel):
     size: int
     sha256: str | None = None
     """Hex digest of the body as received; ``None`` for a row stored before digests were kept."""
-
-
-@dataclass(frozen=True, slots=True)
-class PreparedResponse:
-    """Pre-compressed HTTP response payload ready to insert under ``Store._lock``."""
-
-    source: str
-    method: str
-    url: str
-    status: int
-    content_type: str | None
-    body: bytes
-    size: int
-    compressed: int
-    sha256: str
-    fetched_at: str
-
-
-def prepare_response(source: str, response: httpx.Response) -> PreparedResponse:
-    """Compress, hash, and sanitize an HTTP response outside ``Store._lock``."""
-    try:
-        body = response.content
-    except httpx.ResponseNotRead:
-        body = b""
-    return PreparedResponse(
-        source=source,
-        method=response.request.method,
-        url=sanitize_url(str(response.request.url)),
-        status=response.status_code,
-        content_type=response.headers.get("content-type"),
-        body=zlib.compress(body) if body else body,
-        size=len(body),
-        compressed=1 if body else 0,
-        sha256=hashlib.sha256(body).hexdigest(),
-        fetched_at=datetime.now(UTC).isoformat(),
-    )
 
 
 class StoredAsk(BaseModel):
@@ -275,74 +238,6 @@ class Store:
             else:
                 self._db.commit()
 
-    def add_prepared_response(
-        self, prepared: PreparedResponse, *, commit: bool = True
-    ) -> int:
-        """Insert one pre-prepared response row; return its row id."""
-        with self._lock:
-            cursor = self._db.execute(
-                "INSERT INTO responses (source, method, url, status, content_type,"
-                " body, size, compressed, sha256, fetched_at)"
-                " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                (
-                    prepared.source,
-                    prepared.method,
-                    prepared.url,
-                    prepared.status,
-                    prepared.content_type,
-                    prepared.body,
-                    prepared.size,
-                    prepared.compressed,
-                    prepared.sha256,
-                    prepared.fetched_at,
-                ),
-            )
-            if commit:
-                self._db.commit()
-            row_id = cursor.lastrowid
-            if row_id is None:
-                raise RuntimeError(
-                    "SQLite returned no row id for the inserted response"
-                )
-            return row_id
-
-    def add_prepared_responses(
-        self, responses: Iterable[PreparedResponse], *, commit: bool = True
-    ) -> list[int]:
-        """Insert a batch of pre-prepared response rows under one lock window."""
-        batch = list(responses)
-        if not batch:
-            return []
-        ids: list[int] = []
-        with self._lock:
-            for prepared in batch:
-                cursor = self._db.execute(
-                    "INSERT INTO responses (source, method, url, status, content_type,"
-                    " body, size, compressed, sha256, fetched_at)"
-                    " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                    (
-                        prepared.source,
-                        prepared.method,
-                        prepared.url,
-                        prepared.status,
-                        prepared.content_type,
-                        prepared.body,
-                        prepared.size,
-                        prepared.compressed,
-                        prepared.sha256,
-                        prepared.fetched_at,
-                    ),
-                )
-                row_id = cursor.lastrowid
-                if row_id is None:
-                    raise RuntimeError(
-                        "SQLite returned no row id for the inserted response"
-                    )
-                ids.append(row_id)
-            if commit:
-                self._db.commit()
-        return ids
-
     def add_response(
         self, source: str, response: httpx.Response, *, commit: bool = True
     ) -> int:
@@ -354,8 +249,36 @@ class Store:
         received. Pass ``commit=False`` to batch writes inside
         :meth:`transaction`.
         """
-        prepared = prepare_response(source, response)
-        return self.add_prepared_response(prepared, commit=commit)
+        try:
+            body = response.content
+        except httpx.ResponseNotRead:
+            body = b""
+        with self._lock:
+            cursor = self._db.execute(
+                "INSERT INTO responses (source, method, url, status, content_type,"
+                " body, size, compressed, sha256, fetched_at)"
+                " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                (
+                    source,
+                    response.request.method,
+                    sanitize_url(str(response.request.url)),
+                    response.status_code,
+                    response.headers.get("content-type"),
+                    zlib.compress(body) if body else body,
+                    len(body),
+                    1 if body else 0,
+                    hashlib.sha256(body).hexdigest(),
+                    datetime.now(UTC).isoformat(),
+                ),
+            )
+            if commit:
+                self._db.commit()
+            row_id = cursor.lastrowid
+            if row_id is None:
+                raise RuntimeError(
+                    "SQLite returned no row id for the inserted response"
+                )
+            return row_id
 
     def response_body(self, response_id: int) -> bytes | None:
         """Return the stored body of response ``response_id``."""
@@ -624,29 +547,9 @@ class Store:
 
         Pass ``commit=False`` to batch writes inside :meth:`transaction`.
         """
-        prepared = [
-            (
-                (record.source, str(record.kind), record.record_id),
-                record.response_id,
-                record.fetched_at.isoformat(),
-                record.facts.model_dump_json(exclude_none=True),
-                [
-                    (
-                        record.source,
-                        str(record.kind),
-                        record.record_id,
-                        str(link.kind),
-                        link.pid.scheme,
-                        link.pid.value,
-                        link.relation,
-                    )
-                    for link in record.links
-                ],
-            )
-            for record in records
-        ]
         with self._lock:
-            for key, response_id, fetched_at, facts_json, link_rows in prepared:
+            for record in records:
+                key = (record.source, str(record.kind), record.record_id)
                 self._db.execute(
                     "DELETE FROM links WHERE source = ? AND entity = ? AND record_id = ?",
                     key,
@@ -658,15 +561,24 @@ class Store:
                     " fetched_at = excluded.fetched_at, facts = excluded.facts",
                     (
                         *key,
-                        response_id,
-                        fetched_at,
-                        facts_json,
+                        record.response_id,
+                        record.fetched_at.isoformat(),
+                        record.facts.model_dump_json(exclude_none=True),
                     ),
                 )
                 self._db.executemany(
                     "INSERT INTO links (source, entity, record_id, kind, scheme, value, relation)"
                     " VALUES (?, ?, ?, ?, ?, ?, ?)",
-                    link_rows,
+                    [
+                        (
+                            *key,
+                            str(link.kind),
+                            link.pid.scheme,
+                            link.pid.value,
+                            link.relation,
+                        )
+                        for link in record.links
+                    ],
                 )
             if commit:
                 self._db.commit()
