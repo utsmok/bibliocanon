@@ -68,6 +68,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   now `supplement` links. `bibliocanon.links` holds the rule
   (`owned_relation`, `is_supplement_document`) and Dryad's
   (`dryad_owned_relation`).
+- Resolving, harvesting, and fusion run their store access and computation
+  on worker threads, so the event loop stays free. A resolve round is stored
+  in one transaction, also when the task is cancelled. Do not await a resolve
+  inside `Store.transaction()`: it waits forever for the lock that the
+  transaction holds.
+- `Store.what_if` with `canonical_ids` loads only the records that can share
+  a cluster with those ids. 10 ids in a store of 20,000 records take 0.01 s,
+  down from 5 s.
+- `fuse_authors` finds authors by family name. A work with 500 authors in
+  4 sources takes 0.02 s, down from 1.2 s.
 
 ### Fixed
 
@@ -84,6 +94,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - An unrelated deposit that `IsDerivedFrom` three papers linked each of
   them. A relation that names somebody's work about a record, such as
   `IsDerivedFrom`, `IsCompiledBy` or `Reviews`, links nothing now.
+- BibTeX exports percent-encode braces, backslashes, and spaces in `doi` and
+  `url` and drop control characters. A value from a source could close its
+  field and add BibTeX of its own.
 
 ## [0.8.0] - 2026-12-20
 
