@@ -262,35 +262,45 @@ _CJK_SURNAMES = frozenset(
 )
 
 
-def _given_agrees(person: PersonRef, other: PersonRef, *, common_family: bool) -> bool:
-    """Whether the given names support a match.
+def _given_agrees(mine: str, theirs: str, *, common_family: bool) -> bool:
+    """Whether two given-name keys support a match.
 
     Under a common CJK surname the given names decide: they must be present
     on both sides and equal, because surname and initial match strangers.
     """
-    mine, theirs = text_key(person.given or ""), text_key(other.given or "")
     if common_family:
         return bool(mine and theirs) and mine == theirs
     return not mine or not theirs or mine[:1] == theirs[:1]
 
 
+def _by_family(base: list[PersonRef]) -> dict[str, list[tuple[int, str]]]:
+    """``(index, given key)`` of the base authors per family key, in list order."""
+    families: dict[str, list[tuple[int, str]]] = {}
+    for index, person in enumerate(base):
+        families.setdefault(_family_key(person), []).append(
+            (index, text_key(person.given or ""))
+        )
+    return families
+
+
 def _match_author(
-    base: list[PersonRef], person: PersonRef, position: int, used: set[int]
+    families: dict[str, list[tuple[int, str]]],
+    person: PersonRef,
+    position: int,
+    used: set[int],
 ) -> int | None:
     family = _family_key(person)
     if not family:
         return None
+    mine = text_key(person.given or "")
     common_family = family in _CJK_SURNAMES
     candidates = [
         index
-        for index, other in enumerate(base)
+        for index, theirs in families.get(family, ())
         if index not in used
-        and _family_key(other) == family
-        and _given_agrees(person, other, common_family=common_family)
+        and _given_agrees(mine, theirs, common_family=common_family)
     ]
-    if not candidates:
-        return None
-    return min(candidates, key=lambda index: abs(index - position))
+    return min(candidates, key=lambda index: abs(index - position), default=None)
 
 
 def _same_org_ref(left: OrgRef, right: OrgRef) -> bool:
@@ -375,6 +385,7 @@ def fuse_authors(
     dissent: list[str] = []
     values: dict[str, Any] = {}
     contributors = [base_record.source]
+    families = _by_family(base)
     for record in ordered:
         authors = _facts(record).authors or []
         values.setdefault(
@@ -389,7 +400,7 @@ def fuse_authors(
                 dissent.append(record.source)
         used: set[int] = set()
         for position, person in enumerate(authors):
-            index = _match_author(base, person, position, used)
+            index = _match_author(families, person, position, used)
             if index is None:
                 continue
             used.add(index)
