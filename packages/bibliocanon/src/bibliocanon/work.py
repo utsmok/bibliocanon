@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import bisect
 from collections.abc import Hashable, Iterable, Sequence
 from enum import StrEnum
 from itertools import combinations
@@ -293,6 +294,79 @@ def _match_author(
     return min(candidates, key=lambda index: abs(index - position))
 
 
+class _AuthorIndex:
+    """Per-call lookup index over the base author list for ``fuse_authors``."""
+
+    __slots__ = ("_by_family", "_by_family_initial", "_cjk")
+
+    def __init__(self, base: Sequence[PersonRef]) -> None:
+        cjk: dict[tuple[str, str], list[int]] = {}
+        by_family: dict[str, list[int]] = {}
+        by_family_initial: dict[tuple[str, str], list[int]] = {}
+        for index, other in enumerate(base):
+            family = _family_key(other)
+            if not family:
+                continue
+            given = text_key(other.given) if other.given else ""
+            if family in _CJK_SURNAMES:
+                if given:
+                    cjk.setdefault((family, given), []).append(index)
+            else:
+                by_family.setdefault(family, []).append(index)
+                by_family_initial.setdefault((family, given[:1]), []).append(index)
+        self._cjk = cjk
+        self._by_family = by_family
+        self._by_family_initial = by_family_initial
+
+    @staticmethod
+    def _nearest_unused(
+        bucket: list[int] | None, position: int, used: set[int]
+    ) -> tuple[int, int] | None:
+        if not bucket:
+            return None
+        pos = bisect.bisect_left(bucket, position)
+        best: tuple[int, int] | None = None
+        left = pos - 1
+        while left >= 0 and bucket[left] in used:
+            left -= 1
+        if left >= 0:
+            idx = bucket[left]
+            best = (position - idx, idx)
+        right = pos
+        size = len(bucket)
+        while right < size and bucket[right] in used:
+            right += 1
+        if right < size:
+            idx = bucket[right]
+            candidate = (idx - position, idx)
+            if best is None or candidate < best:
+                best = candidate
+        return best
+
+    def match(self, person: PersonRef, position: int, used: set[int]) -> int | None:
+        family = _family_key(person)
+        if not family:
+            return None
+        mine = text_key(person.given) if person.given else ""
+        if family in _CJK_SURNAMES:
+            if not mine:
+                return None
+            best = self._nearest_unused(self._cjk.get((family, mine)), position, used)
+            return best[1] if best is not None else None
+        if not mine:
+            best = self._nearest_unused(self._by_family.get(family), position, used)
+            return best[1] if best is not None else None
+        best = self._nearest_unused(
+            self._by_family_initial.get((family, mine[:1])), position, used
+        )
+        fallback = self._nearest_unused(
+            self._by_family_initial.get((family, "")), position, used
+        )
+        if fallback is not None and (best is None or fallback < best):
+            best = fallback
+        return best[1] if best is not None else None
+
+
 def _same_org_ref(left: OrgRef, right: OrgRef) -> bool:
     """Whether two references plausibly name one organization."""
     return (left.ror is not None and left.ror == right.ror) or (
@@ -375,6 +449,7 @@ def fuse_authors(
     dissent: list[str] = []
     values: dict[str, Any] = {}
     contributors = [base_record.source]
+    author_index = _AuthorIndex(base) if len(ordered) > 1 else None
     for record in ordered:
         authors = _facts(record).authors or []
         values.setdefault(
@@ -388,8 +463,9 @@ def fuse_authors(
             if record.source not in dissent:
                 dissent.append(record.source)
         used: set[int] = set()
+        assert author_index is not None
         for position, person in enumerate(authors):
-            index = _match_author(base, person, position, used)
+            index = author_index.match(person, position, used)
             if index is None:
                 continue
             used.add(index)
