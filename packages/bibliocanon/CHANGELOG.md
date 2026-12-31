@@ -78,6 +78,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   down from 5 s.
 - `fuse_authors` finds authors by family name. A work with 500 authors in
   4 sources takes 0.02 s, down from 1.2 s.
+- The resolver matches the requested identifiers against each captured
+  response once, with a compiled prefix-trie regex, and drops the body
+  text at once instead of keeping every lowercased body in memory. For
+  1,000 identifiers the flush takes 0.11 s instead of 1.7 s; for 10,000,
+  1.3 s instead of 204 s.
 
 ### Fixed
 
