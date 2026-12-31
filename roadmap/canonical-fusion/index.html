@@ -1,0 +1,1552 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Fuse records from bibliofabric clients into typed canonical scholarly entities with per-field provenance.">
+      
+      
+        <meta name="author" content="S. Mok">
+      
+      
+        <link rel="canonical" href="https://utsmok.github.io/bibliocanon/roadmap/canonical-fusion/">
+      
+      
+        <link rel="prev" href="../../dashboard/">
+      
+      
+        <link rel="next" href="../deferred/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Canonical entity fusion architecture - bibliocanon</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#canonical-entity-fusion-architecture" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="bibliocanon" class="md-header__button md-logo" aria-label="bibliocanon" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            bibliocanon
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Canonical entity fusion architecture
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/utsmok/bibliocanon/" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    utsmok/bibliocanon
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="bibliocanon" class="md-nav__button md-logo" aria-label="bibliocanon" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    bibliocanon
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/utsmok/bibliocanon/" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    utsmok/bibliocanon
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dashboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Roadmap
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Canonical entity fusion architecture
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Canonical entity fusion architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#design-patterns-from-scholarly-knowledge-graphs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design patterns from scholarly knowledge graphs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#layered-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layered architecture
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ten-canonical-entities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ten canonical entities
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#identity-clustering-and-guarded-links" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Identity clustering and guarded links
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#per-field-source-authority-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per-field source authority matrix
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#claim-provenance-conflict-resolution-and-license-governance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Claim provenance, conflict resolution, and license governance
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Claim provenance, conflict resolution, and license governance">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#resolution-strategies-declarative-fusionpolicy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resolution strategies (declarative FusionPolicy)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#license-governance-fusionpolicy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        License governance (FusionPolicy)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hybrid-waterfall-and-scatter-gather-execution-engine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hybrid waterfall and scatter-gather execution engine
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Hybrid waterfall and scatter-gather execution engine">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#partial-failure-tolerance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Partial failure tolerance
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#local-caching-persistence-and-bulk-snapshots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Local caching, persistence, and bulk snapshots
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Local caching, persistence, and bulk snapshots">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tier-1-raw-http-etagttl-cache-sqlite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 1: raw HTTP ETag/TTL cache (SQLite)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-2-claim-and-entity-graph-store-sqlite-oltp-and-duckdb-olap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 2: claim and entity graph store (SQLite OLTP and DuckDB OLAP)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-3-local-bulk-snapshot-loaders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 3: local bulk snapshot loaders
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lossy-export-adapters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lossy export adapters
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deferred/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deferred work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../venue-eval-journal-browser/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Venue model trial against journal-browser data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#design-patterns-from-scholarly-knowledge-graphs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design patterns from scholarly knowledge graphs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#layered-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layered architecture
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ten-canonical-entities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ten canonical entities
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#identity-clustering-and-guarded-links" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Identity clustering and guarded links
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#per-field-source-authority-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per-field source authority matrix
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#claim-provenance-conflict-resolution-and-license-governance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Claim provenance, conflict resolution, and license governance
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Claim provenance, conflict resolution, and license governance">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#resolution-strategies-declarative-fusionpolicy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resolution strategies (declarative FusionPolicy)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#license-governance-fusionpolicy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        License governance (FusionPolicy)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hybrid-waterfall-and-scatter-gather-execution-engine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hybrid waterfall and scatter-gather execution engine
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Hybrid waterfall and scatter-gather execution engine">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#partial-failure-tolerance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Partial failure tolerance
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#local-caching-persistence-and-bulk-snapshots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Local caching, persistence, and bulk snapshots
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Local caching, persistence, and bulk snapshots">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tier-1-raw-http-etagttl-cache-sqlite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 1: raw HTTP ETag/TTL cache (SQLite)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-2-claim-and-entity-graph-store-sqlite-oltp-and-duckdb-olap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 2: claim and entity graph store (SQLite OLTP and DuckDB OLAP)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-3-local-bulk-snapshot-loaders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 3: local bulk snapshot loaders
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lossy-export-adapters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lossy export adapters
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="canonical-entity-fusion-architecture">Canonical entity fusion architecture</h1>
+<p><code>bibliocanon</code> is an entity-resolution and fusion library layered above
+<code>bibliofabric</code>. The first version lives in <code>packages/bibliocanon</code>, and
+<a href="../../design/">the design page</a> describes what it builds, the lab trial behind
+each rule, and where it departs from this page. The sections below define the
+target architecture.</p>
+<h2 id="design-patterns-from-scholarly-knowledge-graphs">Design patterns from scholarly knowledge graphs</h2>
+<p>The design takes the following patterns from major scholarly knowledge graphs
+and avoids the pitfall listed with each. The library runs locally and needs no
+Spark cluster or RDF triplestore.</p>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>Pattern adopted</th>
+<th>Pitfall avoided</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenAIRE Graph</td>
+<td>Multi-stage deduplication (blocking, then similarity, then transitive closure) with explicit per-assertion provenance and trust scores (<code>0.0 to 1.0</code>).</td>
+<td>Heavy Hadoop and Spark batch coupling; the library must serve both on-demand single-entity lookups (async) and local batch pipelines.</td>
+</tr>
+<tr>
+<td>OpenAlex</td>
+<td>Flat canonical Pydantic models built on ROR, ORCID, ISSN-L, and DOI identifiers; CC0 openness.</td>
+<td>Silent winner-takes-all overwrites where callers cannot inspect which source supplied a field, or when.</td>
+</tr>
+<tr>
+<td>OpenCitations Meta (OMID)</td>
+<td>Internal stable IDs decoupled from external PIDs, plus versioned provenance snapshots.</td>
+<td>Triplestore and Blazegraph operational overhead; the data model is implemented in Pydantic over SQLite and DuckDB instead.</td>
+</tr>
+<tr>
+<td>Wikidata / Scholia</td>
+<td>Claim-centric model of <code>(value, qualifiers, source, confidence)</code> so conflicting claims coexist.</td>
+<td>Unbounded untyped schemas; <code>bibliocanon</code> keeps strict, type-checked Pydantic fields backed by a structured <code>claims</code> map.</td>
+</tr>
+<tr>
+<td>CERIF / Research Graph</td>
+<td>Temporal, role-typed relationships stored as typed edges (<code>Person</code> with an <code>[employed_at, 2020 to 2024]</code> edge to <code>Organization</code>).</td>
+<td>CERIF-XML verbosity; edges are typed Pydantic models with optional export adapters.</td>
+</tr>
+<tr>
+<td>CSL-JSON, BibTeX, Schema.org, Croissant</td>
+<td>Standard lossy export projections for downstream tools.</td>
+<td>Treating citation formats as the internal canonical schema (which drops affiliations, grants, OA policies, and provenance).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="layered-architecture">Layered architecture</h2>
+<pre><code class="language-text">┌──────────────────────────────────────────────────────────────────────────────────────┐
+│                           Canonical Entity Fusion Library                            │
+│  ┌────────────────────────┐  ┌────────────────────────┐  ┌────────────────────────┐  │
+│  │  EntityResolver        │→ │  EnrichmentPlanner     │→ │   FusionEngine         │  │
+│  │ (PID norm + RA         │  │ (Waterfall / Scatter   │  │ (Per-field policy,     │  │
+│  │  routing + graph)      │  │  Gather + Budgets)     │  │  claims + license)     │  │
+│  └────────────────────────┘  └────────────────────────┘  └─────────┬──────────────┘  │
+│                                                                    ▼                 │
+│  ┌────────────────────────┐  ┌────────────────────────┐  ┌────────────────────────┐  │
+│  │  SourceAdapters        │  │  LocalCache and Store  │  │  ExportAdapters        │  │
+│  │ (bibliofabric.openaire,│  │ (SQLite / DuckDB       │  │ (CSL-JSON, BibTeX,     │  │
+│  │  bibliofabric.crossref,│  │  claims + ETag HTTP    │  │  Schema.org, RIS,      │  │
+│  │  bibliofabric.openalex,│  │  + local snapshots)    │  │  Croissant, Parquet)   │  │
+│  │  ror, orcid, doaj...)  │  └────────────────────────┘  └────────────────────────┘  │
+│  └────────────────────────┘                                                          │
+└──────────────────────────────────┬───────────────────────────────────────────────────┘
+                                   ▼
+┌──────────────────────────────────────────────────────────────────────────────────────┐
+│           bibliofabric core (Async/Sync HTTP, Auth, Limiter, Retries, IDs)           │
+└──────────────────────────────────────────────────────────────────────────────────────┘
+</code></pre>
+<h2 id="ten-canonical-entities">Ten canonical entities</h2>
+<p>Every entity inherits from <code>CanonicalEntity</code>. The <code>canonical_id: str</code> field is
+a deterministic internal URN (e.g. <code>urn:biblio:work:doi:10.1038/...</code>, or a
+content-addressed hash <code>urn:biblio:work:sha256:...</code> when no hard PID exists).
+The <code>identifiers: IdentifierSet</code> field is a normalized multi-PID registry
+(<code>dict[PidScheme, list[PidValue]]</code> with primary flag and source provenance).
+The <code>same_as: list[str]</code> field lists external canonical URIs (<code>ror.org</code>,
+<code>orcid.org</code>, <code>wikidata.org</code>, <code>openalex.org</code>, <code>omid</code>). The
+<code>claims: dict[str, list[Claim]]</code> field retains raw per-field assertions so
+callers can audit results, re-run fusion offline, and filter by license. The
+<code>provenance: EntityProvenance</code> field records per-source fetch timestamps,
+fusion policy version, source degradations, <code>has_conflict: bool</code>, and the
+effective minimum SPDX license.</p>
+<table>
+<thead>
+<tr>
+<th>Entity</th>
+<th>Primary hard PIDs (anchors)</th>
+<th>Secondary / crosswalk PIDs</th>
+<th>Key canonical attributes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Work (articles, preprints, books, chapters, proceedings)</td>
+<td><code>doi</code>, <code>isbn13</code>, <code>arxiv</code>, <code>pmid</code>, <code>pmcid</code>, <code>handle</code>, <code>ark</code></td>
+<td><code>openalex</code>, <code>openaire</code>, <code>s2</code>, <code>omid</code>, <code>wikidata</code>, <code>hal</code>, <code>oclc</code>, <code>lccn</code></td>
+<td>Title, subtitle, type (COAR/CSL), pub dates, abstract, language, ordered authorships (with CRediT roles and affiliations), venue ref, citations and references, OA status and URLs, SPDX license, retraction and correction status, funding links, subjects.</td>
+</tr>
+<tr>
+<td>Person / Author</td>
+<td><code>orcid</code></td>
+<td><code>isni</code>, <code>viaf</code>, <code>wikidata</code>, <code>gnd</code>, <code>lcnaf</code>, <code>idref</code>, <code>openalex</code>, <code>s2</code>, <code>scopus_author</code></td>
+<td>Canonical name and variants, bio, keywords, temporal employments and educations (ROR-linked), external profiles, disambiguated works.</td>
+</tr>
+<tr>
+<td>Organization</td>
+<td><code>ror</code></td>
+<td><code>lei</code>, <code>isni</code>, <code>wikidata</code>, <code>grid</code>, <code>fundref</code>, <code>ringgold</code>, <code>gnd</code>, <code>eter</code>, <code>deqar</code>, <code>openalex</code></td>
+<td>Canonical name with aliases, acronyms, and translations; types; geo (country, city, coordinates, continent); domains; temporal parent, child, and successor links; corporate ownership (LEI).</td>
+</tr>
+<tr>
+<td>Venue / Source (journals, series, conferences, repos)</td>
+<td><code>issn_l</code>, <code>issn_p</code>, <code>issn_e</code></td>
+<td><code>doaj</code>, <code>openalex</code>, <code>crossref_journal</code>, <code>jufo</code>, <code>kanalregister</code>, <code>mirabel</code>, <code>wikidata</code>, <code>isbn_prefix</code></td>
+<td>Key title and title history (predecessor and successor), venue type, publisher ref, OA model (diamond, gold, hybrid, closed), APC and currency, DOAJ Seal, Keepers preservation, green OA policy, namespaced national ratings (HK-dir, JUFO).</td>
+</tr>
+<tr>
+<td>Publisher</td>
+<td><code>ror</code>, <code>lei</code>, <code>crossref_member</code></td>
+<td><code>doi_prefix[]</code>, <code>isbn_prefix[]</code>, <code>isni</code>, <code>wikidata</code>, <code>kanalregister</code>, <code>jufo</code></td>
+<td>Canonical name, corporate parent (LEI or ROR), owned DOI and ISBN prefixes, imprint hierarchy, default archiving policies.</td>
+</tr>
+<tr>
+<td>Funder (Organization role)</td>
+<td><code>ror</code> (2026 primary)</td>
+<td><code>fundref</code> (legacy <code>10.13039/...</code>), <code>wikidata</code>, <code>crossref_funder</code>, <code>openalex</code></td>
+<td>Organization core, funder type (government, philanthropy, industry), country, OA mandate policy (Open Policy Finder), funded grants count.</td>
+</tr>
+<tr>
+<td>Grant / Project</td>
+<td><code>raid</code>, <code>doi</code> (grant DOI), <code>(funder_ror, award_number)</code></td>
+<td><code>cordis</code>, <code>nih_core_project</code>, <code>nsf_award</code>, <code>ukri_gtr</code>, <code>arc_grant</code>, <code>snsf</code>, <code>openaire_project</code></td>
+<td>Title, abstract, funder ref, award number, start and end dates, budget and currency, PIs (ORCID), administering and partner organizations (ROR), linked outputs.</td>
+</tr>
+<tr>
+<td>Dataset</td>
+<td><code>doi</code>, <code>accession</code> (Identifiers.org CURIE), <code>ark</code></td>
+<td><code>zenodo</code>, <code>dryad</code>, <code>figshare</code>, <code>openaire</code>, <code>openalex</code></td>
+<td>Work core, version chain (<code>isVersionOf</code>), files and distributions, checksums, format, and size, SPDX license, funding, <code>isSupplementTo</code>, Croissant ML-structure fields.</td>
+</tr>
+<tr>
+<td>Software</td>
+<td><code>doi</code>, <code>swhid</code>, <code>repo_url</code></td>
+<td><code>ascl</code>, <code>rrid</code>, <code>openaire</code>, <code>wikidata</code></td>
+<td>Name, version and release, repository URL, languages, SPDX license, authors and maintainers (ORCID), <code>CITATION.cff</code> and CodeMeta metadata, linked papers.</td>
+</tr>
+<tr>
+<td>Concept / Subject</td>
+<td>Canonical URI (<code>mesh:</code>, <code>lcsh:</code>, <code>anzsrc:</code>, <code>unesco:</code>, <code>oecd_fos:</code>, <code>openalex_topic:</code>)</td>
+<td><code>wikidata</code>, <code>gnd</code>, <code>skos:exactMatch</code> or <code>closeMatch</code></td>
+<td>Preferred multilingual labels, altLabels, taxonomy scheme, broader and narrower hierarchy, tree code.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="identity-clustering-and-guarded-links">Identity clustering and guarded links</h2>
+<p>Entity resolution maintains a bipartite equivalence graph that links each
+<code>EntityCluster</code> to the <code>(PidScheme, normalized_value)</code> pairs it contains:</p>
+<ol>
+<li><strong>Hard 1:1 merges (Union-Find).</strong> Hard PIDs are normalized <code>doi</code>, <code>orcid</code>,
+   <code>ror</code>, <code>issn_l</code>, <code>lei</code>, <code>raid</code>, <code>swhid</code>, <code>pmid</code>, and <code>wikidata</code> QID. Two
+   records sharing any hard PID merge deterministically into one equivalence
+   cluster.</li>
+<li><strong>Guarded merges and version links (never collapsed destructively).</strong> Print
+   and electronic ISSN merge only through an authoritative ISSN-L from ISSN
+   Portal or DOAJ, never blindly on title similarity. A preprint and its
+   version of record (VoR) link via explicit <code>hasVersion</code> and <code>isVersionOf</code>
+   edges rather than a destructive merge. An arXiv ID or bioRxiv DOI and its
+   published journal DOI then keep distinct dates, licenses, and abstracts.
+   ISBN-10 and ISBN-13 edition-level identifiers group under a parent Work
+   cluster.</li>
+<li><strong>Composite fallback keys.</strong></li>
+<li>Grants without a DOI or RAiD anchor on
+     <code>(funder_ror, normalized_award_code)</code>.</li>
+<li>Works without hard PIDs anchor on <code>(normalized_title_hash, year,
+     first_author_surname)</code>, verified with fuzzy matching (Jaro-Winkler or
+     Levenshtein similarity of at least 0.92) before clustering.</li>
+</ol>
+<h2 id="per-field-source-authority-matrix">Per-field source authority matrix</h2>
+<table>
+<thead>
+<tr>
+<th>Entity</th>
+<th>Field group</th>
+<th>Winning authority hierarchy (first choice, then fallbacks)</th>
+<th>Resolution strategy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Work</td>
+<td>Bibliographic core (title, dates, container, issue and pages, type)</td>
+<td>Crossref for journal and book DOIs or DataCite for datasets, software, and preprints, then DOI ConNeg (JaLC/mEDRA), then OpenAlex, then OpenAIRE, then Semantic Scholar</td>
+<td><code>authority_priority</code></td>
+</tr>
+<tr>
+<td>Work</td>
+<td>Abstracts</td>
+<td>PubMed or Europe PMC, then Crossref (JATS), then OpenAIRE, then Semantic Scholar, then OpenAlex</td>
+<td><code>authority_priority</code></td>
+</tr>
+<tr>
+<td>Work</td>
+<td>Citations and references</td>
+<td>The union of OpenCitations, Crossref, OpenAlex, Semantic Scholar, and OpenAIRE (keep per-index counts separate)</td>
+<td><code>union_with_dedup</code></td>
+</tr>
+<tr>
+<td>Work</td>
+<td>OA status, URLs, and license</td>
+<td>The union of OpenAlex OA, DOAJ, Crossref, and OpenAIRE (normalized via SPDX)</td>
+<td><code>union_with_dedup</code> and <code>authority_priority</code></td>
+</tr>
+<tr>
+<td>Work</td>
+<td>Retractions, corrections, and expressions of concern</td>
+<td>Retraction Watch (Crossref), then Crossref Crossmark, then PubMed, then OpenAlex</td>
+<td><code>safety_monotonic</code> (<code>any_true_with_evidence</code>)</td>
+</tr>
+<tr>
+<td>Work</td>
+<td>Funding links</td>
+<td>The union of Crossref, OpenAIRE, NIH RePORTER, UKRI GtR, and OpenAlex</td>
+<td><code>union_with_dedup</code> (tagged with confidence)</td>
+</tr>
+<tr>
+<td>Person</td>
+<td>Name, bio, temporal affiliations, curated works</td>
+<td>ORCID, then Wikidata, then Lobid-GND, VIAF, IdRef, or LCNAF, then OpenAlex, then Semantic Scholar</td>
+<td><code>authority_priority</code> and <code>union_with_dedup</code></td>
+</tr>
+<tr>
+<td>Organization</td>
+<td>Name, hierarchy, geo, domains, corporate parent</td>
+<td>ROR v2, then GLEIF LEI (legal form and parent corporation), then Wikidata, then DEQAR or ETER, then OpenAlex</td>
+<td><code>authority_priority</code></td>
+</tr>
+<tr>
+<td>Venue / Journal</td>
+<td>ISSN-L, key title, title history, preservation</td>
+<td>ISSN Portal (ISSN-L and Keepers), then DOAJ, then Crossref Journals, then OpenAlex Sources</td>
+<td><code>authority_priority</code></td>
+</tr>
+<tr>
+<td>Venue / Journal</td>
+<td>OA model, APC, journal license, peer review</td>
+<td>DOAJ, then Mir@bel, then OpenAlex</td>
+<td><code>authority_priority</code></td>
+</tr>
+<tr>
+<td>Venue / Journal</td>
+<td>Green OA, self-archiving, and embargo policies</td>
+<td>Open Policy Finder (Jisc) (tagged <code>CC-BY-NC-ND-4.0</code>), then Mir@bel, then DOAJ</td>
+<td><code>authority_priority</code> (license-gated)</td>
+</tr>
+<tr>
+<td>Venue / Journal</td>
+<td>National quality ratings and book publisher tiers</td>
+<td>HK-dir (Kanalregisteret) and JUFO (stored as explicit namespaced ratings)</td>
+<td><code>namespaced_map</code></td>
+</tr>
+<tr>
+<td>Grant / Project</td>
+<td>Award budget, dates, PIs, linked outputs</td>
+<td>The native funder API (NIH, NSF, UKRI, ARC, SNSF, CORDIS), then RAiD, then OpenAIRE Projects, then Crossref Grants</td>
+<td><code>authority_priority</code></td>
+</tr>
+<tr>
+<td>Dataset / Software</td>
+<td>Versions, checksums, files, license</td>
+<td>DataCite, Zenodo, or Software Heritage, then OpenAIRE, then Crossref, then OpenAlex</td>
+<td><code>authority_priority</code> and <code>spdx_normalize</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="claim-provenance-conflict-resolution-and-license-governance"><code>Claim</code> provenance, conflict resolution, and license governance</h2>
+<p>Every ingested upstream field is recorded as an immutable <code>Claim</code>:</p>
+<pre><code class="language-python">Claim(
+    field=&quot;title&quot;,
+    value=&quot;...&quot;,
+    source=&quot;crossref&quot;,
+    source_record_id=&quot;10.1038/s41586-020-2649-2&quot;,
+    retrieved_at=datetime(...),
+    source_updated_at=datetime(...),
+    confidence=1.0,
+    license_spdx=&quot;CC0-1.0&quot;,
+)
+</code></pre>
+<h3 id="resolution-strategies-declarative-fusionpolicy">Resolution strategies (declarative <code>FusionPolicy</code>)</h3>
+<ol>
+<li><strong><code>authority_priority</code>:</strong> Choose the claim from the highest-ranked source
+   for that field; ties break by <code>confidence</code>, then <code>source_updated_at</code>.</li>
+<li><strong><code>freshest_timestamp</code>:</strong> Choose the claim with the latest
+   <code>source_updated_at</code> for mutable operational metadata such as APCs, live OA
+   URLs, and current employment flags.</li>
+<li><strong><code>union_with_dedup</code>:</strong> Merge normalized sets across sources (PIDs, aliases,
+   OA locations, funding awards, references, subject terms) and keep the
+   supporting sources per item. Never average incompatible citation counts
+   across indexes; expose per-source counts side by side.</li>
+<li><strong><code>safety_monotonic</code> (<code>any_true_with_evidence</code>):</strong> For retractions,
+   expressions of concern, and errata, the fused entity carries any verified
+   positive claim from an authoritative source, with its evidence, even when
+   other claims disagree.</li>
+<li><strong><code>confidence_weighted</code>:</strong> For inferred links such as an affiliation string
+   matched to a ROR id or text-mined grants, accept claims at or above the
+   threshold (e.g. ROR <code>chosen=True</code> or OpenAIRE trust of at least 0.8) and
+   keep lower-confidence matches in <code>tentative_claims</code>.</li>
+<li><strong>Raw claim retention and conflict marking:</strong> Non-winning claims stay in
+   <code>entity.claims[field]</code>, and <code>provenance.has_conflict</code> becomes <code>True</code> when
+   high-tier sources disagree (e.g. publication years that differ by more than
+   1, conflicting retractions, or a mismatched ISSN-L).</li>
+</ol>
+<h3 id="license-governance-fusionpolicy">License governance (<code>FusionPolicy</code>)</h3>
+<p>Upstream sources publish under different licenses. ROR, DOAJ, GLEIF, Wikidata,
+Lobid-GND, OpenAlex, Crossref bibliographic facts, DataCite, OpenCitations, and
+NIH/NSF release their data under CC0 or the public domain. Open Policy Finder is
+<code>CC-BY-NC-ND-4.0</code>, the ORCID Public API carries non-commercial terms, and
+Google Books restricts persistent redistribution, so each <code>FusionPolicy</code>
+declares the licenses and sources it allows:</p>
+<pre><code class="language-python">policy = FusionPolicy(
+    commercial_safe=True,
+    allowed_licenses={&quot;CC0-1.0&quot;, &quot;CC-BY-4.0&quot;, &quot;ODC-By-1.0&quot;, &quot;OGL-UK-3.0&quot;},
+)
+</code></pre>
+<p>Planning skips disallowed sources, which saves API quota; offline re-fusion and
+export strip their claims instead. Every fused entity records its effective
+minimum license in <code>entity.provenance</code>.</p>
+<h2 id="hybrid-waterfall-and-scatter-gather-execution-engine">Hybrid waterfall and scatter-gather execution engine</h2>
+<p>A pure scatter-gather wastes API quota; querying Crossref for a DataCite DOI is
+one example. A pure sequential waterfall is too slow. The planner therefore
+runs a staged DAG with three built-in profiles (<code>fast</code>, <code>standard</code>, <code>deep</code>):</p>
+<ol>
+<li><strong>Stage 0: local and static resolution (0 HTTP calls).</strong> Normalize PIDs via
+   <code>bibliofabric.ids</code>, query the local SQLite/DuckDB cache (with per-source
+   TTLs, e.g. ROR/ISSN 30d, Work metadata 7d, Citations 1d), and consult static
+   vocabularies (SPDX, CRediT, OECD FOS, ANZSRC) plus optional local ROR/DOAJ
+   dumps (<code>&lt;1 ms</code>).</li>
+<li><strong>Stage 1: fast anchor and routing call (1 call).</strong></li>
+<li>For a DOI, check the local prefix cache or call <code>doi.org/ra/{doi}</code>
+     (batchable) to route the DOI to Crossref (<code>bibliofabric.crossref</code>),
+     DataCite, or ConNeg.</li>
+<li>Fetch the primary anchor record (Crossref or DataCite for Work, ORCID for
+     Person, ROR for Organization, ISSN or DOAJ for Venue) to harvest secondary
+     PIDs (<code>orcid</code>, <code>ror</code>, <code>issn</code>, <code>pmid</code>, <code>grant_id</code>).</li>
+<li><strong>Stage 2: bounded async scatter-gather (<code>run_bounded</code>).</strong></li>
+<li>Fan out in parallel across the complementary sources that the Stage 1
+     PIDs make reachable.</li>
+<li>Apply single-flight request coalescing so that a batch of 50 works
+     sharing 1 journal ISSN or 3 ROR ids fires only 1 upstream fetch per
+     unique anchor.</li>
+<li><strong>Stage 3: optional recursive graph expansion (<code>depth=1..N</code>).</strong> Expand
+   linked <code>Author</code>, <code>Organization</code>, <code>Venue</code>, and <code>Grant</code> stubs into full
+   canonical entities on demand.</li>
+</ol>
+<h3 id="partial-failure-tolerance">Partial failure tolerance</h3>
+<p>Every adapter runs inside a per-source timeout and an isolated error boundary
+(<code>on_error="degrade"</code> by default, <code>"raise"</code> optional). A per-source circuit
+breaker opens after consecutive <code>5xx</code>, <code>429</code>, or timeout failures, so that a
+throttled registry such as VIAF or LoC never stalls the pipeline. Each
+resolution returns <code>FusionResult[E]</code>:</p>
+<ul>
+<li><code>entity: E</code> is the best canonical entity built from all succeeded sources.</li>
+<li><code>sources_succeeded: list[str]</code></li>
+<li><code>source_errors: dict[str, SourceFailure]</code> carries a typed status, a retryable
+  flag, and a sanitized message.</li>
+<li><code>completeness: float</code> is the fraction of target field groups populated.</li>
+</ul>
+<h2 id="local-caching-persistence-and-bulk-snapshots">Local caching, persistence, and bulk snapshots</h2>
+<p>Persistence is organized into three tiers:</p>
+<h3 id="tier-1-raw-http-etagttl-cache-sqlite">Tier 1: raw HTTP ETag/TTL cache (SQLite)</h3>
+<p>Tier 1 stores one row per <code>(source, canonical_request_key)</code>, holding <code>etag</code>,
+<code>last_modified</code>, <code>status</code>, <code>gzip_json</code>, <code>fetched_at</code>, and <code>ttl</code>, so that
+revalidation can send <code>If-None-Match</code> requests to slow-changing authorities
+(ROR, Wikidata, MeSH, SPDX).</p>
+<h3 id="tier-2-claim-and-entity-graph-store-sqlite-oltp-and-duckdb-olap">Tier 2: claim and entity graph store (SQLite OLTP and DuckDB OLAP)</h3>
+<p>Tier 2 defines four tables: <code>entities(canonical_id, entity_type, payload_json,
+updated_at, schema_version)</code>, <code>identifiers(scheme, value, canonical_id,
+primary_flag, source)</code>, <code>claims(canonical_id, field, value_json, source,
+source_record_id, confidence, license_spdx, retrieved_at)</code>, and
+<code>relations(src_id, rel_type, dst_id, qualifiers_json, source, confidence)</code>.
+The <code>identifiers</code> table is indexed for O(1) PID crosswalk and Union-Find
+cluster lookups, and the <code>relations</code> table holds CERIF-style typed temporal
+edges. Because the <code>claims</code> table retains raw claims, callers can re-run
+<code>FusionEngine</code> offline under a different <code>FusionPolicy</code> (e.g. with
+<code>commercial_safe=True</code> toggled or source priority changed) without re-querying
+any API. A DuckDB bridge provides zero-copy SQL analytics and Parquet export
+over millions of fused entities and claims.</p>
+<h3 id="tier-3-local-bulk-snapshot-loaders">Tier 3: local bulk snapshot loaders</h3>
+<p>The loaders ingest compact open dumps with high lookup volume: the ROR Zenodo
+dump (about 115k organizations), the DOAJ journal dump (about 21k journals),
+and the Retraction Watch daily GitLab CSV (over 50k rows), plus static SPDX,
+CRediT, and ANZSRC tables. They turn the most frequent lookups into <code>&lt;1 ms</code>
+calls that touch no network.</p>
+<h2 id="lossy-export-adapters">Lossy export adapters</h2>
+<p>All exporters live under <code>exports/</code>, do no network I/O, and run optional
+license-compliance validation before serialization:</p>
+<table>
+<thead>
+<tr>
+<th>Exporter</th>
+<th>Output format</th>
+<th>Primary target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>to_csl_json(work)</code></td>
+<td>CSL-JSON</td>
+<td>Pandoc, Zotero, Citeproc (<code>id</code>, <code>type</code>, <code>DOI</code>, <code>ISSN</code>, <code>ISBN</code>, <code>author</code>, <code>issued.date-parts</code>, <code>container-title</code>)</td>
+</tr>
+<tr>
+<td><code>to_bibtex(work)</code></td>
+<td>BibTeX / BibLaTeX</td>
+<td>LaTeX workflows (deterministic citekeys, LaTeX escaping, <code>@article</code>, <code>@inproceedings</code>, <code>@book</code>, <code>@software</code>, <code>@dataset</code>)</td>
+</tr>
+<tr>
+<td><code>to_schema_org(entity)</code></td>
+<td>Schema.org JSON-LD</td>
+<td>Web, SEO, and knowledge graphs (<code>ScholarlyArticle</code>, <code>Person</code>, <code>Organization</code>, <code>Periodical</code>, <code>Grant</code>, <code>SoftwareSourceCode</code>, <code>Dataset</code> with <code>@id</code> and <code>sameAs</code>)</td>
+</tr>
+<tr>
+<td><code>to_croissant(dataset)</code></td>
+<td>MLCommons Croissant JSON-LD</td>
+<td>ML-ready dataset metadata (<code>schema.org/Dataset</code> with <code>cr:distribution</code>, <code>cr:recordSet</code>, <code>cr:field</code>)</td>
+</tr>
+<tr>
+<td><code>to_ris(work)</code></td>
+<td>RIS</td>
+<td>Legacy reference managers and systematic review tools (EndNote, RefWorks, Rayyan, Covidence)</td>
+</tr>
+<tr>
+<td><code>to_parquet(entities)</code></td>
+<td>Apache Parquet / Arrow</td>
+<td>Columnar bibliometrics and ML pipelines (flattened entities, PID crosswalks, and edge tables via PyArrow/DuckDB)</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../../dashboard/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Dashboard">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Dashboard
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../deferred/" class="md-footer__link md-footer__link--next" aria-label="Next: Deferred work">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Deferred work
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.sections", "navigation.top", "navigation.footer", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

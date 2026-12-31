@@ -1,0 +1,1033 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Fuse records from bibliofabric clients into typed canonical scholarly entities with per-field provenance.">
+      
+      
+        <meta name="author" content="S. Mok">
+      
+      
+        <link rel="canonical" href="https://utsmok.github.io/bibliocanon/roadmap/deferred/">
+      
+      
+        <link rel="prev" href="../canonical-fusion/">
+      
+      
+        <link rel="next" href="../venue-eval-journal-browser/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Deferred work - bibliocanon</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#deferred-work" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="bibliocanon" class="md-header__button md-logo" aria-label="bibliocanon" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            bibliocanon
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Deferred work
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/utsmok/bibliocanon/" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    utsmok/bibliocanon
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="bibliocanon" class="md-nav__button md-logo" aria-label="bibliocanon" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    bibliocanon
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/utsmok/bibliocanon/" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    utsmok/bibliocanon
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dashboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Roadmap
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../canonical-fusion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Canonical entity fusion architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deferred work
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deferred work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#bibliocanon-packagesbibliocanon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        bibliocanon (packages/bibliocanon)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dashboard-backend-packagesdashboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dashboard backend (packages/dashboard)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dashboard-frontend-packagesdashboardfrontend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dashboard frontend (packages/dashboard/frontend)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../venue-eval-journal-browser/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Venue model trial against journal-browser data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#bibliocanon-packagesbibliocanon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        bibliocanon (packages/bibliocanon)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dashboard-backend-packagesdashboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dashboard backend (packages/dashboard)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dashboard-frontend-packagesdashboardfrontend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dashboard frontend (packages/dashboard/frontend)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="deferred-work">Deferred work</h1>
+<p>The December 2026 code review found the gaps listed below, grouped by
+package. Each entry names the file that carries the gap and what remains. An
+entry leaves this page only when it is done.</p>
+<h2 id="bibliocanon-packagesbibliocanon">bibliocanon (<code>packages/bibliocanon</code>)</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Gap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ask response ids</td>
+<td><code>resolver.py:153-157</code>: when no stored body names the pid, <code>response_ids_for</code> attaches every response of the round to the ask row, so <code>not_found</code> rows of per-pid sources grow with the batch.</td>
+</tr>
+<tr>
+<td>Text comparator</td>
+<td><code>rules.py:64-72</code>: <code>compare_text</code> compares only the first value against the rest with a bare prefix match, so <code>"cat"</code> agrees with <code>"caterpillar"</code> and a conflict between later values is missed.</td>
+</tr>
+<tr>
+<td>Venue comparator</td>
+<td><code>work.py:104-117</code>: <code>compare_venues</code> ignores <code>VenueRef.issn_l</code>, so a venue that carries only an ISSN-L compares by name alone.</td>
+</tr>
+<tr>
+<td>Project funder fetch</td>
+<td><code>sources/project.py:69-90</code> and <code>107-139</code>: the OpenAlex fetch returns nothing for an award pid whose funder is outside <code>FUNDERS</code>, even when the pid carries <code>fundref:</code>, and the OpenAIRE fetch stops at the first non-empty page before the funder filter runs.</td>
+</tr>
+<tr>
+<td>Investigator dedup</td>
+<td><code>project.py:394-395</code>: <code>investigators</code> and <code>participants</code> union on <code>person_key</code> and <code>org_key</code>, so an entry with an ORCID or ROR and a name-only entry for the same person or organization both survive.</td>
+</tr>
+<tr>
+<td>Location URL key</td>
+<td><code>rules.py:136-140</code>: <code>url_key</code> treats <code>dx.doi.org/...</code> and <code>doi.org/...</code> as different keys, so the same link survives fusion twice.</td>
+</tr>
+<tr>
+<td>Funding award codes</td>
+<td><code>work.py:475</code> (<code>fuse_funding</code>): NIH award strings keep their program suffixes because <code>fuse_funding</code> keys on the <code>award_key</code> of the raw award string instead of the <code>award_code</code> form that the pid path uses.</td>
+</tr>
+<tr>
+<td>Language mapping</td>
+<td><code>vocab.py:116-126</code>: <code>language_of</code> drops BCP-47 subtags (<code>en-US</code> maps to nothing) and covers only about 14 ISO 639-2 codes.</td>
+</tr>
+<tr>
+<td>License family pick</td>
+<td><code>vocab.py:221-234</code>: <code>location_license</code> returns the first license of a family instead of preferring one that carries an SPDX id.</td>
+</tr>
+<tr>
+<td>DataCite creators and rights</td>
+<td><code>adapters/work/datacite.py:211-262</code>: <code>split_name</code> runs on organizational creator names, <code>info:eu-repo/semantics/...</code> strings are treated as licenses, and <code>rightsUri</code> is tried only when the earlier fields are empty.</td>
+</tr>
+<tr>
+<td>Empty venue refs</td>
+<td><code>adapters/work/datacite.py:194-202</code> and <code>adapters/work/openaire.py:180-190</code>: a container that carries only a volume, issue, or pages yields a <code>VenueRef</code> with neither a name nor an ISSN.</td>
+</tr>
+<tr>
+<td>Crossref locations</td>
+<td><code>adapters/work/crossref.py:218-256</code>: every location, reader links included, is marked <code>primary=True</code>, and the publisher lands in <code>Location.host</code>.</td>
+</tr>
+<tr>
+<td>OAI keywords</td>
+<td><code>adapters/work/oai.py:292-306</code>: a blank <code>dc:subject</code> contributes an empty keyword because <code>_split_keywords("")</code> returns <code>[""]</code>.</td>
+</tr>
+<tr>
+<td>OAI work types</td>
+<td><code>adapters/work/oai.py</code> maps the DRIVER label <code>conferenceobject</code> to <code>PROCEEDINGS</code> while <code>adapters/work/openaire.py</code> maps the same label to <code>PROCEEDINGS_ARTICLE</code>, and OAI locations never set <code>is_oa</code> even when the record declares open access.</td>
+</tr>
+<tr>
+<td>ORCID guards</td>
+<td><code>adapters/person/orcid.py</code>: fuzzy dates reach <code>int()</code> unguarded, and a malformed later external id can overwrite a valid DOI with <code>None</code>.</td>
+</tr>
+<tr>
+<td>OpenAlex funder ids</td>
+<td><code>adapters/organization/openalex.py:164</code>: bare numeric <code>ids.crossref</code> values without the <code>10.13039/</code> prefix are dropped instead of read as FundRef ids.</td>
+</tr>
+<tr>
+<td>Acronym split</td>
+<td><code>organization.py:81-84</code>: every single-word string counts as an acronym, so a long legal name such as <code>Bundesministerium</code> lands in the acronym bucket.</td>
+</tr>
+<tr>
+<td>Domain keys</td>
+<td><code>organization.py:105</code>: <code>domains</code> unions on <code>text_key</code>, which strips dots, so distinct domains such as <code>a-b.nl</code> and <code>a.b.nl</code> collide.</td>
+</tr>
+<tr>
+<td>Client reuse</td>
+<td>Without <code>clients=</code>, every ask still builds a fresh default client through <code>spec.client()</code> (<code>resolver.py:273-280</code>), resetting its rate limiter between asks. <code>Canon</code> and <code>Resolver</code> accept <code>clients=</code> (a ready client or a zero-arg factory per source, the agency lookup included through the <code>doi.org</code> key), and bibliofabric 0.19 clients carry <code>add_response_listener</code>.</td>
+</tr>
+<tr>
+<td>Wikidata SPARQL</td>
+<td><code>sources/person.py:172-213</code>: one failing scheme aborts the whole gather because <code>run()</code> has no per-scheme error handling, VALUES lists are not chunked, and pid values reach the query unescaped.</td>
+</tr>
+<tr>
+<td>Resolver concurrency</td>
+<td><code>resolver.py:549</code>: <code>_asks</code> is per-instance mutable state, so concurrent <code>resolve()</code> calls on one <code>Resolver</code> overwrite each other's traces.</td>
+</tr>
+<tr>
+<td>BibTeX output</td>
+<td><code>export.py:120-181</code>: <code>issn</code> reads only <code>venue.issn_l</code>, <code>year</code> has no <code>published_print</code> fallback, <code>_cite_key</code> picks its title word without NFKD folding, and <code>\</code>, <code>~</code>, and <code>^</code> pass through unescaped.</td>
+</tr>
+<tr>
+<td>Affiliation linking</td>
+<td>Raw affiliation to ROR linking: the starting points are S2AFF (Apache-2.0) and dataesr/affiliation-matcher (MIT); the work belongs in bibliocanon.</td>
+</tr>
+<tr>
+<td>MCP server</td>
+<td>An MCP server over bibliocanon is out of scope, by decision of 12 December 2026.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dashboard-backend-packagesdashboard">Dashboard backend (<code>packages/dashboard</code>)</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Gap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Long write transactions</td>
+<td><code>bibliocanon/store.py</code> inserts responses and asks without committing until the end of a run (<code>resolver.py:562-566</code>), so a concurrent writer on the dashboard's second connection can hit <code>database is locked</code> after the 5 s busy timeout.</td>
+</tr>
+<tr>
+<td>Event loop blocking</td>
+<td><code>routes/canon.py</code> and <code>routes/cache.py</code>: the read routes run SQLite, zlib, and pydantic work inline on the event loop; only what-if and exports move to a worker thread.</td>
+</tr>
+<tr>
+<td>Job registry</td>
+<td><code>jobs.py</code> and <code>routes/jobs.py</code>: there is no job listing endpoint, finished jobs are pruned only when the next job starts, and concurrent canon jobs are uncapped.</td>
+</tr>
+<tr>
+<td>Cache housekeeping</td>
+<td><code>cache.py</code>: clearing runs no <code>VACUUM</code> or <code>wal_checkpoint</code>, there is no size or age retention, and every run row, including a full cache hit, stores a fresh compressed <code>inline_items</code> blob.</td>
+</tr>
+<tr>
+<td>Exchange linking</td>
+<td><code>runner.py:719-731</code>: <code>_fresh_item</code> links an item to its HTTP exchange by raw byte substring of the item key with a last-exchange fallback, which mislinks on short numeric keys.</td>
+</tr>
+<tr>
+<td>Stored records</td>
+<td><code>routes/canon.py</code>: stored records are reachable only by exact key within a run; no endpoint lists or searches everything in <code>canon.sqlite</code>.</td>
+</tr>
+<tr>
+<td>Run detail size</td>
+<td><code>routes/canon.py:93</code> and <code>canon.py:951</code>: <code>GET /api/canon/runs/{run_id}</code> returns entities, agreement, and coverage in one unpaginated payload.</td>
+</tr>
+<tr>
+<td>Identifier detection</td>
+<td><code>routes/identify.py</code>: <code>detect()</code> has no RAiD or award patterns.</td>
+</tr>
+<tr>
+<td>Rebuild detection</td>
+<td><code>cli.py:150-165</code>: the staleness check misses <code>frontend/index.html</code>, <code>frontend/package.json</code>, and <code>tsconfig*.json</code>.</td>
+</tr>
+<tr>
+<td>Client pooling</td>
+<td><code>canon.py:827-834</code> and <code>canon.py:883-889</code>: every canon job builds a bare <code>Canon</code> and passes no <code>clients=</code>, so each job opens fresh default clients and its rate limiters start from zero. <code>Canon</code> and <code>Resolver</code> accept shared injected clients; the dashboard does not pass any yet.</td>
+</tr>
+<tr>
+<td>Cached flag</td>
+<td><code>canon.py:1137</code> and <code>canon.py:908</code>: a multi-round source reports <code>cached=False</code> when one round used the cache, and harvest resolutions store <code>asks: []</code>, so harvest sources always report <code>cached=False</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dashboard-frontend-packagesdashboardfrontend">Dashboard frontend (<code>packages/dashboard/frontend</code>)</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Gap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Settings input wiring</td>
+<td><code>src/pages/settings/Settings.tsx:335-348</code>: <code>SettingInput</code> does not accept the <code>id</code> and <code>aria-describedby</code> that <code>Field</code> clones onto its child, so clicking the label does not focus the input and hints and errors go unannounced.</td>
+</tr>
+<tr>
+<td>ARIA structure</td>
+<td><code>src/pages/canon/components/FieldsTab.tsx:128</code>, <code>src/components/ComparisonPanel.tsx:97</code>, and <code>src/components/TraceWaterfall.tsx:40</code> declare <code>role="table"</code> without complete row and cell hierarchies, the download and column menus keep <code>role="menu"</code> without arrow-key focus management, and <code>src/components/Button.tsx:30</code> keeps <code>disabled:pointer-events-none</code>, which defeats the <code>not-allowed</code> cursor.</td>
+</tr>
+<tr>
+<td>Overflow leftovers</td>
+<td><code>src/components/UnionMatrix.tsx:30-31</code> renders full source titles inside <code>w-14</code> column headers instead of the two-letter codes, and <code>src/components/InspectorPanel.tsx:26</code> picks <code>show()</code> or <code>showModal()</code> from the desktop breakpoint only when <code>open</code> changes, so resizing the window while the panel is open never moves it between the two modes.</td>
+</tr>
+<tr>
+<td>TopBar reflow</td>
+<td><code>src/components/TopBar.tsx:29</code>: the single-row <code>h-12</code> header has no reflow below desktop widths; only the search field shrinks.</td>
+</tr>
+<tr>
+<td>Font payload</td>
+<td><code>src/main.tsx:5-6</code>: the Montserrat 600 and 700 imports still ship 20 subset font files in <code>static/assets/</code>.</td>
+</tr>
+<tr>
+<td>Clickable row class</td>
+<td><code>src/components/DataTable.tsx:96</code> discards a caller's <code>className</code> on clickable rows.</td>
+</tr>
+<tr>
+<td>Optional list params</td>
+<td><code>src/lib/params.ts:102-108</code> rejects a whitespace-only optional list as required.</td>
+</tr>
+<tr>
+<td>CopyButton timer</td>
+<td><code>src/components/CopyButton.tsx</code> never clears its timer and reads a ref during render.</td>
+</tr>
+<tr>
+<td>RelativeTime interval</td>
+<td><code>src/components/RelativeTime.tsx:15</code> starts a 30-second interval per instance.</td>
+</tr>
+<tr>
+<td>Tab DOM ids</td>
+<td><code>src/components/Tabs.tsx:82</code> builds global <code>tab-&lt;id&gt;</code> DOM ids that collide when two tab sets mount.</td>
+</tr>
+<tr>
+<td>Multi-record sources</td>
+<td><code>src/pages/canon/CanonEntity.tsx:219</code> and <code>src/pages/canon/components/SourcesTab.tsx:49</code> open only the first record of a multi-record source.</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../canonical-fusion/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Canonical entity fusion architecture">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Canonical entity fusion architecture
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../venue-eval-journal-browser/" class="md-footer__link md-footer__link--next" aria-label="Next: Venue model trial against journal-browser data">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Venue model trial against journal-browser data
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.sections", "navigation.top", "navigation.footer", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
