@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import re
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from contextlib import AsyncExitStack, nullcontext, suppress
 from dataclasses import dataclass, field
@@ -105,6 +106,79 @@ class _RunState:
     routing_error: str | None = None
 
 
+@dataclass(slots=True)
+class _TrieNode:
+    """One node in a character prefix trie used to compile multi-needle regexes."""
+
+    children: dict[str, _TrieNode] = field(default_factory=dict)
+    is_end: bool = False
+
+
+def _render_trie(root: _TrieNode) -> str:
+    """Render a prefix trie into a greedy regex matching the longest needle."""
+    rendered: dict[int, str] = {}
+    stack: list[tuple[_TrieNode, bool]] = [(root, False)]
+    while stack:
+        orig, expanded = stack.pop()
+        node = orig
+        prefix_parts: list[str] = []
+        while not node.is_end and len(node.children) == 1:
+            ch, node = next(iter(node.children.items()))
+            prefix_parts.append(re.escape(ch))
+        prefix = "".join(prefix_parts)
+        if not node.children:
+            rendered[id(orig)] = prefix
+            continue
+        if len(node.children) > 1 and all(
+            not child.children and child.is_end for child in node.children.values()
+        ):
+            chars = "".join(re.escape(ch) for ch in sorted(node.children))
+            suffix = f"[{chars}]?" if node.is_end else f"[{chars}]"
+            rendered[id(orig)] = f"{prefix}{suffix}"
+            continue
+        if not expanded:
+            stack.append((orig, True))
+            for _, child in sorted(node.children.items(), reverse=True):
+                stack.append((child, False))
+            continue
+        parts = [
+            f"{re.escape(ch)}{rendered[id(child)]}"
+            for ch, child in sorted(node.children.items())
+        ]
+        if len(parts) == 1:
+            alt = f"(?:{parts[0]})?" if node.is_end else parts[0]
+        else:
+            joined = "|".join(parts)
+            alt = f"(?:{joined})?" if node.is_end else f"(?:{joined})"
+        rendered[id(orig)] = f"{prefix}{alt}"
+    return rendered[id(root)]
+
+
+def _compile_needle_matcher(
+    needles: set[str],
+) -> tuple[re.Pattern[str], dict[str, tuple[str, ...]]]:
+    """Compile a multi-pattern regex that finds all (including overlapping) needles."""
+    root = _TrieNode()
+    for needle in needles:
+        node = root
+        for ch in needle:
+            node = node.children.setdefault(ch, _TrieNode())
+        node.is_end = True
+
+    prefixes: dict[str, tuple[str, ...]] = {}
+    for needle in needles:
+        node = root
+        found: list[str] = []
+        for idx, ch in enumerate(needle, 1):
+            node = node.children[ch]
+            if node.is_end:
+                found.append(needle[:idx])
+        prefixes[needle] = tuple(found)
+
+    pattern = re.compile(f"(?=({_render_trie(root)}))")
+    return pattern, prefixes
+
+
 class _Capture:
     """Buffers the responses of one source's client until the round flushes them."""
 
@@ -115,16 +189,59 @@ class _Capture:
         self.ids: list[int] = []
         self.bodies: list[tuple[int, str]] = []
         self.urls: list[tuple[int, str]] = []
+        self._matches: dict[str, int | None] = {}
 
     def __call__(self, response: httpx.Response) -> None:
         if self.store is None:
             return
         self.responses.append(response)
 
-    def flush(self) -> None:
-        """Insert buffered responses into the store and index their bodies and URLs."""
+    def flush(self, pids: Iterable[Pid] | None = None) -> None:
+        """Insert buffered responses into the store and index their bodies and URLs.
+
+        When ``pids`` is provided, each response is stream-matched against the
+        requested identifier values once and its body text is discarded
+        immediately. Without ``pids``, bodies and URLs are retained for ad-hoc
+        lookups.
+        """
         if self.store is None:
             return
+        if pids is not None:
+            needles = {needle for pid in pids if (needle := pid.value.lower())}
+            matcher: re.Pattern[str] | None = None
+            prefixes: dict[str, tuple[str, ...]] = {}
+            if needles and self.responses:
+                matcher, prefixes = _compile_needle_matcher(needles)
+            total = len(needles)
+            body_hits: dict[str, int] = {}
+            url_hits: dict[str, int] = {}
+            for response in self.responses:
+                response_id = self.store.add_response(
+                    self.source, response, commit=False
+                )
+                self.ids.append(response_id)
+                if matcher is None or len(body_hits) == total:
+                    continue
+                if len(url_hits) < total:
+                    url_text = unquote(str(response.request.url)).lower()
+                    for match in matcher.finditer(url_text):
+                        for needle in prefixes[match.group(1)]:
+                            if needle not in url_hits:
+                                url_hits[needle] = response_id
+                if response.is_success:
+                    with suppress(httpx.ResponseNotRead):
+                        body_text = response.text.lower()
+                        for match in matcher.finditer(body_text):
+                            for needle in prefixes[match.group(1)]:
+                                if needle not in body_hits:
+                                    body_hits[needle] = response_id
+            for needle in needles:
+                self._matches[needle] = body_hits.get(needle, url_hits.get(needle))
+            self.responses.clear()
+            return
+
+        if self.responses:
+            self._matches.clear()
         for response in self.responses:
             response_id = self.store.add_response(self.source, response, commit=False)
             self.ids.append(response_id)
@@ -137,10 +254,18 @@ class _Capture:
     def response_for(self, pid: Pid) -> int | None:
         """Return the id of the first response matching ``pid`` by body, then URL."""
         needle = pid.value.lower()
+        if not needle:
+            return None
+        if needle in self._matches:
+            return self._matches[needle]
         by_body = next((rid for rid, body in self.bodies if needle in body), None)
-        if by_body is not None:
-            return by_body
-        return next((rid for rid, url in self.urls if needle in url), None)
+        found = (
+            by_body
+            if by_body is not None
+            else next((rid for rid, url in self.urls if needle in url), None)
+        )
+        self._matches[needle] = found
+        return found
 
     def response_ids_for(self, pid: Pid) -> list[int]:
         """The response ids to attach to one pid's ask row: the response that
@@ -410,8 +535,8 @@ class Resolver:
         new_records = list(initial_records)
         round_asks: list[Ask] = []
         with self._store.transaction() if self._store is not None else nullcontext():
-            for _, capture, _, _ in outcomes:
-                capture.flush()
+            for spec, (_, capture, _, _) in zip(self._specs, outcomes, strict=True):
+                capture.flush(fresh_plans[spec.name])
             for spec, (fetched, capture, started_at, duration_ms) in zip(
                 self._specs, outcomes, strict=True
             ):

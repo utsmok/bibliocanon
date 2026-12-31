@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import json
 import sqlite3
+import time
 from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import unquote
@@ -182,6 +183,194 @@ def test_capture_matches_body_then_decoded_url_then_fallback() -> None:
         pid_unknown = Pid(scheme="doi", value="10.9999/neither")
         assert cap.response_for(pid_unknown) is None
         assert cap.response_ids_for(pid_unknown) == [id_404, id_200, id_url_200]
+
+        # Legacy flush() memoizes lookups so response_ids_for does not rescan.
+        cap.bodies.clear()
+        cap.urls.clear()
+        assert cap.response_for(pid_present) == id_200
+        assert cap.response_ids_for(pid_present) == [id_200]
+        assert cap.response_for(pid_missing) == id_404
+        assert cap.response_for(pid_unknown) is None
+        assert cap.response_ids_for(pid_unknown) == [id_404, id_200, id_url_200]
+
+
+def test_capture_stream_flush_precedence_and_no_body_retention() -> None:
+    with Store() as store:
+        cap = _Capture("crossref", store)
+        # Response 1 mentions pid_both only in its URL, and is a 404 whose body
+        # mentions pid_404_body (non-2xx bodies must not count as body matches).
+        resp_url_first = httpx.Response(
+            404,
+            text="10.1002/ignored-404-body",
+            request=httpx.Request(
+                "GET", "https://api.crossref.org/works/10.1002%2Fboth"
+            ),
+        )
+        # Response 2 mentions pid_both in its 200 body; body must win over the
+        # earlier URL match on response 1.
+        resp_body_second = httpx.Response(
+            200,
+            json={"message": {"DOI": "10.1002/BOTH"}},
+            request=httpx.Request("GET", "https://api.crossref.org/works/batch"),
+        )
+        resp_url_only = httpx.Response(
+            200,
+            json={"results": []},
+            request=httpx.Request(
+                "GET", "https://api.openalex.org/works?filter=doi:10.1002%2Fempty"
+            ),
+        )
+        cap(resp_url_first)
+        cap(resp_body_second)
+        cap(resp_url_only)
+
+        pid_both = Pid(scheme="doi", value="10.1002/both")
+        pid_empty = Pid(scheme="doi", value="10.1002/empty")
+        pid_404_body = Pid(scheme="doi", value="10.1002/ignored-404-body")
+        pid_unknown = Pid(scheme="doi", value="10.9999/neither")
+        pid_blank = Pid(scheme="doi", value="")
+
+        cap.flush([pid_both, pid_empty, pid_404_body, pid_unknown, pid_blank])
+
+        assert store.stats()["responses"] == 3
+        assert cap.responses == []
+        assert cap.bodies == []
+        assert cap.urls == []
+        id_url_first, id_body_second, id_url_only = cap.ids
+
+        assert cap.response_for(pid_both) == id_body_second
+        assert cap.response_ids_for(pid_both) == [id_body_second]
+        assert cap.response_for(pid_empty) == id_url_only
+        assert cap.response_ids_for(pid_empty) == [id_url_only]
+        assert cap.response_for(pid_404_body) is None
+        assert cap.response_ids_for(pid_404_body) == cap.ids
+        assert cap.response_for(pid_unknown) is None
+        assert cap.response_ids_for(pid_unknown) == cap.ids
+        assert cap.response_for(pid_blank) is None
+        assert cap.response_ids_for(pid_blank) == cap.ids
+
+
+def test_capture_stream_flush_empty_pids_retains_no_bodies() -> None:
+    with Store() as store:
+        cap = _Capture("crossref", store)
+        cap(
+            httpx.Response(
+                200,
+                json={"message": {"DOI": "10.1002/present"}},
+                request=httpx.Request("GET", "https://api.crossref.org/works/a"),
+            )
+        )
+        cap.flush([])
+        assert store.stats()["responses"] == 1
+        assert len(cap.ids) == 1
+        assert cap.bodies == []
+        assert cap.urls == []
+        assert cap.response_for(Pid(scheme="doi", value="10.1002/present")) is None
+
+
+def test_capture_stream_flush_overlapping_needles_and_regex_metachars() -> None:
+    with Store() as store:
+        cap = _Capture("crossref", store)
+        resp_1 = httpx.Response(
+            200,
+            text="payload 10.1000/12 and abcd and 10.1000/a+b(c)[d]?$",
+            request=httpx.Request("GET", "https://api.example.org/batch/1"),
+        )
+        resp_2 = httpx.Response(
+            200,
+            text="payload 10.1000/1 only",
+            request=httpx.Request("GET", "https://api.example.org/batch/2"),
+        )
+        cap(resp_1)
+        cap(resp_2)
+
+        pids = [
+            Pid(scheme="doi", value="10.1000/1"),
+            Pid(scheme="doi", value="10.1000/12"),
+            Pid(scheme="doi", value="1000/12"),
+            Pid(scheme="custom", value="abc"),
+            Pid(scheme="custom", value="bcd"),
+            Pid(scheme="custom", value="10.1000/a+b(c)[d]?$"),
+        ]
+        cap.flush(pids)
+        id_1, _id_2 = cap.ids
+
+        # Every needle is a substring of resp_1's body, so all must match id_1.
+        for pid in pids:
+            assert cap.response_for(pid) == id_1
+            assert cap.response_ids_for(pid) == [id_1]
+        assert cap.bodies == []
+        assert cap.urls == []
+
+
+def test_capture_stream_flush_suppresses_response_not_read() -> None:
+    with Store() as store:
+        cap = _Capture("crossref", store)
+        unread = httpx.Response(
+            200,
+            stream=httpx.ByteStream(b'{"DOI": "10.1002/only-in-unread-body"}'),
+            request=httpx.Request(
+                "GET", "https://api.crossref.org/works/10.1002%2Funread-url"
+            ),
+        )
+        cap(unread)
+
+        pid_url = Pid(scheme="doi", value="10.1002/unread-url")
+        pid_body = Pid(scheme="doi", value="10.1002/only-in-unread-body")
+        cap.flush([pid_url, pid_body])
+
+        assert store.stats()["responses"] == 1
+        [rid] = cap.ids
+        assert cap.response_for(pid_url) == rid
+        assert cap.response_ids_for(pid_url) == [rid]
+        assert cap.response_for(pid_body) is None
+        assert cap.response_ids_for(pid_body) == [rid]
+        assert cap.bodies == []
+        assert cap.urls == []
+
+
+def test_capture_stream_flush_scales_linearly() -> None:
+    def run_workload(count: int) -> float:
+        pad = "x" * 2800
+        pids = [
+            Pid(scheme="doi", value=f"10.1002/adma.{202000000 + i}")
+            for i in range(count)
+        ]
+        missing = [
+            Pid(scheme="doi", value=f"10.9999/missing.{i}") for i in range(count // 5)
+        ]
+        all_pids = pids + missing
+        with Store() as store:
+            cap = _Capture("crossref", store)
+            for pid in pids:
+                body = json.dumps({"message": {"DOI": pid.value, "pad": pad}})
+                cap(
+                    httpx.Response(
+                        200,
+                        text=body,
+                        request=httpx.Request(
+                            "GET", f"https://api.crossref.org/works/{pid.value}"
+                        ),
+                    )
+                )
+            start = time.perf_counter()
+            with store.transaction():
+                cap.flush(all_pids)
+            for expected_id, pid in zip(cap.ids, pids, strict=True):
+                assert cap.response_for(pid) == expected_id
+                assert cap.response_ids_for(pid) == [expected_id]
+            for pid in missing:
+                assert cap.response_for(pid) is None
+                assert len(cap.response_ids_for(pid)) == count
+            elapsed = time.perf_counter() - start
+            assert cap.bodies == []
+            assert cap.urls == []
+            return elapsed
+
+    small = run_workload(150)
+    large = run_workload(750)
+    # 5x larger batch: quadratic growth would be ~25x; linear growth stays ~5x.
+    assert large / max(small, 1e-6) < 15.0
 
 
 async def test_concurrent_resolves_share_store_and_isolate_run_state(
