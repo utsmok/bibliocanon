@@ -63,7 +63,8 @@ def test_nwo_funder_records_of_three_sources_fuse_into_one() -> None:
     ror_pid = Pid.of("ror", "04jsz6e67")
     assert ror_pid in {link.pid for link in records[2].links}
     assert ror_pid not in records[2].same_pids()
-    assert entity.links
+    # The fused entity does not list its own ROR id as a link.
+    assert ror_pid not in {link.pid for link in entity.links}
 
 
 def test_withdrawn_ror_never_merges_into_its_successor() -> None:

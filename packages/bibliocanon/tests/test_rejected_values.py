@@ -58,6 +58,7 @@ def test_a_code_outside_iso_3166_loses_to_a_lower_ranked_source() -> None:
     assert item.level is ConflictLevel.CONFLICT
     assert item.dissent == ["issn"]
     assert set(item.rejected) == {"issn"}
+    assert all(item.rejected.values())  # every rejection carries its reason
     assert item.values == {"openalex": "AR", "issn": "II"}
 
 
@@ -74,6 +75,7 @@ def test_only_rejected_values_leave_the_field_empty_but_reported() -> None:
     text = correction_payload(item, entity=venue)["openalex"]
     assert "http://books.google.com/books?id=trY_AQAAIAAJ" in text
     assert item.rejected["openalex"] in text
+    assert all(item.rejected.values())
     [should] = [
         line for line in text.splitlines() if line.startswith("What it should be:")
     ]

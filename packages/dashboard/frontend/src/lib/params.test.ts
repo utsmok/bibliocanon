@@ -51,19 +51,19 @@ describe("parseParamValue", () => {
   it("treats empty as omitted, unless the param is required", () => {
     expect(parseParamValue(param({ name: "x" }), "")).toEqual({ ok: true, value: undefined });
     expect(parseParamValue(param({ name: "x" }), undefined)).toEqual({ ok: true, value: undefined });
-    expect(parseParamValue(param({ name: "x", required: true }), "")).toMatchObject({ ok: false });
+    expect(parseParamValue(param({ name: "x", required: true }), "")).toMatchObject({ ok: false, error: expect.stringMatching(/\S/) });
   });
 
   it("accepts whole integers only", () => {
     expect(parseParamValue(param({ name: "n", type: "integer" }), "42")).toEqual({ ok: true, value: 42 });
     expect(parseParamValue(param({ name: "n", type: "integer" }), " -3 ")).toEqual({ ok: true, value: -3 });
-    expect(parseParamValue(param({ name: "n", type: "integer" }), "3.5")).toMatchObject({ ok: false });
-    expect(parseParamValue(param({ name: "n", type: "integer" }), "abc")).toMatchObject({ ok: false });
+    expect(parseParamValue(param({ name: "n", type: "integer" }), "3.5")).toMatchObject({ ok: false, error: expect.stringMatching(/\S/) });
+    expect(parseParamValue(param({ name: "n", type: "integer" }), "abc")).toMatchObject({ ok: false, error: expect.stringMatching(/\S/) });
   });
 
   it("accepts finite numbers only", () => {
     expect(parseParamValue(param({ name: "n", type: "number" }), "1.5")).toEqual({ ok: true, value: 1.5 });
-    expect(parseParamValue(param({ name: "n", type: "number" }), "oops")).toMatchObject({ ok: false });
+    expect(parseParamValue(param({ name: "n", type: "number" }), "oops")).toMatchObject({ ok: false, error: expect.stringMatching(/\S/) });
   });
 
   it("checks the date format", () => {
@@ -71,7 +71,7 @@ describe("parseParamValue", () => {
       ok: true,
       value: "2021-05-01",
     });
-    expect(parseParamValue(param({ name: "d", type: "date" }), "May 2021")).toMatchObject({ ok: false });
+    expect(parseParamValue(param({ name: "d", type: "date" }), "May 2021")).toMatchObject({ ok: false, error: expect.stringMatching(/\S/) });
   });
 
   it("splits a list one entry per non-empty line", () => {
@@ -97,13 +97,13 @@ describe("parseParamValue", () => {
       ok: true,
       value: [1, 2],
     });
-    expect(parseParamValue(param({ name: "j", type: "json" }), "{x: 1}")).toMatchObject({ ok: false });
+    expect(parseParamValue(param({ name: "j", type: "json" }), "{x: 1}")).toMatchObject({ ok: false, error: expect.stringMatching(/\S/) });
   });
 
   it("maps boolean strings to real booleans", () => {
     expect(parseParamValue(param({ name: "b", type: "boolean" }), "true")).toEqual({ ok: true, value: true });
     expect(parseParamValue(param({ name: "b", type: "boolean" }), "false")).toEqual({ ok: true, value: false });
-    expect(parseParamValue(param({ name: "b", type: "boolean" }), "maybe")).toMatchObject({ ok: false });
+    expect(parseParamValue(param({ name: "b", type: "boolean" }), "maybe")).toMatchObject({ ok: false, error: expect.stringMatching(/\S/) });
   });
 });
 
