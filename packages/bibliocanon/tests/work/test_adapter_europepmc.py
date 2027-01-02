@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 from bibliofabric.europepmc.models import Article
 
-from bibliocanon.adapters.work.europepmc import SOURCE, TYPES, to_record
+from bibliocanon.adapters.work.europepmc import to_record
 from bibliocanon.article_kind import ArticleKind
 from bibliocanon.model import LinkKind
 from bibliocanon.work import LocationKind, WorkFacts, WorkType
@@ -21,13 +21,28 @@ def record(name: str):
     return to_record(article, fetched_at=FETCHED_AT)
 
 
-def test_source_and_types() -> None:
-    assert SOURCE == "europepmc"
-    assert TYPES["journal article"] is WorkType.ARTICLE
-    assert TYPES["research-article"] is WorkType.ARTICLE
-    assert TYPES["review"] is WorkType.REVIEW
-    assert TYPES["preprint"] is WorkType.PREPRINT
-    assert "weather report" not in TYPES  # unknown labels fall back to OTHER
+@pytest.mark.parametrize(
+    ("label", "work_type"),
+    [
+        ("journal article", WorkType.ARTICLE),
+        ("research-article", WorkType.ARTICLE),
+        ("review", WorkType.REVIEW),
+        ("preprint", WorkType.PREPRINT),
+        ("weather report", WorkType.OTHER),
+    ],
+)
+def test_type_labels_map_to_work_types(label: str, work_type: WorkType) -> None:
+    article = Article.model_validate(
+        {
+            "source": "MED",
+            "id": "1",
+            "title": "T",
+            "pubTypeList": {"pubType": [label]},
+        }
+    )
+    facts = to_record(article, fetched_at=FETCHED_AT).facts
+    assert isinstance(facts, WorkFacts)
+    assert facts.type is work_type
 
 
 def test_perovskite_entry() -> None:
@@ -104,17 +119,6 @@ def test_adma_entry() -> None:
         ("Dutch Cancer Society", "15204"),
         ("Dutch Technology Foundation", None),
     ]
-
-
-@pytest.mark.parametrize(
-    ("name", "record_id"),
-    [
-        ("s41467-019-10468-7.json", "MED:31189871"),
-        ("adma.201806590.json", "MED:30702785"),
-    ],
-)
-def test_record_ids(name: str, record_id: str) -> None:
-    assert record(name).record_id == record_id
 
 
 def test_review_beats_the_generic_journal_article() -> None:

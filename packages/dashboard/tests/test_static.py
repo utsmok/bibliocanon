@@ -42,7 +42,7 @@ def test_unbuilt_app_answers_with_a_hint(
     with _client(tmp_path) as client:
         response = client.get("/canon/runs/1")
         assert response.status_code == 404
-        assert "not built" in response.text
+        assert "npm run build" in response.text
 
 
 def test_build_frontend_detects_manifest_and_tsconfig_changes(

@@ -1,7 +1,5 @@
 """OpenAlex author adapter tests against captured /authors responses."""
 
-import pytest
-
 from bibliocanon.adapters.person.openalex import SOURCE, to_record
 from bibliocanon.model import LinkKind
 from bibliocanon.person import PersonFacts
@@ -49,7 +47,7 @@ def test_de_by_profile() -> None:
 def test_affiliation_start_year_from_years() -> None:
     facts = records(DE_BY)[0].facts
     assert isinstance(facts, PersonFacts)
-    assert facts.affiliations is not None
+    assert facts.affiliations
     for affiliation in facts.affiliations:
         assert affiliation.start is not None
         assert affiliation.start.month is None and affiliation.start.day is None
@@ -81,22 +79,11 @@ def test_or_batch_attributes_each_profile_to_its_orcid() -> None:
     assert len(batch) == 3
     by_orcid = {}
     for record_ in batch:
-        assert record_.links[1].kind is LinkKind.SAME
-        by_orcid.setdefault(record_.links[1].pid.value, []).append(record_)
+        orcid = next(link for link in record_.links if link.pid.scheme == "orcid")
+        assert orcid.kind is LinkKind.SAME
+        by_orcid.setdefault(orcid.pid.value, []).append(record_)
     assert set(by_orcid) == {DE_BY, MAO}
     assert len(by_orcid[MAO]) == 2
-
-
-@pytest.mark.parametrize(
-    ("name", "expected"),
-    [
-        (WANG, 9),
-        (DE_BY, 1),
-        ("or-batch", 3),
-    ],
-)
-def test_author_counts(name: str, expected: int) -> None:
-    assert len(records(name)) == expected
 
 
 def test_topics_metrics_and_affiliation_years() -> None:

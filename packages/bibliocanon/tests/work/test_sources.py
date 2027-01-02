@@ -18,6 +18,7 @@ from bibliocanon.model import Pid
 from bibliocanon.sources.base import Fetched
 from bibliocanon.sources.work import (
     EUROPEPMC_CHUNK,
+    EUROPEPMC_PAGE_SIZE,
     _fetch_arxiv,
     _fetch_europepmc,
     _fetch_europepmc_fulltext,
@@ -226,7 +227,7 @@ async def test_europepmc_fetch_batches_dois_into_or_queries(httpx_mock) -> None:
     asked = [
         pid("doi:10.1038/s41467-019-10468-7"),
         *(pid(f"doi:10.1234/batch-{i:02d}") for i in range(EUROPEPMC_CHUNK - 1)),
-        pid("doi:10.1234/batch-14"),
+        pid("doi:10.1234/batch-last"),
     ]
     # Each answer pins to its chunk's query, so the concurrent chunks pair
     # deterministically: the first chunk carries the s41467 DOI.
@@ -235,7 +236,7 @@ async def test_europepmc_fetch_batches_dois_into_or_queries(httpx_mock) -> None:
         json={"hitCount": 1, "resultList": {"result": [hit]}},
     )
     httpx_mock.add_response(
-        url=re.compile(r"https://www\.ebi\.ac\.uk/.*batch-14"),
+        url=re.compile(r"https://www\.ebi\.ac\.uk/.*batch-last"),
         json={"hitCount": 1, "resultList": {"result": [stranger]}},
     )
 
@@ -251,15 +252,20 @@ async def test_europepmc_fetch_batches_dois_into_or_queries(httpx_mock) -> None:
     first, second = sorted(request.url.params["query"] for request in requests)
     assert first.count(" OR ") == EUROPEPMC_CHUNK - 1
     assert "10.1038/s41467-019-10468-7" in first
-    assert second == 'DOI:"10.1234/batch-14"'
-    assert all(request.url.params["pageSize"] == "25" for request in requests)
+    assert second == 'DOI:"10.1234/batch-last"'
+    # A page smaller than a chunk would cut hits off.
+    assert EUROPEPMC_PAGE_SIZE >= EUROPEPMC_CHUNK
+    assert all(
+        request.url.params["pageSize"] == str(EUROPEPMC_PAGE_SIZE)
+        for request in requests
+    )
 
 
 async def test_europepmc_chunk_failure_fails_only_its_own_ids(httpx_mock) -> None:
     asked = [
         pid("doi:10.1038/s41467-019-10468-7"),
         *(pid(f"doi:10.1234/broken-{i:02d}") for i in range(EUROPEPMC_CHUNK - 1)),
-        pid("doi:10.1234/broken-14"),
+        pid("doi:10.1234/broken-last"),
     ]
     # The 503 pins to the first chunk's query; the second chunk, one id
     # only, keeps its answer.
@@ -269,7 +275,7 @@ async def test_europepmc_chunk_failure_fails_only_its_own_ids(httpx_mock) -> Non
         text="busy",
     )
     httpx_mock.add_response(
-        url=re.compile(r"https://www\.ebi\.ac\.uk/.*broken-14"),
+        url=re.compile(r"https://www\.ebi\.ac\.uk/.*broken-last"),
         json={"hitCount": 0, "resultList": {"result": []}},
     )
 

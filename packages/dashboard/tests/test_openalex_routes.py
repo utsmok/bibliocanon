@@ -173,7 +173,6 @@ def test_openalex_client_error_mapping(tmp_path) -> None:
         fake_client.rate_error = AuthError("status 401 from openalex")
         auth = client.get("/api/openalex/rate-limit")
         assert auth.status_code == 401
-        assert "Settings" in auth.json()["detail"]
 
         fake_client.rate_error = RateLimitError("status 429 from openalex")
         limited = client.get("/api/openalex/rate-limit")

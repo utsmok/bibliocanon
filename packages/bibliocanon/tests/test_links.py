@@ -5,7 +5,6 @@ from pathlib import Path
 from typing import Any
 
 from bibliocanon.links import (
-    OWNED_RELATIONS,
     dryad_owned_relation,
     is_supplement_document,
     owned_relation,
@@ -28,16 +27,15 @@ def related(record: dict[str, Any]) -> list[tuple[str | None, str | None]]:
     ]
 
 
-def test_owned_relations_are_an_allowlist() -> None:
-    assert sorted(OWNED_RELATIONS) == [
-        "HasPart",
-        "IsDescribedBy",
-        "IsDocumentedBy",
+def test_only_owning_relations_make_a_deposit_the_material() -> None:
+    for relation in (
         "IsPartOf",
+        "HasPart",
         "IsSupplementTo",
         "IsSupplementedBy",
-    ]
-    for relation in sorted(OWNED_RELATIONS):
+        "IsDescribedBy",
+        "IsDocumentedBy",
+    ):
         assert owned_relation(relation) == relation
     for relation in ("IsDerivedFrom", "References", "Compiles", "", None):
         assert owned_relation(relation) is None

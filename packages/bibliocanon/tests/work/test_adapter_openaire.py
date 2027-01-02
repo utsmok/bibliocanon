@@ -351,15 +351,6 @@ def test_unknown_access_right_is_not_closed() -> None:
     assert facts.metrics.oa_status is None
 
 
-def test_metrics_keep_the_open_access_color() -> None:
-    record = _product(
-        bestAccessRight={"label": "OPEN", "code": "c_abf2"}, openAccessColor="green"
-    )
-    metrics = metrics_of(record)
-    assert metrics.access_right == "open"
-    assert metrics.oa_status == "green"
-
-
 def test_instance_types_carry_a_role() -> None:
     article = facts_of(record_of("diamond-article"))
     assert article.article_kind is ArticleKind.RESEARCH

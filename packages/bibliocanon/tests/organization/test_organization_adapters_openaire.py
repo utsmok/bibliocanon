@@ -62,7 +62,7 @@ def test_deduplicated_openorgs_record_carries_every_original_pid() -> None:
     same_of(record, "doi:10.13039/501100015450")
     # PIC, OrgReg, orgref, and mag_id name registries bibliocanon does not
     # model, so they become no link.
-    not_same(record, "fundref:999900833")
+    assert not any("999900833" in link.pid.value for link in record.links)
 
     assert facts.name == "University of Twente"
     assert facts.other_names is not None

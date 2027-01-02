@@ -148,7 +148,7 @@ def test_jats_abstract_and_print_online_dates() -> None:
     assert metrics.references_count == 37
 
 
-def test_book_chapter_is_part_of_and_license_dedup() -> None:
+def test_book_chapter_is_part_of_with_its_license() -> None:
     record = record_of("springer-chapter-is-part-of")
     facts = facts_of(record)
 
@@ -177,8 +177,6 @@ def test_book_chapter_is_part_of_and_license_dedup() -> None:
     assert facts.pages == "35-54"
     assert facts.language == "en"
 
-    # The same CC-BY URL arrives for the ``tdm`` and ``vor`` content
-    # versions; one license survives the dedup.
     assert facts.licenses is not None
     assert len(facts.licenses) == 1
     license = facts.licenses[0]
@@ -236,20 +234,6 @@ def test_posted_content_preprint_with_supplement_and_reviews() -> None:
         if org.ror is not None
     }
     assert affiliation_rors == {"04ypx8c21", "006hf6230"}
-
-
-@pytest.mark.parametrize(
-    ("name", "doi"),
-    [
-        ("tim-has-preprint-funders", "10.1109/tim.2024.3436128"),
-        ("adma-funders-jats-abstract", "10.1002/adma.201806590"),
-        ("springer-chapter-is-part-of", "10.1007/978-3-030-20062-6_3"),
-        ("egusphere-posted-content-supplement", "10.5194/egusphere-2024-1321"),
-    ],
-)
-def test_own_doi_is_same(name: str, doi: str) -> None:
-    record = record_of(name)
-    pid_of(record, "doi", doi)
 
 
 def payload_of(name: str) -> dict:
@@ -333,14 +317,20 @@ def test_subject_terms_become_crossref_topics() -> None:
     assert all(topic.id is None and topic.score is None for topic in topics)
 
 
-def test_tdm_licenses_are_dropped() -> None:
-    # The chapter's CC-BY license arrives twice, as ``tdm`` and ``vor``;
-    # the tdm restatement is dropped and the vor entry survives.
-    record = record_of("springer-chapter-is-part-of")
-    licenses = facts_of(record).licenses
+def test_tdm_licenses_are_dropped_and_repeats_collapse() -> None:
+    payload = payload_of("springer-chapter-is-part-of")
+    by = "https://creativecommons.org/licenses/by/4.0"
+    payload["license"] = [
+        {
+            "content-version": "tdm",
+            "URL": "https://creativecommons.org/licenses/by-nc/4.0",
+        },
+        {"content-version": "vor", "URL": by},
+        {"content-version": "am", "URL": by},
+    ]
+    licenses = facts_of(record_payload(payload)).licenses
     assert licenses is not None
-    assert len(licenses) == 1
-    assert licenses[0].spdx == "CC-BY-4.0"
+    assert [license.spdx for license in licenses] == ["CC-BY-4.0"]
 
 
 def test_funding_gains_ror_ids() -> None:

@@ -177,9 +177,10 @@ def test_latest_ask_filters_by_entity():
         assert store.latest_ask("openalex", "doi", "10.1/x", entity="venue") is None
 
 
-def test_add_ask_can_batch_commits():
+def test_add_ask_can_batch_commits(tmp_path):
     asked_at = datetime(2026, 12, 11, tzinfo=UTC)
-    with Store() as store:
+    path = tmp_path / "canon.sqlite"
+    with Store(path) as store:
         store.add_ask(
             source="crossref",
             entity="work",
@@ -202,8 +203,13 @@ def test_add_ask_can_batch_commits():
             asked_at=asked_at,
             commit=False,
         )
+        # Another connection sees the asks only once they are committed.
+        other = sqlite3.connect(path)
+        count = "SELECT COUNT(*) FROM asks"
+        assert other.execute(count).fetchone()[0] == 0
         store.commit()
-        assert store.stats()["asks"] == 2
+        assert other.execute(count).fetchone()[0] == 2
+        other.close()
 
 
 def test_exports(make_record):

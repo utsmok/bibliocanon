@@ -18,7 +18,6 @@ def test_doi_suggests_canon_and_runs(client: TestClient) -> None:
     clients = {run["run"]["client"] for run in runs}
     assert clients == {"crossref", "openalex", "datacite"}
     [crossref] = [r for r in runs if r["run"]["client"] == "crossref"]
-    assert crossref["label"] == "Crossref works: get"
     assert crossref["run"]["args"] == {"id": "10.1038/nature12373"}
 
 

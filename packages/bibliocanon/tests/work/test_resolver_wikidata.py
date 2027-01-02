@@ -53,11 +53,11 @@ async def test_work_from_wikidata_qid_expands_through_openalex(
         json=_sparql_answer(),
     )
     work = _fixture("work/openalex/peerj.4375.json")
-    for _ in range(4):  # round 2: the doi, pmid, pmcid, and openalex filters
-        httpx_mock.add_response(
-            url=re.compile(r"https://api\.openalex\.org/works\?.*"),
-            json={"results": [work]},
-        )
+    httpx_mock.add_response(
+        url=re.compile(r"https://api\.openalex\.org/works\?.*"),
+        json={"results": [work]},
+        is_reusable=True,
+    )
 
     canon = Canon(sources={EntityKind.WORK: ["wikidata", "openalex"]})
     [result] = await canon.works(["wikidata:Q24663683"])
@@ -80,6 +80,25 @@ async def test_work_from_wikidata_qid_expands_through_openalex(
     rounds = {(ask.round, ask.source) for ask in result.asks}
     assert (1, "wikidata") in rounds
     assert (2, "openalex") in rounds
+    # Round 2 asked OpenAlex about every id scheme the item carries.
+    asked = {
+        pid.scheme
+        for ask in result.asks
+        if (ask.round, ask.source) == (2, "openalex")
+        for pid in ask.pids
+    }
+    assert asked == {"doi", "pmid", "pmcid", "openalex"}
+    # Every one of those lookups was sent, not only planned.
+    openalex_urls = [
+        str(request.url)
+        for request in httpx_mock.get_requests()
+        if request.url.host == "api.openalex.org"
+    ]
+    assert {"doi", "pmid", "pmcid"} == {
+        scheme
+        for scheme in ("doi", "pmid", "pmcid")
+        if any(scheme in url for url in openalex_urls)
+    }
 
     # Every id the item carries fused into one work.
     identifiers = {str(pid) for pid in entity.identifiers}

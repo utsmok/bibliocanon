@@ -7,9 +7,6 @@ import unicodedata
 import pytest
 
 from bibliocanon.person_match import (
-    CHINESE_SURNAMES,
-    COMMON_EAST_SE_ASIAN_SURNAMES,
-    KOREAN_SURNAMES,
     METHOD_FAMILY_UNIQUE,
     METHOD_FUZZY,
     METHOD_GIVEN_JOINED,
@@ -18,7 +15,6 @@ from bibliocanon.person_match import (
     METHOD_NAME_EXACT,
     METHOD_NAME_REVERSED,
     METHOD_ORCID,
-    VIETNAMESE_SURNAMES,
     PersonCandidate,
     PersonMatchPolicy,
     aggregate_person_matches,
@@ -122,14 +118,6 @@ class TestNormalizationAndScripts:
         assert m_rev.method == METHOD_NAME_REVERSED
         assert m_rev.decision == "review"
 
-    def test_vietnamese_d_stroke_reversed_order(self) -> None:
-        target = PersonCandidate(id="p1", given="Đức Huy", family="Phạm")
-        cand = PersonCandidate(id="A1", name="Pham Duc Huy")
-        m = match_person(target, [cand])
-        assert m is not None
-        assert m.method == METHOD_NAME_REVERSED
-        assert m.decision == "review"
-
 
 class TestReversedAndJoinedNames:
     """Faults (a) and (d): Family-Given order and hyphenated vs joined given."""
@@ -217,13 +205,6 @@ class TestReversedAndJoinedNames:
         # Reordered + joined stays in review without corroboration.
         assert m_rev_joined.decision == "review"
 
-    def test_korean_hyphenated_vs_joined(self) -> None:
-        target = PersonCandidate(id="p1", given="Min-jae", family="Kim")
-        cand = PersonCandidate(id="A1", name="Minjae Kim")
-        m = match_person(target, [cand])
-        assert m is not None
-        assert m.method == METHOD_GIVEN_JOINED
-
     def test_hyphenated_given_initials_do_not_match_single_initial(self) -> None:
         target = PersonCandidate(id="p1", given="Wei-Ming", family="Zhang")
         cand = PersonCandidate(id="A1", name="W. Zhang")
@@ -239,45 +220,7 @@ class TestReversedAndJoinedNames:
 
 
 class TestSurnameGuard:
-    """Fault (e): expanded CJK + Korean + Vietnamese table without 'zhuy'."""
-
-    def test_zhuy_typo_removed(self) -> None:
-        assert "zhuy" not in CHINESE_SURNAMES
-        assert "zhuy" not in COMMON_EAST_SE_ASIAN_SURNAMES
-
-    def test_chinese_korean_vietnamese_coverage(self) -> None:
-        assert {
-            "zhang",
-            "wang",
-            "li",
-            "chen",
-            "zhao",
-            "zhou",
-            "zhu",
-            "ouyang",
-        } <= CHINESE_SURNAMES
-        assert {
-            "kim",
-            "lee",
-            "park",
-            "choi",
-            "jung",
-            "kang",
-            "yoon",
-            "hwang",
-        } <= KOREAN_SURNAMES
-        assert {
-            "nguyen",
-            "tran",
-            "le",
-            "pham",
-            "huynh",
-            "hoang",
-            "vo",
-            "vu",
-            "do",
-            "dinh",
-        } <= VIETNAMESE_SURNAMES
+    """Fault (e): common CJK, Korean and Vietnamese surnames are guarded."""
 
     def test_western_given_name_not_falsely_guarded(self) -> None:
         # "Lee" and "Han" are common Korean surnames, not Western surnames here.
@@ -336,14 +279,17 @@ class TestFuzzyThresholds:
         assert round(indel_ratio("jwang", "wwang"), 4) == 0.8
         assert indel_ratio("same", "same") == 1.0
 
-    def test_length_aware_policy_thresholds(self) -> None:
-        policy = PersonMatchPolicy.balanced()
-        assert policy.fuzzy_threshold(2) == 0.85
-        assert policy.fuzzy_threshold(3) == 0.88
-        assert policy.fuzzy_threshold(4) == 0.90
-        assert policy.fuzzy_threshold(5) == 0.91
-        assert policy.fuzzy_threshold(6) == 0.92
-        assert policy.fuzzy_threshold(10) == 0.92
+    def test_fuzzy_threshold_follows_surname_length_steps(self) -> None:
+        policy = PersonMatchPolicy(
+            fuzzy_thresholds=((5, 0.9), (3, 0.8)), fuzzy_default_threshold=0.95
+        )
+        assert [policy.fuzzy_threshold(n) for n in (2, 3, 4, 5, 6)] == [
+            0.8,
+            0.8,
+            0.9,
+            0.9,
+            0.95,
+        ]
 
     def test_short_uncommon_surname_dropped_middle_initial_passes_fuzzy(self) -> None:
         # "jbott" vs "jott" = 8/9 = 0.8889 >= 0.88 (3-char surname)

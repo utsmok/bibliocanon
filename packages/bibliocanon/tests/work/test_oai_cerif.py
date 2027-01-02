@@ -5,14 +5,14 @@ import re
 from datetime import UTC, datetime
 from pathlib import Path
 
+import pytest
 from bibliofabric import BaseApiClient, BaseApiSettings, OaiPmhResource
 from pytest_httpx import HTTPXMock
 
 from bibliocanon.adapters.work import oai_cerif_record
 from bibliocanon.adapters.work.oai import SOURCE
-from bibliocanon.adapters.work.oai_cerif import PRODUCT_TYPES, PUBLICATION_TYPES, _type
 from bibliocanon.article_kind import ArticleKind
-from bibliocanon.harvest import _source_record, get_records, harvest
+from bibliocanon.harvest import get_records, harvest
 from bibliocanon.organization import OrganizationFacts
 from bibliocanon.person import PersonFacts
 from bibliocanon.project import ProjectFacts
@@ -152,19 +152,41 @@ async def test_product_maps_to_a_work(httpx_mock: HTTPXMock) -> None:
     assert facts.locations[0].url.startswith("https://research.utwente.nl/")
 
 
-def test_coar_type_tables() -> None:
-    assert PUBLICATION_TYPES["c_6501"] is WorkType.ARTICLE
-    assert PUBLICATION_TYPES["c_816b"] is WorkType.PREPRINT
-    assert PUBLICATION_TYPES["c_db06"] is WorkType.DISSERTATION
-    assert PUBLICATION_TYPES["c_93fc"] is WorkType.REPORT
-    assert PRODUCT_TYPES["c_ddb1"] is WorkType.DATASET
-    assert PRODUCT_TYPES["c_5ce6"] is WorkType.SOFTWARE
-    # An unknown COAR code stays OTHER; the raw URI is kept for provenance.
-    assert _type("http://purl.org/coar/resource_type/c_ffff", PUBLICATION_TYPES) == (
-        WorkType.OTHER,
-        "http://purl.org/coar/resource_type/c_ffff",
+@pytest.mark.parametrize(
+    ("name", "code", "work_type"),
+    [
+        ("oai_cerif_publications_journal", "c_816b", WorkType.PREPRINT),
+        ("oai_cerif_publications_journal", "c_db06", WorkType.DISSERTATION),
+        ("oai_cerif_publications_journal", "c_93fc", WorkType.REPORT),
+        ("oai_cerif_products", "c_ddb1", WorkType.DATASET),
+        ("oai_cerif_products", "c_5ce6", WorkType.SOFTWARE),
+        # An unknown COAR code stays OTHER; the raw URI is kept for provenance.
+        ("oai_cerif_publications_journal", "c_ffff", WorkType.OTHER),
+        # No type element at all.
+        ("oai_cerif_publications_journal", None, None),
+    ],
+)
+async def test_coar_code_sets_the_work_type(
+    httpx_mock: HTTPXMock, name: str, code: str | None, work_type: WorkType | None
+) -> None:
+    uri = f"http://purl.org/coar/resource_type/{code}" if code else None
+    # The first Type element of a record is its COAR type.
+    element = r"<(pubt|prot):Type\b([^>]*)>[^<]*</\1:Type>"
+    record, replaced = re.subn(
+        element,
+        rf"<\1:Type\2>{uri}</\1:Type>" if uri else "",
+        fixture_records(name)[0],
+        count=1,
     )
-    assert _type(None, PUBLICATION_TYPES) == (None, None)
+    assert replaced == 1
+    httpx_mock.add_response(text=envelope("ListRecords", record))
+    async with BaseApiClient(base_url=ENDPOINT, settings=BaseApiSettings()) as client:
+        resource = OaiPmhResource(client, endpoint=ENDPOINT)
+        page = await resource.list_records("oai_cerif_openaire")
+
+    facts = work_of(oai_cerif_record(page.records[0], fetched_at=FETCHED_AT))
+
+    assert (facts.type, facts.source_type) == (work_type, uri)
 
 
 async def test_person_record(httpx_mock: HTTPXMock) -> None:
@@ -211,8 +233,7 @@ async def test_project_payload_is_mapped(httpx_mock: HTTPXMock) -> None:
     async with BaseApiClient(base_url=ENDPOINT, settings=BaseApiSettings()) as client:
         resource = OaiPmhResource(client, endpoint=ENDPOINT)
         page = await resource.list_records("oai_cerif_openaire")
-    record = _source_record(page.records[0], FETCHED_AT, None)
-    assert record is not None
+    record = oai_cerif_record(page.records[0], fetched_at=FETCHED_AT)
     assert isinstance(record.facts, ProjectFacts)
     assert record.facts.acronym == "TEST"
     assert record.facts.title == "Open Living Lab"

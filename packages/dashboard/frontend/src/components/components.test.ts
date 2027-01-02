@@ -20,20 +20,11 @@ afterEach(() => {
 });
 
 describe("Button (BC-52)", () => {
-  it("omits disabled:pointer-events-none and keeps neutral disabled hover classes", () => {
-    const expected: Record<"primary" | "secondary" | "ghost" | "link", string> = {
-      primary: "disabled:hover:bg-accent",
-      secondary: "disabled:hover:bg-surface",
-      ghost: "disabled:hover:bg-transparent",
-      link: "disabled:hover:no-underline",
-    };
-    for (const [variant, cls] of Object.entries(expected)) {
-      const html = renderToStaticMarkup(
-        createElement(Button, { variant: variant as keyof typeof expected, disabled: true }, "Save"),
-      );
-      expect(html).not.toContain("disabled:pointer-events-none");
-      expect(html).toContain("disabled:opacity-50");
-      expect(html).toContain(cls);
+  it("keeps pointer events on a disabled button of every variant", () => {
+    for (const variant of ["primary", "secondary", "ghost", "link"] as const) {
+      const html = renderToStaticMarkup(createElement(Button, { variant, disabled: true }, "Save"));
+      expect(html).toContain('disabled=""');
+      expect(html).not.toContain("pointer-events-none");
     }
   });
 });
@@ -101,42 +92,21 @@ describe("SourceChip compact (BC-54)", () => {
 });
 
 describe("DataTable Tr (BC-57)", () => {
-  it("preserves caller className on clickable rows", () => {
-    const html = renderToStaticMarkup(
-      createElement(
-        "table",
-        null,
+  it("keeps the caller's className with and without onClick", () => {
+    for (const onClick of [() => {}, undefined]) {
+      const html = renderToStaticMarkup(
         createElement(
-          "tbody",
+          "table",
           null,
-          createElement(Tr, {
-            onClick: () => {},
-            className: "bg-surface-muted",
-            children: createElement("td", null, "row"),
-          }),
+          createElement(
+            "tbody",
+            null,
+            createElement(Tr, { onClick, className: "caller-row", children: createElement("td", null, "row") }),
+          ),
         ),
-      ),
-    );
-    expect(html).toContain("cursor-pointer hover:bg-surface-muted bg-surface-muted");
-  });
-
-  it("keeps caller className without clickable classes when onClick is absent", () => {
-    const html = renderToStaticMarkup(
-      createElement(
-        "table",
-        null,
-        createElement(
-          "tbody",
-          null,
-          createElement(Tr, {
-            className: "opacity-60",
-            children: createElement("td", null, "row"),
-          }),
-        ),
-      ),
-    );
-    expect(html).toContain('class="opacity-60"');
-    expect(html).not.toContain("cursor-pointer");
+      );
+      expect(html).toMatch(/<tr class="[^"]*\bcaller-row\b/);
+    }
   });
 });
 
@@ -144,9 +114,11 @@ describe("CopyButton display parity (BC-59)", () => {
   it("alternates trailing non-breaking space only for active announcements", () => {
     expect(formatCopyDisplay("idle", "Copy", false)).toBe("Copy");
     expect(formatCopyDisplay("idle", "Copy", true)).toBe("Copy");
-    expect(formatCopyDisplay("copied", "Copy", false)).toBe("Copied");
-    expect(formatCopyDisplay("copied", "Copy", true)).toBe("Copied\u00A0");
-    expect(formatCopyDisplay("failed", "Copy", true)).toBe("Copy failed\u00A0");
+    const copied = formatCopyDisplay("copied", "Copy", false);
+    const failed = formatCopyDisplay("failed", "Copy", false);
+    expect(new Set(["Copy", copied, failed]).size).toBe(3);
+    expect(formatCopyDisplay("copied", "Copy", true)).toBe(`${copied}\u00A0`);
+    expect(formatCopyDisplay("failed", "Copy", true)).toBe(`${failed}\u00A0`);
   });
 });
 
@@ -221,10 +193,12 @@ describe("TabGroup ID scoping (BC-61)", () => {
         createElement(TabPanel, { id: "json", active: true, children: "panel" }),
       ),
     );
-    expect(html).toContain('id="tab-json"');
-    expect(html).toContain('aria-controls="json-panel"');
-    expect(html).toContain('id="json-panel"');
-    expect(html).toContain('aria-labelledby="tab-json"');
+    const tabId = /id="([^"]*tab-json)"/.exec(html)?.[1];
+    const panelId = /id="([^"]*json-panel)"/.exec(html)?.[1];
+    expect(tabId).toBeDefined();
+    expect(panelId).toBeDefined();
+    expect(html).toContain(`aria-controls="${panelId}"`);
+    expect(html).toContain(`aria-labelledby="${tabId}"`);
   });
 });
 
@@ -246,7 +220,8 @@ describe("Multi-record navigation (BC-62)", () => {
     expect(multi).toContain("W1");
     expect(multi).toContain("W2");
     expect(multi).toContain("W3");
-    expect(multi).toMatch(/aria-pressed="true"[^>]*>2 · W2</);
+    expect(multi.match(/aria-pressed="true"/g)).toHaveLength(1);
+    expect(multi).toMatch(/aria-pressed="true"[^>]*>[^<]*W2</);
   });
 
   it("renders buttons for every stored record id in SourcesTab", () => {
@@ -324,10 +299,11 @@ describe("Trace failure note", () => {
     next_action: "Check the key or token.",
   };
 
-  it("shows the next action under the message", () => {
+  it("shows the next action after the message", () => {
     const html = renderToStaticMarkup(createElement(FailureNote, { failure }));
-    expect(html).toContain('<div class="text-conflict">orcid: rejected</div>');
-    expect(html).toContain("<div>Check the key or token.</div>");
+    expect(html).toContain("orcid");
+    expect(html).toContain("rejected");
+    expect(html.indexOf("Check the key or token.")).toBeGreaterThan(html.indexOf("rejected"));
   });
 
   it("shows the message alone for a failure stored before classes existed", () => {
@@ -336,6 +312,6 @@ describe("Trace failure note", () => {
         failure: { source: "orcid", error_type: "AuthError", message: "rejected", retryable: false },
       }),
     );
-    expect(html).toBe('<div><div class="text-conflict">orcid: rejected</div></div>');
+    expect(html.replace(/<[^>]*>/g, "")).toBe("orcid: rejected");
   });
 });

@@ -74,6 +74,7 @@ def test_homepage_reaches_the_urls() -> None:
 @pytest.mark.parametrize("qid", ["Q57413388", "Q88450523"])
 def test_every_link_is_shape_checked(qid: str) -> None:
     record_ = record(qid)
+    assert record_.links
     for link in record_.links:
         assert link.kind is LinkKind.SAME
         assert Pid.of(link.pid.scheme, link.pid.value) == link.pid

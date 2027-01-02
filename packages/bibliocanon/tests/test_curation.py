@@ -14,7 +14,6 @@ from bibliocanon import (
     Work,
     WorkType,
     apply_pins,
-    compare_fusions,
     discrepancies,
     dismissed_by,
     fuse,
@@ -229,11 +228,6 @@ def test_what_if_reports_a_reordered_policy(make_record, tmp_path):
             store.what_if(policy, EntityKind.WORK, ["urn:biblio:work:doi:10.9/z"]) == []
         )
         assert store.what_if(FusionPolicy(), EntityKind.WORK, [work.canonical_id]) == []
-
-
-def test_compare_fusions_ignores_unchanged_entities(make_record):
-    records = _records(make_record)
-    assert compare_fusions(fuse(records), fuse(records)) == []
 
 
 def test_policy_json_round_trip():

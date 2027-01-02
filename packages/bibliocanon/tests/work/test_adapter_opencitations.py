@@ -9,8 +9,6 @@ from bibliofabric.opencitations.models import Citation, MetadataRecord
 
 from bibliocanon import cluster
 from bibliocanon.adapters.work.opencitations import (
-    SOURCE,
-    TYPES,
     OpenCitationsWork,
     to_record,
 )
@@ -27,12 +25,20 @@ def record(name: str):
     return to_record(row, fetched_at=FETCHED_AT)
 
 
-def test_source_and_types() -> None:
-    assert SOURCE == "opencitations"
-    assert TYPES["journal article"] is WorkType.ARTICLE
-    assert TYPES["book chapter"] is WorkType.CHAPTER
-    assert TYPES["dissertation"] is WorkType.DISSERTATION
-    assert "something else" not in TYPES  # unknown labels fall back to OTHER
+@pytest.mark.parametrize(
+    ("label", "work_type"),
+    [
+        ("journal article", WorkType.ARTICLE),
+        ("book chapter", WorkType.CHAPTER),
+        ("dissertation", WorkType.DISSERTATION),
+        ("something else", WorkType.OTHER),
+    ],
+)
+def test_type_labels_map_to_work_types(label: str, work_type: WorkType) -> None:
+    row = MetadataRecord(id="doi:10.7717/peerj.4375", type=label)
+    facts = to_record(row, fetched_at=FETCHED_AT).facts
+    assert isinstance(facts, WorkFacts)
+    assert facts.type is work_type
 
 
 def test_perovskite_row() -> None:
@@ -100,17 +106,6 @@ def test_adma_row() -> None:
     assert facts.pages == "1806590"
     assert facts.abstract is None
     assert facts.licenses is None
-
-
-@pytest.mark.parametrize(
-    ("name", "record_id"),
-    [
-        ("s41467-019-10468-7.json", "br/06501333097"),
-        ("adma.201806590.json", "br/062602624023"),
-    ],
-)
-def test_record_ids(name: str, record_id: str) -> None:
-    assert record(name).record_id == record_id
 
 
 def index_work(name: str, citations: str, references: str):

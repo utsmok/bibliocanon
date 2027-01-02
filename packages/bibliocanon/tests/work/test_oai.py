@@ -313,12 +313,19 @@ async def test_zenodo_html_abstract_and_related_concept_doi(httpx_mock) -> None:
     assert facts.issued == PartialDate(year=2024, month=5, day=15)
     assert facts.language == "en"
     assert facts.publisher == "Zenodo"
+    assert facts.is_oa is True
     assert facts.metrics is not None
     assert facts.metrics.oa_status == "openaccess"
     assert facts.licenses is not None
-    assert [(license.raw, license.spdx) for license in facts.licenses] == [
-        ("Creative Commons Attribution 4.0 International", None),
-        ("https://creativecommons.org/licenses/by/4.0/legalcode", "CC-BY-4.0"),
+    assert [
+        (license.raw, license.spdx, license.family) for license in facts.licenses
+    ] == [
+        ("Creative Commons Attribution 4.0 International", None, None),
+        (
+            "https://creativecommons.org/licenses/by/4.0/legalcode",
+            "CC-BY-4.0",
+            "cc-by",
+        ),
     ]
 
 
@@ -349,7 +356,6 @@ async def test_repository_name_is_not_a_venue(httpx_mock) -> None:
     record = await record_of("arxiv-record", httpx_mock, repository="arXiv")
     facts = facts_of(record)
     assert facts.venue is None
-    assert all(location.host == "arXiv" for location in facts.locations or [])
 
 
 async def test_venue_record_from_identify(httpx_mock) -> None:
@@ -374,7 +380,7 @@ async def test_venue_record_from_identify(httpx_mock) -> None:
         "oai:https://api.archives-ouvertes.fr/oai/hal"
     ]
     # The admin email is not stored anywhere.
-    assert "admin" not in VenueFacts.model_fields
+    assert "contact@archives-ouvertes.fr" not in record.model_dump_json()
 
 
 def test_venue_record_with_directory_ids() -> None:
@@ -504,18 +510,6 @@ async def test_get_records_skips_unknown_identifiers(
     assert [record.record_id for record in records] == ["oai:arXiv.org:1903.05794"]
     assert facts_of(records[0]).title is not None
     assert "idDoesNotExist" in caplog.text
-
-
-async def test_zenodo_rights_mark_the_record_open_with_one_license(httpx_mock) -> None:
-    facts = facts_of(await record_of("zenodo-record", httpx_mock))
-    assert facts.is_oa is True
-    assert facts.metrics is not None
-    assert facts.metrics.oa_status == "openaccess"
-    assert facts.licenses is not None
-    license = next(item for item in facts.licenses if item.family == "cc-by")
-    assert license.raw == "https://creativecommons.org/licenses/by/4.0/legalcode"
-    for location in facts.locations or []:
-        assert location.license == license
 
 
 def test_leading_year_citation_names_the_venue() -> None:

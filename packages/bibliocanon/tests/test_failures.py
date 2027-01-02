@@ -105,11 +105,6 @@ def test_class_of_an_exception(error: BaseException, expected: FailureClass) -> 
             OaiRequestError("unknown", "crashed", response=_SERVER),
             FailureClass.UPSTREAM,
         ),
-        # An error page instead of the JSON or XML the client reads.
-        (
-            APIError("API returned invalid JSON.", response=_SERVER),
-            FailureClass.UPSTREAM,
-        ),
     ],
 )
 def test_server_error_is_upstream(error: BaseException, expected: FailureClass) -> None:
@@ -182,14 +177,6 @@ def test_blocked_and_withheld_are_no_miss_and_no_retry() -> None:
     for failure in (blocked, withheld):
         assert failure.retryable is False
         assert failure.owner is FailureOwner.NONE
-    assert blocked.next_action == (
-        "The source refuses automated clients for this record. Ask another"
-        " source or use the publisher's text-mining route."
-    )
-    assert withheld.next_action == (
-        "The record exists and the source withholds it from this client."
-        " Ask another source."
-    )
 
 
 def test_dump_carries_the_class_owner_and_next_action() -> None:

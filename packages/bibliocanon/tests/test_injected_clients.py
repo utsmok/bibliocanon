@@ -121,24 +121,6 @@ async def test_canon_passes_clients_through_to_the_resolver(
         await injected.aclose()
 
 
-async def test_injected_client_keeps_its_listener_wiring(httpx_mock: HTTPXMock) -> None:
-    _mock_crossref(httpx_mock, with_agency=False)
-    injected = CrossrefClient(settings=settings(CrossrefSettings))
-    with Store() as store:
-        resolver = Resolver(
-            EntityKind.WORK,
-            sources=["crossref"],
-            store=store,
-            route_by_agency=False,
-            clients={"crossref": injected},
-        )
-        try:
-            [result] = await resolver.resolve([pid(f"doi:{CROSSREF_DOI}")])
-            assert result.asks and result.asks[0].response_ids
-        finally:
-            await injected.aclose()
-
-
 async def test_two_asks_on_one_injected_client_store_each_response_once(
     httpx_mock: HTTPXMock,
 ) -> None:
@@ -153,7 +135,8 @@ async def test_two_asks_on_one_injected_client_store_each_response_once(
             clients={"crossref": injected},
         )
         try:
-            await resolver.resolve([pid(f"doi:{CROSSREF_DOI}")])
+            [first] = await resolver.resolve([pid(f"doi:{CROSSREF_DOI}")])
+            assert first.asks and first.asks[0].response_ids
             await resolver.resolve([pid(f"doi:{CROSSREF_DOI}")])
             rows = list(store._db.execute("SELECT method, url, status FROM responses"))
             # The second ask ran on a client without the first ask's capture

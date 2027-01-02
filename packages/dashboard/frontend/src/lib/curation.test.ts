@@ -45,25 +45,26 @@ describe("cardinalitySentence", () => {
   });
 
   it("says only the first record was used when the records did not merge", () => {
-    expect(cardinalitySentence(warning(25, false), "person")).toBe(
-      "OpenAlex returned 25 records for this person. Only the first was used.",
-    );
+    const sentence = cardinalitySentence(warning(25, false), "person");
+    expect(sentence).toMatch(/OpenAlex.*\b25\b.*person/);
+    expect(sentence).toContain("first");
+    expect(sentence).not.toContain("merged");
   });
 
   it("says the values merged when they did", () => {
-    expect(cardinalitySentence(warning(2, true), "venue")).toBe(
-      "OpenAlex returned 2 records for this venue. Their values were merged.",
-    );
+    const sentence = cardinalitySentence(warning(2, true), "venue");
+    expect(sentence).toMatch(/OpenAlex.*\b2\b.*venue/);
+    expect(sentence).toContain("merged");
   });
 });
 
 describe("unusedRecordsText", () => {
   it("counts the records after the first and pluralizes", () => {
-    expect(unusedRecordsText({ source: "openalex", count: 25, record_ids: [], merged: false })).toBe(
-      "24 more records not used",
+    expect(unusedRecordsText({ source: "openalex", count: 25, record_ids: [], merged: false })).toMatch(
+      /^24 more records\b/,
     );
-    expect(unusedRecordsText({ source: "openalex", count: 2, record_ids: [], merged: false })).toBe(
-      "1 more record not used",
+    expect(unusedRecordsText({ source: "openalex", count: 2, record_ids: [], merged: false })).toMatch(
+      /^1 more record\b/,
     );
   });
 });

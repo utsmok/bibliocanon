@@ -21,6 +21,7 @@ from bibliocanon import (
     Ask,
     Canon,
     EntityKind,
+    FusionPolicy,
     Pid,
     ResponseMeta,
     RuleInfo,
@@ -577,44 +578,43 @@ async def test_harvest_uses_a_ready_client_and_leaves_it_open(
         assert records[0].kind is EntityKind.VENUE
         assert any(record.kind is EntityKind.WORK for record in records)
         # The harvest's store listener leaves with it, so a reused client
-        # does not store every later response again (BC-1).
-        assert client._response_listeners == []
-        # A ready client stays open: it answers a second harvest.
+        # does not store every later response again (BC-1). The client also
+        # stays open: it answers a second harvest.
+        stored = store.stats()["responses"]
         httpx_mock.add_response(url=re.compile(rf"{ENDPOINT}.*"), text=identify)
         httpx_mock.add_response(url=re.compile(rf"{ENDPOINT}.*"), text=page)
-        records = await harvest(ENDPOINT, client=client, store=store)
-        assert records
+        assert await harvest(ENDPOINT, client=client)
+        assert store.stats()["responses"] == stored
     await client.aclose()
 
 
-def test_explain_sentences() -> None:
+def test_explain_describes_each_fusion_rule() -> None:
     title = explain(EntityKind.WORK, "title")
     assert isinstance(title, RuleInfo)
     assert title.strategy is Strategy.AUTHORITY
     assert title.comparator == "compare_text"
-    assert title.comparator_doc is not None
-    assert title.comparator_doc.startswith("Titles and other texts")
-    assert "crossref" in title.order
-    assert title.description.startswith(
-        "Takes the value of the first source in the order"
-    )
+    assert title.comparator_doc
+    policy = FusionPolicy(fields={"work.title": ("openalex", "crossref")})
+    assert explain(EntityKind.WORK, "title", policy).order == ["openalex", "crossref"]
 
     follows = explain(EntityKind.WORK, "source_type")
     assert follows.follows == "type"
-    assert follows.description == (
-        "Takes the value of the source_type field of the record that won "
-        "the type field."
-    )
+    assert "source_type" in follows.description
+    assert re.search(r"\btype\b", follows.description)
 
     keywords = explain(EntityKind.WORK, "keywords")
     assert keywords.strategy is Strategy.UNION
-    assert keywords.description.startswith("Merges the items of every source")
+    assert re.search(
+        r"\b(every|each|all)\b.*\bsource", keywords.description, re.IGNORECASE
+    )
 
     retracted = explain(EntityKind.WORK, "retracted")
     assert retracted.strategy is Strategy.ANY_TRUE
-    assert retracted.description == (
-        "Reports true when at least one source reports the field as true."
-    )
+    assert re.search(r"\btrue\b", retracted.description, re.IGNORECASE)
+
+    # Each way of fusing a field is explained by its own sentence.
+    descriptions = [info.description for info in (title, follows, keywords, retracted)]
+    assert all(descriptions) and len(set(descriptions)) == len(descriptions)
 
     fields = [info.field for info in explain_all(EntityKind.WORK)]
     assert {"title", "keywords", "retracted"} <= set(fields)

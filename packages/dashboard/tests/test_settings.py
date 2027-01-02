@@ -8,6 +8,8 @@ from pathlib import Path
 
 from fastapi.testclient import TestClient
 
+from bibliofabric_dashboard.app import create_app
+
 from .conftest import app_of
 
 
@@ -53,10 +55,14 @@ def test_save_secret_masks_and_lands_in_env(client: TestClient) -> None:
     assert (settings_path.stat().st_mode & 0o777) == 0o600
 
     # Saved values survive a reload of the app on the same data dir.
-    assert (
-        json.loads(settings_path.read_text())["env_names"]["openalex"]["api_key"]
-        == "OPENALEX_API_KEY"
-    )
+    del os.environ["OPENALEX_API_KEY"]
+    with TestClient(
+        create_app(settings_path.parent), base_url="http://127.0.0.1"
+    ) as reloaded:
+        assert os.environ["OPENALEX_API_KEY"] == "secret1234"
+        clients = reloaded.get("/api/settings").json()["clients"]
+    openalex = next(e for e in clients if e["module"] == "openalex")
+    assert next(v for v in openalex["values"] if v["name"] == "api_key")["is_set"]
 
 
 def test_remove_setting_clears_the_env(client: TestClient) -> None:

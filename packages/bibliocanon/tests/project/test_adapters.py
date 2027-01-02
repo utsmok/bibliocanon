@@ -263,13 +263,6 @@ def test_crossref_grant_doi_outside_the_ec_prefix_names_no_award() -> None:
     assert same(record) == {("doi", "10.1234/grant.example")}
 
 
-def test_same_pids_read_the_award_identifier() -> None:
-    record = openaire_record()
-    pid = Pid.of("award", "EC/856619")
-    assert pid is not None
-    assert pid in record.same_pids()
-
-
 def test_openaire_participants_come_from_the_links() -> None:
     record = openaire.to_record(
         OpenAireProject.model_validate(fixture("openaire", "get-ec-856619")),

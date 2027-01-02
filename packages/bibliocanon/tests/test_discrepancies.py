@@ -141,5 +141,10 @@ def test_reports_list_every_source_value():
     markdown = to_markdown(found)
 
     assert "openalex,GB" in csv_text
-    assert "|orcid (chosen)|US|" in markdown
-    assert "To fix openalex" in markdown
+    rows = markdown.splitlines()
+    [chosen] = [row for row in rows if "orcid" in row and "US" in row]
+    [dissent] = [row for row in rows if "openalex" in row and "GB" in row]
+    assert "chosen" in chosen
+    assert "chosen" not in dissent
+    (country,) = [item for item in found if item.field == "country"]
+    assert str(country.fix_at["openalex"].url) in markdown
