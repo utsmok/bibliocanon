@@ -6,6 +6,8 @@ repository.
 ## Rules
 
 - Use `uv` for everything (`uv run`, `uv sync`); never bare `python` or `pip`.
+- Follow `TESTS.md` at the repository root whenever you create or modify a
+  test: it defines what a test must protect and which assertions to avoid.
 - Conventional commits (`feat:`, `fix:`, `docs:`, `chore:`, ...), short and
   imperative. No AI attribution in commits.
 - Never print or commit secrets; credentials come from `.env` files that are
