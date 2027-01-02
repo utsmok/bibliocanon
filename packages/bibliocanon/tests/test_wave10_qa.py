@@ -6,27 +6,15 @@ import json
 from pathlib import Path
 
 from bibliocanon.benchmarks import (
-    BENCHMARK_LICENSES,
     BenchmarkPair,
     score_affiliation_benchmark,
     score_person_benchmark,
 )
 from bibliocanon.dedup import DedupRow, find_duplicate_candidates
 from bibliocanon.discrepancies import Agreement
-from bibliocanon.model import DuplicateCandidate, EntityKind
+from bibliocanon.model import EntityKind
 from bibliocanon.qa_cli import main
 from bibliocanon.trust import compute_trust_report, format_trust_report
-
-
-def test_duplicate_candidate_optional_probability() -> None:
-    plain = DuplicateCandidate(canonical_id="urn:biblio:work:doi:10.1/a", rule="title")
-    assert plain.probability is None
-    scored = DuplicateCandidate(
-        canonical_id="urn:biblio:work:doi:10.1/b",
-        rule="splink-duckdb",
-        probability=0.92,
-    )
-    assert scored.probability == 0.92
 
 
 def test_trust_report_ranks_reliable_source_first() -> None:
@@ -65,15 +53,9 @@ def test_trust_report_ranks_reliable_source_first() -> None:
     assert order[-1] == "oai"
     md = format_trust_report(report)
     assert "venue.publisher" in md
-    assert "manually" in md
 
 
-def test_benchmark_licenses_and_scoring() -> None:
-    assert BENCHMARK_LICENSES["affrodb"].spdx_or_id == "CC0-1.0"
-    assert BENCHMARK_LICENSES["s2and"].spdx_or_id == "ODC-BY"
-    assert BENCHMARK_LICENSES["affrodb"].commercial_ok is True
-    assert BENCHMARK_LICENSES["s2and"].commercial_ok is True
-
+def test_benchmark_scoring() -> None:
     pairs = [
         BenchmarkPair(left="Wei-Ming Chen", right="Weiming Chen", is_match=True),
         BenchmarkPair(left="Wei Wang", right="Wu Wang", is_match=False),

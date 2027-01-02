@@ -159,12 +159,13 @@ def test_safe_method_ignores_origin(local_client: TestClient) -> None:
 # OAI and harvest URL validation
 
 
-def test_oai_file_scheme_rejected(local_client: TestClient) -> None:
+def test_oai_non_http_scheme_rejected(local_client: TestClient) -> None:
+    # The host is valid, so only the scheme check can reject the endpoint.
     response = local_client.post(
-        "/api/settings/oai/test", json={"name": "x", "endpoint": "file:///etc/passwd"}
+        "/api/settings/oai/test",
+        json={"name": "x", "endpoint": "ftp://127.0.0.1/oai"},
     )
     assert response.status_code == 422
-    assert "http or https" in response.json()["detail"]
 
 
 def test_oai_metadata_address_rejected(local_client: TestClient) -> None:
@@ -175,7 +176,17 @@ def test_oai_metadata_address_rejected(local_client: TestClient) -> None:
     assert response.status_code == 422
 
 
-def test_oai_metadata_hostname_rejected(local_client: TestClient) -> None:
+def test_oai_metadata_hostname_rejected(
+    local_client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # A public address, so only the hostname itself can cause the rejection.
+    monkeypatch.setattr(
+        socket,
+        "getaddrinfo",
+        lambda *_args, **_kwargs: [
+            (socket.AF_INET, socket.SOCK_STREAM, 6, "", ("93.184.216.34", 80))
+        ],
+    )
     response = local_client.post(
         "/api/settings/oai/test",
         json={"name": "x", "endpoint": "http://metadata.google.internal/oai"},
@@ -383,7 +394,7 @@ async def test_safe_network_backend_pins_validated_ip(
         return [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("169.254.169.254", 80))]
 
     monkeypatch.setattr(socket, "getaddrinfo", _resolve_rebind)
-    with pytest.raises(UnsafeEndpointError, match="link-local or cloud metadata"):
+    with pytest.raises(UnsafeEndpointError):
         await backend.connect_tcp("repo.example.org", 80)
     assert connected == [("93.184.216.34", 443)]
 

@@ -30,7 +30,6 @@ from bibliocanon import (
     to_bibtex,
     to_bibtex_many,
 )
-from bibliocanon.export import _bijective_suffix
 
 
 def _sample_work(**overrides: Any) -> Work:
@@ -171,9 +170,6 @@ def test_bibtex_many_dedupes_keys_with_bijective_base26_and_blank_line() -> None
     assert keys[26] == "silva2024samplez"
     assert keys[27] == "silva2024sampleaa"
     assert keys[28] == "silva2024sampleab"
-    assert _bijective_suffix(0) == "a"
-    assert _bijective_suffix(25) == "z"
-    assert _bijective_suffix(26) == "aa"
     assert to_bibtex_many([]) == ""
 
 

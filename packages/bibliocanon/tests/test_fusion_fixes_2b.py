@@ -266,7 +266,9 @@ def test_bc29_empty_venue_returns_none_even_with_pages_vol_issue() -> None:
         doi="10.1234/dc-venue",
         container={"volume": "12", "issue": "3", "firstPage": "1", "lastPage": "10"},
     )
-    assert datacite._venue(dc_model) is None
+    dc_facts = datacite.to_record(dc_model, fetched_at=FETCHED_AT).facts
+    assert isinstance(dc_facts, WorkFacts)
+    assert dc_facts.venue is None
 
     oa_model = ResearchProduct.model_validate(
         {
@@ -274,7 +276,9 @@ def test_bc29_empty_venue_returns_none_even_with_pages_vol_issue() -> None:
             "container": {"vol": "12", "iss": "3", "sp": "1", "ep": "10"},
         }
     )
-    assert openaire._venue(oa_model) is None
+    oa_facts = openaire.to_record(oa_model, fetched_at=FETCHED_AT).facts
+    assert isinstance(oa_facts, WorkFacts)
+    assert oa_facts.venue is None
 
     oa_with_issn_l = ResearchProduct.model_validate(
         {
@@ -282,7 +286,9 @@ def test_bc29_empty_venue_returns_none_even_with_pages_vol_issue() -> None:
             "container": {"issnLinking": "2041-1723"},
         }
     )
-    assert openaire._venue(oa_with_issn_l) == VenueRef(issn_l="2041-1723")
+    facts = openaire.to_record(oa_with_issn_l, fetched_at=FETCHED_AT).facts
+    assert isinstance(facts, WorkFacts)
+    assert facts.venue == VenueRef(issn_l="2041-1723")
 
 
 def test_bc30_datacite_org_creator_and_rights_order() -> None:
@@ -382,14 +388,30 @@ def test_bc32_oai_blank_subjects_conferenceobject_and_location_is_oa() -> None:
 
 
 def test_bc33_guarded_int_parses_and_orcid_doi_preserved() -> None:
-    assert orcid_adapter._date({"year": {"value": "٢٠٢٤"}}) is None
-    assert orcid_adapter._date(
-        {"year": {"value": "2024"}, "month": {"value": "xx"}}
-    ) == PartialDate(year=2024)
+    # A non-ASCII year drops the date; an unreadable month keeps the year.
+    employments = [
+        {"year": {"value": "٢٠٢٤"}},
+        {"year": {"value": "2024"}, "month": {"value": "xx"}},
+    ]
     orcid_model = OrcidRecord.model_validate(
         {
             "orcid-identifier": {"path": "0000-0002-1825-0097"},
             "activities-summary": {
+                "employments": {
+                    "affiliation-group": [
+                        {
+                            "summaries": [
+                                {
+                                    "employment-summary": {
+                                        "organization": {"name": "Org"},
+                                        "start-date": start,
+                                    }
+                                }
+                                for start in employments
+                            ]
+                        }
+                    ]
+                },
                 "works": {
                     "group": [
                         {
@@ -413,7 +435,7 @@ def test_bc33_guarded_int_parses_and_orcid_doi_preserved() -> None:
                             ]
                         }
                     ]
-                }
+                },
             },
         }
     )
@@ -422,19 +444,18 @@ def test_bc33_guarded_int_parses_and_orcid_doi_preserved() -> None:
     assert p_facts.works is not None
     assert p_facts.works[0].doi == "10.1000/good"
     assert p_facts.works[0].year is None
+    assert p_facts.affiliations is not None
+    assert [a.start for a in p_facts.affiliations] == [None, PartialDate(year=2024)]
 
-    epmc_unicode = EuropePmcArticle.model_validate(
-        {"source": "MED", "id": "1", "pubYear": "٢٠٢٤"}
-    )
-    assert europepmc._issued(epmc_unicode) is None
-    epmc_short = EuropePmcArticle.model_validate(
-        {"source": "MED", "id": "2", "pubYear": "24"}
-    )
-    assert europepmc._issued(epmc_short) is None
-    epmc_ok = EuropePmcArticle.model_validate(
-        {"source": "MED", "id": "3", "pubYear": "2024"}
-    )
-    assert europepmc._issued(epmc_ok) == PartialDate(year=2024)
+    issued = []
+    for pub_year in ("٢٠٢٤", "24", "2024"):
+        article = EuropePmcArticle.model_validate(
+            {"source": "MED", "id": "1", "pubYear": pub_year}
+        )
+        facts = europepmc.to_record(article, fetched_at=FETCHED_AT).facts
+        assert isinstance(facts, WorkFacts)
+        issued.append(facts.issued)
+    assert issued == [None, None, PartialDate(year=2024)]
 
 
 def test_bc34_openalex_funder_prefixes_numeric_crossref_id() -> None:

@@ -1,3 +1,5 @@
+import sqlite3
+
 import pytest
 
 from bibliocanon import Canon, EntityKind, Pid, pid_for
@@ -114,6 +116,9 @@ def test_pid_for_refuses_unclear_identifiers(kind, raw):
 async def test_canon_closes_the_store_it_opened(tmp_path):
     path = tmp_path / "canon.sqlite"
     async with Canon(store=path) as canon:
-        assert canon.store is not None
-        assert canon.store.records() == []
+        store = canon.store
+        assert store is not None
+        assert store.records() == []
     assert path.exists()
+    with pytest.raises(sqlite3.ProgrammingError):
+        store.records()

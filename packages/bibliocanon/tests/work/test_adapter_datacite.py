@@ -253,14 +253,14 @@ def test_semicolon_joined_keywords_split() -> None:
             {"subject": "plain keyword"},
         ],
     )
-    keywords, topics = datacite._subjects(model)
-    assert keywords == [
+    facts = facts_of(datacite.to_record(model, fetched_at=FETCHED_AT))
+    assert facts.keywords == [
         "Citation",
         "License",
         "Scholarly communication",
         "plain keyword",
     ]
-    assert topics is None
+    assert facts.topics is None
 
 
 def test_resource_type_labels_and_general_types() -> None:
@@ -308,10 +308,32 @@ def test_journal_contribution_is_a_supplement_document_not_an_article() -> None:
 
 
 def test_link_kinds_cover_versions_material_and_citations_only() -> None:
-    assert datacite._link_kind("IsVersionOf") is LinkKind.VERSION
-    assert datacite._link_kind("IsDocumentedBy") is LinkKind.SUPPLEMENT
-    assert datacite._link_kind("IsDescribedBy") is LinkKind.SUPPLEMENT
-    assert datacite._link_kind("IsPartOf") is LinkKind.PART
-    assert datacite._link_kind("References") is LinkKind.RELATED
-    for relation in ("IsDerivedFrom", "IsCompiledBy", "Reviews", "SomethingNew"):
-        assert datacite._link_kind(relation) is None
+    relations = {
+        "IsVersionOf": LinkKind.VERSION,
+        "IsDocumentedBy": LinkKind.SUPPLEMENT,
+        "IsDescribedBy": LinkKind.SUPPLEMENT,
+        "IsPartOf": LinkKind.PART,
+        "References": LinkKind.RELATED,
+        "IsDerivedFrom": None,
+        "IsCompiledBy": None,
+        "Reviews": None,
+        "SomethingNew": None,
+    }
+    model = DataCiteDoi(
+        id="10.1234/example",
+        doi="10.1234/example",
+        relatedIdentifiers=[
+            {
+                "relatedIdentifierType": "DOI",
+                "relatedIdentifier": f"10.1234/{relation.lower()}",
+                "relationType": relation,
+            }
+            for relation in relations
+        ],
+    )
+    record = datacite.to_record(model, fetched_at=FETCHED_AT)
+    # The record's own DOI link is the one without a relation.
+    linked = {
+        link.relation: link.kind for link in record.links if link.relation is not None
+    }
+    assert linked == {name: kind for name, kind in relations.items() if kind}

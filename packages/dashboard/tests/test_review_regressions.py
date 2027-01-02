@@ -112,15 +112,6 @@ def test_identify_arxiv_pmid_pmcid() -> None:
     assert detect("not-an-identifier") is None
 
 
-def test_catalog_covers_many_clients_without_plumbing(client: TestClient) -> None:
-    catalog = client.get("/api/catalog").json()
-    modules = [client_["module"] for client_ in catalog["clients"]]
-    assert len(modules) >= 40
-    for client_spec in catalog["clients"]:
-        names = set(client_spec["modules"]) if "modules" in client_spec else set()
-        _ = names
-
-
 def test_search_page_keeps_next_cursor(
     client: TestClient, httpx_mock: HTTPXMock
 ) -> None:

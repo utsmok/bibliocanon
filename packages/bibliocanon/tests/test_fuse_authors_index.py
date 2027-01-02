@@ -33,4 +33,4 @@ def test_text_key_calls_grow_linearly_with_authors(
     fused, _ = fuse_authors(records, FusionPolicy(), "authors")
 
     assert fused is not None and len(fused) == len(authors)
-    assert calls <= 2 * len(sources) * len(authors)
+    assert 0 < calls <= 2 * len(sources) * len(authors)

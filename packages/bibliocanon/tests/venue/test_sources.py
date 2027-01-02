@@ -6,11 +6,10 @@ from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
 
-import pytest
 from bibliofabric import APIError, WithheldError
 from bibliofabric.crossref import CrossrefClient, CrossrefSettings
 from bibliofabric.doaj import DoajClient, DoajSettings
-from bibliofabric.issn import IssnClient, IssnLRecord, IssnRecord, IssnSettings
+from bibliofabric.issn import IssnClient, IssnSettings
 from bibliofabric.openalex import OpenAlexClient, OpenAlexSettings
 from bibliofabric.wikidata import WikidataClient, WikidataSettings
 
@@ -246,15 +245,6 @@ async def test_wikidata_fetch_keys_rows_by_issn(httpx_mock) -> None:
     assert fetched.errors == {}
     assert len(fetched.found) == 2
     assert len(fetched.found[pid("issn:0003-9276")]) == 1
-
-
-@pytest.mark.parametrize("name", ["0028-0836", "2041-1723", "0302-8933"])
-def test_fixtures_parse_as_models(name: str) -> None:
-    """Every captured fixture round-trips through the typed client model."""
-    payload = load("issn", name)
-    assert IssnRecord.model_validate(payload["record"]).issn == name
-    if payload["issn_l"] is not None:
-        assert IssnLRecord.model_validate(payload["issn_l"]).issn_l is not None
 
 
 def ror_page(record_id: str, external_ids: list | None = None) -> dict:

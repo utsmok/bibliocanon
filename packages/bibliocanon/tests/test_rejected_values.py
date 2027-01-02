@@ -57,7 +57,7 @@ def test_a_code_outside_iso_3166_loses_to_a_lower_ranked_source() -> None:
     [item] = discrepancies([venue], fields=["country"])
     assert item.level is ConflictLevel.CONFLICT
     assert item.dissent == ["issn"]
-    assert item.rejected == {"issn": "II is not an ISO 3166-1 country code."}
+    assert set(item.rejected) == {"issn"}
     assert item.values == {"openalex": "AR", "issn": "II"}
 
 
@@ -72,9 +72,12 @@ def test_only_rejected_values_leave_the_field_empty_but_reported() -> None:
     [item] = discrepancies([venue], fields=["homepage"])
     assert item.chosen == []
     text = correction_payload(item, entity=venue)["openalex"]
-    assert "OpenAlex gives http://books.google.com/books?id=trY_AQAAIAAJ as" in text
-    assert "The address is a Google Books page, not the journal's website." in text
-    assert "What it should be: no value until a source gives a valid one." in text
+    assert "http://books.google.com/books?id=trY_AQAAIAAJ" in text
+    assert item.rejected["openalex"] in text
+    [should] = [
+        line for line in text.splitlines() if line.startswith("What it should be:")
+    ]
+    assert "books.google" not in should
 
 
 def test_a_catalogue_link_is_rejected_beside_a_working_homepage() -> None:
@@ -86,7 +89,7 @@ def test_a_catalogue_link_is_rejected_beside_a_working_homepage() -> None:
     [item] = discrepancies([venue], fields=["homepage"])
     payload = correction_payload(item, entity=venue)
     assert "issn" in item.rejected
-    assert set(payload) <= {"issn"}
+    assert set(payload) == {"issn"}
 
 
 def test_homepage_problem_keeps_publisher_sites() -> None:

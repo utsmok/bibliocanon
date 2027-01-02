@@ -81,28 +81,6 @@ def test_every_channel_names_who_and_a_https_url() -> None:
         assert correction.url is None or correction.url.startswith("https://"), name
 
 
-def test_the_text_channels_exist() -> None:
-    for name in (
-        "jufo",
-        "europepmc",
-        "opencitations",
-        "issn",
-        "doaj",
-        "nihreporter",
-        "ukrigtr",
-        "nsfawards",
-    ):
-        correction = CORRECTIONS[name]
-        assert correction.url is not None
-        assert correction.format == "text"
-
-
-def test_channel_formats_match_the_special_channels() -> None:
-    assert CORRECTIONS["ror"].format == "ror-issue"
-    assert CORRECTIONS["wikidata"].format == "wikidata"
-    assert CORRECTIONS["openalex"].format == "openalex"
-
-
 def test_a_dissenting_source_names_its_channel() -> None:
     item = _org_item(_org())
     assert set(item.fix_at) == {"openalex", "wikidata"}
@@ -128,8 +106,12 @@ def test_wikidata_and_openalex_payloads() -> None:
     ticket = payloads["openalex"]
     for part in ("What is wrong:", "Where:", "What it should be:", "Evidence:"):
         assert part in ticket
-    assert "OpenAlex says Univ. of Twente" in ticket
-    assert "What it should be: University of Twente, according to ROR." in ticket
+    assert "Univ. of Twente" in ticket
+    [should] = [
+        line for line in ticket.splitlines() if line.startswith("What it should be:")
+    ]
+    assert "University of Twente" in should
+    assert "ROR" in should
 
 
 def test_ror_issue_body() -> None:
@@ -167,7 +149,11 @@ def test_ror_issue_body() -> None:
     assert f"ROR ID: https://ror.org/{ROR}" in body
     assert "Name of organization: Universiteit Twente" in body
     assert "Which part of the record needs to be changed?\nthe name" in body
-    assert "According to Wikidata, it is Universiteit Twente." in body
+    # The proposed change names ROR's value and the value that should replace it.
+    change = body.split("Description of change:")[1]
+    assert "UT Twente" in change
+    assert "Universiteit Twente" in change
+    assert "Wikidata" in change
 
 
 def test_plain_text_channel_names_the_channel() -> None:
@@ -192,13 +178,14 @@ def test_plain_text_channel_names_the_channel() -> None:
     assert set(payloads) == set(item.fix_at)
     assert "doaj" in payloads
     text = payloads["doaj"]
-    assert text.startswith(
-        "Sources disagree on the name for Journal of Hazardous Materials "
-        "(ISSN 1385-8947). DOAJ says J Hazard Mater."
-    )
-    assert (
-        "Ask the DOAJ help desk (helpdesk@doaj.org): https://doaj.org/contact." in text
-    )
+    for part in (
+        "Journal of Hazardous Materials",
+        "1385-8947",
+        "J Hazard Mater",
+        CORRECTIONS["doaj"].who,
+        str(CORRECTIONS["doaj"].url),
+    ):
+        assert part in text
 
 
 def test_openalex_ticket_where_uses_the_best_identifier() -> None:

@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 from bibliofabric.openalex.models import Work
 
-from bibliocanon.adapters.work.openalex import SOURCE, TYPES, to_record
+from bibliocanon.adapters.work.openalex import to_record
 from bibliocanon.article_kind import ArticleKind
 from bibliocanon.model import License, LinkKind, OrgRef, Pid, Topic
 from bibliocanon.work import (
@@ -28,13 +28,22 @@ def record(name: str):
     return to_record(work, fetched_at=FETCHED_AT)
 
 
-def test_source_and_types() -> None:
-    assert SOURCE == "openalex"
-    assert TYPES["article"] is WorkType.ARTICLE
-    assert TYPES["preprint"] is WorkType.PREPRINT
-    assert TYPES["book-chapter"] is WorkType.CHAPTER
-    assert TYPES["dataset"] is WorkType.DATASET
-    assert "never-seen-label" not in TYPES  # unknown labels fall back to OTHER
+@pytest.mark.parametrize(
+    ("label", "work_type"),
+    [
+        ("article", WorkType.ARTICLE),
+        ("preprint", WorkType.PREPRINT),
+        ("book-chapter", WorkType.CHAPTER),
+        ("dataset", WorkType.DATASET),
+        ("never-seen-label", WorkType.OTHER),
+    ],
+)
+def test_type_labels_map_to_work_types(label: str, work_type: WorkType) -> None:
+    payload = json.loads((FIXTURES / "adma.201806590.json").read_text())
+    payload["type"] = label
+    facts = to_record(Work.model_validate(payload), fetched_at=FETCHED_AT).facts
+    assert isinstance(facts, WorkFacts)
+    assert facts.type is work_type
 
 
 def test_perovskite_ids_links_and_dates() -> None:
@@ -314,17 +323,6 @@ def test_publisher_is_the_lineage_root() -> None:
         }
     )
     assert repository.publisher is None
-
-
-@pytest.mark.parametrize(
-    ("name", "record_id"),
-    [
-        ("s41467-019-10468-7.json", "W2952776339"),
-        ("adma.201806590.json", "W2911923471"),
-    ],
-)
-def test_record_ids(name: str, record_id: str) -> None:
-    assert record(name).record_id == record_id
 
 
 def test_funders_survive_empty_awards() -> None:

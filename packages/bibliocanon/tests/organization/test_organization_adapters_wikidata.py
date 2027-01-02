@@ -89,12 +89,12 @@ def test_university_row() -> None:
 
 
 def test_duplicate_fundref_bindings_collapse_to_one_link() -> None:
-    record = record_of("04jsz6e67.json")
+    body = json.loads((FIXTURES / "wikidata" / "04jsz6e67.json").read_text())
+    body["fundref"] = ["501100003246", "501100003246"]
+    record = wikidata.to_record(wikidata.row_of(body), fetched_at=FETCHED_AT)
 
-    doi_links = [
-        pid for pid in relations_of(record, LinkKind.SAME) if "10.13039" in pid
-    ]
-    assert sorted(doi_links) == ["doi:10.13039/501100003246"]
+    doi_links = [str(link.pid) for link in record.links if link.pid.scheme == "doi"]
+    assert doi_links == ["doi:10.13039/501100003246"]
 
 
 def test_coordinates_map_when_the_query_binds_them() -> None:

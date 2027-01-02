@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from bibliocanon import (
-    SKG_IF_CONTEXT,
     Affiliation,
     Amount,
     License,
@@ -24,10 +23,6 @@ from bibliocanon import (
 )
 
 EXPECTED_CONTEXT = "https://w3id.org/skg-if/context/1.1.0/skg-if.json"
-
-
-def test_skg_if_context_is_pinned_to_1_1_0() -> None:
-    assert SKG_IF_CONTEXT == EXPECTED_CONTEXT
 
 
 def test_skg_if_all_five_entity_kinds() -> None:

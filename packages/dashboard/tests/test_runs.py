@@ -227,10 +227,9 @@ def test_run_errors(client: TestClient) -> None:
 def test_upstream_failure_returns_run_error(
     client: TestClient, httpx_mock: HTTPXMock
 ) -> None:
-    for _ in range(4):  # the client retries server errors up to three times
-        httpx_mock.add_response(
-            url="https://api.openalex.org/works/W1", status_code=500
-        )
+    httpx_mock.add_response(
+        url="https://api.openalex.org/works/W1", status_code=500, is_reusable=True
+    )
     response = client.post("/api/runs", json=_get_run("W1"))
     assert response.status_code == 200
     body = response.json()

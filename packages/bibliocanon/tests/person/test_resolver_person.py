@@ -166,20 +166,3 @@ async def test_person_warns_about_the_openalex_split(httpx_mock: HTTPXMock) -> N
     assert warning.record_ids[-1] == "A5147532400"
     # Metrics of both OpenAlex profiles combine; ORCID stays its own entry.
     assert set(entity.metrics) == {"orcid", "openalex"}
-
-
-async def test_person_affiliation_views_are_kept_per_source(
-    httpx_mock: HTTPXMock,
-) -> None:
-    _mock_sources(httpx_mock)
-    canon = Canon(sources={EntityKind.PERSON: ["orcid", "openalex", "wikidata"]})
-    [result] = await canon.persons([f"orcid:{WANG}"])
-    entity = result.entity
-    assert isinstance(entity, Person)
-    entry = entity.provenance["affiliations"]
-    assert entry.strategy.value == "union"
-    assert set(entry.values) == {"orcid", "openalex", "wikidata"}
-    # Union fields record no conflict level: the disagreement lives in the
-    # per-source views.
-    orcid_view = entry.values["orcid"]
-    assert any("Heriot-Watt" in item["org"]["name"] for item in orcid_view)

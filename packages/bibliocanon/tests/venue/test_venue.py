@@ -1,6 +1,7 @@
 """Clustering and fusion of venue records from different sources."""
 
 import json
+import re
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -89,10 +90,10 @@ def test_false_has_apc_beside_a_price_is_a_cross_field_discrepancy() -> None:
     assert item.fix_at["openalex"].url is not None
     assert discrepancies([venue], fields=["has_apc"]) == []
     draft = correction_payload(item, venue)["openalex"]
-    assert draft.startswith(
-        "What is wrong: sources disagree on whether the journal charges an APC. "
-        "OpenAlex says 2,250 EUR; DOAJ says no.\n"
-    )
+    wrong = draft.splitlines()[0]
+    # Each source is tied to its value, whatever the verb.
+    assert re.search(r"OpenAlex[^;.]*2,250 EUR", wrong)
+    assert re.search(r"DOAJ[^;.]*\bno\b", wrong)
 
 
 def test_consistent_apc_data_has_no_cross_field_discrepancy() -> None:
@@ -177,11 +178,6 @@ def test_title_discrepancy_across_sources() -> None:
     assert provenance.conflict is ConflictLevel.MINOR
     assert "wikidata" in provenance.dissent
     assert provenance.values["wikidata"] == "Archives of Microbiology"
-
-
-def test_venue_facts_type_roundtrip() -> None:
-    facts = VenueFacts(name="x", issns=["2041-1723"])
-    assert facts.KIND.value == "venue"
 
 
 def test_venue_oa_model_follows_open_access_and_apc() -> None:

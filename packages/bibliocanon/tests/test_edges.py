@@ -101,7 +101,8 @@ class _FakeWorksResource:
         self.calls: list[list[str]] = []
 
     async def batch_get(self, ids: list[str], **kwargs: Any) -> dict[str, Any]:
-        assert kwargs["batch_size"] == 100
+        # OpenAlex accepts at most 100 values in one filter.
+        assert kwargs["batch_size"] <= 100
         self.calls.append(list(ids))
         return {wid: self._works[wid] for wid in ids if wid in self._works}
 

@@ -11,6 +11,9 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 from pytest_httpx import HTTPXMock
 
+from bibliocanon.model import EntityKind
+from bibliocanon.rules import DEFAULT_ORDER, SOURCE_LICENSES, SOURCE_NAMES
+
 from .conftest import app_of, await_status
 
 DOI = "10.1002/adma.201806590"
@@ -75,11 +78,13 @@ def test_policy_view_lists_order_sources_and_licenses(client: TestClient) -> Non
     assert response.status_code == 200
     policy = response.json()
     assert policy["kind"] == "work"
-    assert policy["order"][0] == "crossref"
+    assert policy["order"] == list(DEFAULT_ORDER[EntityKind.WORK])
     by_name = {source["name"]: source for source in policy["sources"]}
-    assert by_name["crossref"]["license"] is None
-    assert by_name["openalex"]["license"] == "CC0-1.0"
-    assert by_name["crossref"]["title"] == "Crossref"
+    assert {"crossref", "openalex"} <= set(by_name)
+    for name, source in by_name.items():
+        assert source["license"] == SOURCE_LICENSES.get(name), name
+        assert source["title"] == SOURCE_NAMES.get(name, name), name
+    assert by_name["crossref"]["title"] != "crossref"
     assert policy["comparison_only"] == []
     assert policy["allowed_licenses"] == []
     assert client.get("/api/canon/policy/junk").status_code == 422

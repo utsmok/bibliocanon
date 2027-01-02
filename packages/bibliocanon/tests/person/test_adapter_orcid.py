@@ -204,7 +204,7 @@ def test_memberships_and_distinctions() -> None:
 def test_affiliation_org_carries_country() -> None:
     facts = record(PRIZE).facts
     assert isinstance(facts, PersonFacts)
-    assert facts.affiliations is not None
+    assert facts.affiliations
     assert all(a.org.country is not None for a in facts.affiliations)
 
 

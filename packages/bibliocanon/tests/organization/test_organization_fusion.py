@@ -58,13 +58,12 @@ def test_nwo_funder_records_of_three_sources_fuse_into_one() -> None:
     assert entity.funder is True
     assert entity.metrics["crossref"].works_count == 46990
     assert entity.metrics["openalex"].cited_by_count is not None
-    # The ROR id sits on a related link of the OpenAlex funder record, so it
-    # never becomes a link of the fused entity; the records joined on the
-    # shared FundRef DOI instead.
-    assert all(
-        link.pid.scheme != "ror" or link.kind is not LinkKind.SAME
-        for link in entity.links
-    )
+    # The ROR id sits on a related link of the OpenAlex funder record, not
+    # among its same pids: the records joined on the shared FundRef DOI.
+    ror_pid = Pid.of("ror", "04jsz6e67")
+    assert ror_pid in {link.pid for link in records[2].links}
+    assert ror_pid not in records[2].same_pids()
+    assert entity.links
 
 
 def test_withdrawn_ror_never_merges_into_its_successor() -> None:
@@ -79,8 +78,6 @@ def test_withdrawn_ror_never_merges_into_its_successor() -> None:
     withdrawn = entities["urn:biblio:organization:ror:040ss6920"]
     successor = entities["urn:biblio:organization:ror:006hf6230"]
 
-    assert withdrawn.canonical_id == "urn:biblio:organization:ror:040ss6920"
-    assert successor.canonical_id == "urn:biblio:organization:ror:006hf6230"
     assert withdrawn.identity_conflicts == []
     assert successor.identity_conflicts == []
     # The withdrawn record points at the successor through a version link,

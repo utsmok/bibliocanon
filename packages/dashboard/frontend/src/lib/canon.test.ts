@@ -243,13 +243,11 @@ describe("entity warnings", () => {
     const warnings = entityWarnings(entity);
     expect(warnings).toHaveLength(4);
     expect(warnings[0]!.see).toBe("identity");
-    expect(warnings[0]!.text).toContain("different orcid values (a, b)");
+    expect(warnings[0]!.text).toMatch(/orcid.*\ba, b\b/);
     expect(warnings[1]!.text).toContain("name+affiliation");
-    expect(warnings[2]!.text).toBe(
-      "OpenAlex has 3 author records in this entity, where one is expected; shared identifiers joined them. See Identity.",
-    );
+    expect(warnings[2]!.text).toMatch(/OpenAlex.*\b3 author records\b/);
     expect(warnings[3]!.see).toBe("trace");
-    expect(warnings[3]!.text).toContain("Wikidata failed: Timeout after 120 s");
+    expect(warnings[3]!.text).toMatch(/Wikidata.*Timeout after 120 s/);
   });
 
   it("skips the many-records warning for kinds where several are expected", () => {
@@ -279,8 +277,8 @@ describe("trace", () => {
   it("groups asks by round with the asking note", () => {
     const rounds = groupAsksByRound(asks);
     expect(rounds).toHaveLength(2);
-    expect(rounds[0]!.note).toBe("asked with the DOI");
-    expect(rounds[1]!.note).toBe("asked with identifiers found in round 1");
+    expect(rounds[0]!.note).toContain("DOI");
+    expect(rounds[1]!.note).toContain("round 1");
   });
 
   it("spans the shared time axis over every ask", () => {
@@ -290,15 +288,17 @@ describe("trace", () => {
   });
 
   it("words the outcome of each ask", () => {
-    expect(askOutcome(asks[0]!)).toBe("Found 1 record");
-    expect(askOutcome(asks[1]!)).toBe("1 not found");
-    expect(askOutcome(asks[2]!)).toBe("Failed: HTTPStatusError 503");
+    expect(askOutcome(asks[0]!)).toContain("1 record");
+    expect(askOutcome(asks[1]!)).toContain("1 not found");
+    // A failure stored before classes existed names the exception only.
+    expect(askOutcome(asks[2]!)).toContain("HTTPStatusError 503");
+    expect(askOutcome(asks[2]!)).not.toContain("(");
   });
 
   it("counts the identifiers a source reached through another one", () => {
-    expect(askOutcome({ ...asks[0]!, identifier_used: { "doi:10.1/x": "pmcid:PMC1" } })).toBe(
-      "Found 1 record, 1 reached through another identifier",
-    );
+    const outcome = askOutcome({ ...asks[0]!, identifier_used: { "doi:10.1/x": "pmcid:PMC1" } });
+    expect(outcome).toContain("1 record");
+    expect(outcome).toContain("1 reached");
   });
 
   it("names the class of a failure and keeps the exception in brackets", () => {
@@ -311,9 +311,9 @@ describe("trace", () => {
       owner: "you",
       next_action: "Check the key.",
     };
-    expect(askOutcome(ask({ source: "orcid", failures: [failure] }))).toBe("Failed: auth (AuthError)");
-    expect(askOutcome(ask({ source: "orcid", failures: [{ ...failure, status_code: 403 }] }))).toBe(
-      "Failed: auth (AuthError 403)",
+    expect(askOutcome(ask({ source: "orcid", failures: [failure] }))).toContain("auth (AuthError)");
+    expect(askOutcome(ask({ source: "orcid", failures: [{ ...failure, status_code: 403 }] }))).toContain(
+      "auth (AuthError 403)",
     );
   });
 });

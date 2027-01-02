@@ -6,8 +6,12 @@ import json
 import re
 from pathlib import Path
 
+import httpx
 from fastapi.testclient import TestClient
 from pytest_httpx import HTTPXMock
+
+from bibliocanon.model import EntityKind
+from bibliocanon.rules import DEFAULT_ORDER
 
 from .conftest import app_of, await_status
 
@@ -106,7 +110,7 @@ def test_resolve_entity_view_and_cache_reuse(
     assert title["dissent"] == ["openalex"]
     assert title["values"]["openalex"].startswith("A very different study")
     assert title["fix_at"]["openalex"]["url"]
-    assert title["rule"]["order"][0] == "crossref"
+    assert title["rule"]["order"] == list(DEFAULT_ORDER[EntityKind.WORK])
 
     topics_field = fields["topics"]
     assert list(topics_field["values"]) == ["openalex"]
@@ -159,7 +163,7 @@ def test_resolve_entity_view_and_cache_reuse(
     )
 
     markdown = client.get(f"/api/canon/runs/{run_id}/discrepancies?format=md").text
-    assert "## " in markdown and "### title (conflict)" in markdown
+    assert "title (conflict)" in markdown
 
     rules = client.get("/api/canon/rules/work").json()
     assert {rule["field"] for rule in rules} >= {
@@ -175,7 +179,7 @@ def test_resolve_entity_view_and_cache_reuse(
 
     overview = client.get("/api/canon/sources").json()
     assert overview["work"]["available"]
-    assert overview["work"]["defaults"][0] == "crossref"
+    assert overview["work"]["defaults"][0] == DEFAULT_ORDER[EntityKind.WORK][0]
 
     record = client.get(f"/api/canon/records/crossref/work/{DOI}").json()
     assert record["record_id"] == DOI
@@ -234,20 +238,25 @@ def test_pooled_clients_reused_across_jobs(
 ) -> None:
     """Two canon jobs borrow the same pool clients, which stay open after a job."""
     pool = app_of(client).state.services.pool
+    names = ("crossref", "openalex", "doi")
     _resolve(client, httpx_mock, wrong_title=False)
+    assert client.portal is not None
+    borrowed = {name: client.portal.call(pool.get, name) for name in names}
     requests_after_first = len(httpx_mock.get_requests())
-    borrowed = {name: pool._clients[name] for name in ("crossref", "openalex", "doi")}
-    # The httpx client under each bibliofabric client still accepts requests.
-    assert all(not was._http_client.is_closed for was in borrowed.values())
 
+    ra_before = len(httpx_mock.get_requests(url=RA_URL))
     started = client.post(
         "/api/canon/resolve", json={"kind": "work", "ids": [DOI], "refresh": True}
     ).json()
     await_status(client, started["canon_run_id"], "done")
     assert len(httpx_mock.get_requests()) > requests_after_first
+    # A pooled DOI client closed after the first job would skip this lookup.
+    assert len(httpx_mock.get_requests(url=RA_URL)) > ra_before
+    # A client closed after the first job would fail every request here.
+    view = client.get(f"/api/canon/runs/{started['canon_run_id']}/entities/0").json()
+    assert view["failures"] == []
     for name, was in borrowed.items():
-        assert pool._clients[name] is was
-        assert not was._http_client.is_closed
+        assert client.portal.call(pool.get, name) is was
 
 
 def test_records_search_pagination_and_aggregates(
@@ -340,42 +349,42 @@ def test_canon_runs_retention_and_clear_compacts(client: TestClient) -> None:
     remaining = client.get("/api/canon/runs").json()
     assert len(remaining) == 2
 
-    # canon_clear runs forget + VACUUM/wal_checkpoint without raising.
-    assert canon.canon_clear(None, None) >= 0
+    # Clearing the canon store removes the stored source answers.
+    request = httpx.Request("GET", "https://example.org/works/1")
+    response_id = canon.store.add_response(
+        "openalex", httpx.Response(200, content=b"{}", request=request)
+    )
+    assert canon.canon_clear(None, None) >= 1
+    assert client.get(f"/api/canon/responses/{response_id}").status_code == 404
 
 
 def test_http_cache_hit_marks_source_cached(
     client: TestClient, httpx_mock: HTTPXMock
 ) -> None:
-    """When the store is bypassed with a custom stale policy but HTTP cache hits, cached=True."""
-    from bibliofabric_dashboard.pool import observe_cache_hits  # noqa: PLC0415
-
-    canon = app_of(client).state.canon
-    seen: list[tuple[str, str]] = []
-
-    async def _exercise() -> None:
-        async with observe_cache_hits(lambda m, u: seen.append((m, u))):
-            pool = app_of(client).state.services.pool
-            cb = pool._cache_hit_listener("crossref")
-            import httpx  # noqa: PLC0415
-
-            cb(httpx.Request("GET", "https://api.crossref.org/works/1"))
-
-    import asyncio  # noqa: PLC0415
-
-    asyncio.run(_exercise())
-    assert seen == [("crossref", "https://api.crossref.org/works/1")]
-
-    # SourceView reflects http_cached_sources when no fresh response was recorded.
+    """A stale store asks again; answers from the HTTP cache still count as cached."""
     _resolve(client, httpx_mock, wrong_title=False)
-    row = canon._run_row(client.get("/api/canon/runs").json()[0]["id"])
-    resolutions = canon._resolutions(row)
-    resolutions[0]["asks"] = []
-    resolutions[0]["http_cached_sources"] = ["crossref"]
-    canon._store_result(row["id"], resolutions)
-    view = client.get(f"/api/canon/runs/{row['id']}/entities/0").json()
-    sources = {s["source"]: s for s in view["sources"]}
-    assert sources["crossref"]["cached"] is True
+    sent = len(httpx_mock.get_requests())
+    saved = client.put(
+        "/api/settings/dashboard",
+        json={
+            "canon": {
+                "max_age_hours": 1e-9,
+                "sources": {"work": ["crossref", "openalex"]},
+            }
+        },
+    )
+    assert saved.status_code == 200
+    started = client.post(
+        "/api/canon/resolve", json={"kind": "work", "ids": [DOI]}
+    ).json()
+    await_status(client, started["canon_run_id"], "done")
+
+    assert len(httpx_mock.get_requests()) == sent
+    view = client.get(f"/api/canon/runs/{started['canon_run_id']}/entities/0").json()
+    assert view["asks"]
+    assert not any(ask["cached"] for ask in view["asks"])
+    assert view["sources"]
+    assert all(source["cached"] for source in view["sources"])
 
 
 def test_entity_view_classes_a_failure_stored_before_classes_existed(

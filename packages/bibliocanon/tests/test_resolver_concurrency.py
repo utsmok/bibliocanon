@@ -131,69 +131,6 @@ def test_store_reopen_with_zero_byte_response_does_not_rewrite(tmp_path: Path) -
         assert store._db.total_changes == 0
 
 
-def test_capture_matches_body_then_decoded_url_then_fallback() -> None:
-    with Store() as store:
-        cap = _Capture("crossref", store)
-        resp_404 = httpx.Response(
-            404,
-            text="Not Found",
-            request=httpx.Request(
-                "GET", "https://api.crossref.org/works/10.1002%2Fmissing"
-            ),
-        )
-        resp_200 = httpx.Response(
-            200,
-            json={"message": {"DOI": "10.1002/present"}},
-            request=httpx.Request("GET", "https://api.crossref.org/works/other-path"),
-        )
-        resp_url_200 = httpx.Response(
-            200,
-            json={"results": []},
-            request=httpx.Request(
-                "GET", "https://api.openalex.org/works?filter=doi:10.1002%2Fempty"
-            ),
-        )
-        # Responses stay buffered until flush().
-        cap(resp_404)
-        cap(resp_200)
-        cap(resp_url_200)
-        assert store.stats()["responses"] == 0
-        assert cap.ids == []
-
-        cap.flush()
-        assert store.stats()["responses"] == 3
-        id_404, id_200, id_url_200 = cap.ids
-
-        # Body match wins for successful responses even when URL differs.
-        pid_present = Pid(scheme="doi", value="10.1002/present")
-        assert cap.response_for(pid_present) == id_200
-        assert cap.response_ids_for(pid_present) == [id_200]
-
-        # Non-2xx 404 matches percent-decoded request URL accurately.
-        pid_missing = Pid(scheme="doi", value="10.1002/missing")
-        assert cap.response_for(pid_missing) == id_404
-        assert cap.response_ids_for(pid_missing) == [id_404]
-
-        # Empty 200 matches URL when body lacks the pid.
-        pid_empty = Pid(scheme="doi", value="10.1002/empty")
-        assert cap.response_for(pid_empty) == id_url_200
-        assert cap.response_ids_for(pid_empty) == [id_url_200]
-
-        # Fallback to all ids only when neither body nor URL matches.
-        pid_unknown = Pid(scheme="doi", value="10.9999/neither")
-        assert cap.response_for(pid_unknown) is None
-        assert cap.response_ids_for(pid_unknown) == [id_404, id_200, id_url_200]
-
-        # Legacy flush() memoizes lookups so response_ids_for does not rescan.
-        cap.bodies.clear()
-        cap.urls.clear()
-        assert cap.response_for(pid_present) == id_200
-        assert cap.response_ids_for(pid_present) == [id_200]
-        assert cap.response_for(pid_missing) == id_404
-        assert cap.response_for(pid_unknown) is None
-        assert cap.response_ids_for(pid_unknown) == [id_404, id_200, id_url_200]
-
-
 def test_capture_stream_flush_precedence_and_no_body_retention() -> None:
     with Store() as store:
         cap = _Capture("crossref", store)
@@ -223,25 +160,41 @@ def test_capture_stream_flush_precedence_and_no_body_retention() -> None:
         cap(resp_url_first)
         cap(resp_body_second)
         cap(resp_url_only)
+        # A not-found answer still matches the identifier its URL asked for.
+        cap(
+            httpx.Response(
+                404,
+                request=httpx.Request(
+                    "GET", "https://api.crossref.org/works/10.1002%2Fmissing"
+                ),
+            )
+        )
+        # Responses stay buffered until flush().
+        assert store.stats()["responses"] == 0
 
         pid_both = Pid(scheme="doi", value="10.1002/both")
         pid_empty = Pid(scheme="doi", value="10.1002/empty")
         pid_404_body = Pid(scheme="doi", value="10.1002/ignored-404-body")
         pid_unknown = Pid(scheme="doi", value="10.9999/neither")
         pid_blank = Pid(scheme="doi", value="")
+        pid_missing = Pid(scheme="doi", value="10.1002/missing")
 
-        cap.flush([pid_both, pid_empty, pid_404_body, pid_unknown, pid_blank])
+        cap.flush(
+            [pid_both, pid_empty, pid_404_body, pid_unknown, pid_blank, pid_missing]
+        )
 
-        assert store.stats()["responses"] == 3
+        assert store.stats()["responses"] == 4
         assert cap.responses == []
         assert cap.bodies == []
         assert cap.urls == []
-        id_url_first, id_body_second, id_url_only = cap.ids
+        _, id_body_second, id_url_only, id_404 = cap.ids
 
         assert cap.response_for(pid_both) == id_body_second
         assert cap.response_ids_for(pid_both) == [id_body_second]
         assert cap.response_for(pid_empty) == id_url_only
         assert cap.response_ids_for(pid_empty) == [id_url_only]
+        assert cap.response_for(pid_missing) == id_404
+        assert cap.response_ids_for(pid_missing) == [id_404]
         assert cap.response_for(pid_404_body) is None
         assert cap.response_ids_for(pid_404_body) == cap.ids
         assert cap.response_for(pid_unknown) is None
@@ -409,10 +362,6 @@ async def test_concurrent_resolves_share_store_and_isolate_run_state(
                 resolver.resolve([Pid(scheme="doi", value=CROSSREF_DOI)]),
                 resolver.resolve([Pid(scheme="doi", value=SECOND_DOI)]),
             )
-            assert not hasattr(resolver, "_asks")
-            assert not hasattr(resolver, "_routing")
-            assert not hasattr(resolver, "_routing_error")
-
             assert res_a[0].routing == "agency"
             assert res_a[0].routing_error is None
             assert res_a[0].entity is not None

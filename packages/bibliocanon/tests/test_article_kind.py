@@ -8,6 +8,8 @@ from bibliofabric.crossref.retraction_watch import RetractionWatchRecord
 
 from bibliocanon import (
     ConflictLevel,
+    EntityKind,
+    FusionPolicy,
     Link,
     LinkKind,
     Pid,
@@ -86,15 +88,16 @@ def test_two_declared_kinds_that_differ_conflict(make_record):
                 article_kind=ArticleKind.EDITORIAL,
                 article_kind_approximate=False,
             ),
-        ]
+        ],
+        FusionPolicy(kinds={EntityKind.WORK: ("openalex", "crossref")}),
     )
     assert isinstance(work, Work)
     # The first declared kind in the field order stays, with the other as dissent.
-    assert work.article_kind is ArticleKind.LETTER
+    assert work.article_kind is ArticleKind.EDITORIAL
     entry = work.provenance["article_kind"]
-    assert entry.chosen == ["crossref"]
+    assert entry.chosen == ["openalex"]
     assert entry.conflict is ConflictLevel.CONFLICT
-    assert entry.dissent == ["openalex"]
+    assert entry.dissent == ["crossref"]
 
 
 def test_letter_against_comment_is_minor(make_record):
