@@ -288,8 +288,8 @@ describe("trace", () => {
   });
 
   it("words the outcome of each ask", () => {
-    expect(askOutcome(asks[0]!)).toContain("1 record");
-    expect(askOutcome(asks[1]!)).toContain("1 not found");
+    expect(askOutcome(asks[0]!)).toMatch(/\b1 record\b/);
+    expect(askOutcome(asks[1]!)).toMatch(/\b1 not found\b/);
     // A failure stored before classes existed names the exception only.
     expect(askOutcome(asks[2]!)).toContain("HTTPStatusError 503");
     expect(askOutcome(asks[2]!)).not.toContain("(");
@@ -297,8 +297,8 @@ describe("trace", () => {
 
   it("counts the identifiers a source reached through another one", () => {
     const outcome = askOutcome({ ...asks[0]!, identifier_used: { "doi:10.1/x": "pmcid:PMC1" } });
-    expect(outcome).toContain("1 record");
-    expect(outcome).toContain("1 reached");
+    expect(outcome).toMatch(/\b1 record\b/);
+    expect(outcome).toMatch(/\b1 reached\b/);
   });
 
   it("names the class of a failure and keeps the exception in brackets", () => {

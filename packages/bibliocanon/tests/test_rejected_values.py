@@ -4,6 +4,7 @@ A rejected value stays in the provenance with its reason and lists as a
 conflict-level discrepancy, so it can be reported to its source.
 """
 
+import re
 from datetime import UTC, datetime
 from typing import Any
 
@@ -80,6 +81,8 @@ def test_only_rejected_values_leave_the_field_empty_but_reported() -> None:
         line for line in text.splitlines() if line.startswith("What it should be:")
     ]
     assert "books.google" not in should
+    # The draft still asks for no value, not for an unrelated replacement.
+    assert re.search(r"\bno\b", should, re.IGNORECASE)
 
 
 def test_a_catalogue_link_is_rejected_beside_a_working_homepage() -> None:

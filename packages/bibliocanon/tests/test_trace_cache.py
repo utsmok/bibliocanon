@@ -604,9 +604,13 @@ def test_explain_describes_each_fusion_rule() -> None:
 
     keywords = explain(EntityKind.WORK, "keywords")
     assert keywords.strategy is Strategy.UNION
+    assert re.search(
+        r"\b(every|each|all)\b.*\bsource", keywords.description, re.IGNORECASE
+    )
 
     retracted = explain(EntityKind.WORK, "retracted")
     assert retracted.strategy is Strategy.ANY_TRUE
+    assert re.search(r"\btrue\b", retracted.description, re.IGNORECASE)
 
     # Each way of fusing a field is explained by its own sentence.
     descriptions = [info.description for info in (title, follows, keywords, retracted)]

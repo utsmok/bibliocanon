@@ -133,6 +133,7 @@ describe("argsFromFormValues", () => {
     });
     expect(result.args).toEqual({});
     expect(Object.keys(result.errors).sort()).toEqual(["filter", "id", "per_page"]);
+    for (const error of Object.values(result.errors)) expect(error).toMatch(/\S/);
   });
 });
 
